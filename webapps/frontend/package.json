@@ -88,7 +88,7 @@
     "license-checker": "25.0.1",
     "lightningcss": "^1.33.0",
     "mini-css-extract-plugin": "2.10.2",
-    "postcss-loader": "8.2.1",
+    "postcss-loader": "8.2.2",
     "prettier": "3.10.1",
     "raw-loader": "4.0.2",
     "sass": "1.108.2",

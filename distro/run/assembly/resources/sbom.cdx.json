@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:2545b1bc-157d-424e-9700-727f04a80a32",
+  "serialNumber": "urn:uuid:04b9f999-627a-4b3f-9937-4feac53af366",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T20:29:25Z",
+    "timestamp": "2026-12-02T15:37:49Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.0-SNAPSHOT-f94c2ef22"
+          "version": "0.76.0-SNAPSHOT-3485811d9"
         }
       ]
     },
@@ -3361,45 +3361,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-jsr223",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "893fa01419cb65a554772b97307ba97b"
+          "content": "ca7ad6b53a29aaff3744feb4360d6d28"
         },
         {
           "alg": "SHA-1",
-          "content": "569e726ea8eede2af88be1f8a31c9baacdead192"
+          "content": "4c7770d1b38b68c091a9abc77807f6deab05e5a1"
         },
         {
           "alg": "SHA-256",
-          "content": "d8cc9c07d7e675a3f13204b74be1a48b22527146ecb0306607d7f6d6b4116714"
+          "content": "e3bbe90e1aca603f7180ed35d08c9e9f86d3416c9f0ffdc0b7fa000f4210d839"
         },
         {
           "alg": "SHA-512",
-          "content": "2490f47e2d03ee6c9bce0f70410df8b150b7fb041b26ac288e0281b0d1ca527193b166fe8fb87125f28dc9b7b31e48c9f71b97722b87358a8fcf2ed0c29398ce"
+          "content": "c55a00e44e58099574136f16235cc501506447bb791d4637b2544d2b69f4fa8864119a4af996810933d675168396625921e083ead7305ebf388a427875371c8c"
         },
         {
           "alg": "SHA-384",
-          "content": "7028af4a5d8c9b666755f35d57ed090bf74a3d80324dcbe467779972f27a87ec45325360029e0e74e94ca74377d7e25f"
+          "content": "6f9cfce7273da0e0f17cfa8306d72fea3c443fc0e3abb04a8d6f9a47d3f419653df55ba05378af4709ad650aebe5f3cc"
         },
         {
           "alg": "SHA3-384",
-          "content": "e401a38cbc3ed6d64a26757f425b27cabbf99bc8cf2234ce09d62f2fdc85aff8c2bb6ddfcb82de4bcecdbc25404680da"
+          "content": "ebb964c2dc627f7c5c8e9cac7f9fcfec397e8dbdaaaeb085b9943136eea11741105acae7da7767eda62b9a8c15a0ffd4"
         },
         {
           "alg": "SHA3-256",
-          "content": "eef8a291da671eb048107e8cbb5c685d1e3a712e6f9a8ca895caa08a80adb63a"
+          "content": "b260fc4932be657261909fba297378622dbbd0cfe483e4d4d37fc18613559efa"
         },
         {
           "alg": "SHA3-512",
-          "content": "862473b08e720bb728e34e7c5094b073977e091b36c0dd7d6d06bdaa7f347ff043bb9af4d9e55b007dd636555eaf2032013d9fe20a65384184e2d1acce6e805d"
+          "content": "89d187f63962edc008c2ff13d05bebcd31d2e8aed15dd44e46f95e600d06cd7b2a6b7dad5daf3cbd211914481b5af824e76d7b462e494716c88185761eee82c7"
         }
       ],
       "licenses": [
@@ -3409,7 +3409,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -3431,45 +3431,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "538cf7001fdcb6fd004de7bc1b68084f"
+          "content": "7fc1c99e10cd05fbaea611dcc6c4e5fe"
         },
         {
           "alg": "SHA-1",
-          "content": "f47a3f8947155984c8f4000d619ac9b81e03ed49"
+          "content": "50cdd2f53814602fe7ce4ddf2584ce290a3467d0"
         },
         {
           "alg": "SHA-256",
-          "content": "705346207f0736f3419826bbe6c7cf77baaad13d9c14b29c916e75bc43dd9210"
+          "content": "eb2f47f81d0ee2aba99902034b53ab609d8d1e9b6b37c1f605618a4b54b89c81"
         },
         {
           "alg": "SHA-512",
-          "content": "c8b6652d3f2555752029f2bf136e4ceeb95a085a40fdb1377c4ce913b2e61ba5b800f1a1c2da5184a674c0af06f08fc7f23e8992afb82f970ebbe63f31985646"
+          "content": "5f80e46f813ee949934d020b1ee68aa8e63ba78b83ee6db2a23317ba5a7e38186935130883fc6e24b0f0ef3e6ce6db644ee03d906aa969ff94f9fa4bf685baa4"
         },
         {
           "alg": "SHA-384",
-          "content": "dcede5294c3c6bd52d229d952a24fcac0d7b88d73f655290363b1f94caa67786fd026ffa8ebfee812ce7162cc363b460"
+          "content": "f634666c5615d8c6f5d68ed3aae4052e22a5a5ac38cbcd78db2494c085868f94b7409ac76fcebe3577de705782582488"
         },
         {
           "alg": "SHA3-384",
-          "content": "3b8455a86358b0e2582f32c786f448e4589f2e9e9c8e75e7f1912c5b615cf9113153ab631545be8f397ae1caef8163d0"
+          "content": "3894d5100f5e905ddb56ff0130841e72bf3541b885b08537ad7d1188d8f01e0dc40f281f82c0ee56c0e39cd6c4be18b9"
         },
         {
           "alg": "SHA3-256",
-          "content": "b9b0b9fbd58216b780ada297b31eace1a19cfca7b05fca6aaa99cd9bee6078d3"
+          "content": "0dffc58c3e3e6c09865eab788fc3a0bca1e70ca9fc13c61e0cd04d98846fe98b"
         },
         {
           "alg": "SHA3-512",
-          "content": "4da2c3d51ba17584c056a2bca1a453834165e4fdfb666d17d24dd26bc23e63888d89cd1e9d0a1f5f65f9e0d8566b19cdce5587c4d626e1d571ce2371eeee0cc5"
+          "content": "91465abd8144937b146fa209f3d9e065ee3cff4275f96a094089c53dd1b5179c328c99ba9d3b75bf612b9257100d6154ec0642d3d89de159da50856459eeeb54"
         }
       ],
       "licenses": [
@@ -3479,7 +3479,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -10681,45 +10681,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-json",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "d635d163942122f86bafe05bfba3a486"
+          "content": "1c144cb72f68a107cd0910c98a9ae622"
         },
         {
           "alg": "SHA-1",
-          "content": "fd1ddecc011cbb9102c1a944bf9c99f8189ed551"
+          "content": "b679f515c1f9710a33986d8737f230c5aea345e1"
         },
         {
           "alg": "SHA-256",
-          "content": "e0eee09d5916f2512d78184ef418abc26fa42988867afaee68d096a04a0cbbe6"
+          "content": "5ebac47c53b31913a4bb1d40705b227f2d3ec66bdfb377de4e2cdb10e928eb2a"
         },
         {
           "alg": "SHA-512",
-          "content": "6ee6aee25d861d38737afb50718e5d9fdb7a3d8958d13e4f71cb3a549051229688479318fb07cfd3aa11e95021ca1583ae630c13be680d386e43ff19415cf6a3"
+          "content": "0ae5b4af021a1712315fc6e81aa2698f56300cb732dbdf55091945427915c412053d462278da4eb8d5c834015811887a3fa08051c7f0a0ca1628a14be66406a2"
         },
         {
           "alg": "SHA-384",
-          "content": "03cddee73518749d9bdbb88a46108b827d685128676f8b0f2a20f38ff115870b5818c34cb5e85cb322ce571ab29b8665"
+          "content": "aef52b9dcafeb92bd9ea97d6e56014ce1a9d77d73faec725bd11e1e9a5adc5125413a309370f1487295ad1307682ddd5"
         },
         {
           "alg": "SHA3-384",
-          "content": "1c0a0953f9760958ce08560ea624ad1159ed5038d53b3c7665563c1cd436a094a6ba2bb8dcbb8ef5a87d45c88717eb9b"
+          "content": "399de54e06df43f64d53b6419775891a031e81ea32d413f709eb7404ab700b987425784d81697da3e6e2881975f6f3b2"
         },
         {
           "alg": "SHA3-256",
-          "content": "f8bea5e2a169df71a00e5ff2ccd38f156aa23e08a7a5039101c4319ba32c64fd"
+          "content": "d3f3bb69e9d78ce5f180550d3e7f8f10baffabd16dfc567b9350ea82031334dc"
         },
         {
           "alg": "SHA3-512",
-          "content": "56888ab8cb6886f1238aec9582b71bed8c1d47b26cfc0359edb0ee0f4728fb0182a68f3ee10f95e82f717742c77f41f2bb3f460bdd287ab933c25c47b028fad1"
+          "content": "2cdc27d1c4833b9124a11ee2de216c6c00e57c1fa0e4aa631fc6252a65c7b024c2ba4c1b447e5328c9f5d0a86537b09d46353cc9c4ec8448cc091bf5434fb2b9"
         }
       ],
       "licenses": [
@@ -10729,7 +10729,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -11140,45 +11140,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-xml",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "77c6bcd81fda84267fa3e003932dccad"
+          "content": "5fe39377254f528a8e3a81835d796809"
         },
         {
           "alg": "SHA-1",
-          "content": "23e9db9fdb8f2edcb1b15d442260208aa82ab6ee"
+          "content": "46e7a91676935250c25beb041d9419d7410f8316"
         },
         {
           "alg": "SHA-256",
-          "content": "e7e61986fdc0f2cf21fddc2ac0b7a6a6b4ee7932b9e2b09a0dc7b356799f5b58"
+          "content": "2f8b0ef78c8180dd5ecee6d7ed836f1e5f8324b2e3f8d31a22d6e920f04fa00c"
         },
         {
           "alg": "SHA-512",
-          "content": "2c10af929fa76c85d6da640450031bf547e1ad9f0738282516e1bd678dc0ae5a03ca9079fb2fb115a8057dd35384f7c209b8a02ac94120c2e0ff8e923bc3f136"
+          "content": "926ffc586cbdcef43f7ba0eacb9f11200fbcd676e26cd7f3000f3009307cefd0d8a867b412626a25e2992659c8f93840be73b376bd9ed64b6a50d7ac93acd51a"
         },
         {
           "alg": "SHA-384",
-          "content": "b7be49cdd299aebf619458ef798dfaf3bfb58086a024a82fd70d98b781ac3de5bf5197bed901715d26e103ebd0b60155"
+          "content": "2238d232a69f64d6032c904510d9bcde208b4788d4aabe6d7ffd11066904413d9bce66c2b8336f9c8e916dd20bac7875"
         },
         {
           "alg": "SHA3-384",
-          "content": "f9598ca9d65cef20b69b86877107ff19748ec2b36aa19ac86c25e762d75055d113a9d37bb0f09d36959ba4ebf3d4e034"
+          "content": "ad33dabc2ed6a62599ad8738dd971d291d2644fae7e56042eab928899c65ac421a9e3324e4198079990ecd2c0f7dfd3e"
         },
         {
           "alg": "SHA3-256",
-          "content": "55d19a190aad35ffe2fd3c7288a5a4eecb85f67ba1a481df0573d8441416e6f9"
+          "content": "48b443cd5fa8572376984952239403645c3ba4c7522bb6c2ff68a37a20ebb1dd"
         },
         {
           "alg": "SHA3-512",
-          "content": "b8ae9813d81e486940110a16d66d0c5ce08856d94c7a93a3b697f3cbcadaec2508066ee23d0a26a0d247af720b3c55d2b700561916c11ec212c2264a06b170e4"
+          "content": "b60f4e48e64ffdf9491ffc6bc0b21ecc15d21e62aeb9af40ccdef06bc2f192020147e554d202c42088dbb362f2746a8fe875353b92bf6754ef3fba171979cdd4"
         }
       ],
       "licenses": [
@@ -11188,7 +11188,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22141,45 +22141,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-templates",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "c2d6a1753712352b89c595ac7bfdea6f"
+          "content": "386b0eaabc7e14d400ab33d025ef32fa"
         },
         {
           "alg": "SHA-1",
-          "content": "1b36b44d05d79667c533c7f45f8d8e1d3a6f1344"
+          "content": "3ad3f612fbabc2f72e6d91952d83b58b616f222a"
         },
         {
           "alg": "SHA-256",
-          "content": "af79a0a16a2c2a43c99c116fbbd615266c5508a7d6fdebe601ef54d91f656810"
+          "content": "450f13524287a02f58bd4b92df69781d5c5ba315981964ba9f42fb5a7f6e5aa1"
         },
         {
           "alg": "SHA-512",
-          "content": "293808e97c48ac71e74c7d3b71ab5f7963db643ea9eb35a0f712705f153daa09df91d63d0481bf8b005badfe967b8910a765b6d009b718063f627cf4e0600147"
+          "content": "71679f5f9fda43d00b659c51893f19f4392e57794fa5cc7a9e684459f6687f2771c53aa4eb646494843f4fd15426302ff2a732cdab6c2849637554e4fcbe1fc1"
         },
         {
           "alg": "SHA-384",
-          "content": "c7fc34e74340a1818bffb239783d948659d6d1909ffa0c9c377ba2e464a1fce18f156a50aa7ba5c4e0cb62345344b938"
+          "content": "315fc6dab74c73262a21458302cb7bceda38f613af7859c02735a8c1ca49a0e083ab30304fd7e420f9c98edf26db35c6"
         },
         {
           "alg": "SHA3-384",
-          "content": "2c4e35fa5eda9766dd3a3cb82979091b5e2216bcdb12814344eb97d7422938316a67ec5742d7347d9f1c1f4725fbb191"
+          "content": "fdfec15580a704c63d5d5981798de1143335f5721ab0140a166e6960e6c1f87a2b7204d27395bb295b848606ae472fd1"
         },
         {
           "alg": "SHA3-256",
-          "content": "bb28f84538f741a43b30c921ff1c7b4a7177c4841cc32750e505ceb980cdf687"
+          "content": "6ec124e1422a9f3ebacaf2c7fdb1c330fea0b08aab16ad7faa2099ae025347d2"
         },
         {
           "alg": "SHA3-512",
-          "content": "8f3620114fde171b7d58bad71be5b7a6a0845373ca4565fc66663c7a3cff6db35b94617514677a2b71df004bec4e941a98c4d0e230dc202ed91d2d6e1f9e5756"
+          "content": "9957dbc065cc4bf78d99e337d9b113c88c0b1b04b34b2a6d4566abfc49adcadda4960e03d24dd803370011175102e3055e6144c5e5b24ad6bcce85f9c96cce12"
         }
       ],
       "licenses": [
@@ -22189,7 +22189,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22211,45 +22211,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-dateutil",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "f35d9f9e6a4d56e314690fff02dbcc44"
+          "content": "99d159349ee3ef8f3218d6310e722d26"
         },
         {
           "alg": "SHA-1",
-          "content": "e2ce172fd55fbc14ca75c4002ead46a33d36415f"
+          "content": "b4bc8b4e925987939607d580bc0b2281deae46ed"
         },
         {
           "alg": "SHA-256",
-          "content": "50d42f18fead22122439738cc2727a0f3bbbff2fc61a9302860bc40781222e78"
+          "content": "049fbb3fd0188b41d4adec3da43aa16eadcb36dbbe1db47723b287d9b13c3016"
         },
         {
           "alg": "SHA-512",
-          "content": "4eb6de903719cdb2d4d4520c50c677cbc86422251f66146e1bb4429a63904901dc34e3c901737c2e8f8a1c7df802f039ad608a4a9dbcffcff9a1ddcd3c7c8a72"
+          "content": "e9431e43bebb00c95016e3f754d8a838f5a5a2b3febf6672e86fb67badc05707728ea3f2b9b725c9a886b094aca80ed20405e29730e50778eb2700135f0dee8b"
         },
         {
           "alg": "SHA-384",
-          "content": "15d4cfc684f4aeed8f32546454f6ccdfc3c730856a0472ef21626f7cd8070fc2ace78c26c16d3384f2894f29b9febc5c"
+          "content": "2bd661ebdc388d89ef8df36650de20d9d878634a21afcab33161ab6830ab53772e3be3d7b89f7ab020e661e502cf9626"
         },
         {
           "alg": "SHA3-384",
-          "content": "c321568b4896a360d4d303e9a5bfdad23b7d64a39eac6cc3ba30260a27770609afc5ab97cb5cce7ca65a1812f775676d"
+          "content": "7b4933dc355e7a13520fb75cdfa74ca7de2b4932e5710edcd7e144bb8f5247eefa11cdee35664e2eeebbce1b6b0dc0c8"
         },
         {
           "alg": "SHA3-256",
-          "content": "8e456631b15295f677eb03d630eed6eeaa8bb4d5edfba1254c2dd139c3b2037b"
+          "content": "957b8a96fec0448737f155136d683c3cfdd04438113abdd546cbd3abbad9c408"
         },
         {
           "alg": "SHA3-512",
-          "content": "0f7d2b1a099ecccffa8025c1dec90da5e0f8165deb2a0503770c90ee77888c0fe4098aacdf45fc3146cac0a513a2ffbafe6a2defb026ee03b9cc628b8902e3cf"
+          "content": "ec98341fd325b5cb9f6109818ce10aeebb83f04df77490a5ac5dbb3faf323b36fb9c58665fd508c1570935ab7dd7aedf5435e9bccfbcbc80958ec06dc654e6ad"
         }
       ],
       "licenses": [
@@ -22259,7 +22259,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22281,45 +22281,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-datetime",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "b78cd7e914851b56c1ce8360e56a4f18"
+          "content": "5e36f2857b48387bfa4a2b8c044e9fca"
         },
         {
           "alg": "SHA-1",
-          "content": "0eb8195fc4854dae21a23e9948098d19ba454e4a"
+          "content": "3192e793caf17e69dc89da67d3057e4a5ce9cce0"
         },
         {
           "alg": "SHA-256",
-          "content": "ee5982ae6d7dd2958e4e5ece777c0d910fd47d1cdb259c908c5202f7c78cbd49"
+          "content": "beb1b97a22ea2000a30de9c3853df9e0518ed4e739b8668c0cafe15d8481f1c3"
         },
         {
           "alg": "SHA-512",
-          "content": "646be6327c84935a06318888c3f4db52a361cea12ab8870bbcdf016ddec25aaecffdd2f67a655e174571f81e0077af436dbf2debc1e6a0bd537394a1c8e03e0d"
+          "content": "7ec4013e9da4703344a6a9204ff6682a1e224bac741e931559c4f3006f8de2ddb0249d09c6b686e21bdf8c8eb04ec0f7888206e568591795747309a2a5ddc668"
         },
         {
           "alg": "SHA-384",
-          "content": "738dcf21e0c0e342a3e81203d69ec8906af095a16f5c773c141c523a3da8d7ffa6a4815467c41e81a3e4219c29e34880"
+          "content": "96448aa854c42c9c6c8b84006e433be18877750cd3a1a013f357c9751377ae085d724fc81b1367f0a3d1feebff730813"
         },
         {
           "alg": "SHA3-384",
-          "content": "33e52de8f0aad1baa448a72e142accf60ad56a0a77eac485695523ba3667e9496f036c35040df880f07417d946b7970d"
+          "content": "8cf2db9cd5bb7af301a2ebae72a50f9d358cbd1659752594465bbbb500876561ae51609e835c04853c96d251af1115a8"
         },
         {
           "alg": "SHA3-256",
-          "content": "8d74a1ddae7626ada7086cea38cf5865e7e777710bdfb67eab62e47cf4367bb4"
+          "content": "75beebd95a9c23de32a2e19f2b7c2119ea829baceeb73a5a894d7d263f2dc953"
         },
         {
           "alg": "SHA3-512",
-          "content": "38700168360de754471b7f1032722a04e2e420ef1788469fa7883c626300d0558b4aa6e97fd3613b0df40f80dc42a7d52efb132629c61c7e2ddd98c40e713dc1"
+          "content": "e3b031c2d90342bac16bf1281b93c4287e58f796977f405f489da5d68ccfff7a13f64beb81639793f7ed9ea2070318d3c346f2fbb9686f2b074dd92eaf38c04e"
         }
       ],
       "licenses": [
@@ -22329,7 +22329,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22804,7 +22804,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "f167412d-838a-40a2-b73c-5c3999ead979",
+      "bom-ref": "6513df3c-9668-49fa-94e7-e2f457de10bf",
       "name": "package-lock.json",
       "properties": [
         {
@@ -23694,10 +23694,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40kurkle/color@0.3.4",
+      "bom-ref": "pkg:npm/%40kurkle/color@0.6.6",
       "group": "@kurkle",
       "name": "color",
-      "version": "0.3.4",
+      "version": "0.6.6",
       "licenses": [
         {
           "license": {
@@ -23705,11 +23705,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40kurkle/color@0.3.4",
+      "purl": "pkg:npm/%40kurkle/color@0.6.6",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "@kurkle/color@0.3.4"
+          "value": "@kurkle/color@0.6.6"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -24499,9 +24499,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/bpmn-js@18.33.0",
+      "bom-ref": "pkg:npm/bpmn-js@18.33.1",
       "name": "bpmn-js",
-      "version": "18.33.0",
+      "version": "18.33.1",
       "licenses": [
         {
           "license": {
@@ -24509,11 +24509,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/bpmn-js@18.33.0",
+      "purl": "pkg:npm/bpmn-js@18.33.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "bpmn-js@18.33.0"
+          "value": "bpmn-js@18.33.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -24643,9 +24643,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/chart.js@4.6.1",
+      "bom-ref": "pkg:npm/chart.js@4.6.2",
       "name": "chart.js",
-      "version": "4.6.1",
+      "version": "4.6.2",
       "licenses": [
         {
           "license": {
@@ -24653,11 +24653,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/chart.js@4.6.1",
+      "purl": "pkg:npm/chart.js@4.6.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "chart.js@4.6.1"
+          "value": "chart.js@4.6.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -25678,19 +25678,19 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.4.18",
+      "bom-ref": "pkg:npm/dompurify@3.5.0",
       "name": "dompurify",
-      "version": "3.4.18",
+      "version": "3.5.0",
       "licenses": [
         {
           "expression": "MPL-2.0 OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.4.18",
+      "purl": "pkg:npm/dompurify@3.5.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.4.18"
+          "value": "dompurify@3.5.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -28060,7 +28060,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "f2e0dd73-59b6-4911-809b-29a291edf8d7",
+      "bom-ref": "65058d4d-8191-4943-afce-5a6778ec6aed",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28071,7 +28071,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "42bd6219-2e39-4c11-835d-8b99f88631d0",
+      "bom-ref": "e572f999-9663-4561-969f-5b6fdfcf5efc",
       "name": "package-lock.json",
       "properties": [
         {
@@ -29226,7 +29226,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "343bf4d8-eace-4a58-9b13-8f9ed9470ae7",
+      "bom-ref": "6890080f-f8d3-4801-a3e1-f2339d2aa741",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -31907,12 +31907,12 @@
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-modules-example-invoice@2.2.3-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-core@2.2.3-SNAPSHOT?type=jar",
         "pkg:maven/com.h2database/h2@2.5.252?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar"
       ]
     },
     {
@@ -31920,44 +31920,44 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
@@ -31979,12 +31979,12 @@
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-modules-example-invoice@2.2.3-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-core@2.2.3-SNAPSHOT?type=jar",
         "pkg:maven/com.h2database/h2@2.5.252?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar"
       ]
     },
     {
@@ -32041,7 +32041,13 @@
       "dependsOn": []
     },
     {
-      "ref": "f167412d-838a-40a2-b73c-5c3999ead979",
+      "ref": "65058d4d-8191-4943-afce-5a6778ec6aed",
+      "dependsOn": [
+        "6513df3c-9668-49fa-94e7-e2f457de10bf"
+      ]
+    },
+    {
+      "ref": "6513df3c-9668-49fa-94e7-e2f457de10bf",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -32061,9 +32067,9 @@
         "pkg:npm/bootstrap-icons@1.13.2",
         "pkg:npm/bootstrap@4.6.2",
         "pkg:npm/bpmn-font@0.13.0",
-        "pkg:npm/bpmn-js@18.33.0",
+        "pkg:npm/bpmn-js@18.33.1",
         "pkg:npm/camunda-dmn-js@3.9.0",
-        "pkg:npm/chart.js@4.6.1",
+        "pkg:npm/chart.js@4.6.2",
         "pkg:npm/clipboard@2.0.11",
         "pkg:npm/cmmn-js@0.20.0",
         "pkg:npm/core-js@3.51.0",
@@ -32075,7 +32081,7 @@
         "pkg:npm/dmn-js-shared@17.13.0",
         "pkg:npm/dmn-js@17.13.0",
         "pkg:npm/dom4@2.1.6",
-        "pkg:npm/dompurify@3.4.18",
+        "pkg:npm/dompurify@3.5.0",
         "pkg:npm/events@3.3.0",
         "pkg:npm/fast-xml-parser@5.12.1",
         "pkg:npm/jquery-ui@1.14.2",
@@ -32088,12 +32094,6 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
-      ]
-    },
-    {
-      "ref": "f2e0dd73-59b6-4911-809b-29a291edf8d7",
-      "dependsOn": [
-        "f167412d-838a-40a2-b73c-5c3999ead979"
       ]
     },
     {
@@ -32244,7 +32244,7 @@
         "pkg:npm/classnames@2.5.1",
         "pkg:npm/diagram-js@15.30.0",
         "pkg:npm/didi@11.0.0",
-        "pkg:npm/dompurify@3.4.18",
+        "pkg:npm/dompurify@3.5.0",
         "pkg:npm/feelers@3.1.0",
         "pkg:npm/flatpickr@4.6.13",
         "pkg:npm/ids@3.0.2",
@@ -32419,7 +32419,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40kurkle/color@0.3.4",
+      "ref": "pkg:npm/%40kurkle/color@0.6.6",
       "dependsOn": []
     },
     {
@@ -32575,7 +32575,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/bpmn-js@18.33.0",
+      "ref": "pkg:npm/bpmn-js@18.33.1",
       "dependsOn": [
         "pkg:npm/bpmn-moddle@10.3.1",
         "pkg:npm/diagram-js-direct-editing@3.6.0",
@@ -32631,9 +32631,9 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/chart.js@4.6.1",
+      "ref": "pkg:npm/chart.js@4.6.2",
       "dependsOn": [
-        "pkg:npm/%40kurkle/color@0.3.4"
+        "pkg:npm/%40kurkle/color@0.6.6"
       ]
     },
     {
@@ -32951,7 +32951,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/dompurify@3.4.18",
+      "ref": "pkg:npm/dompurify@3.5.0",
       "dependsOn": [
         "pkg:npm/%40types/trusted-types@2.0.7"
       ]
@@ -33492,13 +33492,13 @@
       "dependsOn": []
     },
     {
-      "ref": "343bf4d8-eace-4a58-9b13-8f9ed9470ae7",
+      "ref": "6890080f-f8d3-4801-a3e1-f2339d2aa741",
       "dependsOn": [
-        "42bd6219-2e39-4c11-835d-8b99f88631d0"
+        "e572f999-9663-4561-969f-5b6fdfcf5efc"
       ]
     },
     {
-      "ref": "42bd6219-2e39-4c11-835d-8b99f88631d0",
+      "ref": "e572f999-9663-4561-969f-5b6fdfcf5efc",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",

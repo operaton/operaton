@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:b270ef9b-b250-4035-ae59-6c75491045de",
+  "serialNumber": "urn:uuid:bd8803fc-4728-4a7a-8d9b-82f8c639ce34",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-11-27T20:29:35Z",
+    "timestamp": "2026-12-03T14:45:19Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.76.0-SNAPSHOT-f94c2ef22"
+          "version": "0.77.0-SNAPSHOT-4670659fa"
         }
       ]
     },
@@ -7878,44 +7878,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.awaitility/awaitility@4.3.0?type=jar",
+      "bom-ref": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
       "group": "org.awaitility",
       "name": "awaitility",
-      "version": "4.3.0",
+      "version": "4.4.0",
       "description": "A Java DSL for synchronizing asynchronous operations",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "a40a50a6b70ddd9e31c731ec6c8ed84a"
+          "content": "dd81797385df146957f4adb85bbc9512"
         },
         {
           "alg": "SHA-1",
-          "content": "f0c0bc1e404e500bab3f498b922eaedeae1c0207"
+          "content": "9088b0a2fe3cde9a51aec32d5f16e6a52c32b9e0"
         },
         {
           "alg": "SHA-256",
-          "content": "ee58568ea5945dcf988551501655183dc184e23e45a8e013fdfd9036194e6f7b"
+          "content": "9cad476a9c2a19a650030ef12fb7d88418e6494c0a8a001b3213bb6438d51fb7"
         },
         {
           "alg": "SHA-512",
-          "content": "a92686428447e4a6350ec02c9526634d70941a990854a284ef42b67eb88fabe478fff4c61d5d63a8da56bac9e107f2259e7c862a03e740fd184fabd2b49b6a22"
+          "content": "6ec65ea7a0fdfd21c40d36d7f90297dabdd9f56957396b657261e54561c4df35b042514c171602a990421bd2b6dacc391657964c2677b7f746aab5057f49c6b7"
         },
         {
           "alg": "SHA-384",
-          "content": "9238d2506bbfc17092e190806cbd1ec97d5c79bbcaab43eda5ee6cbf25e5436eca5c6400257877ea0e80ede279b3ded1"
+          "content": "88f39d2f3b71907c97548a02b8f4627581c217f687ea308d265ebac79cc7485ff10ff4b0d18d5e9dff783690b75e81b0"
         },
         {
           "alg": "SHA3-384",
-          "content": "e6d84469bef03a2575ee74c60d340a38bd92c08e509ff0ef3eb4c62b2ca04c818112b7a100a1a2aab4715e44ec06c556"
+          "content": "8d36e8be02e49738679cbc25f873c94b3546dbbf06c5cc40dafa5d351c557fc4146ab2ccc19f6822f552e5d827e4c0a0"
         },
         {
           "alg": "SHA3-256",
-          "content": "9974bc82ffd674f3c35d6cb02182fb7a71a0ed3b49b157525a47a4f56159ff8b"
+          "content": "ccde6d0a02c79d2d2b51329fd1780a9171fff0a79f3fa74955376220d61c45cf"
         },
         {
           "alg": "SHA3-512",
-          "content": "d4be6c0f880d6f9d69dd3cc30ce9788d739a8a10ac712e5a4bcd524339840d1d9871ca74c7be456297af20ca877da9458735940fc8237e139597b03a071024ce"
+          "content": "da0a63eab76562801ed6c1b5edabe5abc103c4c250ddc57cdadad0c15dea05a05afb0d1e3a79d38b2debaf265ed6aba0e421540a1baab59899c1f69142d7cb69"
         }
       ],
       "licenses": [
@@ -7925,14 +7925,14 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.awaitility/awaitility@4.3.0?type=jar",
+      "purl": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
       "externalReferences": [
         {
           "url": "http://awaitility.org",
           "type": "website"
         },
         {
-          "url": "https://oss.sonatype.org/service/local/staging/deploy/maven2/",
+          "url": "https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/",
           "type": "distribution-intake"
         },
         {
@@ -16695,44 +16695,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.12.2?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
       "group": "com.konghq",
       "name": "unirest-java-core",
-      "version": "4.12.2",
+      "version": "4.12.10",
       "description": "Simplified, lightweight HTTP client library.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "13f886423178f23067a8631f95855cea"
+          "content": "4fa856b7fa4485f66133fca2a19638ee"
         },
         {
           "alg": "SHA-1",
-          "content": "be5979697dc8fd5ef385df50bd97bcdf42135427"
+          "content": "6ff3ef8e842e5e5a75c2b2b4a8d74153b231fcca"
         },
         {
           "alg": "SHA-256",
-          "content": "6a86e050c9789353fefce7dea9ba2142fe82bcd150a9a8c791669b5e7f990d79"
+          "content": "fb896a47a89829fb9b93e5f195b9445c8490c0ea43988f0e074066e09f5d51f0"
         },
         {
           "alg": "SHA-512",
-          "content": "0136394f8876f6ae4a261e3b7f2fecc8a47c6bae924774449213a51ef3af221d16646d224989ca66035d501e6d6420d599367cfae7bf37a101f930698bc36a86"
+          "content": "77bf3a694d3a67d9c2f55c6349e395032a7d0c025f41226d73f131f36e855261dd497f766d6eaa29a0a0ff7b6dd575f2c74f2fda990d6382e5b16dad3f29ec2d"
         },
         {
           "alg": "SHA-384",
-          "content": "6177b40e022cb6612316e8bf6355ed1c243c75df5b9bbbeb0b25f00161f3321ae324614a4fdd1af3ae4676c472fae3d1"
+          "content": "49d0e20e343a10a11f3170b99086a7e7d532d8d9c7bc7026ca97c273d0951104fbde6b1366ebe35a65652a72896a0bb8"
         },
         {
           "alg": "SHA3-384",
-          "content": "2c329e722986f71e4dca51d44d5b19756cd5adf440630217a0453b4826fed09773171ae28db6f47733835036cf469ab8"
+          "content": "5aee5767c82f055ec337dcbc86aa61c2a73b6e3c651bcbc9d7dbaa195f4dacea97d3cc6f01a00611ebb68017c5daea68"
         },
         {
           "alg": "SHA3-256",
-          "content": "b1955a6e0989178327e3e5a516ea53e56650c4bf853fc24b8b66de0049e4d62c"
+          "content": "e9c22b05bccb731fa7890630a68f3394b608af523bb03265453caefde29dbe51"
         },
         {
           "alg": "SHA3-512",
-          "content": "5fcc7e6fe76efb3357684014446b374b9b65850804947791b4b19b17516568ae55da2d28e9bab8001a09a5b887884b4628b0d456b8554e19d80efec7d5815727"
+          "content": "f95ab5daed396669e15624cfc2ebda8a48ca462b739aabc43899e48d0e22c27a055693384e48f4e9e47f0670f300c0a8946513f78cda60ce19fef782c4e66b9b"
         }
       ],
       "licenses": [
@@ -16743,7 +16743,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-java-core@4.12.2?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-java-core/",
@@ -16761,44 +16761,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.2?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
       "group": "com.konghq",
       "name": "unirest-modules-gson",
-      "version": "4.12.2",
+      "version": "4.12.10",
       "description": "Gson based object mapper for Unirest",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "48bf625725ff4dc9cad6d74444fb9dad"
+          "content": "9eed8a1570508461d3b009f42293a245"
         },
         {
           "alg": "SHA-1",
-          "content": "d612e518c7b6cfe5c5f8b623697b7634f36fd8df"
+          "content": "5bf7e5c55d99b4059cff76f0610b263176166223"
         },
         {
           "alg": "SHA-256",
-          "content": "cc14a662fe8deacade063d903207b9ea2aa5e20fc584aa0257b59d5d4d2dea80"
+          "content": "37b51ac21a41ec5da7fea7ca5aa50475bb0477a8596a16feeda4355e8601cfad"
         },
         {
           "alg": "SHA-512",
-          "content": "cf9fe765d6f5dd7d517300de6777e070facd2ec23ed17c9233fa535f3a632257887b1ecaab9437151dd76ea99b10dbae784762da1da5bee39a549ea0dfae23c6"
+          "content": "c78fe427098668082d74bdd15f4c5964867b0366853a842513128094a5f399db523cb984c7e6e9843c3704956eb7ba9a45e52419f2ec5a5b4e9dc2e75ecf1e41"
         },
         {
           "alg": "SHA-384",
-          "content": "5b954d65ab055b70cba91d0d4284264ee629032fcba1cd37800104fe1fbeec0de77340b84b3fa89a1d23a1bb8c8d2465"
+          "content": "669e496f5317c7627c907d87a5f9b9fa14a6e00fcee951522e0c1f200f446fec1bd53ceccf255567f7f23049a1d4f7ef"
         },
         {
           "alg": "SHA3-384",
-          "content": "336e16e8b425645ff821985a90a302e525286cdcee06a09d20e5aa8a084f461098edd5ecb34933c074fe262c31e35758"
+          "content": "1356ada88ca25c31f2fb868b69f95600d85ca2a71b65d49841b94375574067bba2f9aa73237fe1b7a01fc995910bf9e9"
         },
         {
           "alg": "SHA3-256",
-          "content": "049ac3198bf9a9170088166c4b496f4554d20521271cceb2b66ad10b871ff270"
+          "content": "85418a746e08acf8da1401e0828d33bdc8fafeb1db981f2a3f9256c48db20bbf"
         },
         {
           "alg": "SHA3-512",
-          "content": "ebc4db26091440968ffac7bff2335e0dc317e09da306bf282ad3f719d09bb48715cac317a052e7d06b9e333555418aa60a24e508919ede091226934736e5d40a"
+          "content": "85ae8717920c0503abf1dccf2dd56c0f690d330bfc67b3955af96a66b756a8334a3ced205412871135a3a14666e11674797fa0ec125740421c4d53618653fcb1"
         }
       ],
       "licenses": [
@@ -16809,7 +16809,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.12.2?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-modules-gson/",
@@ -19435,7 +19435,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "86562b13-45e2-42b1-aa62-d3d3853e97ef",
+      "bom-ref": "407159a6-a69c-4f87-8073-661718ae8597",
       "name": "package-lock.json",
       "properties": [
         {
@@ -20325,10 +20325,10 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/%40kurkle/color@0.3.4",
+      "bom-ref": "pkg:npm/%40kurkle/color@0.6.6",
       "group": "@kurkle",
       "name": "color",
-      "version": "0.3.4",
+      "version": "0.6.6",
       "licenses": [
         {
           "license": {
@@ -20336,11 +20336,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/%40kurkle/color@0.3.4",
+      "purl": "pkg:npm/%40kurkle/color@0.6.6",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "@kurkle/color@0.3.4"
+          "value": "@kurkle/color@0.6.6"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -21130,9 +21130,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/bpmn-js@18.33.0",
+      "bom-ref": "pkg:npm/bpmn-js@18.33.1",
       "name": "bpmn-js",
-      "version": "18.33.0",
+      "version": "18.33.1",
       "licenses": [
         {
           "license": {
@@ -21140,11 +21140,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/bpmn-js@18.33.0",
+      "purl": "pkg:npm/bpmn-js@18.33.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "bpmn-js@18.33.0"
+          "value": "bpmn-js@18.33.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -21274,9 +21274,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/chart.js@4.6.1",
+      "bom-ref": "pkg:npm/chart.js@4.6.2",
       "name": "chart.js",
-      "version": "4.6.1",
+      "version": "4.6.2",
       "licenses": [
         {
           "license": {
@@ -21284,11 +21284,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/chart.js@4.6.1",
+      "purl": "pkg:npm/chart.js@4.6.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "chart.js@4.6.1"
+          "value": "chart.js@4.6.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -22309,19 +22309,19 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.4.18",
+      "bom-ref": "pkg:npm/dompurify@3.5.0",
       "name": "dompurify",
-      "version": "3.4.18",
+      "version": "3.5.0",
       "licenses": [
         {
           "expression": "MPL-2.0 OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.4.18",
+      "purl": "pkg:npm/dompurify@3.5.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.4.18"
+          "value": "dompurify@3.5.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -24691,7 +24691,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "fe50cfa3-70d1-4f52-bb0b-d9743bf0df0e",
+      "bom-ref": "48820f86-fc24-4f2d-ba1d-a45d47c09850",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -24702,7 +24702,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "990c832c-ed2f-42ed-a48c-b29889dbcc44",
+      "bom-ref": "5e4b0730-de5a-4c96-88d4-b2b14f55db4d",
       "name": "package-lock.json",
       "properties": [
         {
@@ -25833,7 +25833,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "d49d6d30-a8c0-4f6c-a81f-c20ba3df7fae",
+      "bom-ref": "6ec256d5-e7ae-476a-a70d-38506d8004a6",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -26375,7 +26375,7 @@
         "pkg:maven/ch.qos.logback/logback-core@1.6.8?type=jar",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.8?type=jar",
         "pkg:maven/junit/junit@4.13.2?type=jar",
-        "pkg:maven/org.awaitility/awaitility@4.3.0?type=jar"
+        "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar"
       ]
     },
     {
@@ -26574,7 +26574,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.awaitility/awaitility@4.3.0?type=jar",
+      "ref": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
       "dependsOn": [
         "pkg:maven/org.hamcrest/hamcrest@3.0?type=jar"
       ]
@@ -27113,8 +27113,8 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/com.konghq/unirest-java-core@4.12.2?type=jar",
-        "pkg:maven/com.konghq/unirest-modules-gson@4.12.2?type=jar",
+        "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
+        "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar"
       ]
     },
@@ -27579,11 +27579,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-java-core@4.12.2?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.2?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar"
       ]
@@ -28256,7 +28256,7 @@
       "dependsOn": []
     },
     {
-      "ref": "86562b13-45e2-42b1-aa62-d3d3853e97ef",
+      "ref": "407159a6-a69c-4f87-8073-661718ae8597",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -28276,9 +28276,9 @@
         "pkg:npm/bootstrap-icons@1.13.2",
         "pkg:npm/bootstrap@4.6.2",
         "pkg:npm/bpmn-font@0.13.0",
-        "pkg:npm/bpmn-js@18.33.0",
+        "pkg:npm/bpmn-js@18.33.1",
         "pkg:npm/camunda-dmn-js@3.9.0",
-        "pkg:npm/chart.js@4.6.1",
+        "pkg:npm/chart.js@4.6.2",
         "pkg:npm/clipboard@2.0.11",
         "pkg:npm/cmmn-js@0.20.0",
         "pkg:npm/core-js@3.51.0",
@@ -28290,7 +28290,7 @@
         "pkg:npm/dmn-js-shared@17.13.0",
         "pkg:npm/dmn-js@17.13.0",
         "pkg:npm/dom4@2.1.6",
-        "pkg:npm/dompurify@3.4.18",
+        "pkg:npm/dompurify@3.5.0",
         "pkg:npm/events@3.3.0",
         "pkg:npm/fast-xml-parser@5.12.1",
         "pkg:npm/jquery-ui@1.14.2",
@@ -28306,9 +28306,9 @@
       ]
     },
     {
-      "ref": "fe50cfa3-70d1-4f52-bb0b-d9743bf0df0e",
+      "ref": "48820f86-fc24-4f2d-ba1d-a45d47c09850",
       "dependsOn": [
-        "86562b13-45e2-42b1-aa62-d3d3853e97ef"
+        "407159a6-a69c-4f87-8073-661718ae8597"
       ]
     },
     {
@@ -28459,7 +28459,7 @@
         "pkg:npm/classnames@2.5.1",
         "pkg:npm/diagram-js@15.30.0",
         "pkg:npm/didi@11.0.0",
-        "pkg:npm/dompurify@3.4.18",
+        "pkg:npm/dompurify@3.5.0",
         "pkg:npm/feelers@3.1.0",
         "pkg:npm/flatpickr@4.6.13",
         "pkg:npm/ids@3.0.2",
@@ -28634,7 +28634,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/%40kurkle/color@0.3.4",
+      "ref": "pkg:npm/%40kurkle/color@0.6.6",
       "dependsOn": []
     },
     {
@@ -28790,7 +28790,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/bpmn-js@18.33.0",
+      "ref": "pkg:npm/bpmn-js@18.33.1",
       "dependsOn": [
         "pkg:npm/bpmn-moddle@10.3.1",
         "pkg:npm/diagram-js-direct-editing@3.6.0",
@@ -28846,9 +28846,9 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/chart.js@4.6.1",
+      "ref": "pkg:npm/chart.js@4.6.2",
       "dependsOn": [
-        "pkg:npm/%40kurkle/color@0.3.4"
+        "pkg:npm/%40kurkle/color@0.6.6"
       ]
     },
     {
@@ -29166,7 +29166,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/dompurify@3.4.18",
+      "ref": "pkg:npm/dompurify@3.5.0",
       "dependsOn": [
         "pkg:npm/%40types/trusted-types@2.0.7"
       ]
@@ -29707,7 +29707,7 @@
       "dependsOn": []
     },
     {
-      "ref": "990c832c-ed2f-42ed-a48c-b29889dbcc44",
+      "ref": "5e4b0730-de5a-4c96-88d4-b2b14f55db4d",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -29727,9 +29727,9 @@
       ]
     },
     {
-      "ref": "d49d6d30-a8c0-4f6c-a81f-c20ba3df7fae",
+      "ref": "6ec256d5-e7ae-476a-a70d-38506d8004a6",
       "dependsOn": [
-        "990c832c-ed2f-42ed-a48c-b29889dbcc44"
+        "5e4b0730-de5a-4c96-88d4-b2b14f55db4d"
       ]
     },
     {

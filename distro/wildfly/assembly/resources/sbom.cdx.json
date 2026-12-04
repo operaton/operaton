@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:f7824940-972d-49e5-bb29-74943e6edb79",
+  "serialNumber": "urn:uuid:9eb651e7-5ffe-470e-81bc-d1156dc02ebc",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-03T14:45:21Z",
+    "timestamp": "2026-12-04T04:46:20Z",
     "tools": {
       "components": [
         {
@@ -31022,7 +31022,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "407159a6-a69c-4f87-8073-661718ae8597",
+      "bom-ref": "0c9b0c13-768d-4bb3-b621-98946a1c8c6a",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36278,7 +36278,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "48820f86-fc24-4f2d-ba1d-a45d47c09850",
+      "bom-ref": "38f1187b-277e-4ec7-a61b-fb58e45b8b91",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -36289,7 +36289,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "5e4b0730-de5a-4c96-88d4-b2b14f55db4d",
+      "bom-ref": "91fab99c-22ee-467a-816c-ebd31b43fe95",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36942,19 +36942,19 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.4.17",
+      "bom-ref": "pkg:npm/dompurify@3.5.1",
       "name": "dompurify",
-      "version": "3.4.17",
+      "version": "3.5.1",
       "licenses": [
         {
           "expression": "MPL-2.0 OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.4.17",
+      "purl": "pkg:npm/dompurify@3.5.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.4.17"
+          "value": "dompurify@3.5.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -37420,7 +37420,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "6ec256d5-e7ae-476a-a70d-38506d8004a6",
+      "bom-ref": "85efa8db-51a7-427a-8268-55cbdfcf7fb0",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -41138,7 +41138,7 @@
       "dependsOn": []
     },
     {
-      "ref": "407159a6-a69c-4f87-8073-661718ae8597",
+      "ref": "0c9b0c13-768d-4bb3-b621-98946a1c8c6a",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -41188,9 +41188,9 @@
       ]
     },
     {
-      "ref": "48820f86-fc24-4f2d-ba1d-a45d47c09850",
+      "ref": "38f1187b-277e-4ec7-a61b-fb58e45b8b91",
       "dependsOn": [
-        "407159a6-a69c-4f87-8073-661718ae8597"
+        "0c9b0c13-768d-4bb3-b621-98946a1c8c6a"
       ]
     },
     {
@@ -42589,7 +42589,13 @@
       "dependsOn": []
     },
     {
-      "ref": "5e4b0730-de5a-4c96-88d4-b2b14f55db4d",
+      "ref": "85efa8db-51a7-427a-8268-55cbdfcf7fb0",
+      "dependsOn": [
+        "91fab99c-22ee-467a-816c-ebd31b43fe95"
+      ]
+    },
+    {
+      "ref": "91fab99c-22ee-467a-816c-ebd31b43fe95",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -42597,7 +42603,7 @@
         "pkg:npm/bpmn-js@18.21.0",
         "pkg:npm/bpmn-moddle@10.0.0",
         "pkg:npm/dmn-js@17.9.0",
-        "pkg:npm/dompurify@3.4.17",
+        "pkg:npm/dompurify@3.5.1",
         "pkg:npm/htm@3.1.1",
         "pkg:npm/i18next-browser-languagedetector@8.2.1",
         "pkg:npm/i18next-http-backend@4.0.4",
@@ -42606,12 +42612,6 @@
         "pkg:npm/preact@10.29.7",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
-      ]
-    },
-    {
-      "ref": "6ec256d5-e7ae-476a-a70d-38506d8004a6",
-      "dependsOn": [
-        "5e4b0730-de5a-4c96-88d4-b2b14f55db4d"
       ]
     },
     {
@@ -42669,7 +42669,7 @@
         "pkg:npm/big.js@7.0.1",
         "pkg:npm/classnames@2.5.1",
         "pkg:npm/didi@11.0.0",
-        "pkg:npm/dompurify@3.4.17",
+        "pkg:npm/dompurify@3.5.1",
         "pkg:npm/feelers@3.1.0",
         "pkg:npm/flatpickr@4.6.13",
         "pkg:npm/ids@3.0.2",
@@ -42900,7 +42900,7 @@
       ]
     },
     {
-      "ref": "pkg:npm/dompurify@3.4.17",
+      "ref": "pkg:npm/dompurify@3.5.1",
       "dependsOn": [
         "pkg:npm/%40types/trusted-types@2.0.7"
       ]

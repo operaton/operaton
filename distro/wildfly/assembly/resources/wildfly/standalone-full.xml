@@ -368,7 +368,7 @@
         </subsystem>
         <subsystem xmlns="urn:wildfly:elytron-oidc-client:community:2.0"/>
         <subsystem xmlns="urn:wildfly:health:1.0" security-enabled="false"/>
-        <subsystem xmlns="urn:jboss:domain:iiop-openjdk:3.0">
+        <subsystem xmlns="urn:jboss:domain:iiop-openjdk:4.0">
             <orb socket-binding="iiop"/>
             <initializers security="elytron" transactions="spec"/>
             <security server-requires-ssl="false" client-requires-ssl="false"/>

@@ -1208,7 +1208,7 @@
                     </server-ssl-contexts>
                 </tls>
             </subsystem>
-            <subsystem xmlns="urn:jboss:domain:iiop-openjdk:3.0">
+            <subsystem xmlns="urn:jboss:domain:iiop-openjdk:4.0">
                 <orb socket-binding="iiop"/>
                 <initializers security="elytron" transactions="spec"/>
                 <security server-requires-ssl="false" client-requires-ssl="false"/>
@@ -1640,7 +1640,7 @@
                     </server-ssl-contexts>
                 </tls>
             </subsystem>
-            <subsystem xmlns="urn:jboss:domain:iiop-openjdk:3.0">
+            <subsystem xmlns="urn:jboss:domain:iiop-openjdk:4.0">
                 <orb socket-binding="iiop"/>
                 <initializers security="elytron" transactions="spec"/>
                 <security server-requires-ssl="false" client-requires-ssl="false"/>

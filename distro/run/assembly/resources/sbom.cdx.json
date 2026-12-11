@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:e4a64399-1e80-44f7-9591-e6bb909abc1a",
+  "serialNumber": "urn:uuid:5405c31d-eead-40fa-9e1f-d08c26944bfa",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-04T04:46:16Z",
+    "timestamp": "2026-12-11T09:08:05Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-4670659fa"
+          "version": "0.77.0-SNAPSHOT-7856e2171"
         }
       ]
     },
@@ -3361,45 +3361,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-jsr223",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "893fa01419cb65a554772b97307ba97b"
+          "content": "ca7ad6b53a29aaff3744feb4360d6d28"
         },
         {
           "alg": "SHA-1",
-          "content": "569e726ea8eede2af88be1f8a31c9baacdead192"
+          "content": "4c7770d1b38b68c091a9abc77807f6deab05e5a1"
         },
         {
           "alg": "SHA-256",
-          "content": "d8cc9c07d7e675a3f13204b74be1a48b22527146ecb0306607d7f6d6b4116714"
+          "content": "e3bbe90e1aca603f7180ed35d08c9e9f86d3416c9f0ffdc0b7fa000f4210d839"
         },
         {
           "alg": "SHA-512",
-          "content": "2490f47e2d03ee6c9bce0f70410df8b150b7fb041b26ac288e0281b0d1ca527193b166fe8fb87125f28dc9b7b31e48c9f71b97722b87358a8fcf2ed0c29398ce"
+          "content": "c55a00e44e58099574136f16235cc501506447bb791d4637b2544d2b69f4fa8864119a4af996810933d675168396625921e083ead7305ebf388a427875371c8c"
         },
         {
           "alg": "SHA-384",
-          "content": "7028af4a5d8c9b666755f35d57ed090bf74a3d80324dcbe467779972f27a87ec45325360029e0e74e94ca74377d7e25f"
+          "content": "6f9cfce7273da0e0f17cfa8306d72fea3c443fc0e3abb04a8d6f9a47d3f419653df55ba05378af4709ad650aebe5f3cc"
         },
         {
           "alg": "SHA3-384",
-          "content": "e401a38cbc3ed6d64a26757f425b27cabbf99bc8cf2234ce09d62f2fdc85aff8c2bb6ddfcb82de4bcecdbc25404680da"
+          "content": "ebb964c2dc627f7c5c8e9cac7f9fcfec397e8dbdaaaeb085b9943136eea11741105acae7da7767eda62b9a8c15a0ffd4"
         },
         {
           "alg": "SHA3-256",
-          "content": "eef8a291da671eb048107e8cbb5c685d1e3a712e6f9a8ca895caa08a80adb63a"
+          "content": "b260fc4932be657261909fba297378622dbbd0cfe483e4d4d37fc18613559efa"
         },
         {
           "alg": "SHA3-512",
-          "content": "862473b08e720bb728e34e7c5094b073977e091b36c0dd7d6d06bdaa7f347ff043bb9af4d9e55b007dd636555eaf2032013d9fe20a65384184e2d1acce6e805d"
+          "content": "89d187f63962edc008c2ff13d05bebcd31d2e8aed15dd44e46f95e600d06cd7b2a6b7dad5daf3cbd211914481b5af824e76d7b462e494716c88185761eee82c7"
         }
       ],
       "licenses": [
@@ -3409,7 +3409,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -3431,45 +3431,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "538cf7001fdcb6fd004de7bc1b68084f"
+          "content": "7fc1c99e10cd05fbaea611dcc6c4e5fe"
         },
         {
           "alg": "SHA-1",
-          "content": "f47a3f8947155984c8f4000d619ac9b81e03ed49"
+          "content": "50cdd2f53814602fe7ce4ddf2584ce290a3467d0"
         },
         {
           "alg": "SHA-256",
-          "content": "705346207f0736f3419826bbe6c7cf77baaad13d9c14b29c916e75bc43dd9210"
+          "content": "eb2f47f81d0ee2aba99902034b53ab609d8d1e9b6b37c1f605618a4b54b89c81"
         },
         {
           "alg": "SHA-512",
-          "content": "c8b6652d3f2555752029f2bf136e4ceeb95a085a40fdb1377c4ce913b2e61ba5b800f1a1c2da5184a674c0af06f08fc7f23e8992afb82f970ebbe63f31985646"
+          "content": "5f80e46f813ee949934d020b1ee68aa8e63ba78b83ee6db2a23317ba5a7e38186935130883fc6e24b0f0ef3e6ce6db644ee03d906aa969ff94f9fa4bf685baa4"
         },
         {
           "alg": "SHA-384",
-          "content": "dcede5294c3c6bd52d229d952a24fcac0d7b88d73f655290363b1f94caa67786fd026ffa8ebfee812ce7162cc363b460"
+          "content": "f634666c5615d8c6f5d68ed3aae4052e22a5a5ac38cbcd78db2494c085868f94b7409ac76fcebe3577de705782582488"
         },
         {
           "alg": "SHA3-384",
-          "content": "3b8455a86358b0e2582f32c786f448e4589f2e9e9c8e75e7f1912c5b615cf9113153ab631545be8f397ae1caef8163d0"
+          "content": "3894d5100f5e905ddb56ff0130841e72bf3541b885b08537ad7d1188d8f01e0dc40f281f82c0ee56c0e39cd6c4be18b9"
         },
         {
           "alg": "SHA3-256",
-          "content": "b9b0b9fbd58216b780ada297b31eace1a19cfca7b05fca6aaa99cd9bee6078d3"
+          "content": "0dffc58c3e3e6c09865eab788fc3a0bca1e70ca9fc13c61e0cd04d98846fe98b"
         },
         {
           "alg": "SHA3-512",
-          "content": "4da2c3d51ba17584c056a2bca1a453834165e4fdfb666d17d24dd26bc23e63888d89cd1e9d0a1f5f65f9e0d8566b19cdce5587c4d626e1d571ce2371eeee0cc5"
+          "content": "91465abd8144937b146fa209f3d9e065ee3cff4275f96a094089c53dd1b5179c328c99ba9d3b75bf612b9257100d6154ec0642d3d89de159da50856459eeeb54"
         }
       ],
       "licenses": [
@@ -3479,7 +3479,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -6790,44 +6790,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-catalina",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Tomcat Servlet Engine Core Classes and Standard implementations",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "0d34c32ca40d59641cea11cc7d3e4174"
+          "content": "c0d20aa75361a1aac00c6e470975a104"
         },
         {
           "alg": "SHA-1",
-          "content": "fb5de425d2dd3dd75316941b4bd132b147f88279"
+          "content": "60168fef1ca68a4f1bb10664232404a82f4711f1"
         },
         {
           "alg": "SHA-256",
-          "content": "6f3d35eb5354ac7ab0bec4bbf31a979bba0cebb440cab6b6e7391aeddf9e77bd"
+          "content": "8526a356abfe6250b3c82b3264cb586b10daf08a651cbfdb4d24d9a45a32e7c0"
         },
         {
           "alg": "SHA-512",
-          "content": "4070e7aa0be002b432a7394e8c9009173cc6ad11d68fd7ed1dabde1564257578c10ae8cb104ed549de7aa6e5ba5cc25e84f14d3f67ebaebf7bba700fe07b1222"
+          "content": "f95613e0278fa5beaf4c454a816c6cd09d0e26a2796ee7007080ab782ff324f7f0edfd78c5e2fb2e57d5f916231225ac42ceea82db09ce22ad1c825fcdaac469"
         },
         {
           "alg": "SHA-384",
-          "content": "9db13088246394f8f891f67f307fe3e49aadb24b75afb63c94dc8a8438718095134f0ffe2404c9df342e6ba6b576ec72"
+          "content": "80251590180ec66d9eb71f9195ec64bf6acd8501053987bd7f8873054181bb6027218db2a70db450d8a5a64c51b33598"
         },
         {
           "alg": "SHA3-384",
-          "content": "eaee56e83e52dcae9604b7050b76c9b3feab0e4df909e8a7ec7d55517004edfe861b7d7f09914eab6ae259f6b40eb41b"
+          "content": "39907dee9c89469bea27ecb1fe614bd941fcb1bd50e8e8ac3269110690e9c15e221734e0903471f05d93d62acb3621da"
         },
         {
           "alg": "SHA3-256",
-          "content": "e5d4fb52eb977c2ef4c19a1c72605d858878f79ef2152efd28144e387cffbe0f"
+          "content": "78066644cd34b1870ce27437c198addf40557bc9bf5b3d4170fd2d1cdff7a42f"
         },
         {
           "alg": "SHA3-512",
-          "content": "6f346569be6c0462e1075e3d1461049b8a1be978f0847ad2c70b36629acef2202dee62191bf7d0f48ede9ddfaaced7878ab91ffe2014bcb2081dc215b91cc2a5"
+          "content": "ecdb90c71c585c2bcbf3c95dd408425c3d9f7ed22f8fd81958e122ead83df2123da00f8c36cbe79f73b3a4fa6b50ae1dc3a7d63e37406422554f2faa6cc92044"
         }
       ],
       "licenses": [
@@ -6837,7 +6837,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -6847,44 +6847,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-servlet-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "jakarta.servlet package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "1af07591a741f6ba64ae60cb40002ce9"
+          "content": "5b0232890657f4a802f9a614167e10ae"
         },
         {
           "alg": "SHA-1",
-          "content": "6075452bea11642b18435d49726e96ff48f8e95e"
+          "content": "fe32812ad51a94cacfe949fddd1a20d2c09ba331"
         },
         {
           "alg": "SHA-256",
-          "content": "01dcd6bc5eccdba425b219f6873f0a2661e76ba86ebe6a862c264e55b1305f93"
+          "content": "8f7b36ea706a9dce2880e3a476fc2492576c922a8ba4bcded586cfdc224670b9"
         },
         {
           "alg": "SHA-512",
-          "content": "72da395641d6ebdd7ccd5fc3764d7e56084dc5cc972a20abb709e3e6c975ddb69b36ea359646a86ace4dd11541dc368aa9e14c492fe11dd3cfa20974e0b7b7ca"
+          "content": "8b3e4f20f46e5637c0bee672d254541fbb5c06e866b3cf1cd11983eb6ac353a5f1423fc628cbddf79d8c799353fc703058c0dc85ee30e70bf4ce38bef6ec3069"
         },
         {
           "alg": "SHA-384",
-          "content": "6f14d8015e0b06f4e9d8223d0947e2153b1a061f6cd96d6be3095a807c88d1ebe8fffb2a700f919d8e2d09cdcba0a367"
+          "content": "32f3ec7d11900332f20bb2e5261748cfd30c4dae43bba8cadbdb7863ff50a8ee1256fc646d82525fd1c0359d68cb1231"
         },
         {
           "alg": "SHA3-384",
-          "content": "fd8c4fe7171e7821f0fee11a3642f9cb83392feb80bac2b7f67b6692ea39a2879dcb4956d46e4e2ca4d04e7f2bcf9d8f"
+          "content": "0b5e803a48aa4a7978f59fac48f7029600e1ef0fa4d851e97588395512359b9b4cc74bb87d7e42835e6b0fa1dc4aafe3"
         },
         {
           "alg": "SHA3-256",
-          "content": "a5391960539064564fb548b31eac09a741b7d9cda67c02e3a1277ee1f72d8cae"
+          "content": "a991163f630fb19b5b7923beabf6c77e7570a1c8cf5981acc164b84f6e1b2f0d"
         },
         {
           "alg": "SHA3-512",
-          "content": "c3453d786673fcc7c2bd90872a73f554fa502cad7fd8ce6e105007cc9f3b6e39ec10eee1774995789051e601247b43b1b0d64f8d419fc991422677647a78022c"
+          "content": "ba908a4cbac679afbb4f968662998c62fd8e1b80dc28e1f616641e478cf1c5e089ceeb8b54cec36065026d74c23186ebe4fdef9051023e3c282a6b187f575ca0"
         }
       ],
       "licenses": [
@@ -6894,7 +6894,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -6904,44 +6904,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-jsp-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "JSP package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "573e17744da3ae1afb38a5e304583d2e"
+          "content": "17b281cf6ee7aa9ca8bd44af8618b392"
         },
         {
           "alg": "SHA-1",
-          "content": "ca8364c35431cf8a91453e7ad4f24b8f809da272"
+          "content": "15e5f8b6ac34d5d6bccda7b1e688806fb758e534"
         },
         {
           "alg": "SHA-256",
-          "content": "fc1db6d37418417a589766b3c6db9de374330af266c9e24b52f8ca81da60584d"
+          "content": "d067512bdd97702b583a5e0a18af6f8305d4f04bf21833aaba18c99154a550f7"
         },
         {
           "alg": "SHA-512",
-          "content": "516229c6d79ceede2403252802ad21dc7cead9f82acc3adaa6c66f6563e6e9ae736946081dc5ace6666a7b881adfa90d0c5c0e8d922d95153b28760e305d306b"
+          "content": "91aa14c0c27b8c411defa5edc00af66e305d616a96fb99241077e019f0941003aae13f9b43416836880c332e9dcfc687abf7884009553bb6913b08c19ab2638b"
         },
         {
           "alg": "SHA-384",
-          "content": "e46edf5b6a0f71d371cab2a14e4b0bfa54196d59b9155243ed2ec8a94350feea6f5f3999170f3a8bcdbb67e02396e155"
+          "content": "21bd34bfbcdf3a071cbba5ef0ce5abdc034218637e4a753d16abc106cb5e3ae9259cdebb9af994bd08ea85a0f354ecd1"
         },
         {
           "alg": "SHA3-384",
-          "content": "e6c41ae04437569c6921f2534b74244f1456514ddac6c30b628429aa88723cb5e5126d9fb05e58ed9323bc3e191a9239"
+          "content": "9430a531020c8540dc396ef89f872770f668be8c9fd21603ec15e9e6565caff0335f6238eae204c640b6a36acd779291"
         },
         {
           "alg": "SHA3-256",
-          "content": "5e1860206e220c0cd2591e3854074b400b4f53989237ffa490c74cadb114471d"
+          "content": "c2c77ea4e9508d0763f275480e55837d1e2bc1208ffd9ee1981005c688e1510b"
         },
         {
           "alg": "SHA3-512",
-          "content": "041f1bb4641a7bb7672ee4bc326b4e6425c80fe1200af41c9b3601be3675a4dcaf235647db54c36beafa26038b99975cd7c83caf81c0ec4772c7e11c7fb7cf0f"
+          "content": "a5f8d906db4cfbec86643182e830b76d373cd35f3a2aea8f9e47ef8631afc31b5ea51b077f96bb0bd7c4670a21dfc5241561c5a0845542f671357ee8049fa165"
         }
       ],
       "licenses": [
@@ -6951,7 +6951,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -6961,44 +6961,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-el-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Expression language package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "2980b089d2c7e701e73bfb112e221848"
+          "content": "9087accdea84e8e40e59925f90fabfd2"
         },
         {
           "alg": "SHA-1",
-          "content": "1f161cc2a5f688b1a1d2b001bb3e4627c92b175c"
+          "content": "7ae130aeb283ba24ed2f1843f8026c21d32bbb4c"
         },
         {
           "alg": "SHA-256",
-          "content": "b29f048dc5262e13dd4c2aa1939c0050c3da077650854fb9fbfd16725926c438"
+          "content": "4b80b4e9b6d10a1e1b3ffb71ee8a8c30ea2edf8b97fac7f1520885f8eac65263"
         },
         {
           "alg": "SHA-512",
-          "content": "42b69ec642d5720a892fa068fab22051e49aa80dd7adb1258e4de8e4cb1c32120d43b7d7b7701a9224bb8997765ace41a4a262c345b5715c0474a28898f86522"
+          "content": "d683c3723a62519a2aaa4d13ef3196d7e6fd8efbafc792755f9faa750126f4ad9d59feb1b6cb264bd82d1acac53e577d844f527d9c5e34ee336feecae4516f5d"
         },
         {
           "alg": "SHA-384",
-          "content": "6696bd46ceb56531b852ab64955f39838e2267d12504d786fdbb2fc033989729e8526326e95cb6f2ce8dab9b269e8be0"
+          "content": "1db1b38cff1248c4036094e42b73b3a9f61e0f65d0bf29a0387cdf2fcd187e08add37027ce4d3f54141adb2e10cfe4ac"
         },
         {
           "alg": "SHA3-384",
-          "content": "3caf920fac466d20dac5ffeed9856d1ccc70131d7d2b3ea8079b402e1b834a0b407a8e9080b212ec12b9ae9bc949a265"
+          "content": "0acba58c3d687a8c0c3ce0cb49ea4e1cb3c7e01710fd39e9086ca171db52e1e6e19d09959af7816b0cfe8b0e15314f41"
         },
         {
           "alg": "SHA3-256",
-          "content": "7b9605e878774c7422e3f571bbfedce9aadb3c0709e41a24300a37b51ae4bbaa"
+          "content": "ce33ed1b15711512d3d59e24111daffde1e5d8b52d58586402cbdce8e727964d"
         },
         {
           "alg": "SHA3-512",
-          "content": "2dc45be1431f20dfa0bcc2017482a99deb6b9173359212e862dfb0cb0077e24e52d14aea1ec1caa9e92633b3360718470bea48f4da343e85102a452fa896aa84"
+          "content": "8a6373cc6bb79c7ad11e060cfd0fcd0b0c6097c4fd1730ccad87eacfc050c419050179479f011653c3a5f11dcc930845724c96bdf6fbe6da52d3e7c0eb4cc975"
         }
       ],
       "licenses": [
@@ -7008,7 +7008,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7018,44 +7018,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-juli",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Tomcat Core Logging Package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "af1b693757620fb79070eb95affbc346"
+          "content": "972314bb9567a3df6175ce72ae5c1709"
         },
         {
           "alg": "SHA-1",
-          "content": "1b0b3dd3ada7b674b1ef6d6d66a75a3a7ff00e7c"
+          "content": "a7a6b75645084c6274da87860b3d996969ffe825"
         },
         {
           "alg": "SHA-256",
-          "content": "924439d4ac75e8b7b832b7ab21dab97c6d7f6f441c2de016de4dfda87af501fd"
+          "content": "4eb3ad674a470254bc0eabb51a8ad37a0f03c2d3b97b5faafd74861fdec3e5a0"
         },
         {
           "alg": "SHA-512",
-          "content": "78590fb067da44e1e6ba6a5828790e55528f9bda826cf116229d0460e020c1dea0694b39beb1d110e22ec17d65a02e85c24a9dbab68ba4dd6cb8c6b97e5bf3b1"
+          "content": "bbb56be3d348476fdc022910511f66e077a6b787543f15e71220067896def2dc56c12a96f8fca8c697993477745e3e4fcb61a2f8dc1793ff1d0f1f53ffabe475"
         },
         {
           "alg": "SHA-384",
-          "content": "e35bb33fb76a018ca746a15b68c494389bba2a1f5dfbf744712e06a3f3a0760e8b4d85d8b0e3dca8cd4a992339de3dec"
+          "content": "a0d722fe3aef4ac6543c141e42ff23b3545c3595d8c2fdd83c1966cba77c3cf8d8285d9cc7e291d091031a68b7941c4d"
         },
         {
           "alg": "SHA3-384",
-          "content": "7b7f0ac55c96a5dfa4be64b2e03c91d420b8039e71ee51a225b298b7580a0b984fcdcf5a0f78c428aca57a91bd7abcc6"
+          "content": "95b4e76de8a57b710db42e45552856e004e0942404b7b4f95e856d151e2bb6473980a617ee9d7f5f4f730be49a60c753"
         },
         {
           "alg": "SHA3-256",
-          "content": "d863e2fbb9215ab946aca430fe4ebdc3b1f50519a6d0d8c5697019caddb868b8"
+          "content": "2f1857ea9496fb819e31d4b044a708c2507414681d8e70e09599af6bda4a6184"
         },
         {
           "alg": "SHA3-512",
-          "content": "bb35c6e1cc750a4ba2314731dafb4112ade158e2d8c5799626e53c465da0c22e098c856ab48e1ff48143d54149b2188b6a66898554ff07ce1d229592f10c45de"
+          "content": "c599f6a26ad3a8009b0a5dea7be00e32b7a72655e34eb85b4600a63c12f27b573a1e01b85ba27306f5befe4f0320c57e83badebbfc1a5220d9ca3844d66e8ab3"
         }
       ],
       "licenses": [
@@ -7065,7 +7065,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7075,44 +7075,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-annotations-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Annotations Package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "3f1f2d79d68738b89cd5fe6d738bcaa7"
+          "content": "11614dbfd333c9c7ea49dafebee6e4aa"
         },
         {
           "alg": "SHA-1",
-          "content": "ad076754fd4edf081c69ac406b61be79a6be8c73"
+          "content": "587bcc8ce7cb60351e81546b9f902f9232f3c3e2"
         },
         {
           "alg": "SHA-256",
-          "content": "9271ec566115f35ef84649f31f45704e1e7b4b94da74a59d0780d1faa4668379"
+          "content": "1d1c75142eab38a1626740c69100d51b2fa69decdad6164d7cfb74aa3799d69f"
         },
         {
           "alg": "SHA-512",
-          "content": "2d2d2b0c7b9748ba1f89513ae397871bce26a9d3ad59f79eb8e79692a9be436df1c65ccf40064fb34304d20db68671b6bf3b034cec85a9a821d6896c5ba55337"
+          "content": "7c4209fff7f503462bae400aefb1d78bef0739e431192092bec5274d0d47e33a3c4b1bf96d15adac4060260954b713c8e2373878dcbcf9f35b1db5dabd9b05f5"
         },
         {
           "alg": "SHA-384",
-          "content": "30dadda3df70e5e835679dacf6c037888f57e6be7325695e5efc323bc022a24850abed9341f804483a4362a0fb0200fd"
+          "content": "c2daa3fda02ce99b0ee95f9f1f370aec006c8fca3f462d6c9346b26fe1a9abc5809c4c37163d0f5733627680847a39dd"
         },
         {
           "alg": "SHA3-384",
-          "content": "643d55144d160b9bc25d2dbe6471e7896989a72e1ab09c00af111c48725ddcbe8fa442cabe2eb1ece982143c6ed4f196"
+          "content": "2ca804c8dbd5fdb2c8fb4144bffbd0e36517a63b9b6ca3dfa56922f866beef2d187f99b19ae5f40408845dce5c0ade5d"
         },
         {
           "alg": "SHA3-256",
-          "content": "4ebe92ea19ceb79b5b46a064cc9b3031d9bebc1c0f4caa5ecedd706bcf3ec089"
+          "content": "7de0e635c4da765538b5c4855e24e8566f4f09874608d68d4788d29a64458fd6"
         },
         {
           "alg": "SHA3-512",
-          "content": "f0ddc23166a11b7f63f948cd5b7a8f35637b2d508706170913129a8d5babfa53bbe57c0f766ab8fb93eafc951a997cc0b46215a2abee4dfea1f204e05657db61"
+          "content": "6ab282ff8abba75f901bc37f7a9a510aa59b6adf3a78d118be47345c0000a7b8775d76d94e982082176089636b0c8963638212872d6d5306e57abe45947d54fb"
         }
       ],
       "licenses": [
@@ -7122,7 +7122,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7132,44 +7132,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Definition of interfaces shared by Catalina and Jasper",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "417e82f4698c1d382a3835117b5e2c33"
+          "content": "8c82ddf860f046cd23dce7f1f765fe0e"
         },
         {
           "alg": "SHA-1",
-          "content": "3f2b6a4e3ff973aa4a80fd2a442023748f9fd58a"
+          "content": "dca2d873b31f5cdea8860c57e1429b18d3fdf6cb"
         },
         {
           "alg": "SHA-256",
-          "content": "458882452caa8126d43213edecc20fe597c27105c767a32d0e2a350dd73aa58a"
+          "content": "f5ec55f9571958cb2dc2be21f167124b3077404be6fba1afaabd9fca8294ecf2"
         },
         {
           "alg": "SHA-512",
-          "content": "c6f925f03f1b830799ba9acf7eca035010dc9df35987d26a5f0ea7c04e14a3d68865ec707982a7c25aa9b0934af9cf10e7c8bc66d96a41d156c62fa2f7ccbeca"
+          "content": "c7b39a64173ee078ef74a7c97140d0e0d473576ad1de198008ea03a652f3b055686de08df71daccf637d8f4eaa374bb71bc6f120dd92b7f17b8329bbd4c2d59e"
         },
         {
           "alg": "SHA-384",
-          "content": "e7db1f86ddc9f58fbb2a92b82737a4735865071cc9b701f758e161273a52ba2cf207cae94f7ee84356ab40dbce9a3a29"
+          "content": "69259baa143cfd18099a9170d7fb0378a31b055ac8c028237dbc88757c8be68984d69ca056627f305f8227c4a89e11f6"
         },
         {
           "alg": "SHA3-384",
-          "content": "3dba6683c74e18fafbcda059ccb70fe28ae3589cffcd0c180bde32bf5c32bbba1022836d31509eb54f4136b8250bc496"
+          "content": "fa636a94061b75cc64ae84efed0b3a57e40371ec3e692c1a75249b3dc2bb149860655f59a5376980a19a1c0b685a12d0"
         },
         {
           "alg": "SHA3-256",
-          "content": "303f91e4b1b3e1cd120144b2b405f22303acdc00217308e86ca2704a726b91e7"
+          "content": "3c15959fdb9d133768aa3ebb667f773baef0ccd71450893bd1ac863aa8b200d6"
         },
         {
           "alg": "SHA3-512",
-          "content": "1a63cc902355f25829c8ff4463468ab0fe9c2c096cddad31f66ab7379d8be72602edad01d4d9380c28e78162633b446c72ee73c870ff7f9e673f7095bdab95d9"
+          "content": "60e004bf566e48abcf437eab81b29b748e6ade6e88396708f2f6e0d0812ac6a3d9c6ad3b27198a125f4edd2fb8711a325e41bfcfa8629a9477ec5309231d5e14"
         }
       ],
       "licenses": [
@@ -7179,7 +7179,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7189,44 +7189,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-jni",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Interface code to the native connector",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "62302985816ff664c618e8506873b8e2"
+          "content": "e37572571746db20c3174d72dbce74c0"
         },
         {
           "alg": "SHA-1",
-          "content": "598c45d0dd20856678fbe0d991621d9a6059d082"
+          "content": "68ccc0ad3795ef3dc872ef6fe75aab0c17f7612e"
         },
         {
           "alg": "SHA-256",
-          "content": "7436cfcfbfd66a1db6f423198a4f9c10a76dc09cd00eae943a253660bf66ab43"
+          "content": "007b7caf4ab8283c6062b29965994a7518f20096e518c0fa050a7d4e51dfc5aa"
         },
         {
           "alg": "SHA-512",
-          "content": "36dada9b533a4578513dca4edefc78323115d6e8ff62b3ff427bbaab7feec5a271f49a7eb3d00db454c44c77adcc4fb428916dd9e32893af837158d3c807006c"
+          "content": "43dbf322613058fa9ff33ab1367ed36a5a9c3b3092c1ebacbbfc1a19df7ce616ee57046aa6e7efae3146f7d149c0caaadff461ad7f002171820aab943d3a8477"
         },
         {
           "alg": "SHA-384",
-          "content": "1a518fa8918e4357c9588c992ce0d4caf447da4f7b98b0416640aea9c6d6f1e73093676fbc0b296388fb0034d97ff9eb"
+          "content": "ea0cb90362374aa477474df82084bee3b477da32d81a0eae37b8da434862da15a908e5f09a3e965e496c2178977f6d90"
         },
         {
           "alg": "SHA3-384",
-          "content": "f7605e8825c9a2eaab808ff9682ea60a098d63ad78d7ca5f1ac384426608e3eeda061022d3f3f96659277daac90cb531"
+          "content": "13380ae30593d086398a31f99a64fcd0a95f90a6ecc75cbbdaa1c1df86fabe6f3f56ab047cd8cc482a5e170c18d00c7f"
         },
         {
           "alg": "SHA3-256",
-          "content": "353fca35ede5e549d3cc1fec1257e17911f6b5cc1f912b1b70aa9fda16e6315a"
+          "content": "0b3c59f1d61a1f4a02038f45b2a73b6dc013406694053ba7467d320e9db71b91"
         },
         {
           "alg": "SHA3-512",
-          "content": "9325a57dd7e031ca37e9c27c7086d71c9fe4f344ff439282a74bb65e277a19198e6dd36dc633304a064c3087dae0b58402fccafa5d1957b10a2a5907c4d43530"
+          "content": "e48c5e54f0d12abef478c7147a5e74b00e8080cfcac05f2c650727e56d90bf26e5993e345c4951ec7799dac354fa579c6fabe4fa17ac4b232f8eb2ee06a1dce9"
         }
       ],
       "licenses": [
@@ -7236,7 +7236,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7246,44 +7246,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-coyote",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Tomcat Connectors and HTTP parser",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "a2909db60ce90b468eff8c8602bd2461"
+          "content": "d5b7c680d596e73df5e2a528c02c5102"
         },
         {
           "alg": "SHA-1",
-          "content": "ed095a1d585551f43ee755b2f781275987b719a8"
+          "content": "2bab038f1144b852320b4c39cd619fb23c077962"
         },
         {
           "alg": "SHA-256",
-          "content": "3e69476d2a414470f232e8fe89dd3973ca17984a785cf52c10650189a7457f31"
+          "content": "bbf3cc6e897a55146dde4f0e94794e9a4af9361c746013dffd2e486dbd695168"
         },
         {
           "alg": "SHA-512",
-          "content": "2e76a3ea77cacee467535dfc0d068338d2a3283be31386f764ef6351fc111e60f4cbe124f233992b3ec8ac3414534fd37d83183b0db8d2ecb4653d84eae346b3"
+          "content": "06a4dcdffb9f4511f4f1760eeb11abb51d622424dd24aa5464d7dd3ceb7ff32b174b97d7c68de4ed3d4825964fa08d000a1ffb04cf5017869fa07b011d9f295a"
         },
         {
           "alg": "SHA-384",
-          "content": "df5e78f908e705aa4ef496c9ffbc65687632ee67aac86f06ea4c3efb260db1c0bd3489d3084a669fd2b767e674a015cd"
+          "content": "d7f8724ed8ef83cacffedf7e7ea3a12bd3f5270c2ccaaee0c264c39c5b8699cfef0df39a7c353e20a271a0b5789cff84"
         },
         {
           "alg": "SHA3-384",
-          "content": "02c8285d29a14a6aa8796c22eb70d51c44a32a70ddf46f5731d57a5592fbe5589faa62371e5b4fe56047ba27faaa2466"
+          "content": "372fc1721b67ebe79835ed766ada18185132b8da1e7301458b2c28f88235d0640c2de2feb9f6e86d8b9f4e42f73097c1"
         },
         {
           "alg": "SHA3-256",
-          "content": "e8a521718231bfce0864ce759ca55f165b1d3027c26d1c3223f67bb22704807b"
+          "content": "dcab73088c0cb7039461f883e8444c1b5c2be75a52b573297697cd3b986648f5"
         },
         {
           "alg": "SHA3-512",
-          "content": "bd93d262b79f99ac50b62a8ce6ef3b83132556043b2acefe10a4ec3488fc2e7235b73f3a77e60bbb5e8bdc26914ffde515abeafcd90db6a0986cd202ba5a85c8"
+          "content": "dd80006a3992d4a97507ef32d09b6a332ff723af5e8e98b50447c54614da858ddeca0d66a74ce516ce7484906426f42cdc544cec76826b85317d40fc779f9431"
         }
       ],
       "licenses": [
@@ -7293,7 +7293,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7303,44 +7303,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-util",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Common code shared by multiple Tomcat components",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "c69c26e5599db6de193c8bafd3cf002b"
+          "content": "2387a37ff16602043e2ddd72a875d8f0"
         },
         {
           "alg": "SHA-1",
-          "content": "d43af8ee680c608d4bfcf9fc86cdb4682c271fed"
+          "content": "5a559b5254dbcde36c0d345615731118c937078d"
         },
         {
           "alg": "SHA-256",
-          "content": "6a7c9d8ec90cf668e89fcfad998acf738839761c48895a6db7606539c67735c1"
+          "content": "e45a23ac44b8652beb1587a0f21d3eabbc29d4d078a24d4a7290433dc3a13f49"
         },
         {
           "alg": "SHA-512",
-          "content": "fd8333bd3c7428a624479f860084c3a9992b20e8a68e9a3cb9e52bf39d6123bec4591c62f765e9f3e12c6ed2a593d6422a096fcae2b5de28ba8753401aafdbf3"
+          "content": "da677f96218e7959203c5829639daa560323bbc0a35c7291b8e76ece83c6e3594263bf27d96ab208dbf56a74907c69af3f54b9fdaf62a10628a8bdd6bc11c258"
         },
         {
           "alg": "SHA-384",
-          "content": "6fe7856ef63b88fcbfdaefcfc8b6b4c04ad1e6a79c7201f8fe6be7d35b3c742f5a7d257ef5f94d3670bd8a9ad3a926a7"
+          "content": "9448cfe7c59f4d5eaf31f12f10e0a0a8f37eac117f769fb3e483e914754fd2567cb8b9f6818d4f2cb940db44dcbce9f8"
         },
         {
           "alg": "SHA3-384",
-          "content": "b4a7d388c95829b409c4bb89bd41620cf84d2c252b6bc38d25f6b1214746179948c8697058bd9120d2025b66b3ec1c53"
+          "content": "8481d287e3f44693b9208e78a8ba47328e103ed3c2a7341b2bda3b1b83d1f8aa1cdc20f612852507f00136463928f8c0"
         },
         {
           "alg": "SHA3-256",
-          "content": "e59915f8df910f97332ea78e131a188f3ac3d9b80108cf9aa80df98086c68713"
+          "content": "b7d2dfe2690d8d3907485a8a29687263ecdc5f20edc36ad2908916c0e4782f4b"
         },
         {
           "alg": "SHA3-512",
-          "content": "26a7431a8ecd33e7d6572201acf332f2f93398d1eea9f18a547856d6c4faf01c1d14618c10d555139d3a46488ce53cf3106e34867bc6acc3b510cab543e851c4"
+          "content": "08fb8f0d7a053d9e2976fd186bb5b16d25cfae2631d1816d334ecc4f8bec0f6f7659e18718168dcf2656d31cf79e3a09cc304654b47ec3c719fe731a11356142"
         }
       ],
       "licenses": [
@@ -7350,7 +7350,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7360,44 +7360,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-util-scan",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Common code shared by Catalina and Jasper for scanning JARS and processing XML descriptors",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "e86e56fe540848d4bf7a1608f94812e1"
+          "content": "a3086748b61df58a20cb999d6080b79a"
         },
         {
           "alg": "SHA-1",
-          "content": "def9d13e26f5a918e0c1c69e308ce8aeddec19b8"
+          "content": "4f4428a4954416974f979e261c9b95026cb369e6"
         },
         {
           "alg": "SHA-256",
-          "content": "c5fa43019f1b746f5eabd5d75fe77fa203e6ec586963f317d4335ff0023d641e"
+          "content": "aff83a2e3312d2917c7086f1014a910e6f239244c2d42d0d07502ae8951b5187"
         },
         {
           "alg": "SHA-512",
-          "content": "17f64baceffc8c161ec16aaa105d3c22b0bed936e3cae238e6c23b13af1b0d6204c5a0ae0c37c3b1bc4de859a086f1f7cdd8f49f982a9f256bee8c8e1ec9cb6d"
+          "content": "f7bd0f739897e9867803eb37ebfdabd609e63be8720c473079cb027e6de4b9d60eef3365addd03f14b9db15f94600ac1e7c8cac3012f8d599cf95b8748d8535e"
         },
         {
           "alg": "SHA-384",
-          "content": "22df044d1d67f3aff4896ac0f9b85d74342de4941fedaeed835c31fe50e75c979de9665cff8bbd9485ead26f3c9fdf45"
+          "content": "c55a08ff3ba8b09026fb8ca030d3ed72efc8d277e24b6cb31594409410cff8e843fa38d16a27dedaad347b4e217d1a78"
         },
         {
           "alg": "SHA3-384",
-          "content": "dad8692e944a30f0f89c216a2ee05f8561711710cb82bf1ec1cbdfe6fe4ea5df9031e72d63d7aa68e090f4cf77fb8351"
+          "content": "e9e63b173e3bd3ce5271c50b0535ec367dbeab3655b0a134b45e356a449c2ffb3a917c57efe64d11d0bc619feea8a8f8"
         },
         {
           "alg": "SHA3-256",
-          "content": "7d8ce6eca67974599fe667df92ee9b34f3b88ceb3326932f2cb042284a52770f"
+          "content": "c1026fc04c49661ac5b306ec4e905c6ca0ea47f46b39e551a4bc5e03048cd84f"
         },
         {
           "alg": "SHA3-512",
-          "content": "3c2603861e4bf72ffeff13e3fb63338ac091c88fe3b72c164b17cae8d55e8b301bd44c5e52828951cd0954814288df5147b404843ba6f0b11861f7d336773b43"
+          "content": "cb20020113eb5384f26c93da31afc0d996d1867880f0cd0950c2b4ae78b783ca1e3eb279591f82973fb6858a9c04de564d0bc3027269a7c01b109ff6cb66ca9e"
         }
       ],
       "licenses": [
@@ -7407,7 +7407,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -7417,44 +7417,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-jaspic-api",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "jakarta.security.auth.message package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "3ba7cb02761aee48f0aac1110378a737"
+          "content": "39d145378bdb08ae7408ac153acc8639"
         },
         {
           "alg": "SHA-1",
-          "content": "42ee5390e7add8a9faed25f563818587697d7ccd"
+          "content": "5695817e94156759fa5cef4ff1e7ea2eb4c53a2b"
         },
         {
           "alg": "SHA-256",
-          "content": "31386ad14bd649e2963ae3c71cc11592855adc569c6789d5de467ca306958723"
+          "content": "d480fc9c69c0c3b35094f40f448eea7cdae866b46c59e4d993da4c6c85fa0180"
         },
         {
           "alg": "SHA-512",
-          "content": "6901c0eefb34da13c07a3d3a698b05c082c89cb9641e7ac6d18fad56b61a3e804ac812882eb28725de1d0bedaafe96ecf49af9cd83314af040868fc13399faac"
+          "content": "7dadfdf133b8295550fe1fe76abdde5120b82fdc9e3c8cb2a21dbf432dc6e9357e75d2b5c8bc972395b109b429c3be3f3990205abcf540d27ee2889434fb72b9"
         },
         {
           "alg": "SHA-384",
-          "content": "6bfe090e1644d20b581d75c4466c37bbe8cd06743180b1168bf7aea5c5cabf5c5a3f5bcb6ee9db30681f25f860d0fa8a"
+          "content": "0dd26fd8c4fd7f0da8796f84dd4b3d53248ddf24b1b8e699533494b5e7ef1bfdbebf1d88cf3634824a252f7cfcb3b10e"
         },
         {
           "alg": "SHA3-384",
-          "content": "b470baa29d766b772099e3fbd3b4f6c3e13cd21c1e828d3dc522956c0b12fdda8f78ea7a111628e59d57ea5faad05c05"
+          "content": "f05bc4787e47133b608f57c545f46baa854b7a87a9ef7267582a91ce2e4661984597b5888e1b9d088804ba479684f52a"
         },
         {
           "alg": "SHA3-256",
-          "content": "7eba61f87aa1e7c0b9c7a055e2a3f5f6b29f3628366ba401507e449ebe88e73e"
+          "content": "e8019a51c443271a20d8480d963dbd6ef77fdecea9e9c3311e15ede048e4d4cb"
         },
         {
           "alg": "SHA3-512",
-          "content": "ab51a49ce025fcf2de9f1b704ccb072ab6f480912fe705c4459207dc28d370bfe864f4e92db645d9b91c07cdbaea0f5345a1aad4fe5478b38c1c4c4c16567acb"
+          "content": "46fe79de3092bfaa4ba4162af4376f5f868a491aad485a5c325cfbf324419cf4f23897e093836bbdd5c5a050bfcfe4e9733742fa9041e70110c93ee49ec6f504"
         }
       ],
       "licenses": [
@@ -7464,7 +7464,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -8135,45 +8135,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0?type=jar",
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-databind@3.3.0?type=jar",
       "publisher": "FasterXML",
-      "group": "com.fasterxml.jackson.datatype",
-      "name": "jackson-datatype-jsr310",
-      "version": "2.23.0",
-      "description": "Add-on module to support JSR-310 (Java 8 Date & Time API) data types.",
+      "group": "tools.jackson.core",
+      "name": "jackson-databind",
+      "version": "3.3.0",
+      "description": "General data-binding functionality for Jackson: works on core streaming API",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "b62ba38693a0a11dc89a467bff26a821"
+          "content": "bb4fc49acb822827f3ded051f7f1e6da"
         },
         {
           "alg": "SHA-1",
-          "content": "f133f886c8b0794496ef666f3f505d0b77c9c1e0"
+          "content": "03adf043af5f653a88e92473895771e0d701d982"
         },
         {
           "alg": "SHA-256",
-          "content": "f348f4de49644afa0ccbff6b018709a5f0f1468c76852e4217051890a0b8528c"
+          "content": "856b7348bd08efe5791cf617cc3bed21f5f4a02569507c61e946666d13c33ba4"
         },
         {
           "alg": "SHA-512",
-          "content": "c8cf2eb512a6d48593969ff3479531b5cfc5e4308a97e033df81ffd8a0e2157dab735935ccca2cd9d2d121102952dbf028f130ac022959cc105721ea676a08ef"
+          "content": "212b06338a352fd11cc226aff03cb9fc2fc131c1652343d7089af7db7432258c4242221858d28a8ac661026b148d31367ed858f14e19f85daf07eb9b41d78609"
         },
         {
           "alg": "SHA-384",
-          "content": "b6d249eb8847f295292a088c6a0733d464c588ebb276d07c60d607e92fb2f32e65aa6429fffcba994ed9f271eb71521a"
+          "content": "f44b20547faa17f499508fc8bae97baa18c726c6d677cb1632d35edd33b473a7dd7ea6aae404d96f650d0d1694a8aefc"
         },
         {
           "alg": "SHA3-384",
-          "content": "7e6e73a9aa16f349d0bf81409038db1f2e4a7596423d2d1d61ae649efc455312503999538cfc0c8558117ea2c0dcb89e"
+          "content": "b4b6ee6f9940bd8ee238a63d29f5c7c25269a464dcd3c85ef7919c5e651d3b5593dc02ee6fc3217672ffc9f97c0e6390"
         },
         {
           "alg": "SHA3-256",
-          "content": "2962e33c37f994472b3d941b9f7a8ed8079e455f07aee5d56809af4de3849c68"
+          "content": "8556b7d4146197ad850b987abd688c3bfbffab813adee8f6fd656950ec25a589"
         },
         {
           "alg": "SHA3-512",
-          "content": "e17fd2a72ce8cda65226225cefd41860c4b2a93fd4fa9ff79340a19d1c0edc42b857d504fadba30025efeaf4568710960b973d66c9d33605761786973d803bc0"
+          "content": "0bdac4872de74802afb7209340dde3579b984cfa7113ab591837ae9d94fad8b8f915a6cbc97fada1ec9f1adda8dc52f2534eb149c8db8064e8eec1323ccf6413"
         }
       ],
       "licenses": [
@@ -8183,10 +8183,10 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0?type=jar",
+      "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.3.0?type=jar",
       "externalReferences": [
         {
-          "url": "https://github.com/FasterXML/jackson-modules-java8/jackson-datatype-jsr310",
+          "url": "https://github.com/FasterXML/jackson",
           "type": "website"
         },
         {
@@ -8194,11 +8194,81 @@
           "type": "distribution-intake"
         },
         {
-          "url": "https://github.com/FasterXML/jackson-modules-java8/issues",
+          "url": "https://github.com/FasterXML/jackson-databind/issues",
           "type": "issue-tracker"
         },
         {
-          "url": "http://github.com/FasterXML/jackson-modules-java8/jackson-datatype-jsr310",
+          "url": "https://github.com/FasterXML/jackson-databind",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/tools.jackson.core/jackson-core@3.3.0?type=jar",
+      "publisher": "FasterXML",
+      "group": "tools.jackson.core",
+      "name": "jackson-core",
+      "version": "3.3.0",
+      "description": "Core Jackson processing abstractions (aka Streaming API), implementation for JSON",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "53850566791686fc3c6c5b1e6476b812"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "f5be074915f20d6ba1f25a7cc1ce9d24595720f4"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "1496eda4c353276416bd4f672fb3f98be95fb4c86707e8ffcebe04425d63aa63"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "a11be3ca10043c9470381bd5800c11d21fd6c90942f2ebf27c128088bd3e4d4546bec51c3c6e67c1a4805dccccf20b0d18daf3381266ce7ebc18889821caed9d"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "36b58a7988f4aa64f66ebf88bbe209b34c882d9bdef26b9f9ba6db646c1597556921e10c7ad0591a2ddfc21a09ec63d2"
+        },
+        {
+          "alg": "SHA3-384",
+          "content": "4f4a3d1b667e0855ce6a627451903b3b5f24b6cecb232aa15069afa2becb28ba9ccba770f27b8638bc07b9a89fdd591e"
+        },
+        {
+          "alg": "SHA3-256",
+          "content": "0e5e80bb52176dd9f33052ae69c00e740b8bb3063dbfeeddb85503c667ea86c9"
+        },
+        {
+          "alg": "SHA3-512",
+          "content": "551d93f34ecb29f504b368e132a9dfb49ead4be5a94e2ba45c49dd25dca7060703a831a57c78b259875156df47e850cb064f27a067b95728a6387196e814ab7e"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/tools.jackson.core/jackson-core@3.3.0?type=jar",
+      "externalReferences": [
+        {
+          "url": "https://github.com/FasterXML/jackson-core",
+          "type": "website"
+        },
+        {
+          "url": "https://central.sonatype.com/api/v1/publisher",
+          "type": "distribution-intake"
+        },
+        {
+          "url": "https://github.com/FasterXML/jackson-core/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "http://github.com/FasterXML/jackson-core",
           "type": "vcs"
         }
       ]
@@ -9950,45 +10020,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
       "publisher": "The Apache Software Foundation",
       "group": "org.apache.httpcomponents.client5",
       "name": "httpclient5",
-      "version": "5.6.5",
+      "version": "5.6.6",
       "description": "Apache HttpComponents Client",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "d8cc8b781781dc447050138b9cd7bf68"
+          "content": "152c200196c8a2add005ecdfd64b345b"
         },
         {
           "alg": "SHA-1",
-          "content": "4540cf4269d2e4a713a434a01e195af29e1ef9e1"
+          "content": "534bad0df8077cb7534c7cb6377402e6eb25f785"
         },
         {
           "alg": "SHA-256",
-          "content": "a10b555f7c85a720d1011a086d679d854b155816cde91a40198cc98c2b0867e8"
+          "content": "2e2fb96fc27720398c93c90ce7564ccf1625cc26b101e92a3874814982ed51d4"
         },
         {
           "alg": "SHA-512",
-          "content": "d31ba483b5de27071efe116b3a94913f90d0f410e71809c68d3142cf4968f289cb7dabe423320770d6bdc56acfe8d2943f8850b338e73d61afd4182bf700ffb8"
+          "content": "34e631eba9df1c903bf0b415c8e16aa098dd47283021957429bd22d60dcc2baab46795fa38553e55c3f2a8202389db2ca0798e8199713398a908b2ab39d0f269"
         },
         {
           "alg": "SHA-384",
-          "content": "91514a155a1ba9e4ca14f39f408acbca061efe3602fe3a7875ab8200589bff72adec28eace8460379b7e7aeef6459d18"
+          "content": "fb750d1007cfc5e16931551769d3c143dbfbd768438736727adc36f007ac3e7b7f32c92c54ded662345027443e8d5308"
         },
         {
           "alg": "SHA3-384",
-          "content": "c4f5791a47f959530943619c01381ced385910caad4a3e3389f5cbcaa30ac752f0d5c361ca55d9b14296a6747392c18a"
+          "content": "eb3393c2278b209d1f9204b3bd266a8ecd96445f98a392207854cc7c03e5893d090fdbb70fc8cf1c25a1dbe838590ffc"
         },
         {
           "alg": "SHA3-256",
-          "content": "00ae74969636542a25131300b1da43702daa0a22e446aeb07b2a088d0290882f"
+          "content": "3d3d3eb8b32fb40fba34db630bee90e5831ae1dc19bad92d27557a44692e81e4"
         },
         {
           "alg": "SHA3-512",
-          "content": "1b730aca7330167292d6325c27f2ec6964d751fa7d1fb84b170ca3fc635ee2ad0a97102be01b1328d7f2ed6f996576ba98bbc321f0e3be561ee864749679a63b"
+          "content": "47ab22ea18b8a1530f16b92a58cd2a9d3619750e8e383caa5f481f1be2d0bd14ab0181a578ad913f2b36f0f95b2fcfe42a3a1ad2f9b62faa78c5a3dcb8150d75"
         }
       ],
       "licenses": [
@@ -9998,10 +10068,10 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar",
+      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
       "externalReferences": [
         {
-          "url": "https://hc.apache.org/httpcomponents-client-5.6.x/5.6.5/httpclient5/",
+          "url": "https://hc.apache.org/httpcomponents-client-5.6.x/5.6.6/httpclient5/",
           "type": "website"
         },
         {
@@ -10017,52 +10087,52 @@
           "type": "mailing-list"
         },
         {
-          "url": "https://github.com/apache/httpcomponents-client/tree/5.6.5/httpclient5",
+          "url": "https://github.com/apache/httpcomponents-client/tree/5.6.6/httpclient5",
           "type": "vcs"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5?type=jar",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar",
       "publisher": "The Apache Software Foundation",
       "group": "org.apache.httpcomponents.core5",
       "name": "httpcore5",
-      "version": "5.5",
+      "version": "5.5.1",
       "description": "Apache HttpComponents HTTP/1.1 core components",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "fe19c27fdd558b77165f1390bfa1f09f"
+          "content": "7a5cdbee75df373c894437c43bcfa6c2"
         },
         {
           "alg": "SHA-1",
-          "content": "e244cf888306dd4cd19a00121ae9a44e5e91f058"
+          "content": "43c353352b67df6a8099975ff856389e2f741b24"
         },
         {
           "alg": "SHA-256",
-          "content": "6431b7cf03143d02926588434f1b5ad6762d7b276a0bdffd615be4f79063bfa9"
+          "content": "daffd4ebfd5833b9c902b68b4ed685e54696d7666c1780a838e565feaaadd30e"
         },
         {
           "alg": "SHA-512",
-          "content": "85b73cdd6d6bcc1e4a4b6a1c0b8d96c0872f2cbd8fc3349047bdcda759f31c010ad030f127c7c7f69f24fcd4c898f7ad90d9b4cf46c91ad6f3ba2b50eadc6be1"
+          "content": "f62aeec81947ae8677be40056ca0685fb013081fc3e190bc453618fcd564e4acdba82c1ce1f21e612085c2180680a0fac41ec99fc4c9d47a1f8e2097dc74b784"
         },
         {
           "alg": "SHA-384",
-          "content": "e814c1f13a6d6ea43aeedaf23e953134edc7178ed00b28875c8eda4eec649145722d4134df0e73561fecc866e98fce61"
+          "content": "c49c767c4579009800e4b564777ab73d7218b117a32cc96d129a83afddeaf4c899a01a3c470e03c872bc600166df8c7a"
         },
         {
           "alg": "SHA3-384",
-          "content": "68a507489201c976414e5cfe46ceb8ecefaf508e8bca31d315addef58a257544cc9c6443cd4ed638af65c3fe6107d65a"
+          "content": "99b1590d49884b52278fc2a45325ac2722818aa1be60638ef39d8be003aceff82d6f3d120bd6a4711eb60a0dd3fa484f"
         },
         {
           "alg": "SHA3-256",
-          "content": "9fbe182a1bb59a38655153470929c4e5956b56c9af09cca4dbf859ae8b78a71e"
+          "content": "39baae2a8cb60731602f7218d21a19bd532dbc433520a028e6944fa2b9326368"
         },
         {
           "alg": "SHA3-512",
-          "content": "aed31f9bf48b56859a58628ed8ac52f423d70ad8f4d0769ea8b155b66705ccb6030c8a4452040ab1bd8fede6db8b54d14819c6606652fb3fb1cf257058e4fa50"
+          "content": "83e5de24cc6d7fc0d2f2ba0f2fb31831beafaa609a158be178fb609474ec32a640e4169a7ad7e74882ed39a9381b524fc2b476e2fdd38f7eec0b16885fda4a5b"
         }
       ],
       "licenses": [
@@ -10073,10 +10143,10 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5?type=jar",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar",
       "externalReferences": [
         {
-          "url": "https://hc.apache.org/httpcomponents-core-5.5.x/5.5/httpcore5/",
+          "url": "https://hc.apache.org/httpcomponents-core-5.5.x/5.5.1/httpcore5/",
           "type": "website"
         },
         {
@@ -10092,52 +10162,52 @@
           "type": "mailing-list"
         },
         {
-          "url": "https://github.com/apache/httpcomponents-core/tree/5.5/httpcore5",
+          "url": "https://github.com/apache/httpcomponents-core/tree/5.5.1/httpcore5",
           "type": "vcs"
         }
       ]
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5?type=jar",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
       "publisher": "The Apache Software Foundation",
       "group": "org.apache.httpcomponents.core5",
       "name": "httpcore5-h2",
-      "version": "5.5",
+      "version": "5.5.1",
       "description": "Apache HttpComponents HTTP/2 Core Components",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "3c98deaceae6aebb0fe2ffd9f7bec373"
+          "content": "c02e6903fa531a372225d91af8e65802"
         },
         {
           "alg": "SHA-1",
-          "content": "001e297773281e466e3afb8d481ca545bdd58a6e"
+          "content": "06622c0a281070098a2244e3738aaa6e8d66cab8"
         },
         {
           "alg": "SHA-256",
-          "content": "129ba087557420b311740652757f4265a83e91feb013e7bacab47db1ac1305f2"
+          "content": "8ec04a5eb2db96024b2a5d30d1d23eec7e1f0766ebc1a7f0adca8287469aeecc"
         },
         {
           "alg": "SHA-512",
-          "content": "160ce34ca81fd7c48043d1ba5c18f4abb0cf861b2ee9f8b635c3ef120d3dcf7a78270f39d83301d21c841a70de3682237541540f650436ba192fd6e0970ec321"
+          "content": "4ddf644c0b2c1ff5dbde23341d02ba40d1e69d77fc6e944f8c8e0cb0c93fda122dcacfcbc89089f14ae7037c0992f0b4d11970d5fe7155d97e490005441a3ce6"
         },
         {
           "alg": "SHA-384",
-          "content": "dd03349a4282d50f54c97b050f0c3d57e0e0715778514699b89513c6df3d73dd05d8a08b3de0faeb69f3402b1bfd5ec6"
+          "content": "ded10c79eb327a7c516aa55589ac05485ef8d08a977d54a32fa9089026b4dcdc48e58d26ae9652160b7d9af5888be208"
         },
         {
           "alg": "SHA3-384",
-          "content": "5a707beb319b9563310fc59c90e066e930ef5ef572548e6e6f0f31cf445b7d06b6cbd50a2715030452c7f4a8e5705d08"
+          "content": "13aeebb2642708b1ef15884f3a4e004baee53e8aed006e8eb368552b6a8c4961b8957cd3c1e9f74fa61a0e2b74006b04"
         },
         {
           "alg": "SHA3-256",
-          "content": "a0e27de347be2052e82c1f4a40d74d4ecba4ecc726de7fae6d48e430de661b70"
+          "content": "ed8b3cd5943665d4e426377867acaa4532fea5feea98cabc0e93d91ef524ff3f"
         },
         {
           "alg": "SHA3-512",
-          "content": "593398e3fcae052906127a49915684275951f278c7f24e0ba8103bd58bc79aa7f8b7fa42cb1dc6b0ed359a3125c4853ef438ebe3bda4cf758ad54d07c122d3f8"
+          "content": "a2b7610e2dd9d53dbb4c4df0c30aa91f1fc60aa6203874e288bc7fc3983610c4db8e62571c5a8cb867d08ebbc57c8d0c24a2afe0ac96ed56ea3667d3f9601d93"
         }
       ],
       "licenses": [
@@ -10148,10 +10218,10 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5?type=jar",
+      "purl": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
       "externalReferences": [
         {
-          "url": "https://hc.apache.org/httpcomponents-core-5.5.x/5.5/httpcore5-h2/",
+          "url": "https://hc.apache.org/httpcomponents-core-5.5.x/5.5.1/httpcore5-h2/",
           "type": "website"
         },
         {
@@ -10167,7 +10237,7 @@
           "type": "mailing-list"
         },
         {
-          "url": "https://github.com/apache/httpcomponents-core/tree/5.5/httpcore5-h2",
+          "url": "https://github.com/apache/httpcomponents-core/tree/5.5.1/httpcore5-h2",
           "type": "vcs"
         }
       ]
@@ -10683,45 +10753,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-json",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "d635d163942122f86bafe05bfba3a486"
+          "content": "1c144cb72f68a107cd0910c98a9ae622"
         },
         {
           "alg": "SHA-1",
-          "content": "fd1ddecc011cbb9102c1a944bf9c99f8189ed551"
+          "content": "b679f515c1f9710a33986d8737f230c5aea345e1"
         },
         {
           "alg": "SHA-256",
-          "content": "e0eee09d5916f2512d78184ef418abc26fa42988867afaee68d096a04a0cbbe6"
+          "content": "5ebac47c53b31913a4bb1d40705b227f2d3ec66bdfb377de4e2cdb10e928eb2a"
         },
         {
           "alg": "SHA-512",
-          "content": "6ee6aee25d861d38737afb50718e5d9fdb7a3d8958d13e4f71cb3a549051229688479318fb07cfd3aa11e95021ca1583ae630c13be680d386e43ff19415cf6a3"
+          "content": "0ae5b4af021a1712315fc6e81aa2698f56300cb732dbdf55091945427915c412053d462278da4eb8d5c834015811887a3fa08051c7f0a0ca1628a14be66406a2"
         },
         {
           "alg": "SHA-384",
-          "content": "03cddee73518749d9bdbb88a46108b827d685128676f8b0f2a20f38ff115870b5818c34cb5e85cb322ce571ab29b8665"
+          "content": "aef52b9dcafeb92bd9ea97d6e56014ce1a9d77d73faec725bd11e1e9a5adc5125413a309370f1487295ad1307682ddd5"
         },
         {
           "alg": "SHA3-384",
-          "content": "1c0a0953f9760958ce08560ea624ad1159ed5038d53b3c7665563c1cd436a094a6ba2bb8dcbb8ef5a87d45c88717eb9b"
+          "content": "399de54e06df43f64d53b6419775891a031e81ea32d413f709eb7404ab700b987425784d81697da3e6e2881975f6f3b2"
         },
         {
           "alg": "SHA3-256",
-          "content": "f8bea5e2a169df71a00e5ff2ccd38f156aa23e08a7a5039101c4319ba32c64fd"
+          "content": "d3f3bb69e9d78ce5f180550d3e7f8f10baffabd16dfc567b9350ea82031334dc"
         },
         {
           "alg": "SHA3-512",
-          "content": "56888ab8cb6886f1238aec9582b71bed8c1d47b26cfc0359edb0ee0f4728fb0182a68f3ee10f95e82f717742c77f41f2bb3f460bdd287ab933c25c47b028fad1"
+          "content": "2cdc27d1c4833b9124a11ee2de216c6c00e57c1fa0e4aa631fc6252a65c7b024c2ba4c1b447e5328c9f5d0a86537b09d46353cc9c4ec8448cc091bf5434fb2b9"
         }
       ],
       "licenses": [
@@ -10731,7 +10801,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -10858,45 +10928,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
+      "bom-ref": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
       "publisher": "Eclipse Foundation",
       "group": "org.glassfish.jaxb",
       "name": "jaxb-runtime",
-      "version": "4.0.9",
+      "version": "4.0.10",
       "description": "JAXB (JSR 222) Reference Implementation",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "5a09f7188a527773fc71f0ac8ca30652"
+          "content": "b12e485c609f2709b47c44168b5bec19"
         },
         {
           "alg": "SHA-1",
-          "content": "500c199572538675d2819c938fbafe34935d8d6b"
+          "content": "79cf123873f66aa11ca42df61e5e56126493f080"
         },
         {
           "alg": "SHA-256",
-          "content": "93e09b7316b6af68d6e2083e4c297daf28e8957f45d725077af812c0b12c39ab"
+          "content": "69ea07f52466a10eba204489999e07444a3f2d0ead072dd3418f1a195b54e3a5"
         },
         {
           "alg": "SHA-512",
-          "content": "9f423f0bf977b4648254c18ab1b48a73e37266246f04fd7a1e7e7efb9cb936662016bf3d2e6e1d9e16ae18eb575778800808845733a8fcb3239665b7f338a058"
+          "content": "349e088ba49e4997fdf9796fc7374740982a0366258631b612215528f521f9ab70c1d952e783d8c639c13cb59c9d29d6f28d3aefd65f5c44d34ed438af20383a"
         },
         {
           "alg": "SHA-384",
-          "content": "75d8d1152da59f7d9ec4cec983d0aca389f7404587f32ac491c08b7c204ff4295c1eaef37f9c1340ce5aaab205986106"
+          "content": "187deacc13c58e0898406c969ded1abda67af41bd3bf16c997a01247bd82d97b50591e09fb48550581ee3e4737da1e05"
         },
         {
           "alg": "SHA3-384",
-          "content": "16eb766449c17691ae0ed0500bd578b3568bb9b42070f96d3776ada74ce56554f948ffbc6debd39b5a620332a95be576"
+          "content": "fd3b36791dd4fde65c2fa0ef41f2c18dbfc269b7ae19104ca42dafc95c978682813540c069874fe2e70bdc355779dbe5"
         },
         {
           "alg": "SHA3-256",
-          "content": "889a0912554cb74d05de386d7275a2e90522817a0e9ee8a417982939dec3ce43"
+          "content": "4da4d3691e1ac4a28bc1e5b449ebe77a99800beeb486f3c0991408c25fff0a2c"
         },
         {
           "alg": "SHA3-512",
-          "content": "b4b1a127515d5e1f83b9ec63f37a40c37565d8e79593d5276f30544ecd1ecf14d6ab423c4feaa7fa45d4f89b6d2ad318ab346ba6a2a2e2e27e0ab7af21b88587"
+          "content": "90a7b11e92c872a514b9173255d193177bde6cf6c9a5d4174ca9347adee4f94ec77a953124090b50b022a5f9d11849cf353f0cd7451e1863feafb9f85b8fe1ae"
         }
       ],
       "licenses": [
@@ -10906,7 +10976,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
+      "purl": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
       "externalReferences": [
         {
           "url": "https://eclipse-ee4j.github.io/jaxb-ri/",
@@ -11142,45 +11212,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-xml",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "77c6bcd81fda84267fa3e003932dccad"
+          "content": "5fe39377254f528a8e3a81835d796809"
         },
         {
           "alg": "SHA-1",
-          "content": "23e9db9fdb8f2edcb1b15d442260208aa82ab6ee"
+          "content": "46e7a91676935250c25beb041d9419d7410f8316"
         },
         {
           "alg": "SHA-256",
-          "content": "e7e61986fdc0f2cf21fddc2ac0b7a6a6b4ee7932b9e2b09a0dc7b356799f5b58"
+          "content": "2f8b0ef78c8180dd5ecee6d7ed836f1e5f8324b2e3f8d31a22d6e920f04fa00c"
         },
         {
           "alg": "SHA-512",
-          "content": "2c10af929fa76c85d6da640450031bf547e1ad9f0738282516e1bd678dc0ae5a03ca9079fb2fb115a8057dd35384f7c209b8a02ac94120c2e0ff8e923bc3f136"
+          "content": "926ffc586cbdcef43f7ba0eacb9f11200fbcd676e26cd7f3000f3009307cefd0d8a867b412626a25e2992659c8f93840be73b376bd9ed64b6a50d7ac93acd51a"
         },
         {
           "alg": "SHA-384",
-          "content": "b7be49cdd299aebf619458ef798dfaf3bfb58086a024a82fd70d98b781ac3de5bf5197bed901715d26e103ebd0b60155"
+          "content": "2238d232a69f64d6032c904510d9bcde208b4788d4aabe6d7ffd11066904413d9bce66c2b8336f9c8e916dd20bac7875"
         },
         {
           "alg": "SHA3-384",
-          "content": "f9598ca9d65cef20b69b86877107ff19748ec2b36aa19ac86c25e762d75055d113a9d37bb0f09d36959ba4ebf3d4e034"
+          "content": "ad33dabc2ed6a62599ad8738dd971d291d2644fae7e56042eab928899c65ac421a9e3324e4198079990ecd2c0f7dfd3e"
         },
         {
           "alg": "SHA3-256",
-          "content": "55d19a190aad35ffe2fd3c7288a5a4eecb85f67ba1a481df0573d8441416e6f9"
+          "content": "48b443cd5fa8572376984952239403645c3ba4c7522bb6c2ff68a37a20ebb1dd"
         },
         {
           "alg": "SHA3-512",
-          "content": "b8ae9813d81e486940110a16d66d0c5ce08856d94c7a93a3b697f3cbcadaec2508066ee23d0a26a0d247af720b3c55d2b700561916c11ec212c2264a06b170e4"
+          "content": "b60f4e48e64ffdf9491ffc6bc0b21ecc15d21e62aeb9af40ccdef06bc2f192020147e554d202c42088dbb362f2746a8fe875353b92bf6754ef3fba171979cdd4"
         }
       ],
       "licenses": [
@@ -11190,7 +11260,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -13325,44 +13395,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
-      "group": "org.apache.tomcat.embed",
-      "name": "tomcat-embed-el",
-      "version": "11.0.29",
-      "description": "Core Tomcat implementation",
+      "bom-ref": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0?type=jar",
+      "publisher": "FasterXML",
+      "group": "com.fasterxml.jackson.datatype",
+      "name": "jackson-datatype-jsr310",
+      "version": "2.23.0",
+      "description": "Add-on module to support JSR-310 (Java 8 Date & Time API) data types.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "a667a9321671b8e23298ecb229d24f53"
+          "content": "b62ba38693a0a11dc89a467bff26a821"
         },
         {
           "alg": "SHA-1",
-          "content": "a2d904df02e332528ef836e8e6dad3ce3577c9d1"
+          "content": "f133f886c8b0794496ef666f3f505d0b77c9c1e0"
         },
         {
           "alg": "SHA-256",
-          "content": "7d0dcc2b9720333e459209426fb23f135d63dbfc3afc8918801b70549503ee3c"
+          "content": "f348f4de49644afa0ccbff6b018709a5f0f1468c76852e4217051890a0b8528c"
         },
         {
           "alg": "SHA-512",
-          "content": "b50308560ae3132f0a5f9259811be5513126bbaa134d52084f54725133389175bfaeb896693c2078f755cf82118793a9808e47a0118310ba29d0596dc34114ba"
+          "content": "c8cf2eb512a6d48593969ff3479531b5cfc5e4308a97e033df81ffd8a0e2157dab735935ccca2cd9d2d121102952dbf028f130ac022959cc105721ea676a08ef"
         },
         {
           "alg": "SHA-384",
-          "content": "8219aeac57102de5f0bcf8382b2a1164680949a701981630ffa2bdb81588e059e07072930fee9bf3756af6bf33bcf749"
+          "content": "b6d249eb8847f295292a088c6a0733d464c588ebb276d07c60d607e92fb2f32e65aa6429fffcba994ed9f271eb71521a"
         },
         {
           "alg": "SHA3-384",
-          "content": "39796ac8a930dea7c0aa09a71ae8c6a89d077aa5cab769562993bfda905fbaf4e5ae101c50a59cc9b51ea5a3453073f6"
+          "content": "7e6e73a9aa16f349d0bf81409038db1f2e4a7596423d2d1d61ae649efc455312503999538cfc0c8558117ea2c0dcb89e"
         },
         {
           "alg": "SHA3-256",
-          "content": "8dc253b988427d9e0a93ca0d541b42e33fdfdadea75e3b135c2cd9698469494a"
+          "content": "2962e33c37f994472b3d941b9f7a8ed8079e455f07aee5d56809af4de3849c68"
         },
         {
           "alg": "SHA3-512",
-          "content": "9499f373405e88ab536f8f5a015e2d0c4a31fca5ceed020bb719564529403f58a6a978c8286d917b59decb681c8833f2591a9a11e8cc1c9a6a141982c614f486"
+          "content": "e17fd2a72ce8cda65226225cefd41860c4b2a93fd4fa9ff79340a19d1c0edc42b857d504fadba30025efeaf4568710960b973d66c9d33605761786973d803bc0"
         }
       ],
       "licenses": [
@@ -13372,7 +13443,76 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
+      "purl": "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.0?type=jar",
+      "externalReferences": [
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-java8/jackson-datatype-jsr310",
+          "type": "website"
+        },
+        {
+          "url": "https://central.sonatype.com/api/v1/publisher",
+          "type": "distribution-intake"
+        },
+        {
+          "url": "https://github.com/FasterXML/jackson-modules-java8/issues",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "http://github.com/FasterXML/jackson-modules-java8/jackson-datatype-jsr310",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30?type=jar",
+      "group": "org.apache.tomcat.embed",
+      "name": "tomcat-embed-el",
+      "version": "11.0.30",
+      "description": "Core Tomcat implementation",
+      "scope": "required",
+      "hashes": [
+        {
+          "alg": "MD5",
+          "content": "9214063162816792636cf739b377b703"
+        },
+        {
+          "alg": "SHA-1",
+          "content": "a2787afe7237920601fa5214b360adc1fa9306a3"
+        },
+        {
+          "alg": "SHA-256",
+          "content": "86efcb8abd3a2aba0abafc8cf970fe83a4cbaa74ea81d80e5a55b32a38046396"
+        },
+        {
+          "alg": "SHA-512",
+          "content": "21952b855b04cbd1e8849e5f8f4a98372eef1a0a77ec240a8a0cfa581ecb71b61cdb0f9004c136a1a559f4dc641a5f4f1cbd9288764abec2261265da61482bac"
+        },
+        {
+          "alg": "SHA-384",
+          "content": "e089b7742d528b14977b91d594c69430f9a83f0c226f4a4f4a62b3478baf16ca2e818cd676de4f19c26f1965de03cf03"
+        },
+        {
+          "alg": "SHA3-384",
+          "content": "a2e488996f5de3c2accd8645437af084b334049188dfffd0120db1496228939c2520052c568475b2d56c534aad08ede9"
+        },
+        {
+          "alg": "SHA3-256",
+          "content": "e33bab6720e8f396a62c28d21cef3ed782514845da42dc9b96ba46b600a1a13e"
+        },
+        {
+          "alg": "SHA3-512",
+          "content": "535f2f2e8254e67e778a17485a9834a23b39ad337f752239a05920c4aa7a8da9865f62b93f1f51ea5b427e3203f286886d265047c030c36858fe33eed0acd5aa"
+        }
+      ],
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -17296,44 +17436,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
       "group": "org.apache.tomcat.embed",
       "name": "tomcat-embed-core",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Core Tomcat implementation",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "659f53d80abe07a44559cce9afb80a27"
+          "content": "d8350f21a04d79ada9889cf32c12a1d2"
         },
         {
           "alg": "SHA-1",
-          "content": "5cde195bb0af55b3982cd772ec67fa5cfe57db1f"
+          "content": "f67c05680e2844c427c2a23bc190116140b8b2a7"
         },
         {
           "alg": "SHA-256",
-          "content": "45302cad046c8b8c51ba80b34f2a01d1c75a66792587c3ac5e8fda9ff8abf837"
+          "content": "0743278a16033d44e83f70dd26f5a7cfad2d8d7f6068c76cfc3201c89a1323a9"
         },
         {
           "alg": "SHA-512",
-          "content": "ded21a113ae5f1613bf86dbf6a66af415eaa7d998405256d7db35af159fcc86cdb583433ab39f5f8c6b266cd5bdafbb1ec10751b2d5a150ff99502bdc2efeeab"
+          "content": "b099997c7db77d33d75758446f2035691db7baed6bc05f1c4676759bbf45d4991e6eef2cc646639edbbdab9715cad31f42475bcd3a4c9e2b050b6619edb3bace"
         },
         {
           "alg": "SHA-384",
-          "content": "c564a55ada47c77f14ef85e8ffd9473fe28819746cffd0e63b787b9d285b5eb26589719e4644ada84c15d379ebad1836"
+          "content": "cba24dff31e52c1e11901828f5429d070b6a50a92811343d37b2c23ed42115f64923bfae08104b7b44aeeae632692f61"
         },
         {
           "alg": "SHA3-384",
-          "content": "161b7b0105d6c5b992d167260cf4b5d1884b52c4719582c43d9e401e5d2ff825123e7439dd54970195c4e0e283601d7a"
+          "content": "da671ce7239fe2efacd830c871bffd8c8f5948cc55bafbc821548f0a6ee62d7ef576955c353c11ce3d552293411a98db"
         },
         {
           "alg": "SHA3-256",
-          "content": "e2374cb7d9adcd29a68fa1bdb14013c8abb99cc2e1033c797d8364299512aeba"
+          "content": "3b7325bded54464747a63f7543aa5af016a892c43ea6183321e4a23f05b67812"
         },
         {
           "alg": "SHA3-512",
-          "content": "d059f4a1babbb3525a33383ae47fc11a106c6cdb87bcab19ca74a5915669d677105afd6a2aacca441cae1f854116bef69651f9ef904e955d22fae60f9d8c5fa9"
+          "content": "9568cdc5d63ab09d50955364570df90bba50ee064ea234f3f1c50191c6276e32a4dcfe9146c350c35d3d23e00ecca4954e0c8f8364b0622eb292965c9ce1d89f"
         }
       ],
       "licenses": [
@@ -17343,7 +17483,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -18229,44 +18369,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
       "group": "com.konghq",
       "name": "unirest-java-core",
-      "version": "4.12.10",
+      "version": "4.12.15",
       "description": "Simplified, lightweight HTTP client library.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "4fa856b7fa4485f66133fca2a19638ee"
+          "content": "e948444dd5d5d9cb71b6743b0d434f20"
         },
         {
           "alg": "SHA-1",
-          "content": "6ff3ef8e842e5e5a75c2b2b4a8d74153b231fcca"
+          "content": "c075c53e117ef78434a33c2511c95480a1c944b3"
         },
         {
           "alg": "SHA-256",
-          "content": "fb896a47a89829fb9b93e5f195b9445c8490c0ea43988f0e074066e09f5d51f0"
+          "content": "0ea9fbb9353868173fc660f4e0344a9efd4447dc6a873f9bafc7f228713f1581"
         },
         {
           "alg": "SHA-512",
-          "content": "77bf3a694d3a67d9c2f55c6349e395032a7d0c025f41226d73f131f36e855261dd497f766d6eaa29a0a0ff7b6dd575f2c74f2fda990d6382e5b16dad3f29ec2d"
+          "content": "504c99bb6a4adbc9d7cb4c91faedfda2aff5c5bb3e74d6a6baf684111bc2ed383b870b7fc50dfdbce00aae0772ce70741ea955f0481be12d30d746e7f91ddf4a"
         },
         {
           "alg": "SHA-384",
-          "content": "49d0e20e343a10a11f3170b99086a7e7d532d8d9c7bc7026ca97c273d0951104fbde6b1366ebe35a65652a72896a0bb8"
+          "content": "8af8e3f0dcf90802421c239b5215abd359f32e7ec03081060084ab54e95807dc21332600558ada9a5cfceff64ec2299c"
         },
         {
           "alg": "SHA3-384",
-          "content": "5aee5767c82f055ec337dcbc86aa61c2a73b6e3c651bcbc9d7dbaa195f4dacea97d3cc6f01a00611ebb68017c5daea68"
+          "content": "162c14fd6f02024a81a2b91e2d526386c185ed55332bb35c87c61da3adb813ff1ef4f92d84675c4e4a3c5e6220a817d8"
         },
         {
           "alg": "SHA3-256",
-          "content": "e9c22b05bccb731fa7890630a68f3394b608af523bb03265453caefde29dbe51"
+          "content": "542cd9b94a38e3d782f40f00a2b4929720f18461cc2336fd95eb0e9383d99f78"
         },
         {
           "alg": "SHA3-512",
-          "content": "f95ab5daed396669e15624cfc2ebda8a48ca462b739aabc43899e48d0e22c27a055693384e48f4e9e47f0670f300c0a8946513f78cda60ce19fef782c4e66b9b"
+          "content": "3a49d409dc305794dd3a5db2b641129b1d7f2cb41bafaaca1199ed9d06f1e7c1b7a907ee56476343e65739656524779fa8535ebe404f899c24d7c2791f86afc2"
         }
       ],
       "licenses": [
@@ -18277,7 +18417,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-java-core/",
@@ -18295,44 +18435,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
       "group": "com.konghq",
       "name": "unirest-modules-gson",
-      "version": "4.12.10",
+      "version": "4.12.15",
       "description": "Gson based object mapper for Unirest",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "9eed8a1570508461d3b009f42293a245"
+          "content": "6e6f6c0c61a624eee4600883a83dd3f7"
         },
         {
           "alg": "SHA-1",
-          "content": "5bf7e5c55d99b4059cff76f0610b263176166223"
+          "content": "98bc6576d9ddb0b0d07186582fdfdcb2900d2e0b"
         },
         {
           "alg": "SHA-256",
-          "content": "37b51ac21a41ec5da7fea7ca5aa50475bb0477a8596a16feeda4355e8601cfad"
+          "content": "e606e86dc057d14a9701fd9dd209a973986b058589e62147a4366644412781a3"
         },
         {
           "alg": "SHA-512",
-          "content": "c78fe427098668082d74bdd15f4c5964867b0366853a842513128094a5f399db523cb984c7e6e9843c3704956eb7ba9a45e52419f2ec5a5b4e9dc2e75ecf1e41"
+          "content": "2dd53d119cfc6d0f3b71184aa055fb9bae89f81dd72317c5254935ef3026387d9070c528bbeebb4f0715ce29f21c4d8e66f1542d0d08d904be53095dd5941ce9"
         },
         {
           "alg": "SHA-384",
-          "content": "669e496f5317c7627c907d87a5f9b9fa14a6e00fcee951522e0c1f200f446fec1bd53ceccf255567f7f23049a1d4f7ef"
+          "content": "25285926f957617b8ca32091616d9adf8652cb2d7d72b04eebf2db699923bef557f0f3b39dc0240e485f5a424d22bfc2"
         },
         {
           "alg": "SHA3-384",
-          "content": "1356ada88ca25c31f2fb868b69f95600d85ca2a71b65d49841b94375574067bba2f9aa73237fe1b7a01fc995910bf9e9"
+          "content": "099afe75e9725e02bfae6dfab68adaf651040d1f1bb3ce9512d2044425bdf8928dab9c6cf85b2126e018bc05c978e261"
         },
         {
           "alg": "SHA3-256",
-          "content": "85418a746e08acf8da1401e0828d33bdc8fafeb1db981f2a3f9256c48db20bbf"
+          "content": "c3a6334322b95f89e79236034d10b480616c23e80d48e46beaef911a5c7abdde"
         },
         {
           "alg": "SHA3-512",
-          "content": "85ae8717920c0503abf1dccf2dd56c0f690d330bfc67b3955af96a66b756a8334a3ced205412871135a3a14666e11674797fa0ec125740421c4d53618653fcb1"
+          "content": "26e938a21028c5eb825dc3892c5377692016b68f75d48a18b68507a70e6fb76e8dc7cb7da768aa2e4c8a25c5cd9175b075d2ae19c1d7cd8c08849b502bf141b8"
         }
       ],
       "licenses": [
@@ -18343,7 +18483,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-modules-gson/",
@@ -19165,44 +19305,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
       "group": "org.apache.tomcat",
       "name": "tomcat-jdbc",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Tomcat JDBC Pool Package",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "cbab9605326bea471f114696c9c2503f"
+          "content": "005bd994c50c7476e33112503cd2d8fe"
         },
         {
           "alg": "SHA-1",
-          "content": "4b6f16aadeaaba8190e18df1dc1e81856b15c40e"
+          "content": "144e98735d62d171c75c8d5effc7a589e4c375ca"
         },
         {
           "alg": "SHA-256",
-          "content": "67913a44895e303145dd3060ed5c81f63598730917ea5999f1d2a4d98eb2f756"
+          "content": "51d75c7c84e9c36b45872309dd29c0111634d3d1b16bfff03a4d2f8cf9d05004"
         },
         {
           "alg": "SHA-512",
-          "content": "38e5bad95eeaf3dad13ff9fdbfbe6503e636e69065c2466c76564977aabca08b9959a61976d9312e4ba56350b0feb2e8089603e83ed40c95b19eadd44943969a"
+          "content": "abb20306f636406f153e67c7a2771fcc10d0210ae6ed7a491db0259b727e180fc5b2e1c35cfea91cf41b7c2658f40baf59a358cd4b1715d9e686ae1a6f1812db"
         },
         {
           "alg": "SHA-384",
-          "content": "d4295741140712c5ab64adc3a18c30650683fc89de280fee0ed15fb737c01d114654b22535bd1024d9c57ffa9a7b66cf"
+          "content": "fafc948473f6e79f68308dd7fa6417f2133bcccec008578fe940ffba02a9b7097dca44caa4954fbb316d582780ea759b"
         },
         {
           "alg": "SHA3-384",
-          "content": "16f071dc804163e8bdc3a05fab95cf498aa03d57b466e1d184dc84274d3b6d0a597238740adf94d38f4c5709262074b3"
+          "content": "7d00338f608b6eb02bff88c79a42a65469b4b13c21a58fdc7ad722488d37fb42f88f2ee6fd77197f6626411c767be427"
         },
         {
           "alg": "SHA3-256",
-          "content": "f39e168284b1063aff353b11aae4de245d43f60f9c1f437075cd16948fdad136"
+          "content": "04e48eb06e7531777ad18451aa45da19784417880f58f07a7e0452e82c1cdf3c"
         },
         {
           "alg": "SHA3-512",
-          "content": "e00c4942f7f4afb6fa8798999e621f145754c701be5e96be19219668e4356deba35dd0d74b093b8649298cd17036d6db4ebf83282c0931e69aa8d8e7f42404bf"
+          "content": "f6e75926cd4cf34196da34c2fb186a3230c3f13a2b82bd73915c0582d284753e2916d129625797aacbdbab1aac51bc232462d2423e467d8d900f74a60f75d3f2"
         }
       ],
       "licenses": [
@@ -19212,7 +19352,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -20311,45 +20451,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.0?type=jar",
+      "bom-ref": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.1?type=jar",
       "publisher": "Eclipse Foundation",
       "group": "com.sun.istack",
       "name": "istack-commons-runtime",
-      "version": "4.2.0",
+      "version": "4.2.1",
       "description": "istack common utility code",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "669f50fb835d86fcb3a9523a729f4d5e"
+          "content": "0fe510740ae12188f069f570811a47be"
         },
         {
           "alg": "SHA-1",
-          "content": "131351109ff27c4aa0958a988bb273e879687232"
+          "content": "7de908df26be01718d4bfaea83bc2e13f2a7990e"
         },
         {
           "alg": "SHA-256",
-          "content": "21025b7a096ef93f74de659c1be5990fa0c24e59a0f98a706e392e7088725ff6"
+          "content": "ec9c4342ae69cff3f77c556250ec1dddedd46de479b7f484d17695e396bd1fb9"
         },
         {
           "alg": "SHA-512",
-          "content": "7d3b5e74d59c099d5c307c2c2e35159514c997bda03c8305192852afed584472662249c3ab70095e4016c171bf689282983049e66116ede590df8986fd4d032f"
+          "content": "9770d2ed412e183881249c593e1ffb3e8d09da44cc3a6bd12ddf5eb483f9293e4f073ee2187ca2bdeace4bc26cb557057c3ff2d85ec6d0ac4166f9ba054facaf"
         },
         {
           "alg": "SHA-384",
-          "content": "81423e69fdf9eb644f1ddd4eb654c4131a9853b71d7336c88ea44c97ba8b2553ed76c71f04f555a87671d1d3d2e4d069"
+          "content": "bd038da702545088023a20198aae76bf583119f16051bd8ec2c7d58c7ed42fb22bafa33e59ce0a934830440b6a4dac91"
         },
         {
           "alg": "SHA3-384",
-          "content": "d073adca6dafc5a17982ffe207954b6b47c761602e495bc0f3b6df8dc34e96e886992f8a13e9e456a8cff2ec5088aaa3"
+          "content": "db91e9e3283ed7ade90a98e831ac9998c27e0b334f38ebaa49b937cd3033842cd2423d99746897edfdf5599baf65d261"
         },
         {
           "alg": "SHA3-256",
-          "content": "6435693c5a60a5f3f2edfb37e9a55c716ef9e3a64406fe83eb51e2d13971a940"
+          "content": "fa4c59adfdb49915374f49c89ea552abf661ec4dbdb6e2debc502213750e2c05"
         },
         {
           "alg": "SHA3-512",
-          "content": "73ab88eae454d43ee9aeecbc0e2980bcb3710a3e82b5696b964494488d7aedb4520961eaf3f6271e5fff27c338fcafe74559bf5b71d017e1a74e63ac739e5950"
+          "content": "1f4bcbff67166904099290f8ee4f9a025466cc02f6a3e121a683b1da53b55dd25b915e7f28f303ae695eea775cfd0fc8e4ffbbd02711d718caa6d96f45ad0f98"
         }
       ],
       "licenses": [
@@ -20359,15 +20499,11 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.0?type=jar",
+      "purl": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.1?type=jar",
       "externalReferences": [
         {
           "url": "https://projects.eclipse.org/projects/ee4j/istack-commons/istack-commons-runtime",
           "type": "website"
-        },
-        {
-          "url": "https://jakarta.oss.sonatype.org/service/local/staging/deploy/maven2/",
-          "type": "distribution-intake"
         },
         {
           "url": "https://github.com/eclipse-ee4j/jaxb-istack-commons/issues",
@@ -21453,146 +21589,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/tools.jackson.core/jackson-databind@3.3.0?type=jar",
-      "publisher": "FasterXML",
-      "group": "tools.jackson.core",
-      "name": "jackson-databind",
-      "version": "3.3.0",
-      "description": "General data-binding functionality for Jackson: works on core streaming API",
-      "scope": "required",
-      "hashes": [
-        {
-          "alg": "MD5",
-          "content": "bb4fc49acb822827f3ded051f7f1e6da"
-        },
-        {
-          "alg": "SHA-1",
-          "content": "03adf043af5f653a88e92473895771e0d701d982"
-        },
-        {
-          "alg": "SHA-256",
-          "content": "856b7348bd08efe5791cf617cc3bed21f5f4a02569507c61e946666d13c33ba4"
-        },
-        {
-          "alg": "SHA-512",
-          "content": "212b06338a352fd11cc226aff03cb9fc2fc131c1652343d7089af7db7432258c4242221858d28a8ac661026b148d31367ed858f14e19f85daf07eb9b41d78609"
-        },
-        {
-          "alg": "SHA-384",
-          "content": "f44b20547faa17f499508fc8bae97baa18c726c6d677cb1632d35edd33b473a7dd7ea6aae404d96f650d0d1694a8aefc"
-        },
-        {
-          "alg": "SHA3-384",
-          "content": "b4b6ee6f9940bd8ee238a63d29f5c7c25269a464dcd3c85ef7919c5e651d3b5593dc02ee6fc3217672ffc9f97c0e6390"
-        },
-        {
-          "alg": "SHA3-256",
-          "content": "8556b7d4146197ad850b987abd688c3bfbffab813adee8f6fd656950ec25a589"
-        },
-        {
-          "alg": "SHA3-512",
-          "content": "0bdac4872de74802afb7209340dde3579b984cfa7113ab591837ae9d94fad8b8f915a6cbc97fada1ec9f1adda8dc52f2534eb149c8db8064e8eec1323ccf6413"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:maven/tools.jackson.core/jackson-databind@3.3.0?type=jar",
-      "externalReferences": [
-        {
-          "url": "https://github.com/FasterXML/jackson",
-          "type": "website"
-        },
-        {
-          "url": "https://central.sonatype.com/api/v1/publisher",
-          "type": "distribution-intake"
-        },
-        {
-          "url": "https://github.com/FasterXML/jackson-databind/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://github.com/FasterXML/jackson-databind",
-          "type": "vcs"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/tools.jackson.core/jackson-core@3.3.0?type=jar",
-      "publisher": "FasterXML",
-      "group": "tools.jackson.core",
-      "name": "jackson-core",
-      "version": "3.3.0",
-      "description": "Core Jackson processing abstractions (aka Streaming API), implementation for JSON",
-      "scope": "required",
-      "hashes": [
-        {
-          "alg": "MD5",
-          "content": "53850566791686fc3c6c5b1e6476b812"
-        },
-        {
-          "alg": "SHA-1",
-          "content": "f5be074915f20d6ba1f25a7cc1ce9d24595720f4"
-        },
-        {
-          "alg": "SHA-256",
-          "content": "1496eda4c353276416bd4f672fb3f98be95fb4c86707e8ffcebe04425d63aa63"
-        },
-        {
-          "alg": "SHA-512",
-          "content": "a11be3ca10043c9470381bd5800c11d21fd6c90942f2ebf27c128088bd3e4d4546bec51c3c6e67c1a4805dccccf20b0d18daf3381266ce7ebc18889821caed9d"
-        },
-        {
-          "alg": "SHA-384",
-          "content": "36b58a7988f4aa64f66ebf88bbe209b34c882d9bdef26b9f9ba6db646c1597556921e10c7ad0591a2ddfc21a09ec63d2"
-        },
-        {
-          "alg": "SHA3-384",
-          "content": "4f4a3d1b667e0855ce6a627451903b3b5f24b6cecb232aa15069afa2becb28ba9ccba770f27b8638bc07b9a89fdd591e"
-        },
-        {
-          "alg": "SHA3-256",
-          "content": "0e5e80bb52176dd9f33052ae69c00e740b8bb3063dbfeeddb85503c667ea86c9"
-        },
-        {
-          "alg": "SHA3-512",
-          "content": "551d93f34ecb29f504b368e132a9dfb49ead4be5a94e2ba45c49dd25dca7060703a831a57c78b259875156df47e850cb064f27a067b95728a6387196e814ab7e"
-        }
-      ],
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:maven/tools.jackson.core/jackson-core@3.3.0?type=jar",
-      "externalReferences": [
-        {
-          "url": "https://github.com/FasterXML/jackson-core",
-          "type": "website"
-        },
-        {
-          "url": "https://central.sonatype.com/api/v1/publisher",
-          "type": "distribution-intake"
-        },
-        {
-          "url": "https://github.com/FasterXML/jackson-core/issues",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "http://github.com/FasterXML/jackson-core",
-          "type": "vcs"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:maven/org.springframework.boot/spring-boot-starter-tomcat@4.1.3?type=jar",
       "publisher": "VMware, Inc.",
       "group": "org.springframework.boot",
@@ -21725,44 +21721,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar",
+      "bom-ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30?type=jar",
       "group": "org.apache.tomcat.embed",
       "name": "tomcat-embed-websocket",
-      "version": "11.0.29",
+      "version": "11.0.30",
       "description": "Core Tomcat implementation",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "bd1cfecde65b119a82a359aebdd20da9"
+          "content": "edb79597e123b79f97958b221e6113de"
         },
         {
           "alg": "SHA-1",
-          "content": "dbb2a40c94cc190902074d13e6891eea12596107"
+          "content": "fa0908856b9e9847de10ff954d4b8c34cb0b6997"
         },
         {
           "alg": "SHA-256",
-          "content": "ed88cd7a77ff5ab5baeee57eb804bb39c433c79ebf636b2e185facd42280d6f0"
+          "content": "0c3ec8f4da2fb0235c9d95b2043f08e6966233cb1bc93264fe58a685e37ef0e9"
         },
         {
           "alg": "SHA-512",
-          "content": "24b44f139aca0321dc81be723454de4605b9ef72d056922c31c94a155a950efe2f2f9d07442a39f17c53f20e5bec9beaa95e23411193d4578dcc8439133d2f8d"
+          "content": "3a5ff488bbd8106ddaccf555402555ca6fbf8c5682db8e4b38f84f881f2f43767d47cb11706afa36be25fd0b0dc082633a9a05eadfc44e1e1ab9577059cc20e1"
         },
         {
           "alg": "SHA-384",
-          "content": "07261a24a1fc6062fa4dde228fcdda8533b8a9edaf375910fc42eb11759f97c203e5b43eee927937db976b0c323854fd"
+          "content": "d06bf087e649ca3e8f5f0efda451f25e418b55e61559441ebb580437835b9bb91db697e50db4c0d09f6b3a363fbc77f8"
         },
         {
           "alg": "SHA3-384",
-          "content": "a5e4a42e6a62bd653d6fd44eb2d149e2ea95c8c02b4459565b65a8ad441a7e7f8435d669730be8c7cdd110c9d21bfccc"
+          "content": "e20750dd3f8062b537c20a2b2b3bd87a0b14e899e253d987683f0af3641a9c7ac6d7e435685f8bf0c015b73702445243"
         },
         {
           "alg": "SHA3-256",
-          "content": "5a36891ab406c4bef739568464a2bc0205b0c6548e1980044888f501b1b053ea"
+          "content": "ac1ae614cc8ee46a5de8659717a5cac0eed216bd5c215d055d500f59aa8bef8b"
         },
         {
           "alg": "SHA3-512",
-          "content": "45ce38ee211c36b2461c78a96bc6bdca55be4fe02953e6a26ce2bd37687a5ecb4edae9758915f447aef721a83f9d7ed38288eb756443f448167f3f391acefed5"
+          "content": "7e05a9fc99cf6cd9d4837390eeb35838b3c1038ff188a79f87a163b24dc67b247cd9035cc15ac5cd256d09df4112ab686d7d7795f7f18bb2cb4364089f5c0b5c"
         }
       ],
       "licenses": [
@@ -21772,7 +21768,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar",
+      "purl": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30?type=jar",
       "externalReferences": [
         {
           "url": "https://tomcat.apache.org/",
@@ -22143,45 +22139,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-templates",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "c2d6a1753712352b89c595ac7bfdea6f"
+          "content": "386b0eaabc7e14d400ab33d025ef32fa"
         },
         {
           "alg": "SHA-1",
-          "content": "1b36b44d05d79667c533c7f45f8d8e1d3a6f1344"
+          "content": "3ad3f612fbabc2f72e6d91952d83b58b616f222a"
         },
         {
           "alg": "SHA-256",
-          "content": "af79a0a16a2c2a43c99c116fbbd615266c5508a7d6fdebe601ef54d91f656810"
+          "content": "450f13524287a02f58bd4b92df69781d5c5ba315981964ba9f42fb5a7f6e5aa1"
         },
         {
           "alg": "SHA-512",
-          "content": "293808e97c48ac71e74c7d3b71ab5f7963db643ea9eb35a0f712705f153daa09df91d63d0481bf8b005badfe967b8910a765b6d009b718063f627cf4e0600147"
+          "content": "71679f5f9fda43d00b659c51893f19f4392e57794fa5cc7a9e684459f6687f2771c53aa4eb646494843f4fd15426302ff2a732cdab6c2849637554e4fcbe1fc1"
         },
         {
           "alg": "SHA-384",
-          "content": "c7fc34e74340a1818bffb239783d948659d6d1909ffa0c9c377ba2e464a1fce18f156a50aa7ba5c4e0cb62345344b938"
+          "content": "315fc6dab74c73262a21458302cb7bceda38f613af7859c02735a8c1ca49a0e083ab30304fd7e420f9c98edf26db35c6"
         },
         {
           "alg": "SHA3-384",
-          "content": "2c4e35fa5eda9766dd3a3cb82979091b5e2216bcdb12814344eb97d7422938316a67ec5742d7347d9f1c1f4725fbb191"
+          "content": "fdfec15580a704c63d5d5981798de1143335f5721ab0140a166e6960e6c1f87a2b7204d27395bb295b848606ae472fd1"
         },
         {
           "alg": "SHA3-256",
-          "content": "bb28f84538f741a43b30c921ff1c7b4a7177c4841cc32750e505ceb980cdf687"
+          "content": "6ec124e1422a9f3ebacaf2c7fdb1c330fea0b08aab16ad7faa2099ae025347d2"
         },
         {
           "alg": "SHA3-512",
-          "content": "8f3620114fde171b7d58bad71be5b7a6a0845373ca4565fc66663c7a3cff6db35b94617514677a2b71df004bec4e941a98c4d0e230dc202ed91d2d6e1f9e5756"
+          "content": "9957dbc065cc4bf78d99e337d9b113c88c0b1b04b34b2a6d4566abfc49adcadda4960e03d24dd803370011175102e3055e6144c5e5b24ad6bcce85f9c96cce12"
         }
       ],
       "licenses": [
@@ -22191,7 +22187,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22213,45 +22209,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-dateutil",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "f35d9f9e6a4d56e314690fff02dbcc44"
+          "content": "99d159349ee3ef8f3218d6310e722d26"
         },
         {
           "alg": "SHA-1",
-          "content": "e2ce172fd55fbc14ca75c4002ead46a33d36415f"
+          "content": "b4bc8b4e925987939607d580bc0b2281deae46ed"
         },
         {
           "alg": "SHA-256",
-          "content": "50d42f18fead22122439738cc2727a0f3bbbff2fc61a9302860bc40781222e78"
+          "content": "049fbb3fd0188b41d4adec3da43aa16eadcb36dbbe1db47723b287d9b13c3016"
         },
         {
           "alg": "SHA-512",
-          "content": "4eb6de903719cdb2d4d4520c50c677cbc86422251f66146e1bb4429a63904901dc34e3c901737c2e8f8a1c7df802f039ad608a4a9dbcffcff9a1ddcd3c7c8a72"
+          "content": "e9431e43bebb00c95016e3f754d8a838f5a5a2b3febf6672e86fb67badc05707728ea3f2b9b725c9a886b094aca80ed20405e29730e50778eb2700135f0dee8b"
         },
         {
           "alg": "SHA-384",
-          "content": "15d4cfc684f4aeed8f32546454f6ccdfc3c730856a0472ef21626f7cd8070fc2ace78c26c16d3384f2894f29b9febc5c"
+          "content": "2bd661ebdc388d89ef8df36650de20d9d878634a21afcab33161ab6830ab53772e3be3d7b89f7ab020e661e502cf9626"
         },
         {
           "alg": "SHA3-384",
-          "content": "c321568b4896a360d4d303e9a5bfdad23b7d64a39eac6cc3ba30260a27770609afc5ab97cb5cce7ca65a1812f775676d"
+          "content": "7b4933dc355e7a13520fb75cdfa74ca7de2b4932e5710edcd7e144bb8f5247eefa11cdee35664e2eeebbce1b6b0dc0c8"
         },
         {
           "alg": "SHA3-256",
-          "content": "8e456631b15295f677eb03d630eed6eeaa8bb4d5edfba1254c2dd139c3b2037b"
+          "content": "957b8a96fec0448737f155136d683c3cfdd04438113abdd546cbd3abbad9c408"
         },
         {
           "alg": "SHA3-512",
-          "content": "0f7d2b1a099ecccffa8025c1dec90da5e0f8165deb2a0503770c90ee77888c0fe4098aacdf45fc3146cac0a513a2ffbafe6a2defb026ee03b9cc628b8902e3cf"
+          "content": "ec98341fd325b5cb9f6109818ce10aeebb83f04df77490a5ac5dbb3faf323b36fb9c58665fd508c1570935ab7dd7aedf5435e9bccfbcbc80958ec06dc654e6ad"
         }
       ],
       "licenses": [
@@ -22261,7 +22257,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22283,45 +22279,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "bom-ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "publisher": "Apache Software Foundation",
       "group": "org.apache.groovy",
       "name": "groovy-datetime",
-      "version": "5.1.3",
+      "version": "5.1.4",
       "description": "Groovy: A powerful multi-faceted language for the JVM",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "b78cd7e914851b56c1ce8360e56a4f18"
+          "content": "5e36f2857b48387bfa4a2b8c044e9fca"
         },
         {
           "alg": "SHA-1",
-          "content": "0eb8195fc4854dae21a23e9948098d19ba454e4a"
+          "content": "3192e793caf17e69dc89da67d3057e4a5ce9cce0"
         },
         {
           "alg": "SHA-256",
-          "content": "ee5982ae6d7dd2958e4e5ece777c0d910fd47d1cdb259c908c5202f7c78cbd49"
+          "content": "beb1b97a22ea2000a30de9c3853df9e0518ed4e739b8668c0cafe15d8481f1c3"
         },
         {
           "alg": "SHA-512",
-          "content": "646be6327c84935a06318888c3f4db52a361cea12ab8870bbcdf016ddec25aaecffdd2f67a655e174571f81e0077af436dbf2debc1e6a0bd537394a1c8e03e0d"
+          "content": "7ec4013e9da4703344a6a9204ff6682a1e224bac741e931559c4f3006f8de2ddb0249d09c6b686e21bdf8c8eb04ec0f7888206e568591795747309a2a5ddc668"
         },
         {
           "alg": "SHA-384",
-          "content": "738dcf21e0c0e342a3e81203d69ec8906af095a16f5c773c141c523a3da8d7ffa6a4815467c41e81a3e4219c29e34880"
+          "content": "96448aa854c42c9c6c8b84006e433be18877750cd3a1a013f357c9751377ae085d724fc81b1367f0a3d1feebff730813"
         },
         {
           "alg": "SHA3-384",
-          "content": "33e52de8f0aad1baa448a72e142accf60ad56a0a77eac485695523ba3667e9496f036c35040df880f07417d946b7970d"
+          "content": "8cf2db9cd5bb7af301a2ebae72a50f9d358cbd1659752594465bbbb500876561ae51609e835c04853c96d251af1115a8"
         },
         {
           "alg": "SHA3-256",
-          "content": "8d74a1ddae7626ada7086cea38cf5865e7e777710bdfb67eab62e47cf4367bb4"
+          "content": "75beebd95a9c23de32a2e19f2b7c2119ea829baceeb73a5a894d7d263f2dc953"
         },
         {
           "alg": "SHA3-512",
-          "content": "38700168360de754471b7f1032722a04e2e420ef1788469fa7883c626300d0558b4aa6e97fd3613b0df40f80dc42a7d52efb132629c61c7e2ddd98c40e713dc1"
+          "content": "e3b031c2d90342bac16bf1281b93c4287e58f796977f405f489da5d68ccfff7a13f64beb81639793f7ed9ea2070318d3c346f2fbb9686f2b074dd92eaf38c04e"
         }
       ],
       "licenses": [
@@ -22331,7 +22327,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "purl": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "externalReferences": [
         {
           "url": "https://groovy-lang.org",
@@ -22806,7 +22802,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "0c9b0c13-768d-4bb3-b621-98946a1c8c6a",
+      "bom-ref": "d34122ac-238b-4b4c-8268-f265fd4c32cd",
       "name": "package-lock.json",
       "properties": [
         {
@@ -25495,9 +25491,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dmn-js-properties-panel@3.13.0",
+      "bom-ref": "pkg:npm/dmn-js-properties-panel@3.13.1",
       "name": "dmn-js-properties-panel",
-      "version": "3.13.0",
+      "version": "3.13.1",
       "licenses": [
         {
           "license": {
@@ -25505,11 +25501,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/dmn-js-properties-panel@3.13.0",
+      "purl": "pkg:npm/dmn-js-properties-panel@3.13.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dmn-js-properties-panel@3.13.0"
+          "value": "dmn-js-properties-panel@3.13.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -25680,19 +25676,19 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.5.0",
+      "bom-ref": "pkg:npm/dompurify@3.5.1",
       "name": "dompurify",
-      "version": "3.5.0",
+      "version": "3.5.1",
       "licenses": [
         {
           "expression": "MPL-2.0 OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.5.0",
+      "purl": "pkg:npm/dompurify@3.5.1",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.5.0"
+          "value": "dompurify@3.5.1"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -28062,7 +28058,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "38f1187b-277e-4ec7-a61b-fb58e45b8b91",
+      "bom-ref": "62e36ef9-cc5b-48e2-b6da-601b743e5bba",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28073,7 +28069,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "91fab99c-22ee-467a-816c-ebd31b43fe95",
+      "bom-ref": "2d5e97f6-fb30-443d-8aec-1f08042fc259",
       "name": "package-lock.json",
       "properties": [
         {
@@ -28726,28 +28722,6 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.5.1",
-      "name": "dompurify",
-      "version": "3.5.1",
-      "licenses": [
-        {
-          "expression": "MPL-2.0 OR Apache-2.0"
-        }
-      ],
-      "purl": "pkg:npm/dompurify@3.5.1",
-      "properties": [
-        {
-          "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.5.1"
-        },
-        {
-          "name": "aquasecurity:trivy:PkgType",
-          "value": "npm"
-        }
-      ]
-    },
-    {
-      "type": "library",
       "bom-ref": "pkg:npm/html-parse-stringify@3.0.1",
       "name": "html-parse-stringify",
       "version": "3.0.1",
@@ -29204,7 +29178,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "85efa8db-51a7-427a-8268-55cbdfcf7fb0",
+      "bom-ref": "1a4b4fa2-baa9-465a-b27f-ecaef1c4f7b5",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -29738,7 +29712,7 @@
         "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/jakarta.ejb/jakarta.ejb-api@4.0.1?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.29?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.30?type=jar",
         "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final?type=jar",
         "pkg:maven/org.jboss/jboss-vfs@3.3.2.Final?type=jar",
         "pkg:maven/org.apache.commons/commons-email2-jakarta@2.0.0-M1?type=jar",
@@ -29835,78 +29809,78 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-catalina@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-jsp-api@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-el-api@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-annotations-api@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-api@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-coyote@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-servlet-api@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-jni@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-util-scan@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-api@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-util@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-api@11.0.30?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-jaspic-api@11.0.30?type=jar",
       "dependsOn": []
     },
     {
@@ -30148,25 +30122,25 @@
       "ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar"
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar",
+      "ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5?type=jar",
-        "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5?type=jar",
+        "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar",
+        "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5?type=jar",
+      "ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5?type=jar",
+      "ref": "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5?type=jar"
+        "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar"
       ]
     },
     {
@@ -30267,12 +30241,12 @@
         "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
-        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
+        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
         "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
+      "ref": "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
       "dependsOn": [
         "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?type=jar"
       ]
@@ -30484,8 +30458,8 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
-        "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
+        "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
+        "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar"
       ]
     },
@@ -30950,11 +30924,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-java-core@4.12.10?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.10?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar"
       ]
@@ -31129,8 +31103,8 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
         "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
         "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.0?type=jar",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.8?type=jar"
       ]
@@ -31153,9 +31127,9 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar"
       ]
     },
     {
@@ -31179,7 +31153,7 @@
         "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?type=jar",
-        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar"
+        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar"
       ]
     },
     {
@@ -31281,7 +31255,7 @@
     {
       "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar",
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
         "pkg:maven/org.openapitools/jackson-databind-nullable@0.2.13?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar"
       ]
@@ -31393,17 +31367,17 @@
       "dependsOn": [
         "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.5?type=jar",
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.0?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
         "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?type=jar",
-        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.9?type=jar",
-        "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.0?type=jar"
+        "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
+        "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.1?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.0?type=jar",
+      "ref": "pkg:maven/com.sun.istack/istack-commons-runtime@4.2.1?type=jar",
       "dependsOn": []
     },
     {
@@ -31502,7 +31476,7 @@
         "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.bpm.springboot/operaton-bpm-spring-boot-starter-rest@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.springframework.boot/spring-boot-starter-jdbc@4.1.3?type=jar",
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
         "pkg:maven/org.springframework.boot/spring-boot-starter-web@4.1.3?type=jar",
         "pkg:maven/org.graalvm.polyglot/js@25.6.5.1?type=pom",
         "pkg:maven/org.graalvm.js/js-scriptengine@25.6.5.1?type=jar"
@@ -31678,7 +31652,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
       "dependsOn": []
     },
     {
@@ -31729,16 +31703,16 @@
         "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.3?type=jar",
         "pkg:maven/org.springframework.boot/spring-boot-web-server@4.1.3?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30?type=jar",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30?type=jar"
       ]
     },
     {
       "ref": "pkg:maven/org.springframework.boot/spring-boot-tomcat@4.1.3?type=jar",
       "dependsOn": [
         "pkg:maven/org.springframework.boot/spring-boot-web-server@4.1.3?type=jar",
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar",
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar"
       ]
     },
@@ -31750,13 +31724,13 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-el@11.0.30?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.29?type=jar",
+      "ref": "pkg:maven/org.apache.tomcat.embed/tomcat-embed-websocket@11.0.30?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.29?type=jar"
+        "pkg:maven/org.apache.tomcat.embed/tomcat-embed-core@11.0.30?type=jar"
       ]
     },
     {
@@ -31885,12 +31859,12 @@
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-modules-example-invoice@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-core@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.h2database/h2@2.5.252?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar"
       ]
     },
     {
@@ -31898,44 +31872,44 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar",
+      "ref": "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.groovy/groovy@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar"
       ]
     },
     {
@@ -31957,12 +31931,12 @@
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-modules-example-invoice@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.bpm.run/operaton-bpm-run-core@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.h2database/h2@2.5.252?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-json@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-xml@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-templates@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.3?type=jar",
-        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.3?type=jar"
+        "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-xml@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-templates@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-dateutil@5.1.4?type=jar",
+        "pkg:maven/org.apache.groovy/groovy-datetime@5.1.4?type=jar"
       ]
     },
     {
@@ -32019,7 +31993,13 @@
       "dependsOn": []
     },
     {
-      "ref": "0c9b0c13-768d-4bb3-b621-98946a1c8c6a",
+      "ref": "62e36ef9-cc5b-48e2-b6da-601b743e5bba",
+      "dependsOn": [
+        "d34122ac-238b-4b4c-8268-f265fd4c32cd"
+      ]
+    },
+    {
+      "ref": "d34122ac-238b-4b4c-8268-f265fd4c32cd",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -32049,11 +32029,11 @@
         "pkg:npm/dmn-js-decision-table@17.13.0",
         "pkg:npm/dmn-js-drd@17.13.0",
         "pkg:npm/dmn-js-literal-expression@17.13.0",
-        "pkg:npm/dmn-js-properties-panel@3.13.0",
+        "pkg:npm/dmn-js-properties-panel@3.13.1",
         "pkg:npm/dmn-js-shared@17.13.0",
         "pkg:npm/dmn-js@17.13.0",
         "pkg:npm/dom4@2.1.6",
-        "pkg:npm/dompurify@3.5.0",
+        "pkg:npm/dompurify@3.5.1",
         "pkg:npm/events@3.3.0",
         "pkg:npm/fast-xml-parser@5.12.1",
         "pkg:npm/jquery-ui@1.14.2",
@@ -32066,12 +32046,6 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
-      ]
-    },
-    {
-      "ref": "38f1187b-277e-4ec7-a61b-fb58e45b8b91",
-      "dependsOn": [
-        "0c9b0c13-768d-4bb3-b621-98946a1c8c6a"
       ]
     },
     {
@@ -32222,7 +32196,7 @@
         "pkg:npm/classnames@2.5.1",
         "pkg:npm/diagram-js@15.30.0",
         "pkg:npm/didi@11.0.0",
-        "pkg:npm/dompurify@3.5.0",
+        "pkg:npm/dompurify@3.5.1",
         "pkg:npm/feelers@3.1.0",
         "pkg:npm/flatpickr@4.6.13",
         "pkg:npm/ids@3.0.2",
@@ -32596,7 +32570,7 @@
         "pkg:npm/diagram-js-origin@1.4.0",
         "pkg:npm/diagram-js@15.30.0",
         "pkg:npm/dmn-js-drd@17.13.0",
-        "pkg:npm/dmn-js-properties-panel@3.13.0",
+        "pkg:npm/dmn-js-properties-panel@3.13.1",
         "pkg:npm/dmn-js-shared@17.13.0",
         "pkg:npm/dmn-js@17.13.0",
         "pkg:npm/inferno@5.6.3",
@@ -32866,7 +32840,7 @@
       ]
     },
     {
-      "ref": "pkg:npm/dmn-js-properties-panel@3.13.0",
+      "ref": "pkg:npm/dmn-js-properties-panel@3.13.1",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/properties-panel@3.47.0",
         "pkg:npm/diagram-js@15.30.0",
@@ -32929,7 +32903,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/dompurify@3.5.0",
+      "ref": "pkg:npm/dompurify@3.5.1",
       "dependsOn": [
         "pkg:npm/%40types/trusted-types@2.0.7"
       ]
@@ -33470,13 +33444,13 @@
       "dependsOn": []
     },
     {
-      "ref": "85efa8db-51a7-427a-8268-55cbdfcf7fb0",
+      "ref": "1a4b4fa2-baa9-465a-b27f-ecaef1c4f7b5",
       "dependsOn": [
-        "91fab99c-22ee-467a-816c-ebd31b43fe95"
+        "2d5e97f6-fb30-443d-8aec-1f08042fc259"
       ]
     },
     {
-      "ref": "91fab99c-22ee-467a-816c-ebd31b43fe95",
+      "ref": "2d5e97f6-fb30-443d-8aec-1f08042fc259",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -33778,12 +33752,6 @@
         "pkg:npm/min-dash@5.1.0",
         "pkg:npm/moddle-xml@12.1.0",
         "pkg:npm/moddle@8.2.0"
-      ]
-    },
-    {
-      "ref": "pkg:npm/dompurify@3.5.1",
-      "dependsOn": [
-        "pkg:npm/%40types/trusted-types@2.0.7"
       ]
     },
     {

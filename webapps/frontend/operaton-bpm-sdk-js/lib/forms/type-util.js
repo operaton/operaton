@@ -24,8 +24,19 @@ var FLOAT_PATTERN =
 
 var BOOLEAN_PATTERN = /^(true|false)$/;
 
-var DATE_PATTERN =
-  /^([0-9]{4})-([0-9]{2})-([0-9]{2})T([0-9]{2}):([0-9]{2}):([0-9]{2})(?:\.([0-9]{0,4}))?$/;
+// Supported notation: mandatory seconds and zero to four fractional digits.
+// No time zone offset or "Z".
+var DATE_FORMATS = [
+  'YYYY-MM-DDTHH:mm:ss',
+  'YYYY-MM-DDTHH:mm:ss.S',
+  'YYYY-MM-DDTHH:mm:ss.SS',
+  'YYYY-MM-DDTHH:mm:ss.SSS',
+  'YYYY-MM-DDTHH:mm:ss.SSSS',
+];
+
+// Moment accepts any number of digits for the SSSS token, so cap the length
+// at that of the longest supported format.
+var DATE_MAX_LENGTH = DATE_FORMATS[DATE_FORMATS.length - 1].length;
 
 var {XMLValidator} = require('fast-xml-parser');
 var moment = require('moment');
@@ -45,26 +56,15 @@ var isValidJSON = function (value) {
 };
 
 var isValidDate = function (value) {
-  var parts = DATE_PATTERN.exec(dateToString(value));
-  if (!parts) return false;
+  var string = dateToString(value);
 
-  var second = Number(parts[6]);
-
-  // Validate fields in UTC so local DST rules cannot normalize the input.
-  // Only validity is used; conversion still returns the original local value.
-  return moment
-    .utc([
-      Number(parts[1]),
-      Number(parts[2]) - 1,
-      Number(parts[3]),
-      Number(parts[4]),
-      Number(parts[5]),
-      // Moment does not support the SDK's existing leap-second notation.
-      second === 60 ? 59 : second,
-      // Any nonzero fraction must reject 24:00:00, including submilliseconds.
-      Number(parts[7] || 0) === 0 ? 0 : 1,
-    ])
-    .isValid();
+  // Parse in UTC, so local DST rules cannot shift the input. Only validity is
+  // used; conversion still returns the original local value.
+  return (
+    typeof string === 'string' &&
+    string.length <= DATE_MAX_LENGTH &&
+    moment.utc(string, DATE_FORMATS, true).isValid()
+  );
 };
 
 var isType = function (value, type) {

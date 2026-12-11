@@ -169,6 +169,8 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "main"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
     milestone: 32
@@ -182,7 +184,7 @@ updates:
     reviewers:
       - "kthoms"
     target-branch: "release/2.2.x"
-    cooldown:
+    cooldown:  # zizmor: ignore[dependabot-cooldown] Spring Boot patches wanted immediately; intentional zero cooldown
       exclude:
         - "org.springframework.boot:*"
     ignore:
@@ -259,6 +261,8 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "release/2.2.x"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
     milestone: 35

@@ -4,12 +4,13 @@ import { ActionIcon, Alert, Anchor, Box, Button, Center, Group, Indicator, Loade
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BlocksApi, PageRenderer, defaultCasePage, tasksQuery } from "@zm/blocks";
 import { AppFrame, Notice, ZmProvider } from "@zm/ui";
-import { Bell, FilePen, Layers, ListTree, LogOut, UsersRound, Users } from "lucide-react";
+import { Bell, CalendarOff, FilePen, Layers, ListTree, LogOut, UsersRound, Users } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
 import { ChangeRequests } from "./ChangeRequests";
 import { People } from "./People";
 import { Lists } from "./Lists";
+import { Holidays } from "./Holidays";
 import { Team } from "./Team";
 import { Bulk } from "./Bulk";
 import { Import } from "./Import";
@@ -21,6 +22,7 @@ import { api, brandLook, currentUser, forget, loadUi, signOut, type AppUi, type 
 const PEOPLE = "admin/people";
 const CHANGES = "admin/change-requests";
 const LISTS = "admin/lists";
+const HOLIDAYS = "admin/holidays";
 const BULK = "admin/bulk";
 const IMPORT = "admin/import";
 // the lead's page (S3-34): level 2 and above anywhere
@@ -29,6 +31,7 @@ const TEAM_NAV = { key: TEAM, label: "Team", icon: UsersRound };
 const ADMIN_NAV = [
   { key: PEOPLE, label: "People", icon: Users },
   { key: LISTS, label: "Lists", icon: ListTree },
+  { key: HOLIDAYS, label: "Holidays", icon: CalendarOff },
   { key: BULK, label: "Bulk actions", icon: Layers },
   { key: IMPORT, label: "Import", icon: ListTree },
   { key: CHANGES, label: "Change requests", icon: FilePen },
@@ -250,6 +253,8 @@ export function Shell({ workspace }: { workspace: Workspace | null }) {
           <People selfId={me.data.id} />
         ) : admin && path === LISTS ? (
           <Lists />
+        ) : admin && path === HOLIDAYS ? (
+          <Holidays />
         ) : admin && path === BULK && release ? (
           <Bulk ui={release} />
         ) : admin && path === IMPORT ? (

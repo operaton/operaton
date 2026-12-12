@@ -760,3 +760,33 @@ def test_kpi_flow_stages_and_audience_are_checked(two_flows: dict[str, Any]) -> 
         "kpis[3].visible_to[0]": "unknown department 'ghosts'",
         "kpis[4].to": "a stage_duration KPI takes no 'to'",
     }
+
+
+def test_working_day_sla_and_the_calendar(minimal: dict[str, Any]) -> None:
+    """Issue 257: `count: working` counts days, so not weeks; the calendar's timezone, weekly
+    offs and region field are checked; unset, the calendar is Asia/Kolkata with Sunday off."""
+    sla = _task(minimal)["sla"] = {"due": "P2D", "remind": ["PT4H"], "count": "working"}
+    assert validate(minimal) == []
+    assert WorkflowV1.model_validate(minimal).org.calendar is None
+    sla["escalate"] = [{"after": "P1W", "to": "initiator"}]
+    assert [e.path for e in validate(minimal)] == [
+        "flows[0].stages[0].tasks[0].sla.escalate[0].after"
+    ]
+    sla["count"] = "calendar"
+    assert validate(minimal) == []
+    minimal["org"]["calendar"] = {"timezone": "Asia/Kolkata", "weekly_off": ["sat", "sun"]}
+    assert validate(minimal) == []
+    minimal["org"]["calendar"]["weekly_off"] = ["sun", "sun"]
+    assert [e.path for e in validate(minimal)] == ["org.calendar.weekly_off"]
+    minimal["org"]["calendar"] = {"timezone": "Mars/Base"}
+    assert validate(minimal)
+    minimal["org"]["calendar"] = {"region_field": "nope"}
+    assert [e.path for e in validate(minimal)] == ["org.calendar.region_field"]
+    minimal["org"]["regions"] = [{"key": "ka", "name": "Karnataka"}]
+    minimal["fields"]["state"] = {
+        "type": "select",
+        "label": "State",
+        "options": [{"id": "ka", "label": "Karnataka"}],
+    }
+    minimal["org"]["calendar"] = {"region_field": "state"}
+    assert validate(minimal) == []

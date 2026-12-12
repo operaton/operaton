@@ -34,7 +34,7 @@ CASES: list[tuple[str, Doc, str | None]] = [
     (
         "place_block",
         {**INBOX, "props": {"scope": "all"}},
-        "apps.pages[0].regions.main[1].props.scope: page 'home', region 'main': block"
+        "apps.pages[0].regions.main[2].props.scope: page 'home', region 'main': block"
         " 'task_inbox': 'all' is not one of ['mine', 'team']",
     ),
     (
@@ -45,15 +45,15 @@ CASES: list[tuple[str, Doc, str | None]] = [
     (
         "place_block",
         {**INBOX, "region": "aside", "block": "case_table", "props": {}},
-        "apps.pages[0].regions.aside[0].block: page 'home': region 'aside' of layout 'standard'"
+        "apps.pages[0].regions.aside[1].block: page 'home': region 'aside' of layout 'standard'"
         " doesn't take block 'case_table'",
     ),
     (
         "place_block",
         {**INBOX, "block": "kpi_tiles", "props": {}},
-        "apps.pages[0].regions.main[1].block: page 'home': unknown block 'kpi_tiles'",
+        "apps.pages[0].regions.main[2].block: page 'home': unknown block 'kpi_tiles'",
     ),
-    ("place_block", {**INBOX, "index": 2}, "No position 2 in region 'main' of page 'home'"),
+    ("place_block", {**INBOX, "index": 3}, "No position 3 in region 'main' of page 'home'"),
     ("place_block", {**INBOX, "page": "nope"}, "No page 'nope'"),
     (
         "update_block",
@@ -63,8 +63,8 @@ CASES: list[tuple[str, Doc, str | None]] = [
     ),
     (
         "update_block",
-        {"page": "home", "region": "aside", "index": 0, "props": {}},
-        "No block 0 in region 'aside' of page 'home'",
+        {"page": "home", "region": "aside", "index": 1, "props": {}},
+        "No block 1 in region 'aside' of page 'home'",
     ),
     (
         "remove_block",
@@ -152,9 +152,10 @@ def test_set_page_changes_a_page_and_keeps_its_blocks(held: SimpleNamespace) -> 
 
 def test_place_block_puts_it_at_its_index(held: SimpleNamespace) -> None:  # noqa: F811
     assert call(held, "place_block", sent("place_block", {**INBOX, "index": 0}))["ok"]
-    assert [b["props"]["scope"] for b in page(held.doc, "home")["regions"]["main"]] == [
+    assert [b["props"].get("scope") for b in page(held.doc, "home")["regions"]["main"]] == [
         "team",
         "mine",
+        None,  # the trend chart (S3-43)
     ]
 
 

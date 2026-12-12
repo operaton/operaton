@@ -55,7 +55,10 @@ def test_blocks_used_lists_each_placed_block_once() -> None:
         "case_table": None,
         "case_tasks": None,
         "kpi_strip": None,
+        "stage_pipeline": None,
         "task_inbox": None,
+        "trend_chart": None,
+        "welcome_hero": None,
     }
     assert publish.blocks_used({}) == {}
 

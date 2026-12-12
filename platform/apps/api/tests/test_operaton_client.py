@@ -109,6 +109,37 @@ def test_task_claim_complete_and_history(op: OperatonClient) -> None:
 
 
 @respx.mock
+def test_working_day_due_dates_jobs_and_tasks(op: OperatonClient) -> None:
+    """Issue 257: timer jobs paged, a job definition read, a job's and a task's due date set."""
+    from datetime import UTC, datetime
+
+    pages = respx.get(f"{BASE}/job").mock(
+        side_effect=[
+            httpx.Response(200, json=[{"id": "j1"}, {"id": "j2"}]),
+            httpx.Response(200, json=[{"id": "j3"}]),
+        ]
+    )
+    respx.get(f"{BASE}/job-definition/d1").respond(200, json={"activityId": "a"})
+    job = respx.put(f"{BASE}/job/j1/duedate").respond(204)
+    respx.get(f"{BASE}/task/t1").respond(200, json={"id": "t1", "name": "Check", "due": None})
+    task = respx.put(f"{BASE}/task/t1").respond(204)
+    at = datetime(2026, 12, 15, 11, 30, tzinfo=UTC)
+
+    async def flow():
+        jobs = await op.all_jobs({"timers": "true"}, page=2)
+        definition = await op.job_definition("d1")
+        await op.set_job_due("j1", at)
+        await op.set_task_due("t1", at)
+        return jobs, definition
+
+    jobs, definition = run(flow())
+    assert [j["id"] for j in jobs] == ["j1", "j2", "j3"] and definition == {"activityId": "a"}
+    assert sent(pages).url.params["firstResult"] == "2"
+    assert body(job) == {"duedate": "2026-12-15T11:30:00.000+0000", "cascade": False}
+    assert body(task)["due"] == "2026-12-15T11:30:00.000+0000" and body(task)["name"] == "Check"
+
+
+@respx.mock
 def test_identity_calls(op: OperatonClient) -> None:
     group = respx.post(f"{BASE}/group/create").respond(204)
     user = respx.post(f"{BASE}/user/create").respond(204)

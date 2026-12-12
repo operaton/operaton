@@ -82,20 +82,32 @@ def workflow() -> dict[str, Any]:
         }
     ]
     # the template's KPI pack (S3-41): drop the KPIs that name stages this one-stage flow doesn't
-    # have, and the page tiles that show them
+    # have, and the page tiles, trends and department tables (S3-43) that show them
     stages = {s["key"] for s in flow["stages"]}
     doc["kpis"] = [
         k for k in doc.get("kpis", []) if {k.get("from"), k.get("to")} - {None} <= stages
     ]
     keys = {k["key"] for k in doc["kpis"]}
+
+    def fits(t: dict[str, Any]) -> bool:  # a tile or a trend's measure
+        return t.get("kpi") in {None, *keys} and t.get("stage", t.get("stage_done")) in {
+            None,
+            *stages,
+        }
+
     for page in doc.get("apps", {}).get("pages", []):
-        for blocks in page.get("regions", {}).values():
+        for region, blocks in page.get("regions", {}).items():
+            kept = []
             for block in blocks:
-                tiles = block.get("props", {}).get("tiles")
-                if tiles is not None:
-                    block["props"]["tiles"] = [
-                        t for t in tiles if t.get("kind") != "kpi" or t.get("kpi") in keys
-                    ]
+                props = block.get("props", {})
+                if "tiles" in props:
+                    props["tiles"] = [t for t in props["tiles"] if fits(t)]
+                if "stages" in props:
+                    props["stages"] = [s for s in props["stages"] if s in stages]
+                if not fits(props.get("measure", {})) or props.get("stages") == []:
+                    continue
+                kept.append(block)
+            page["regions"][region] = kept
     return doc
 
 

@@ -211,6 +211,16 @@ class Regions(_Edit):
     """Every region, replacing the list; [] turns regions off."""
 
 
+class CalendarIn(_Edit):
+    timezone: str
+    """IANA name, e.g. `Asia/Kolkata` (the default)."""
+    weekly_off: list[Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]]
+    """The days nobody works, e.g. ["sat", "sun"]; the default is ["sun"]."""
+    region_field: str | None
+    """With regions set: the `select` field (options = the region keys) saying a case's region,
+    so a regional holiday moves only its cases' deadlines. Null: holidays are company-wide."""
+
+
 class NewDateRule(_Edit):
     key: str
     """Short id, e.g. `renewal`; it never changes."""
@@ -880,7 +890,8 @@ class SlaIn(_Edit):
     field. `remind`: durations before due. `escalate`: `[{after, to, action}]`, `to` being
     "next_level", "initiator", `{department, level}`, `{role}` or `{from_field}`, `action` `add`
     (default) or `reassign`. `on_breach`: `{after, do}`, `do` being `close_case` (the only one on a
-    task) or, on an approval, `approve`, `reject` or `send_back`."""
+    task) or, on an approval, `approve`, `reject` or `send_back`. `count`: `calendar` (default,
+    every hour) or `working` (days on the client's working days, set_calendar; no weeks)."""
 
 
 class DocumentSlot(_Edit):
@@ -1696,6 +1707,14 @@ def set_regions(doc: Doc, a: Regions) -> Patch:
     if not value:
         return [{"op": "remove", "path": "/org/regions"}] if "regions" in doc["org"] else []
     return [{"op": "add", "path": "/org/regions", "value": value}]
+
+
+def set_calendar(doc: Doc, a: CalendarIn) -> Patch:
+    """Issue 257: `org.calendar`; holidays are the client admin's data, not the draft's."""
+    value: dict[str, Any] = {"timezone": a.timezone, "weekly_off": a.weekly_off}
+    if a.region_field is not None:
+        value["region_field"] = a.region_field
+    return [{"op": "add", "path": "/org/calendar", "value": value}]
 
 
 def explain_regions(doc: Doc, a: Regions) -> str:
@@ -3721,6 +3740,18 @@ TOOLS: dict[str, Tool] = {
         edit=set_regions,
         summary=lambda a: "Set regions: " + (", ".join(r.name for r in a.regions) or "none"),
         explain=explain_regions,
+        strict=False,
+    ),
+    "set_calendar": Tool(
+        "Set the client's working week (issue 257): its timezone, the weekly days off and, with"
+        " regions, the field giving a case's region. An SLA with `count: working` counts its"
+        " days on working days only, skipping these days and the holidays the client admin keeps"
+        " on the Holidays page; dates people see are in this timezone.",
+        CalendarIn,
+        edit=set_calendar,
+        summary=lambda a: (
+            f"Set the calendar: {a.timezone}, off {', '.join(a.weekly_off) or 'none'}"
+        ),
         strict=False,
     ),
     "add_date_rule": Tool(

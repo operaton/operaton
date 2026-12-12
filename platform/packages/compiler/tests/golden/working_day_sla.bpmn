@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" xmlns:operaton="http://operaton.org/schema/1.0/bpmn" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="defs_zm_ec__every__bd" targetNamespace="https://z-matrix/workflow">
+<bpmn:error id="Error_CLOSED" name="CLOSED" errorCode="CLOSED" />
+<bpmn:message id="Msg_bd_open_follow_up" name="zm_child_done__bd_open_follow_up" />
+<bpmn:process id="zm_ec__every__bd" name="BD" isExecutable="true" operaton:isStartableInTasklist="false">
+<bpmn:startEvent id="start" name="Start"></bpmn:startEvent>
+<bpmn:endEvent id="done" name="Done"></bpmn:endEvent>
+<bpmn:userTask id="bd_submit" name="Prepare the site" operaton:formKey="zm:bd_submit" operaton:assignee="${initiator}"></bpmn:userTask>
+<bpmn:userTask id="bd_route" name="Size the site" operaton:formKey="zm:bd_route" operaton:candidateGroups="bd__L1,bd__L2"></bpmn:userTask>
+<bpmn:exclusiveGateway id="bd_route_gw" default="f5" />
+<bpmn:userTask id="bd_small" name="Small site check" operaton:formKey="zm:bd_small" operaton:candidateGroups="bd__L1" operaton:dueDate="P3650D"><bpmn:extensionElements><operaton:taskListener event="timeout" id="bd_small_esc0" expression="${task.addCandidateGroup('bd__L2')}"><bpmn:timerEventDefinition id="bd_small_esc0_timer"><bpmn:timeDuration>P3650D</bpmn:timeDuration></bpmn:timerEventDefinition></operaton:taskListener><operaton:taskListener event="timeout" id="bd_small_esc1" expression="${task.addCandidateGroup('role__cfo')}"><bpmn:timerEventDefinition id="bd_small_esc1_timer"><bpmn:timeDuration>P3650D</bpmn:timeDuration></bpmn:timerEventDefinition></operaton:taskListener></bpmn:extensionElements></bpmn:userTask>
+<bpmn:boundaryEvent id="bd_small_breach" name="SLA breached" attachedToRef="bd_small" cancelActivity="true"><bpmn:timerEventDefinition id="bd_small_breach_timer"><bpmn:timeDuration>P3650D</bpmn:timeDuration></bpmn:timerEventDefinition></bpmn:boundaryEvent>
+<bpmn:endEvent id="bd_small_breach_end" name="Closed"><bpmn:errorEventDefinition errorRef="Error_CLOSED" /></bpmn:endEvent>
+<bpmn:exclusiveGateway id="bd_large_skip" name="Skip?" />
+<bpmn:userTask id="bd_large" name="Large site check" operaton:formKey="zm:bd_large" operaton:candidateGroups="bd__L2" operaton:priority="${((area != null &amp;&amp; area &gt; 500)) ? 100 : 50}"></bpmn:userTask>
+<bpmn:exclusiveGateway id="bd_lane_a_lanes" />
+<bpmn:parallelGateway id="bd_lane_a_lanes__split" />
+<bpmn:parallelGateway id="bd_lane_a_lanes__join" />
+<bpmn:exclusiveGateway id="bd_lane_a_lanes__lane0" />
+<bpmn:exclusiveGateway id="bd_lane_a_skip" name="Skip?" />
+<bpmn:userTask id="bd_lane_a" name="Check A" operaton:formKey="zm:bd_lane_a" operaton:candidateGroups="bd__L1"></bpmn:userTask>
+<bpmn:exclusiveGateway id="bd_lane_a_lanes__lane1" />
+<bpmn:userTask id="bd_lane_b" name="Check B" operaton:formKey="zm:bd_lane_b" operaton:assignee="${site_owner}"></bpmn:userTask>
+<bpmn:serviceTask id="bd_open_follow_up" name="Open a follow-up" operaton:type="external" operaton:topic="zm-start-case"></bpmn:serviceTask>
+<bpmn:intermediateCatchEvent id="bd_open_follow_up_wait" name="Open a follow-up"><bpmn:messageEventDefinition messageRef="Msg_bd_open_follow_up" /></bpmn:intermediateCatchEvent>
+<bpmn:exclusiveGateway id="bd_after_follow_up_skip" name="Skip?" />
+<bpmn:userTask id="bd_after_follow_up" name="Act on the follow-up" operaton:formKey="zm:bd_after_follow_up" operaton:candidateGroups="bd__L1"></bpmn:userTask>
+<bpmn:userTask id="bd_peers" name="Peer review" operaton:formKey="zm:bd_peers" operaton:candidateUsers="${reviewers}" operaton:priority="75"></bpmn:userTask>
+<bpmn:sequenceFlow id="f1" sourceRef="start" targetRef="bd_submit" />
+<bpmn:sequenceFlow id="f2" sourceRef="bd_submit" targetRef="bd_route" name="Submit for review" />
+<bpmn:sequenceFlow id="f3" sourceRef="bd_route" targetRef="bd_route_gw" />
+<bpmn:sequenceFlow id="f4" sourceRef="bd_route_gw" targetRef="bd_large_skip" name="Large"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${(area != null &amp;&amp; area &gt; 100)}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f5" sourceRef="bd_route_gw" targetRef="bd_small" name="Otherwise" />
+<bpmn:sequenceFlow id="f6" sourceRef="bd_small_breach" targetRef="bd_small_breach_end" />
+<bpmn:sequenceFlow id="f7" sourceRef="bd_small" targetRef="done" name="Done" />
+<bpmn:sequenceFlow id="f8" sourceRef="bd_large_skip" targetRef="bd_large"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!((area != null &amp;&amp; area &gt; 1000))}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f9" sourceRef="bd_large_skip" targetRef="bd_lane_a_lanes" name="Skip"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${(area != null &amp;&amp; area &gt; 1000)}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f10" sourceRef="bd_large" targetRef="bd_lane_a_lanes" />
+<bpmn:sequenceFlow id="f11" sourceRef="bd_lane_a_lanes" targetRef="bd_lane_a_lanes__split" />
+<bpmn:sequenceFlow id="f12" sourceRef="bd_lane_a_lanes__split" targetRef="bd_lane_a_skip" />
+<bpmn:sequenceFlow id="f13" sourceRef="bd_lane_a_skip" targetRef="bd_lane_a"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!((area != null &amp;&amp; area &gt; 1000))}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f14" sourceRef="bd_lane_a_skip" targetRef="bd_lane_a_lanes__lane0" name="Skip"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${(area != null &amp;&amp; area &gt; 1000)}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f15" sourceRef="bd_lane_a" targetRef="bd_lane_a_lanes__lane0" />
+<bpmn:sequenceFlow id="f16" sourceRef="bd_lane_a_lanes__lane0" targetRef="bd_lane_a_lanes__join" />
+<bpmn:sequenceFlow id="f17" sourceRef="bd_lane_a_lanes__split" targetRef="bd_lane_b" />
+<bpmn:sequenceFlow id="f18" sourceRef="bd_lane_b" targetRef="bd_lane_a_lanes__lane1" />
+<bpmn:sequenceFlow id="f19" sourceRef="bd_lane_a_lanes__lane1" targetRef="bd_lane_a_lanes__join" />
+<bpmn:sequenceFlow id="f20" sourceRef="bd_lane_a_lanes__join" targetRef="bd_open_follow_up" />
+<bpmn:sequenceFlow id="f21" sourceRef="bd_open_follow_up" targetRef="bd_open_follow_up_wait" />
+<bpmn:sequenceFlow id="f22" sourceRef="bd_open_follow_up_wait" targetRef="bd_after_follow_up_skip" />
+<bpmn:sequenceFlow id="f23" sourceRef="bd_after_follow_up_skip" targetRef="bd_after_follow_up"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${!((bd_open_follow_up_result == 'rejected'))}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f24" sourceRef="bd_after_follow_up_skip" targetRef="bd_peers" name="Skip"><bpmn:conditionExpression xsi:type="bpmn:tFormalExpression">${(bd_open_follow_up_result == 'rejected')}</bpmn:conditionExpression></bpmn:sequenceFlow>
+<bpmn:sequenceFlow id="f25" sourceRef="bd_after_follow_up" targetRef="bd_peers" />
+<bpmn:sequenceFlow id="f26" sourceRef="bd_peers" targetRef="done" />
+</bpmn:process>
+<bpmndi:BPMNDiagram id="dia_zm_ec__every__bd"><bpmndi:BPMNPlane id="plane_zm_ec__every__bd" bpmnElement="zm_ec__every__bd">
+<bpmndi:BPMNShape id="start_di" bpmnElement="start"><dc:Bounds x="102" y="102" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="done_di" bpmnElement="done"><dc:Bounds x="2907" y="242" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_submit_di" bpmnElement="bd_submit"><dc:Bounds x="230" y="80" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_route_di" bpmnElement="bd_route"><dc:Bounds x="395" y="80" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_route_gw_di" bpmnElement="bd_route_gw"><dc:Bounds x="590" y="95" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_small_di" bpmnElement="bd_small"><dc:Bounds x="725" y="220" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_small_breach_di" bpmnElement="bd_small_breach"><dc:Bounds x="782" y="282" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_small_breach_end_di" bpmnElement="bd_small_breach_end"><dc:Bounds x="927" y="382" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_large_skip_di" bpmnElement="bd_large_skip"><dc:Bounds x="755" y="95" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_large_di" bpmnElement="bd_large"><dc:Bounds x="890" y="80" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_lanes_di" bpmnElement="bd_lane_a_lanes"><dc:Bounds x="1085" y="235" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_lanes__split_di" bpmnElement="bd_lane_a_lanes__split"><dc:Bounds x="1250" y="235" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_lanes__join_di" bpmnElement="bd_lane_a_lanes__join"><dc:Bounds x="1910" y="375" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_lanes__lane0_di" bpmnElement="bd_lane_a_lanes__lane0"><dc:Bounds x="1745" y="375" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_skip_di" bpmnElement="bd_lane_a_skip"><dc:Bounds x="1415" y="235" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_di" bpmnElement="bd_lane_a"><dc:Bounds x="1550" y="220" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_a_lanes__lane1_di" bpmnElement="bd_lane_a_lanes__lane1"><dc:Bounds x="1580" y="375" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_lane_b_di" bpmnElement="bd_lane_b"><dc:Bounds x="1385" y="360" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_open_follow_up_di" bpmnElement="bd_open_follow_up"><dc:Bounds x="2045" y="360" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_open_follow_up_wait_di" bpmnElement="bd_open_follow_up_wait"><dc:Bounds x="2247" y="382" width="36" height="36" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_after_follow_up_skip_di" bpmnElement="bd_after_follow_up_skip"><dc:Bounds x="2405" y="375" width="50" height="50" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_after_follow_up_di" bpmnElement="bd_after_follow_up"><dc:Bounds x="2540" y="360" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="bd_peers_di" bpmnElement="bd_peers"><dc:Bounds x="2705" y="500" width="110" height="80" /></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="f1_di" bpmnElement="f1"><di:waypoint x="138" y="120" /><di:waypoint x="230" y="120" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f2_di" bpmnElement="f2"><di:waypoint x="340" y="120" /><di:waypoint x="395" y="120" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f3_di" bpmnElement="f3"><di:waypoint x="505" y="120" /><di:waypoint x="590" y="120" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f4_di" bpmnElement="f4"><di:waypoint x="640" y="120" /><di:waypoint x="755" y="120" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f5_di" bpmnElement="f5"><di:waypoint x="615" y="145" /><di:waypoint x="615" y="260" /><di:waypoint x="725" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f6_di" bpmnElement="f6"><di:waypoint x="800" y="318" /><di:waypoint x="800" y="400" /><di:waypoint x="927" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f7_di" bpmnElement="f7"><di:waypoint x="835" y="260" /><di:waypoint x="2907" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f8_di" bpmnElement="f8"><di:waypoint x="805" y="120" /><di:waypoint x="890" y="120" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f9_di" bpmnElement="f9"><di:waypoint x="780" y="145" /><di:waypoint x="780" y="260" /><di:waypoint x="1085" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="945" y="160" /><di:waypoint x="945" y="260" /><di:waypoint x="1085" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1135" y="260" /><di:waypoint x="1250" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="1300" y="260" /><di:waypoint x="1415" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1465" y="260" /><di:waypoint x="1550" y="260" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f14_di" bpmnElement="f14"><di:waypoint x="1440" y="285" /><di:waypoint x="1440" y="400" /><di:waypoint x="1745" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f15_di" bpmnElement="f15"><di:waypoint x="1605" y="300" /><di:waypoint x="1605" y="400" /><di:waypoint x="1745" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f16_di" bpmnElement="f16"><di:waypoint x="1795" y="400" /><di:waypoint x="1910" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f17_di" bpmnElement="f17"><di:waypoint x="1275" y="285" /><di:waypoint x="1275" y="400" /><di:waypoint x="1385" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f18_di" bpmnElement="f18"><di:waypoint x="1495" y="400" /><di:waypoint x="1580" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f19_di" bpmnElement="f19"><di:waypoint x="1630" y="400" /><di:waypoint x="1910" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f20_di" bpmnElement="f20"><di:waypoint x="1960" y="400" /><di:waypoint x="2045" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f21_di" bpmnElement="f21"><di:waypoint x="2155" y="400" /><di:waypoint x="2247" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f22_di" bpmnElement="f22"><di:waypoint x="2283" y="400" /><di:waypoint x="2405" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f23_di" bpmnElement="f23"><di:waypoint x="2455" y="400" /><di:waypoint x="2540" y="400" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f24_di" bpmnElement="f24"><di:waypoint x="2430" y="425" /><di:waypoint x="2430" y="540" /><di:waypoint x="2705" y="540" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f25_di" bpmnElement="f25"><di:waypoint x="2595" y="440" /><di:waypoint x="2595" y="540" /><di:waypoint x="2705" y="540" /></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f26_di" bpmnElement="f26"><di:waypoint x="2815" y="540" /><di:waypoint x="2925" y="540" /><di:waypoint x="2925" y="278" /></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

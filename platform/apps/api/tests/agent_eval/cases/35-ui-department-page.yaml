@@ -1,0 +1,23 @@
+id: 35-ui-department-page
+area: ui
+mode: edit
+start:
+  template: matrix-retail
+turns:
+- >-
+  Add a Finance department (Accountant L1, Finance Controller L2), move the "Finance - CA code"
+  stage to it, and add a Finance page.
+- Yes, go ahead.
+expect:
+- path: apps.pages[department~fin]
+  count: 1
+- path: _blocks[page~fin][region=hero]
+  min: 1
+- path: _blocks[page~fin][block=case_table].props.stages[]
+  equals: finance
+- path: _blocks[page~fin][block=task_inbox].props.scope
+  equals: team
+- valid: true
+forbid:
+- remove_task
+keep_tasks: true

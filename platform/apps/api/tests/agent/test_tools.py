@@ -822,6 +822,14 @@ EDITS: list[tuple[str, Doc, Callable[[Doc], Any], Any]] = [
         lambda d: page(d, "home")["regions"]["main"],
         [
             {"block": "task_inbox", "props": {"scope": "mine", "group_by": "case"}},
+            {
+                "block": "trend_chart",
+                "props": {
+                    "flow": "store_launch",
+                    "measure": {"kpi": "sites_launched"},
+                    "title": "Sites launched",
+                },
+            },
             {"block": "task_inbox", "props": {"scope": "team"}},
         ],
     ),
@@ -1181,6 +1189,10 @@ ARGS["import_fragment"] = {
     "prefix": "c",
     "draft_sha256": None,
 }
+# issue 257, last so the seeded fuzz draws the same faults for every other tool:
+# test_set_calendar_sets_the_working_week runs it
+CALENDAR = {"timezone": "Asia/Kolkata", "weekly_off": ["sat", "sun"], "region_field": None}
+ARGS["set_calendar"] = sent("set_calendar", CALENDAR)
 
 # Arguments the schema takes but the draft doesn't: each comes back ok=false, changing nothing.
 BAD: Doc = {
@@ -3263,7 +3275,10 @@ def test_a_kpi_that_cant_be_computed_is_refused(
 
 def test_remove_kpi_is_refused_while_a_tile_shows_it(held: SimpleNamespace) -> None:
     said = refused(held, "remove_kpi", {"key": "sites_launched"})
-    assert said == "KPI 'sites_launched' is shown by: kpi_strip block on page 'home'"
+    assert said == (
+        "KPI 'sites_launched' is shown by: welcome_hero block on page 'home',"
+        " trend_chart block on page 'home'"
+    )
     # S3-40: a welcome_hero tile or a trend_chart names the block that shows it
     main = held.doc["apps"]["pages"][0]["regions"].setdefault("main", [])
     main.append(
@@ -4002,3 +4017,15 @@ def test_set_regions_lists_the_fields_a_change_breaks_and_empty_turns_them_off(
     assert off["ok"] and "regions" not in held.doc["org"]
     dup = call(held, "set_regions", sent("set_regions", {"regions": [regions[0], regions[0]]}))
     assert dup["ok"] is False
+
+
+def test_set_calendar_sets_the_working_week(held: SimpleNamespace) -> None:
+    """Issue 257: `org.calendar`, the region field kept only when given; an unknown field or
+    zone is refused."""
+    assert call(held, "set_calendar", sent("set_calendar", CALENDAR))["ok"]
+    want = {"timezone": "Asia/Kolkata", "weekly_off": ["sat", "sun"]}
+    assert held.doc["org"]["calendar"] == want
+    named = {**CALENDAR, "region_field": "nope"}
+    assert call(held, "set_calendar", sent("set_calendar", named))["ok"] is False  # not a field
+    bad = {**CALENDAR, "timezone": "Mars/Base"}
+    assert call(held, "set_calendar", sent("set_calendar", bad))["ok"] is False

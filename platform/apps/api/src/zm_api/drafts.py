@@ -46,7 +46,7 @@ from zm_api.registry import get_client
 from zm_schema import Error, SchemaVersionError, WorkflowV1, flat_stage_models, validate
 from zm_schema.errors import join
 from zm_schema.models import Decision, FieldType, ForEachBlock, Parallel, RuleStep
-from zm_schema.semantics import Place, stage_items, stage_tasks, watch_warnings
+from zm_schema.semantics import Place, page_warnings, stage_items, stage_tasks, watch_warnings
 from zm_schema.versioning import upgrade
 
 Patch = list[dict[str, Any]]
@@ -488,15 +488,15 @@ async def validate_draft(ctx: ClientContext) -> list[FieldError]:
 
 
 async def draft_warnings(ctx: ClientContext) -> list[FieldError]:
-    """Advice Publish doesn't refuse (issue 249: a watch no stage can set off); none for a
-    draft that isn't valid."""
+    """Advice Publish doesn't refuse (issue 249: a watch no stage can set off; S3-43: a page
+    that doesn't look finished); none for a draft that isn't valid."""
     async with ctx.db.connect() as conn:
         doc = await _draft(conn)
     try:
         wf = WorkflowV1.model_validate(upgrade(doc))
     except (SchemaVersionError, ValueError):
         return []
-    return _errors(watch_warnings(wf))
+    return _errors(watch_warnings(wf) + page_warnings(wf))
 
 
 async def diff_vs_live(ctx: ClientContext) -> DraftDiff:

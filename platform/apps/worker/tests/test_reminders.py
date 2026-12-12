@@ -96,6 +96,8 @@ class Db:
             new = p["dedupe"] not in self.events
             self.events.setdefault(p["dedupe"], p)
             return SimpleNamespace(scalar_one_or_none=lambda: 1 if new else None)
+        if "from app.holidays" in sql:  # issue 257: none
+            return SimpleNamespace(all=lambda: [])
         if "app.memberships" in sql:
             rows = [(e.split("@")[0], e) for e in self.members[f"{p['a']}__L{p['b']}"]]
         else:
@@ -247,3 +249,23 @@ def test_a_release_is_looked_up_once_per_pass(monkeypatch: pytest.MonkeyPatch) -
     monkeypatch.setattr(releases, "release_for_task", lookup)
     run(Db(), [task(id=f"t{i}", due=due_in(hours=1), processDefinitionId="d") for i in range(3)])
     assert lookup.calls == 1  # type: ignore[attr-defined]
+
+
+def test_a_working_day_reminder_counts_back_over_the_weekend(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Issue 257: 12 working hours before Monday 10:00 IST is Friday 22:00, not Sunday 22:00;
+    the email shows the due time in the client's timezone."""
+    wf = with_remind("PT12H")
+    wf["org"]["calendar"] = {"timezone": "Asia/Kolkata", "weekly_off": ["sat", "sun"]}
+    wf["flows"][0]["stages"][0]["tasks"][0]["sla"]["count"] = "working"
+    monkeypatch.setattr(releases, "release_for_task", release_of({"d": (2, wf)}))
+    # NOW is Saturday 5 Dec 2026 15:30 IST; due Monday 7 Dec 10:00 IST
+    monday = datetime(2026, 12, 7, 4, 30, tzinfo=UTC)
+    due = monday.strftime("%Y-%m-%dT%H:%M:%S.000+0000")
+    got, sent = run(Db(), [task(due=due, processDefinitionId="d")])
+    assert got == Counter(reminded=1)
+    assert "is due 07 Dec 2026 10:00 IST." in sent[0]["text"]
+    # the same SLA counted in calendar time opens on Sunday 22:00: not yet
+    wf["flows"][0]["stages"][0]["tasks"][0]["sla"]["count"] = "calendar"
+    assert run(Db(), [task(due=due, processDefinitionId="d")])[0] == Counter()

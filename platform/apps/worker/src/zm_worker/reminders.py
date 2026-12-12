@@ -13,6 +13,7 @@ from collections import Counter
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
 from typing import Any
+from zoneinfo import ZoneInfo
 
 import httpx
 from sqlalchemy import text
@@ -31,7 +32,7 @@ from zm_schema.semantics import (
 )
 from zm_schema.subflows import flat_stage_models
 from zm_schema.versioning import upgrade
-from zm_worker import invites
+from zm_worker import invites, working_days
 
 log = logging.getLogger("zm_worker.reminders")
 
@@ -132,10 +133,13 @@ async def send(
     # A task is reminded by the windows of its own release (its process definition's deployment),
     # not the active one's: a case on an older release keeps that release's SLA. Cached per
     # release within the pass; a task with no release or no windows is left alone.
-    wins_of: dict[int, dict[str, list[int]]] = {}
+    wins_of: dict[int, tuple[dict[str, list[int]], working_days.Plan]] = {}
     release_of: dict[str, int | None] = {}
+    cals: working_days.Calendars | None = None  # issue 257: read once a working SLA reminds
 
-    async def wins_for(task: dict[str, Any]) -> dict[str, list[int]]:
+    async def release_for(
+        task: dict[str, Any],
+    ) -> tuple[dict[str, list[int]], working_days.Plan] | None:
         definition = task.get("processDefinitionId") or ""
         if definition not in release_of:
             try:
@@ -148,9 +152,34 @@ async def send(
                     doc = WorkflowV1.model_validate(
                         upgrade(dict(release.workflow)), context={"structural_only": True}
                     )
-                    wins_of[release.version] = windows(doc)
+                    wins_of[release.version] = (windows(doc), working_days.plan(doc))
         version = release_of[definition]
-        return {} if version is None else wins_of[version]
+        return None if version is None else wins_of[version]
+
+    async def starts(task: dict[str, Any], due: datetime) -> list[tuple[int, datetime]]:
+        """(window in seconds, when it opens) of each reminder of the task: `due - w`, or for a
+        working-day SLA (issue 257) `w` before due on working days."""
+        nonlocal cals
+        found = await release_for(task)
+        if found is None:
+            return []
+        wins, wplan = found
+        key = task["taskDefinitionKey"]
+        if key not in wplan.remind:
+            return [(w, due - timedelta(seconds=w)) for w in wins.get(key, [])]
+        if cals is None:
+            cals = working_days.Calendars(ctx, await working_days.holidays(ctx))
+        cal = await cals.of(wplan, task.get("processInstanceId") or "")
+        return [
+            (duration_seconds(w), working_days.subtract(due, w, cal)) for w in wplan.remind[key]
+        ]
+
+    async def _local(task: dict[str, Any], due: datetime) -> str:
+        """The due date in the client's timezone (issue 257), e.g. `15 Dec 2026 17:00 IST`."""
+        found = await release_for(task)
+        calendar = found[1].calendar if found else None
+        tz = ZoneInfo(calendar.timezone if calendar else "Asia/Kolkata")
+        return f"{due.astimezone(tz):%d %b %Y %H:%M %Z}"
 
     # every task with a due still ahead: which windows apply depends on its release
     # not a held case's (issue 220): its tasks are suspended and can't be submitted
@@ -161,8 +190,8 @@ async def send(
         if not task.get("due"):
             continue
         due = datetime.fromisoformat(task["due"])
-        for w in (await wins_for(task)).get(task["taskDefinitionKey"], []):
-            if not due - timedelta(seconds=w) <= now < due:
+        for w, opens in await starts(task, due):
+            if not opens <= now < due:
                 continue
             kind = f"remind:{w}"
             who = await people(ctx, task)
@@ -199,8 +228,7 @@ async def send(
                         mail,
                         to,
                         f"Due soon: {task['name']}",
-                        f"{task['name']} is due {due.astimezone(UTC):%d %b %Y %H:%M} UTC."
-                        f" Open it: {base}\n",
+                        f"{task['name']} is due {await _local(task, due)}. Open it: {base}\n",
                         f"{task['id']}:{kind}:{to}",
                     )
             except httpx.HTTPError as e:

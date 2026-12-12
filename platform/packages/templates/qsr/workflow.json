@@ -19,6 +19,8 @@
         {
           "key": "site_hunt",
           "name": "Site hunt",
+          "short": "Site",
+          "icon": "map-pin",
           "department": "bd",
           "tasks": [
             {"id": "qsr_site_brief", "name": "Site brief", "performer": {"initiator": true}, "form": "qsr_site_brief", "show": ["store_name", "city"]},
@@ -38,6 +40,8 @@
         {
           "key": "statutory",
           "name": "Statutory licences",
+          "short": "Licences",
+          "icon": "file-check",
           "department": "legal",
           "after": ["site_hunt"],
           "tasks": [
@@ -54,6 +58,8 @@
         {
           "key": "store_design",
           "name": "Store design",
+          "short": "Design",
+          "icon": "palette",
           "department": "design",
           "after": ["site_hunt"],
           "tasks": [
@@ -73,6 +79,8 @@
         {
           "key": "capex",
           "name": "Capex budget",
+          "short": "Capex",
+          "icon": "banknote",
           "department": "budget",
           "after": ["statutory", "store_design"],
           "tasks": [
@@ -118,23 +126,89 @@
     }
   },
   "apps": {
-    "theme": "quartz",
+    "theme": "espresso",
     "nav": [
       {"page": "home", "label": "Home", "visible_to": ["*"]},
-      {"page": "stores", "label": "Stores", "visible_to": ["*"]}
+      {"page": "stores", "label": "Stores", "visible_to": ["*"]},
+      {"page": "bd", "label": "Business development", "visible_to": ["bd"]},
+      {"page": "legal", "label": "Legal & Statutory", "visible_to": ["legal"]},
+      {"page": "design", "label": "Design", "visible_to": ["design"]},
+      {"page": "budget", "label": "Budget", "visible_to": ["budget"]}
     ],
     "pages": [
       {"key": "home", "layout": "standard", "regions": {
-        "hero": [{"block": "kpi_strip", "props": {"flow": "store_launch", "tiles": [
-          {"kind": "kpi", "kpi": "stores_ready"},
-          {"kind": "kpi", "kpi": "hunt_to_capex"},
-          {"kind": "kpi", "kpi": "open_stores"},
-          {"kind": "awaiting_me"}
-        ]}}],
-        "main": [{"block": "task_inbox", "props": {"scope": "mine", "group_by": "case"}}]
+        "hero": [
+          {"block": "welcome_hero", "props": {"flow": "store_launch", "tiles": [{"kind": "kpi", "kpi": "stores_ready"}, {"kind": "kpi", "kpi": "hunt_to_capex"}, {"kind": "kpi", "kpi": "open_stores"}, {"kind": "awaiting_me"}]}}
+        ],
+        "main": [
+          {"block": "task_inbox", "props": {"scope": "mine", "group_by": "case"}},
+          {"block": "trend_chart", "props": {"flow": "store_launch", "measure": {"kpi": "stores_ready"}, "title": "Stores through capex"}}
+        ],
+        "aside": [
+          {"block": "stage_pipeline", "props": {"flow": "store_launch"}}
+        ]
       }},
-      {"key": "stores", "layout": "standard", "regions": {"main": [{"block": "case_table", "props": {"flow": "store_launch", "columns": ["code", "store_name", "city", "stage", "status"]}}]}},
-      {"key": "store", "layout": "case", "flow": "store_launch", "regions": {"header": [{"block": "case_header", "props": {"title_field": "store_name", "fields": ["city"]}}], "tasks": [{"block": "case_tasks"}]}}
+      {"key": "stores", "layout": "standard", "regions": {
+        "main": [
+          {"block": "case_table", "props": {"flow": "store_launch", "columns": ["code", "store_name", "city", "stage", "status"], "view": "cards", "subtitle_fields": ["city"], "tabs": [{"kind": "open_cases", "label": "Active"}, {"kind": "awaiting_me"}, {"kind": "done", "label": "Completed"}, {"kind": "closed", "label": "Closed"}]}}
+        ]
+      }},
+      {"key": "bd", "layout": "standard", "department": "bd", "regions": {
+        "hero": [
+          {"block": "kpi_strip", "props": {"flow": "store_launch", "tiles": [{"kind": "in_stage", "stage": "site_hunt"}, {"kind": "awaiting_me"}, {"kind": "overdue"}]}}
+        ],
+        "main": [
+          {"block": "task_inbox", "props": {"scope": "team"}},
+          {"block": "case_table", "props": {"flow": "store_launch", "stages": ["site_hunt"]}}
+        ],
+        "aside": [
+          {"block": "stage_pipeline", "props": {"flow": "store_launch"}}
+        ]
+      }},
+      {"key": "legal", "layout": "standard", "department": "legal", "regions": {
+        "hero": [
+          {"block": "kpi_strip", "props": {"flow": "store_launch", "tiles": [{"kind": "in_stage", "stage": "statutory"}, {"kind": "awaiting_me"}, {"kind": "overdue"}]}}
+        ],
+        "main": [
+          {"block": "task_inbox", "props": {"scope": "team"}},
+          {"block": "case_table", "props": {"flow": "store_launch", "stages": ["statutory"]}}
+        ],
+        "aside": [
+          {"block": "stage_pipeline", "props": {"flow": "store_launch"}}
+        ]
+      }},
+      {"key": "design", "layout": "standard", "department": "design", "regions": {
+        "hero": [
+          {"block": "kpi_strip", "props": {"flow": "store_launch", "tiles": [{"kind": "in_stage", "stage": "store_design"}, {"kind": "awaiting_me"}, {"kind": "overdue"}]}}
+        ],
+        "main": [
+          {"block": "task_inbox", "props": {"scope": "team"}},
+          {"block": "case_table", "props": {"flow": "store_launch", "stages": ["store_design"]}}
+        ],
+        "aside": [
+          {"block": "stage_pipeline", "props": {"flow": "store_launch"}}
+        ]
+      }},
+      {"key": "budget", "layout": "standard", "department": "budget", "regions": {
+        "hero": [
+          {"block": "kpi_strip", "props": {"flow": "store_launch", "tiles": [{"kind": "in_stage", "stage": "capex"}, {"kind": "awaiting_me"}, {"kind": "overdue"}]}}
+        ],
+        "main": [
+          {"block": "task_inbox", "props": {"scope": "team"}},
+          {"block": "case_table", "props": {"flow": "store_launch", "stages": ["capex"]}}
+        ],
+        "aside": [
+          {"block": "stage_pipeline", "props": {"flow": "store_launch"}}
+        ]
+      }},
+      {"key": "store", "layout": "case", "flow": "store_launch", "regions": {
+        "header": [
+          {"block": "case_header", "props": {"title_field": "store_name", "fields": ["city"]}}
+        ],
+        "tasks": [
+          {"block": "case_tasks"}
+        ]
+      }}
     ]
   },
   "kpis": [

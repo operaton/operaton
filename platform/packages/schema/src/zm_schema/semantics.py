@@ -813,6 +813,16 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
         """#219: `approval` set: the SLA of the chain's steps; else the task's own."""
         if sla.remind and sla.due is None:
             err(join(path, "remind"), "reminders need a due")
+        if sla.count == "working":  # issue 257: a week of working days isn't a fixed length
+            durations = [
+                *((("due", sla.due),) if isinstance(sla.due, str) else ()),
+                *((join("remind", i), w) for i, w in enumerate(sla.remind)),
+                *((join("escalate", i, "after"), e.after) for i, e in enumerate(sla.escalate)),
+                *((("on_breach.after", sla.on_breach.after),) if sla.on_breach else ()),
+            ]
+            for where, d in durations:
+                if "W" in d:
+                    err(join(path, where), "a working-day SLA counts days: use P5D, not P1W")
         if isinstance(sla.due, DueField):
             f = doc.fields.get(sla.due.field)
             if f is None or f.type != "date":
@@ -896,6 +906,12 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
     all_stage_keys = {s.key for s in units_stages}
     unreadable |= {f"{t}_{x}" for t in waits for x in ("child", "result")}
     unreadable |= {rule_tables.var(k, o.key) for k, tb in doc.rules.items() for o in tb.outputs}
+    if (cal := doc.org.calendar) is not None:  # issue 257
+        if len(set(cal.weekly_off)) != len(cal.weekly_off):
+            err("org.calendar.weekly_off", "each weekly off day once")
+        if cal.region_field is not None:
+            for problem in region_field_problems(cal.region_field):
+                err("org.calendar.region_field", problem)
 
     # ── rule tables (#228) ──
     org_groups = {group_id(d, n) for d, ns in levels.items() for n in ns}
@@ -2337,4 +2353,44 @@ def watch_warnings(doc: WorkflowV1) -> list[Error]:
                 for key in sorted(watched_fields(w) - stage_fills(doc, st)):
                     msg = f"this stage doesn't fill '{key}': the watch sees it only as it starts"
                     out.append(Error(join(fp, "stages", si, "watch", wi, "when"), msg))
+    return out
+
+
+STAGE_SHORT = 12
+"""The longest `Stage.short`: a longer name with no short one crowds a case card's stage strip."""
+
+
+def page_warnings(doc: WorkflowV1) -> list[Error]:
+    """Pages that don't look finished (S3-43); advice, not an error. A page that is one table
+    with nothing above it reads as a spreadsheet: a hero or metric block, or cards instead, fix
+    it. A flow a cards list shows (case_table `view: cards`; no `flow`: the first) draws each
+    stage's short name in the card's strip, else its full name: one longer than a short name
+    may be crowds the strip."""
+    out: list[Error] = []
+    first = doc.flows[0].key if doc.flows else None
+    carded: set[str | None] = set()
+    for pi, page in enumerate(doc.apps.pages):
+        placed = [ref for refs in page.regions.values() for ref in refs]
+        tables = [ref for ref in placed if ref.block == "case_table"]
+        carded |= {r.props.get("flow", first) for r in tables if r.props.get("view") == "cards"}
+        if len(placed) == 1 and tables and tables[0].props.get("view") != "cards":
+            out.append(
+                Error(
+                    join("apps.pages", pi),
+                    f"page '{page.key}' is a single table with no hero:"
+                    " add a hero or metric block, or show the cases as cards",
+                )
+            )
+    for fi, flow in enumerate(doc.flows):
+        if flow.key not in carded:
+            continue
+        for si, st in enumerate(flow.stages):
+            if isinstance(st, Stage) and st.short is None and len(st.name) > STAGE_SHORT:
+                out.append(
+                    Error(
+                        join("flows", fi, "stages", si, "short"),
+                        f"stage '{st.key}' has no short name:"
+                        f" its strip will show the full name '{st.name}'",
+                    )
+                )
     return out

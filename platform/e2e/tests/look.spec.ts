@@ -65,7 +65,8 @@ for (const scheme of SCHEMES) {
       await expect(page.getByRole("region", { name: "My work" }).getByRole("table").filter({ hasText: code })).toBeVisible();
       found.push(...(await check(page, info, `app-home-${scheme}`, scheme)));
       await page.goto("/app/sites");
-      await expect(page.getByRole("table", { name: "Sites" }).getByText(code)).toBeVisible();
+      // S3-43: the template draws its Sites as cards
+      await expect(page.getByRole("article", { name: new RegExp(`^${code} `) })).toBeVisible();
       found.push(...(await check(page, info, `app-sites-${scheme}`, scheme)));
       await openTask(page, code, "Review site draft");
       found.push(...(await check(page, info, `app-case-${scheme}`, scheme)));

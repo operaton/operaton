@@ -2,7 +2,7 @@ import { cleanup, render, screen, waitFor, within } from "@testing-library/react
 import userEvent from "@testing-library/user-event";
 import { blocks, type AppUi, type UiPage } from "@zm/blocks";
 import { sampleCase, sampleCases, sampleUi, startableUi, testBlocks } from "@zm/blocks/test";
-import { accentStorageKey, PRESETS, schemeStorageKey } from "@zm/ui";
+import { accentStorageKey, DEFAULT_SCHEME_KEY, PRESETS, schemeStorageKey } from "@zm/ui";
 import { expectNoAxeViolations } from "@zm/ui/test";
 import { MemoryRouter } from "react-router";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
@@ -1092,13 +1092,26 @@ test("a saved accent this shell doesn't know (neon) falls back to the client's, 
   warn.mockRestore();
 });
 
+const STUDIO = {
+  persona: "legal:1",
+  role: "Legal L1",
+  personas: [
+    { key: "legal:1", label: "Legal L1" },
+    { key: "management:2", label: "Management L2" },
+    { key: "initiator", label: "Initiator only" },
+  ],
+  release: "draft",
+  seed: 0,
+  placeholder_brand: true,
+};
+
 test("/preview#<token> shows the draft as Legal L1 under a banner; Sites and a Site page draw from fixture cases (#42)", async () => {
   Object.assign(blocks, { case_table: realBlocks.case_table, case_header: realBlocks.case_header });
   try {
     const asPreview = (body: unknown) => (r: Request) =>
       r.headers.get("authorization") === "Bearer p1" ? json(body) : problem(401, "Sign in again");
     const calls = api({
-      "GET /app/me": asPreview({ ...ME, id: "00000000-0000-0000-0000-000000000000", email: "", name: "Legal L1", preview: true }),
+      "GET /app/me": asPreview({ ...ME, id: "00000000-0000-0000-0000-000000000000", email: "", name: "Legal L1", preview: true, preview_as: STUDIO }),
       "GET /app/ui": asPreview(sampleUi),
       "GET /app/tasks": asPreview([]),
       "GET /app/cases": asPreview(sampleCases),
@@ -1136,6 +1149,49 @@ test("/preview#<token> shows the draft as Legal L1 under a banner; Sites and a S
   } finally {
     Object.assign(blocks, { case_table: testBlocks.case_table, case_header: testBlocks.case_header });
   }
+});
+
+test("S3-42: the banner switches the persona with no new link, and the look applies to the preview only", async () => {
+  const asked: (string | null)[] = [];
+  const me = (r: Request) => {
+    asked.push(r.headers.get("x-preview-as"));
+    const persona = r.headers.get("x-preview-as") ?? "legal:1";
+    const role = persona === "management:2" ? "Management L2" : "Legal L1";
+    return json({ ...ME, email: "", name: "Asha Rao", preview: true, preview_as: { ...STUDIO, persona, role } });
+  };
+  api({ "GET /app/me": me, "GET /app/ui": () => json(sampleUi), "GET /app/tasks": () => json([]), "GET /app/cases": () => json(sampleCases) });
+  renderAt("/preview?theme=espresso&scheme=dark#p1");
+  expect(await screen.findByText("Preview — draft of Matrix Retail as Legal L1")).toBeDefined();
+  expect(document.documentElement.getAttribute("data-mantine-color-scheme")).toBe("dark");
+  expect((screen.getByLabelText("Look") as HTMLSelectElement).value).toBe("espresso");
+  expect(screen.getByText(/Logo: placeholder/)).toBeDefined();
+
+  const user = userEvent.setup();
+  await user.selectOptions(screen.getByLabelText("Persona"), "management:2");
+  expect(await screen.findByText("Preview — draft of Matrix Retail as Management L2")).toBeDefined();
+  expect(asked).toContain("management:2");
+  await user.selectOptions(screen.getByLabelText("Look"), "quartz");
+  expect((screen.getByLabelText("Look") as HTMLSelectElement).value).toBe("quartz");
+  expect(localStorage.getItem(DEFAULT_SCHEME_KEY)).toBeNull(); // nothing of the preview's look is kept
+});
+
+test("S3-42: /preview reads the compare grid's persona, seed, release and look; anything malformed is left out", async () => {
+  const { previewAskFrom } = await import("./session");
+  expect(previewAskFrom("?as=legal:2&seed=3&release=live&theme=espresso&accent=blue&scheme=light")).toEqual({
+    as: "legal:2",
+    seed: 3,
+    release: "live",
+    look: { theme: "espresso", accent: "blue", scheme: "light" },
+  });
+  expect(previewAskFrom("?as=initiator")).toEqual({ as: "initiator" });
+  expect(previewAskFrom("?as=Legal%20L1&seed=-1&release=v2&scheme=sepia")).toEqual({});
+});
+
+test("S3-42: only the owner console may frame the client app", () => {
+  const [config] = Object.values(import.meta.glob<string>("../vercel.json", { query: "?raw", import: "default", eager: true }));
+  const headers = (JSON.parse(config ?? "{}") as { headers: { source: string; headers: { key: string; value: string }[] }[] }).headers;
+  const csp = headers.find((h) => h.source === "/(.*)")?.headers.find((h) => h.key === "Content-Security-Policy")?.value;
+  expect(csp).toBe("frame-ancestors https://test-console.retailexpansion.in https://console.retailexpansion.in");
 });
 
 test("/preview without a token goes to the landing page", async () => {

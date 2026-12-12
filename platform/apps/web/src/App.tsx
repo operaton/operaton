@@ -3,7 +3,7 @@ import { QueryClient, QueryClientProvider, useQueryClient } from "@tanstack/reac
 import { AuthCard, BrandMark, notifyError, SignInForm, ZmProvider } from "@zm/ui";
 import { useState } from "react";
 import { BrowserRouter, Link, Navigate, Outlet, Route, Routes, useLocation, useNavigate, useParams } from "react-router";
-import { acceptInvite, brandLook, findWorkspace, savedWorkspace, signIn, startPreview, type Workspace } from "./session";
+import { acceptInvite, brandLook, findWorkspace, savedWorkspace, signIn, previewAskFrom, startPreview, type Workspace } from "./session";
 import { Shell } from "./Shell";
 
 /** `/`: the workspace code. */
@@ -116,11 +116,11 @@ function AcceptInvite() {
  * fragment, which is never sent to a server, and leaves the address bar with the redirect. */
 function Preview() {
   const queries = useQueryClient();
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const [started] = useState(() => {
     const token = hash.slice(1);
     if (!token) return false;
-    startPreview(token);
+    startPreview(token, previewAskFrom(search)); // the compare grid's persona and look (S3-42)
     queries.clear(); // nothing a signed-in user of this tab loaded may show in the preview
     return true;
   });

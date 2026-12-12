@@ -63,6 +63,26 @@ test("unknown preset and accent from the server fall back with a warning", () =>
   warn.mockRestore();
 });
 
+test("a preview's look (S3-42) wins over the client's and the person's own, and isn't kept", () => {
+  localStorage.setItem("zm:accent:anon", "copper");
+  const client = { theme: "quartz", accent: "teal" };
+  const { rerender } = render(
+    <ZmProvider env="test" client={client} look={{ theme: "espresso", accent: "blue", scheme: "dark" }}>
+      <Probe />
+    </ZmProvider>,
+  );
+  expect(screen.getByTestId("probe").textContent).toBe("espresso:blue");
+  expect(scheme()).toBe("dark");
+  expect(localStorage.getItem(DEFAULT_SCHEME_KEY)).toBeNull();
+  rerender(
+    <ZmProvider env="test" client={client}>
+      <Probe />
+    </ZmProvider>,
+  );
+  expect(screen.getByTestId("probe").textContent).toBe("quartz:copper");
+  expect(localStorage.getItem("zm:accent:anon")).toBe("copper");
+});
+
 test("the menu reports each pick, so the client app can save it for other devices (#93)", async () => {
   const user = userEvent.setup();
   const onAppearanceChange = vi.fn();

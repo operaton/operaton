@@ -40,7 +40,7 @@ from zm_api import (
     ui,
 )
 from zm_api.agent import loop
-from zm_api.context import PlatformRegistry, Resolver
+from zm_api.context import PREVIEW_HEADERS, PlatformRegistry, Resolver
 
 
 def create_app(resolver: Resolver | None = None) -> FastAPI:
@@ -118,7 +118,13 @@ def create_app(resolver: Resolver | None = None) -> FastAPI:
         allow_origins=settings.cors_allowed_origins(),
         allow_credentials=True,
         allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-        allow_headers=["Authorization", "Content-Type", "Idempotency-Key", "X-Request-Id"],
+        allow_headers=[
+            "Authorization",
+            "Content-Type",
+            "Idempotency-Key",
+            "X-Request-Id",
+            *PREVIEW_HEADERS,
+        ],
         expose_headers=["X-Request-Id", "X-Truncated"],
     )
 

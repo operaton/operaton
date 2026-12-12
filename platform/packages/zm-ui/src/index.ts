@@ -57,5 +57,6 @@ export {
   useAppearance,
   type AppearanceChange,
   type ZmClientLook,
+  type ZmLookOverride,
 } from "./ZmProvider";
 export { History as HistoryIcon, Pencil as EditIcon } from "lucide-react";

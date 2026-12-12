@@ -529,7 +529,7 @@ export interface paths {
          * List Cases
          * @description Every case of the client (newest first, up to 500) with its stage states. `status` is the
          *     lifecycle; `status_key` a business status of the flow (S3-33). Under a preview token (#42):
-         *     made-up cases of the draft's flows, one per stage.
+         *     mock cases of the draft (S3-42).
          */
         get: operations["list_cases_app_cases_get"];
         put?: never;
@@ -955,8 +955,8 @@ export interface paths {
          *     `department` (the cases that reached one of the user's departments) and `client`. A KPI's own
          *     `scope` pins it. Counts and durations only, from the client's stage history, read at most
          *     once per 5 minutes per client and cut to the user on every request: nothing of one user's is
-         *     kept. Under a preview token (S2-08): the draft's KPIs over made-up history, cut to the role
-         *     as its case list is.
+         *     kept. Under a preview token (S2-08): the draft's KPIs over the mock cases' history (S3-42),
+         *     cut to the persona as its case list is.
          */
         get: operations["get_kpis_app_kpis_get"];
         put?: never;
@@ -2443,7 +2443,8 @@ export interface paths {
         /**
          * Preview Token
          * @description A 15-minute read-only token for the client app, showing the client's draft as one role
-         *     with made-up cases; 422 when the draft can't be published yet or has no such role.
+         *     (the default persona: the studio switches it per read) over mock cases; 422 when the draft
+         *     can't be published yet or has no such role.
          */
         post: operations["preview_token_owner_clients__client_id__preview_token_post"];
         delete?: never;
@@ -4728,6 +4729,7 @@ export interface components {
              * @default false
              */
             preview: boolean;
+            preview_as?: components["schemas"]["PreviewStudioOut"] | null;
         };
         /** Membership */
         Membership: {
@@ -5077,6 +5079,34 @@ export interface components {
         /** PreviewIn */
         PreviewIn: {
             as: components["schemas"]["PreviewAs"];
+        };
+        /** PreviewPersonaOut */
+        PreviewPersonaOut: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+        };
+        /**
+         * PreviewStudioOut
+         * @description What a preview shows and what it can switch to (S3-42).
+         */
+        PreviewStudioOut: {
+            /** Persona */
+            persona: string;
+            /** Personas */
+            personas: components["schemas"]["PreviewPersonaOut"][];
+            /** Placeholder Brand */
+            placeholder_brand: boolean;
+            /**
+             * Release
+             * @enum {string}
+             */
+            release: "draft" | "live";
+            /** Role */
+            role: string;
+            /** Seed */
+            seed: number;
         };
         /** Probe */
         Probe: {

@@ -2,7 +2,7 @@
 // cookie the API sets on /auth. One refresh at a time: two with the same cookie would look like a
 // reused token, and the API would revoke the whole session.
 import { createApiClient, type components } from "@zm/api-client";
-import type { BrandLook } from "@zm/ui";
+import type { BrandLook, ZmLookOverride } from "@zm/ui";
 import { setSentryTag } from "@zm/ui/sentry";
 
 type TokenOut = components["schemas"]["TokenOut"];
@@ -17,6 +17,7 @@ let timer: ReturnType<typeof setTimeout> | undefined;
 let inflight: Promise<boolean> | null = null;
 // Bumped by forget(): a refresh started before a sign-out must not bring the session back.
 let generation = 0;
+let previewAsk: PreviewAsk = {}; // the preview studio's switches (S3-42)
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8000";
 export const api = createApiClient(API_BASE, () => token);
@@ -55,6 +56,7 @@ export function forget() {
   clearTimeout(timer);
   token = null;
   inflight = null;
+  previewAsk = {};
   setSentryTag("client", undefined);
 }
 
@@ -62,9 +64,55 @@ export const signedIn = () => token !== null;
 
 /** Preview (#42): the owner console's 15-minute read-only token is this tab's whole session. It
  * has no refresh cookie, so it ends with the token or a reload. */
-export function startPreview(previewToken: string) {
+export function startPreview(previewToken: string, asked: PreviewAsk = {}) {
   forget();
   token = previewToken;
+  previewAsk = asked;
+}
+
+/** The preview studio (S3-42): what a preview shows, switched without a new token. `as` is
+ * `<department>:<level>` or `initiator`; each is a header on every read (zm_api.context). */
+export type PreviewAsk = { as?: string; seed?: number; release?: "draft" | "live"; look?: ZmLookOverride };
+
+export const previewAsked = (): PreviewAsk => previewAsk;
+
+/** Switches what the preview shows; the caller refetches. */
+export function askPreview(change: PreviewAsk) {
+  previewAsk = { ...previewAsk, ...change };
+}
+
+api.use({
+  onRequest({ request }) {
+    const { as, seed, release } = previewAsk;
+    if (as) request.headers.set("X-Preview-As", as);
+    if (seed) request.headers.set("X-Preview-Seed", String(seed));
+    if (release === "live") request.headers.set("X-Preview-Release", "live");
+    return request;
+  },
+});
+
+const PERSONA = /^(initiator|[a-z][a-z0-9_]*:[1-9]\d?)$/;
+
+/** What `/preview?as=&seed=&release=&theme=&accent=&scheme=` asks for (S3-42): the owner
+ * console's compare grid opens each cell with its own. Anything malformed is left out. */
+export function previewAskFrom(search: string): PreviewAsk {
+  const q = new URLSearchParams(search);
+  const as = q.get("as") ?? "";
+  const seed = Number(q.get("seed"));
+  const theme = q.get("theme");
+  const accent = q.get("accent");
+  const scheme = q.get("scheme");
+  const look: ZmLookOverride = {
+    ...(theme ? { theme } : {}),
+    ...(accent ? { accent } : {}),
+    ...(scheme === "light" || scheme === "dark" ? { scheme } : {}),
+  };
+  return {
+    ...(PERSONA.test(as) ? { as } : {}),
+    ...(Number.isInteger(seed) && seed > 0 ? { seed } : {}),
+    ...(q.get("release") === "live" ? { release: "live" as const } : {}),
+    ...(Object.keys(look).length ? { look } : {}),
+  };
 }
 
 export async function findWorkspace(code: string): Promise<Outcome<Workspace>> {

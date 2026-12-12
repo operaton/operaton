@@ -822,6 +822,14 @@ EDITS: list[tuple[str, Doc, Callable[[Doc], Any], Any]] = [
         lambda d: page(d, "home")["regions"]["main"],
         [
             {"block": "task_inbox", "props": {"scope": "mine", "group_by": "case"}},
+            {
+                "block": "trend_chart",
+                "props": {
+                    "flow": "store_launch",
+                    "measure": {"kpi": "sites_launched"},
+                    "title": "Sites launched",
+                },
+            },
             {"block": "task_inbox", "props": {"scope": "team"}},
         ],
     ),
@@ -3263,7 +3271,10 @@ def test_a_kpi_that_cant_be_computed_is_refused(
 
 def test_remove_kpi_is_refused_while_a_tile_shows_it(held: SimpleNamespace) -> None:
     said = refused(held, "remove_kpi", {"key": "sites_launched"})
-    assert said == "KPI 'sites_launched' is shown by: kpi_strip block on page 'home'"
+    assert said == (
+        "KPI 'sites_launched' is shown by: welcome_hero block on page 'home',"
+        " trend_chart block on page 'home'"
+    )
     # S3-40: a welcome_hero tile or a trend_chart names the block that shows it
     main = held.doc["apps"]["pages"][0]["regions"].setdefault("main", [])
     main.append(

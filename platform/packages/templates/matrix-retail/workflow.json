@@ -122,6 +122,8 @@
         {
           "key": "bd_qualification",
           "name": "BD - Site qualification",
+          "short": "Qualify",
+          "icon": "map-pin",
           "department": "bd",
           "after": [],
           "tasks": [
@@ -208,6 +210,8 @@
         {
           "key": "bd_loi",
           "name": "BD - LOI",
+          "short": "LOI",
+          "icon": "file-signature",
           "department": "bd",
           "after": [
             "bd_qualification"
@@ -265,6 +269,8 @@
         {
           "key": "legal",
           "name": "Legal - Due diligence",
+          "short": "Legal DD",
+          "icon": "scale",
           "department": "legal",
           "after": [
             "bd_loi"
@@ -416,6 +422,8 @@
         {
           "key": "finance",
           "name": "Finance - CA code",
+          "short": "CA code",
+          "icon": "banknote",
           "department": "bd",
           "after": [
             "bd_loi"
@@ -487,6 +495,8 @@
         {
           "key": "design",
           "name": "Design",
+          "short": "Design",
+          "icon": "palette",
           "department": "design",
           "after": [
             "legal",
@@ -712,6 +722,8 @@
         {
           "key": "pe_budget",
           "name": "Project Excellence - GFC budget",
+          "short": "GFC budget",
+          "icon": "ruler",
           "department": "pe",
           "after": [
             "design"
@@ -813,6 +825,8 @@
         {
           "key": "project",
           "name": "Project execution",
+          "short": "Execution",
+          "icon": "hard-hat",
           "department": "project",
           "after": [
             "pe_budget"
@@ -975,6 +989,8 @@
         {
           "key": "nso",
           "name": "NSO - Opening readiness",
+          "short": "Readiness",
+          "icon": "clipboard-check",
           "department": "nso",
           "after": [
             "project"
@@ -1054,6 +1070,8 @@
         {
           "key": "launch",
           "name": "Launch validation",
+          "short": "Launch",
+          "icon": "rocket",
           "department": "management",
           "after": [
             "nso"
@@ -1125,6 +1143,8 @@
         {
           "key": "closure",
           "name": "Financial closure",
+          "short": "Closure",
+          "icon": "flag",
           "department": "management",
           "after": [
             "launch"
@@ -2373,14 +2393,25 @@
         "regions": {
           "hero": [
             {
-              "block": "kpi_strip",
+              "block": "welcome_hero",
               "props": {
                 "flow": "store_launch",
                 "tiles": [
-                  {"kind": "kpi", "kpi": "sites_launched"},
-                  {"kind": "kpi", "kpi": "loi_to_launch"},
-                  {"kind": "kpi", "kpi": "open_sites"},
-                  {"kind": "awaiting_me"}
+                  {
+                    "kind": "kpi",
+                    "kpi": "sites_launched"
+                  },
+                  {
+                    "kind": "kpi",
+                    "kpi": "loi_to_launch"
+                  },
+                  {
+                    "kind": "kpi",
+                    "kpi": "open_sites"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  }
                 ]
               }
             }
@@ -2391,6 +2422,24 @@
               "props": {
                 "scope": "mine",
                 "group_by": "case"
+              }
+            },
+            {
+              "block": "trend_chart",
+              "props": {
+                "flow": "store_launch",
+                "measure": {
+                  "kpi": "sites_launched"
+                },
+                "title": "Sites launched"
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2412,6 +2461,27 @@
                   "stage",
                   "status",
                   "open_tasks"
+                ],
+                "view": "cards",
+                "subtitle_fields": [
+                  "city"
+                ],
+                "tabs": [
+                  {
+                    "kind": "open_cases",
+                    "label": "Active"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "done",
+                    "label": "Completed"
+                  },
+                  {
+                    "kind": "closed",
+                    "label": "Closed"
+                  }
                 ]
               }
             }
@@ -2423,6 +2493,31 @@
         "layout": "standard",
         "department": "bd",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "bd_qualification"
+                  },
+                  {
+                    "kind": "in_stage",
+                    "stage": "bd_loi"
+                  },
+                  {
+                    "kind": "in_stage",
+                    "stage": "finance"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2433,11 +2528,20 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "bd_qualification",
                   "bd_loi",
                   "finance"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2448,6 +2552,26 @@
         "layout": "standard",
         "department": "legal",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "legal"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "overdue"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2458,9 +2582,18 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "legal"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2471,6 +2604,26 @@
         "layout": "standard",
         "department": "design",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "design"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "overdue"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2481,9 +2634,18 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "design"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2494,6 +2656,26 @@
         "layout": "standard",
         "department": "pe",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "pe_budget"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "overdue"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2504,9 +2686,18 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "pe_budget"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2517,6 +2708,26 @@
         "layout": "standard",
         "department": "project",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "project"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "overdue"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2527,9 +2738,18 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "project"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2540,6 +2760,26 @@
         "layout": "standard",
         "department": "nso",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "nso"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  },
+                  {
+                    "kind": "overdue"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2550,9 +2790,18 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "nso"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]
@@ -2563,6 +2812,27 @@
         "layout": "standard",
         "department": "management",
         "regions": {
+          "hero": [
+            {
+              "block": "kpi_strip",
+              "props": {
+                "flow": "store_launch",
+                "tiles": [
+                  {
+                    "kind": "in_stage",
+                    "stage": "launch"
+                  },
+                  {
+                    "kind": "in_stage",
+                    "stage": "closure"
+                  },
+                  {
+                    "kind": "awaiting_me"
+                  }
+                ]
+              }
+            }
+          ],
           "main": [
             {
               "block": "task_inbox",
@@ -2573,10 +2843,19 @@
             {
               "block": "case_table",
               "props": {
+                "flow": "store_launch",
                 "stages": [
                   "launch",
                   "closure"
                 ]
+              }
+            }
+          ],
+          "aside": [
+            {
+              "block": "stage_pipeline",
+              "props": {
+                "flow": "store_launch"
               }
             }
           ]

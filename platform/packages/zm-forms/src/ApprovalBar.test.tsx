@@ -66,6 +66,9 @@ test("a rejection with a reason but no comment is refused by the form, the comme
   await user.click(within(dialog).getByRole("radio", { name: "Zoning doesn't allow it" }));
   await user.click(screen.getByRole("button", { name: "Reject" }));
   await waitFor(() => expect(document.activeElement).toBe(screen.getByLabelText(/Comment/)));
+  // and it stays there: the closing reasons don't take focus back to their button (Mantine does so 10 ms later)
+  await new Promise((done) => setTimeout(done, 50));
+  expect(document.activeElement).toBe(screen.getByLabelText(/Comment/));
   expect(onSubmit).not.toHaveBeenCalled();
 });
 

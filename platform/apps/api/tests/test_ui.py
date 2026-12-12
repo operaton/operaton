@@ -110,8 +110,8 @@ def test_client_look_release_version_and_flows() -> None:
         "after": [],
         "via": None,
         "via_name": None,
-        "short": None,
-        "icon": None,
+        "short": "Qualify",  # S3-43: the template names each stage's short name and icon
+        "icon": "map-pin",
     }
     assert [s.department for s in flow.stages][:4] == ["bd", "bd", "legal", "bd"]
     # #53: the flow map's arrows, and the document checklist's slots (none hidden from BD L1)

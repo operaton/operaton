@@ -4,8 +4,8 @@ mode: edit
 start:
   template: matrix-retail
 turns:
-- Add a KPI strip to the top of the Legal page.
+- Add a KPI strip to the top of the Sites page.
 expect:
-- path: _blocks[page=legal][region=hero][block=kpi_strip]
+- path: _blocks[page=sites][region=hero][block=kpi_strip]
   count: 1
 - valid: true

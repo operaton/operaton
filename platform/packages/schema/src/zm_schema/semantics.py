@@ -2338,3 +2338,43 @@ def watch_warnings(doc: WorkflowV1) -> list[Error]:
                     msg = f"this stage doesn't fill '{key}': the watch sees it only as it starts"
                     out.append(Error(join(fp, "stages", si, "watch", wi, "when"), msg))
     return out
+
+
+STAGE_SHORT = 12
+"""The longest `Stage.short`: a longer name with no short one crowds a case card's stage strip."""
+
+
+def page_warnings(doc: WorkflowV1) -> list[Error]:
+    """Pages that don't look finished (S3-43); advice, not an error. A page that is one table
+    with nothing above it reads as a spreadsheet: a hero or metric block, or cards instead, fix
+    it. A flow a cards list shows (case_table `view: cards`; no `flow`: the first) draws each
+    stage's short name in the card's strip, else its full name: one longer than a short name
+    may be crowds the strip."""
+    out: list[Error] = []
+    first = doc.flows[0].key if doc.flows else None
+    carded: set[str | None] = set()
+    for pi, page in enumerate(doc.apps.pages):
+        placed = [ref for refs in page.regions.values() for ref in refs]
+        tables = [ref for ref in placed if ref.block == "case_table"]
+        carded |= {r.props.get("flow", first) for r in tables if r.props.get("view") == "cards"}
+        if len(placed) == 1 and tables and tables[0].props.get("view") != "cards":
+            out.append(
+                Error(
+                    join("apps.pages", pi),
+                    f"page '{page.key}' is a single table with no hero:"
+                    " add a hero or metric block, or show the cases as cards",
+                )
+            )
+    for fi, flow in enumerate(doc.flows):
+        if flow.key not in carded:
+            continue
+        for si, st in enumerate(flow.stages):
+            if isinstance(st, Stage) and st.short is None and len(st.name) > STAGE_SHORT:
+                out.append(
+                    Error(
+                        join("flows", fi, "stages", si, "short"),
+                        f"stage '{st.key}' has no short name:"
+                        f" its strip will show the full name '{st.name}'",
+                    )
+                )
+    return out

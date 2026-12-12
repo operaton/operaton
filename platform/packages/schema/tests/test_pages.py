@@ -6,7 +6,8 @@ from typing import Any
 
 import pytest
 
-from zm_schema import catalogue, validate
+from zm_schema import WorkflowV1, catalogue, validate
+from zm_schema.semantics import page_warnings
 
 
 def errors(doc: dict[str, Any], *pages: dict[str, Any]) -> list[str]:
@@ -299,3 +300,61 @@ def test_props_of_any_registered_version_pass(
         "apps.pages[0].regions.main[2].props: page 'home', region 'main': block 'task_inbox':"
         " Additional properties are not allowed ('scope' was unexpected)",
     ]
+
+
+# --- page warnings (S3-43): advice for a page that doesn't look finished ---------------------
+
+
+def warnings(doc: dict[str, Any], *pages: dict[str, Any]) -> list[str]:
+    menu = [{"page": p["key"], "label": p["key"], "visible_to": ["*"]} for p in pages]
+    doc["apps"] = {"pages": list(pages), "nav": menu}
+    assert validate(doc) == []  # advice only: the pages themselves are valid
+    return [str(e) for e in page_warnings(WorkflowV1.model_validate(doc))]
+
+
+def page(key: str, **regions: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"key": key, "layout": "standard", "regions": regions}
+
+
+TABLE = {"block": "case_table", "props": {"flow": "site_launch"}}
+CARDS = {"block": "case_table", "props": {"view": "cards"}}
+HERO = {"block": "welcome_hero", "props": {"tiles": [{"kind": "open_cases"}]}}
+
+
+def test_a_lone_table_with_no_hero_is_a_warning(minimal: dict[str, Any]) -> None:
+    found = warnings(minimal, page("sites", main=[TABLE]), page("empty"))
+    assert found == [
+        "apps.pages[0]: page 'sites' is a single table with no hero:"
+        " add a hero or metric block, or show the cases as cards"
+    ]
+
+
+@pytest.mark.parametrize(
+    "regions",
+    [
+        {"hero": [HERO], "main": [TABLE]},  # a hero above it
+        {"main": [TABLE, {"block": "task_inbox"}]},  # not alone
+        {"main": [TABLE], "aside": [{"block": "stage_pipeline"}]},
+        {"main": [CARDS]},  # cards, not a table
+    ],
+)
+def test_a_table_with_company_is_no_warning(
+    minimal: dict[str, Any], regions: dict[str, Any]
+) -> None:
+    minimal["flows"][0]["stages"][0]["short"] = "Qualify"
+    assert warnings(minimal, page("sites", **regions)) == []
+
+
+def test_a_long_stage_name_with_no_short_one_warns_once_its_flow_shows_cards(
+    minimal: dict[str, Any],
+) -> None:
+    assert warnings(copy.deepcopy(minimal), page("sites", hero=[HERO], main=[TABLE])) == []
+    assert warnings(copy.deepcopy(minimal), page("sites", main=[CARDS])) == [
+        "flows[0].stages[0].short: stage 'bd_qualification' has no short name:"
+        " its strip will show the full name 'BD - Qualification'"
+    ]
+    stage = minimal["flows"][0]["stages"][0]
+    stage["short"] = "Qualify"
+    assert warnings(copy.deepcopy(minimal), page("sites", main=[CARDS])) == []
+    stage.update(short=None, name="Qualify")  # fits as it is
+    assert warnings(minimal, page("sites", main=[CARDS])) == []

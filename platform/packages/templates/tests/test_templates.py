@@ -6,6 +6,7 @@ import pytest
 
 from zm_compiler import compile as compile_release
 from zm_schema import WorkflowV1, migrate, validate
+from zm_schema.semantics import page_warnings
 
 TEMPLATES = Path(__file__).resolve().parents[1]
 WORKFLOWS = sorted(TEMPLATES.glob("*/workflow.json"))
@@ -99,3 +100,74 @@ def test_demo_users(matrix_retail: dict) -> None:
     for u in users:
         assert u["level"] in levels[u["department"]]
         assert u["email"].endswith(".demo")
+
+
+# --- page recipes (S3-43): a new client looks finished before any tuning -------------------------
+
+RECIPES = ["matrix-retail", "qsr"]
+
+
+def recipe(name: str) -> dict[str, Any]:
+    return json.loads((TEMPLATES / name / "workflow.json").read_text())
+
+
+def blocks(page: dict[str, Any], region: str) -> list[str]:
+    return [b["block"] for b in page["regions"].get(region, [])]
+
+
+@pytest.mark.parametrize("name", RECIPES)
+def test_every_page_passes_the_page_warnings(name: str) -> None:
+    doc = recipe(name)
+    assert page_warnings(WorkflowV1.model_validate(doc)) == []
+    for stage in (s for f in doc["flows"] for s in f["stages"]):
+        assert stage["short"] and stage["icon"], stage["key"]
+
+
+@pytest.mark.parametrize("name", RECIPES)
+def test_home_has_a_hero_metric_cards_and_a_trend(name: str) -> None:
+    doc = recipe(name)
+    home = next(p for p in doc["apps"]["pages"] if p["key"] == "home")
+    assert blocks(home, "hero") == ["welcome_hero"]
+    assert len(home["regions"]["hero"][0]["props"]["tiles"]) >= 3  # metric cards
+    assert blocks(home, "main") == ["task_inbox", "trend_chart"]
+    assert blocks(home, "aside") == ["stage_pipeline"]
+    kpis = {k["key"]: k for k in doc["kpis"]}
+    trend = home["regions"]["main"][1]["props"]["measure"]["kpi"]
+    assert (kpis[trend]["type"], kpis[trend]["per"]) == ("count", "month")
+
+
+@pytest.mark.parametrize("name", RECIPES)
+def test_the_list_page_shows_cards_with_tabs(name: str) -> None:
+    doc = recipe(name)
+    [props] = [
+        b["props"]
+        for p in doc["apps"]["pages"]
+        if p.get("department") is None
+        for b in p["regions"].get("main", [])
+        if b["block"] == "case_table"
+    ]
+    assert props["view"] == "cards" and len(props["tabs"]) >= 2 and props["subtitle_fields"]
+
+
+@pytest.mark.parametrize("name", RECIPES)
+def test_each_department_page_is_its_recipe_scoped_to_its_stages(name: str) -> None:
+    doc = recipe(name)
+    stages: dict[str, list[str]] = {}
+    for s in doc["flows"][0]["stages"]:
+        stages.setdefault(s["department"], []).append(s["key"])
+    pages = {p["department"]: p for p in doc["apps"]["pages"] if p.get("department")}
+    assert set(pages) == set(stages)
+    nav = {n["page"] for n in doc["apps"]["nav"]}
+    for dept, page in pages.items():
+        assert page["key"] in nav
+        assert blocks(page, "hero") == ["kpi_strip"]
+        assert blocks(page, "main") == ["task_inbox", "case_table"]
+        assert blocks(page, "aside") == ["stage_pipeline"]
+        inbox, table = (b["props"] for b in page["regions"]["main"])
+        assert inbox["scope"] == "team" and table["stages"] == stages[dept]
+        tiles = page["regions"]["hero"][0]["props"]["tiles"]
+        assert {t["stage"] for t in tiles if t["kind"] == "in_stage"} <= set(stages[dept])
+
+
+def test_qsr_wears_espresso(qsr: dict) -> None:
+    assert qsr["apps"]["theme"] == "espresso"

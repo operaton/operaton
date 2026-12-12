@@ -1,0 +1,22 @@
+id: 34-ui-cafe-chain-pages
+area: ui
+mode: configure
+start:
+  template: blank
+turns:
+- >-
+  Set up a café chain, starting from the blank template. Departments: Operations (Area Manager
+  L1, Ops Head L2) and Finance (Accountant L1, Finance Head L2). One flow, "Café opening" (case
+  label Café, code CAF-{seq:4}), started by an area manager with the café's name and city. Stages
+  in order: Site (Operations: the area manager writes a site note, the ops head approves it),
+  Fit-out (Operations: the area manager uploads the fit-out plan as a PDF), Budget (Finance: the
+  accountant enters the capex, the finance head approves it) and Launch (Operations: the ops head
+  confirms the opening date). The app needs a Home page and a Cafés list.
+expect:
+- path: _blocks[page=home][region=hero]
+  min: 1
+- path: _blocks[page=home][region=hero].props.tiles[]
+  min: 2
+- path: _blocks[block=case_table][props.view=cards]
+  min: 1
+- valid: true

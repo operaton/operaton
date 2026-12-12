@@ -1392,6 +1392,11 @@ def test_the_system_block_is_the_prompt_file_then_the_reference() -> None:
     # S3-55: the app draws every type, so the "not available in the app yet" caveat is gone
     assert "Every listed type has `v1_renders` true" in " ".join(prompt.split())
     assert "not available in the app yet" not in prompt
+    # S3-43: the page recipes, and brand images only from list_brand_assets
+    pages = prompt.split("## Pages", 1)[1].split("## Limits", 1)[0]
+    for rule in ("hero or metric block", "8 stages or fewer", "department's stages"):
+        assert rule in " ".join(pages.split()), rule
+    assert "`list_brand_assets`" in pages and "`warnings`" in pages
     ref = json.loads(body.split("Reference: ", 1)[1])["field_types"]
     assert ref == {t: {"v1_renders": True} for t in loop.get_args(loop.FieldType)}
     assert ref["document"] == {"v1_renders": True}  # uploads (#51)

@@ -28,13 +28,21 @@ export function ApprovalBar({ outcomes, choices, pending, disabled = false, onDe
   const [rejecting, setRejecting] = useState(false);
   const [reason, setReason] = useState<string | null>(null);
   const [missing, setMissing] = useState(false);
+  // sending closes the reasons without taking focus back: the form may have just moved it to the comment it requires
+  const [sent, setSent] = useState(false);
   const approve = outcomes.find((o) => o.id === "approve");
   const reject = outcomes.find((o) => o.id === "reject");
   const backs = outcomes.filter((o) => o.id === SEND_BACK || o.id.startsWith(`${SEND_BACK}__`));
   const off = disabled || pending !== null;
 
+  function toggleReasons() {
+    setSent(false);
+    setRejecting((o) => !o);
+  }
+
   function confirmReject() {
     if (choices.reasons.length > 0 && !reason) return setMissing(true);
+    setSent(true);
     setRejecting(false);
     onDecide("reject", choices.reasons.length > 0 ? (reason ?? undefined) : undefined);
   }
@@ -74,9 +82,9 @@ export function ApprovalBar({ outcomes, choices, pending, disabled = false, onDe
             {reject.label}
           </Button>
         ) : (
-          <Popover opened={rejecting} onChange={setRejecting} position="bottom-start" trapFocus returnFocus withArrow>
+          <Popover opened={rejecting} onChange={setRejecting} position="bottom-start" trapFocus returnFocus={!sent} withArrow>
             <Popover.Target>
-              <Button variant="light" color="red" loading={pending === reject.id} disabled={off} onClick={() => setRejecting((o) => !o)} aria-haspopup="dialog">
+              <Button variant="light" color="red" loading={pending === reject.id} disabled={off} onClick={toggleReasons} aria-haspopup="dialog">
                 {reject.label} ▾
               </Button>
             </Popover.Target>

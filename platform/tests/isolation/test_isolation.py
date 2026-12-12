@@ -52,7 +52,8 @@ def test_1_another_clients_task_has_nobody_to_pick(world: World) -> None:
 
 def test_1_ui_is_the_clients_own(world: World) -> None:
     pilot_pages = {"home", "sites", "bd", "legal", "design", "pe", "project", "nso", "management"}
-    pages = {"pilot": pilot_pages | {"site"}, "qsr": {"home", "stores", "store"}}
+    qsr_pages = {"home", "stores", "bd", "legal", "design", "budget"}  # department pages: S3-43
+    pages = {"pilot": pilot_pages | {"site"}, "qsr": qsr_pages | {"store"}}
     for me, other in ((world.pilot, world.qsr), (world.qsr, world.pilot)):
         leaks = checks.own_ui_only(
             world.http,

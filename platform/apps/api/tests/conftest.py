@@ -72,7 +72,8 @@ def token(kind: str = "client", client: str | None = "pilot-local", **claims: An
     payload: dict[str, Any] = {
         "sub": str(uuid.uuid4()),
         "kind": kind,
-        "exp": int(time.time()) + 600,
+        # made at import by some modules; the suite can take 20 minutes on a busy runner
+        "exp": int(time.time()) + 3600,
     }
     if client is not None:
         payload["client"] = client

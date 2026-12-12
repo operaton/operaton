@@ -53,6 +53,10 @@ export interface Org {
    * no region group, column or approver exists.
    */
   regions?: Region[];
+  /**
+   * Issue 257; unset: Asia/Kolkata, Sunday off.
+   */
+  calendar?: Calendar | null;
 }
 export interface Department {
   /**
@@ -94,6 +98,56 @@ export interface Region {
    */
   key: string;
   name: string;
+}
+/**
+ * Issue 257: the client's working week, for `count: working` SLAs and the dates people see.
+ * Holidays are data (`app.holidays`), not part of the workflow.
+ */
+export interface Calendar {
+  /**
+   * IANA name: deadlines and the times people see are in it.
+   */
+  timezone?: string;
+  /**
+   * The days nobody works, e.g. ["sat", "sun"].
+   *
+   * @maxItems 6
+   */
+  weekly_off?:
+    | []
+    | ["mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"]
+    | ["mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun", "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"]
+    | [
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"
+      ]
+    | [
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"
+      ]
+    | [
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"
+      ]
+    | [
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun",
+        "mon" | "tue" | "wed" | "thu" | "fri" | "sat" | "sun"
+      ];
+  /**
+   * With regions set: a `select` field whose option ids are the region keys; a regional
+   * holiday then moves only the deadlines of cases in that region. None: company-wide only.
+   */
+  region_field?: string | null;
 }
 export interface Flow {
   key: string;
@@ -650,6 +704,11 @@ export interface Sla {
   remind?: string[];
   escalate?: Escalation[];
   on_breach?: Breach | null;
+  /**
+   * Issue 257: `working` counts days on the client's working days (`org.calendar`, holidays
+   * skipped) and is set by the worker; `calendar` counts every hour, as the engine does.
+   */
+  count?: "calendar" | "working";
 }
 export interface DueField {
   /**

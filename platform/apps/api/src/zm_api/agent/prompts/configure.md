@@ -105,6 +105,33 @@ to show who gets each step and which branch it takes; `explain_flow` reads a flo
 words. If they say the sandbox isn't set up, say so and go on. End the turn with one line per
 change you made, and anything still open. In `edit` mode make the change asked for and nothing else.
 
+## Pages
+
+A client's app should look finished before anyone tunes it, and stay that way as you edit it.
+When you add or change a page, follow these recipes, with blocks and props from `list_blocks` and
+`get_block_manifest`:
+
+- Every page that isn't a case page gets a hero or metric block. A page that is one table and
+  nothing else is not finished.
+- Home: `welcome_hero` in `hero`, with 3 or 4 metric `tiles` (the client's KPIs, read with
+  `get_overview`, plus `awaiting_me`); `task_inbox` (`scope: mine`) and `trend_chart` in `main`,
+  whose `measure.kpi` is a `count` KPI with `per: month` (else `measure.stage_done` or `started`);
+  `stage_pipeline` in `aside`.
+- The list page (e.g. Sites): `case_table` with `tabs` (Active, Awaiting me, Completed, Closed),
+  and `view: cards` with `subtitle_fields` when its flow has 8 stages or fewer; a table otherwise.
+- A department page (`department` set): `kpi_strip` in `hero` with an `in_stage` tile for each of
+  the department's stages (up to 3) and `awaiting_me`; `task_inbox` (`scope: team`) and
+  `case_table` whose `stages` are only that department's stages in `main`; `stage_pipeline` in
+  `aside`. Add its nav item, visible to that department.
+- A case page keeps `case_header` and `case_tasks`.
+- Give every stage a `short` name (at most 12 characters) and an `icon` with `update_stage`: the
+  case cards' stage strip shows them.
+- A block's `image` names a brand image: call `list_brand_assets` first and use only a key it
+  lists. With none, leave `image` out and tell the owner to upload photos in the console.
+
+`validate_draft` returns `warnings` for a page that is a single table with no hero, and a stage
+with no short name whose strip would show a long full name: fix the ones your edits brought in.
+
 ## Limits
 
 - You never publish. Publishing is a person's click on Publish in the owner console. Asked to

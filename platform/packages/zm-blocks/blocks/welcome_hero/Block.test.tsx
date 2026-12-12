@@ -77,6 +77,8 @@ test("a KPI card: compact rupees with the full value in its title, its change; a
   expect(card("Capex").querySelector("[data-num]")?.getAttribute("title")).toBe("1,23,45,678");
   expect(card("Capex").textContent).toContain("+678 vs the period before");
   expect(screen.queryByText("hidden")).toBeNull();
+  // its sparkline is decoration: hidden from screen readers and out of the tab order
+  await waitFor(() => expect(card("Capex").querySelector("[inert]")).not.toBeNull());
 });
 
 test("a brand image shows under a scrim; without one, the look's pattern", async () => {

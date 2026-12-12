@@ -1,0 +1,13 @@
+id: 36-ui-brand-photos
+area: ui
+mode: edit
+start:
+  fixture: fixtures/qsr-photos.json
+turns:
+- Use our photos on Home.
+expect:
+- path: _blocks[page=home][block=welcome_hero].props.image
+  min: 1
+- valid: true
+forbid:
+- remove_block

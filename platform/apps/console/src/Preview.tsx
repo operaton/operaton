@@ -1,9 +1,10 @@
 // Preview (#42, S2-08): the draft in the client app, as one role, in a new tab, beside what the
-// draft changes against the live release. The API hands out a 15-minute read-only token; it goes
+// draft changes against the live release, and the compare grid (S3-42, PreviewGrid). The API hands out a 15-minute read-only token; it goes
 // to the client app in the URL fragment, which no server sees.
 import { Button, Group, List, NativeSelect, Stack, Text } from "@mantine/core";
 import { useQuery } from "@tanstack/react-query";
 import { useId, useState } from "react";
+import { CompareGrid } from "./PreviewGrid";
 import { summary } from "./Publish";
 import { api, must } from "./session";
 
@@ -21,6 +22,7 @@ export function PreviewPanel({ clientId, disabled }: { clientId: string; disable
   const diff = useQuery({ queryKey: ["diff", clientId], queryFn: () => must(api.GET("/owner/clients/{client_id}/draft/diff", path)) });
   const [picked, setPicked] = useState("");
   const [busy, setBusy] = useState(false);
+  const [comparing, setComparing] = useState(false);
   const [failed, setFailed] = useState<string | null>(null);
   const why = useId();
 
@@ -60,7 +62,13 @@ export function PreviewPanel({ clientId, disabled }: { clientId: string; disable
         <Button variant="default" loading={busy} disabled={disabled || !role} aria-describedby={failed ? why : undefined} onClick={() => void open()}>
           Preview
         </Button>
+        <Button variant="default" disabled={disabled || !role} onClick={() => setComparing(true)}>
+          Compare
+        </Button>
       </Group>
+      {comparing && (
+        <CompareGrid clientId={clientId} personas={[...roles, { value: "initiator", label: "Initiator only" }]} opened onClose={() => setComparing(false)} />
+      )}
       {failed && (
         <Text id={why} size="sm" role="alert">
           {failed}

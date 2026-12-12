@@ -16,6 +16,10 @@ import { type Accent, type MotionLevel, type Preset, createZmTheme, isAccent, pr
 /** The client's look as the API sends it (`/auth/workspace`, `GET /app/ui`): preset key + default accent. */
 export type ZmClientLook = { theme?: string | null; accent?: string | null };
 
+/** A look tried on for a preview (S3-42): it wins over the client's look, the person's own accent
+ * and their scheme while set, and is never stored. */
+export type ZmLookOverride = { theme?: string | null; accent?: string | null; scheme?: "light" | "dark" | null };
+
 /**
  * Appearance is stored per person, so people sharing a browser don't inherit each other's
  * choices. Signed out (landing, login) uses the `anon` scope. While someone is signed in,
@@ -97,6 +101,7 @@ export function ZmProvider({
   env,
   onAppearanceChange,
   motion: motionOverride,
+  look,
   children,
 }: {
   client?: ZmClientLook;
@@ -108,10 +113,12 @@ export function ZmProvider({
   forceColorScheme?: "light" | "dark";
   /** How much the app moves (S3-37). Omit to use the look's own level (S3-38); set it for previews. */
   motion?: MotionLevel;
+  /** A preview's look (S3-42), over everything else; omit outside previews. */
+  look?: ZmLookOverride;
   env?: "default" | "test";
   children: ReactNode;
 }) {
-  const preset = useMemo(() => resolvePreset(client?.theme), [client?.theme]);
+  const preset = useMemo(() => resolvePreset(look?.theme ?? client?.theme), [look?.theme, client?.theme]);
   const [stored, setStored] = useState(() => ({ userId, accent: storedAccent(userId) }));
   if (stored.userId !== userId) setStored({ userId, accent: storedAccent(userId) }); // user switched
   const userAccent = stored.accent;
@@ -131,9 +138,9 @@ export function ZmProvider({
   const [keyedScheme, setKeyedScheme] = useState(defaultScheme);
   if (keyedScheme !== defaultScheme && !hasStoredScheme(userId)) setKeyedScheme(defaultScheme);
   useEffect(() => {
-    if (client?.theme) rememberDefaultScheme(defaultScheme);
-  }, [client?.theme, defaultScheme]);
-  const accent = resolveAccent({ user: userAccent, client: client?.accent, preset });
+    if (client?.theme && !look?.theme) rememberDefaultScheme(defaultScheme); // a preview's look is never kept
+  }, [client?.theme, look?.theme, defaultScheme]);
+  const accent = resolveAccent({ user: look?.accent ?? userAccent, client: client?.accent, preset });
   const motion = motionOverride ?? presetMotion(preset);
 
   useEffect(() => {
@@ -167,7 +174,7 @@ export function ZmProvider({
       cssVariablesResolver={zmCssVariablesResolver}
       colorSchemeManager={colorSchemeManager}
       defaultColorScheme={defaultScheme}
-      forceColorScheme={forceColorScheme}
+      forceColorScheme={look?.scheme ?? forceColorScheme}
       env={env}
     >
       <Notifications />

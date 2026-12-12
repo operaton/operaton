@@ -11,9 +11,14 @@ owner, kind: "preview", client, as: {department, level}, label, exp}`, 15 minute
 only on the reads in `PREVIEW_ROUTES` (by route template and method), which answer it from the
 draft and fixtures; every other route is 403, so a new `/app` route is closed to previews until
 it is added there, and a preview never reads a client's real cases or people.
+
+The preview studio (S3-42) switches what a preview shows without a new token: the token carries
+the owner's grant and its role is only the default. Headers on each read pick the persona, the
+mock data's seed and the release (`PREVIEW_HEADERS`, `_studio`).
 """
 
 import asyncio
+import re
 import time
 from collections import OrderedDict
 from collections.abc import Awaitable, Callable
@@ -27,7 +32,7 @@ from sqlalchemy import URL, make_url
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 
 from zm_api import secrets, settings
-from zm_api.errors import Forbidden, ServiceUnavailable, Unauthorized
+from zm_api.errors import Forbidden, ServiceUnavailable, Unauthorized, UnprocessableContent
 from zm_api.logs import client as client_var
 from zm_api.operaton import OperatonClient
 from zm_api.registry import Client, get_client
@@ -100,6 +105,13 @@ class Preview:
     level: int
     label: str
     """e.g. "Legal L1": the role's name for the shell's banner."""
+    seed: int = 0
+    """The mock data's seed (S3-42)."""
+    live: bool = False
+    """Show the active release instead of the draft, over the same mock data (S3-42)."""
+    initiator: bool = False
+    """"Initiator only" (S3-42): someone who only starts cases and follows the ones they started;
+    `department` and `level` become the first flow's starter group (`zm_api.preview`)."""
 
 
 @dataclass(frozen=True)
@@ -318,7 +330,35 @@ def viewer(request: Request) -> UUID | Preview:
         or not isinstance(label, str)
     ):
         raise Unauthorized()
-    return Preview(role["department"], role["level"], label)
+    return _studio(request, Preview(role["department"], role["level"], label))
+
+
+PREVIEW_HEADERS = ("X-Preview-As", "X-Preview-Seed", "X-Preview-Release")
+"""What the preview studio (S3-42) switches a preview by, on any read."""
+PREVIEW_AS = re.compile(r"^(?:(initiator)|([a-z][a-z0-9_]{0,39}):([1-9][0-9]?))$")
+"""`X-Preview-As`: `initiator`, or a department key and a level."""
+
+
+def _studio(request: Request, default: Preview) -> Preview:
+    """The token's role, switched by the preview studio's headers (S3-42); 422 when malformed.
+    The persona is checked against the release by `zm_api.preview`."""
+    found = default
+    asked = request.headers.get("x-preview-as")
+    if asked:
+        match = PREVIEW_AS.match(asked)
+        if match is None:
+            raise UnprocessableContent("X-Preview-As is `initiator` or `<department>:<level>`")
+        if match[1]:
+            found = replace(found, initiator=True)
+        else:
+            found = Preview(match[2], int(match[3]), f"{match[2]} L{match[3]}")
+    seed = request.headers.get("x-preview-seed", "0")
+    if not seed.isdigit() or len(seed) > 6:
+        raise UnprocessableContent("X-Preview-Seed is a number from 0 to 999999")
+    release = request.headers.get("x-preview-release", "draft")
+    if release not in {"draft", "live"}:
+        raise UnprocessableContent("X-Preview-Release is `draft` or `live`")
+    return replace(found, seed=int(seed), live=release == "live")
 
 
 def owner_context(request: Request) -> OwnerContext:

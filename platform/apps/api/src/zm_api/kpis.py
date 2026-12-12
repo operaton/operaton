@@ -6,7 +6,7 @@ The facts come from the client's own database, through the versioned warehouse f
 field value (D5), and the numbers made of them are counts and durations. The agent never writes
 SQL: a KPI is a type and stage milestones (`zm_schema.models.Kpi`), and `compute` is the one
 place that turns them into numbers, for the live release and for a preview's made-up history
-alike (`zm_api.preview.kpi_facts`).
+alike (`zm_api.preview.kpi_facts`, over `zm_api.preview_mock`).
 
 The range is the current month (or ISO week) and the ones before it: `12m` is this month and the
 11 before, up to now. The previous period ends as far into its last month (or week) as now is

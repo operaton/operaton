@@ -11,6 +11,7 @@ import pytest
 from fastapi.testclient import TestClient
 
 from zm_api import kpis, preview, scope, tasks, ui
+from zm_api.context import Preview
 from zm_api.kpis import CaseSpan, Facts, Run
 from zm_api.templates import load_templates
 from zm_schema import migrate
@@ -477,6 +478,14 @@ def test_kpis_need_a_client_token(api: TestClient) -> None:  # noqa: F811
 
 # --- preview: the same computation over made-up history ------------------------------------------
 
+BD_L1 = Preview("bd", 1, "BD L1")
+
+
+def _open_cases(draft: dict[str, Any]) -> int:
+    """The open mock cases of the draft (S3-42), every one of them."""
+    view = preview.view_of("pilot-local", preview.build("pilot-local", draft), BD_L1)
+    return sum(c.status == "open" for c in view.data.cases)
+
 
 @pytest.fixture
 def no_facts(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -496,7 +505,7 @@ def test_a_preview_computes_the_drafts_kpis_over_made_up_history(
     assert out.status_code == 200, out.text
     by_key = {k["key"]: k for k in out.json()}
     assert by_key["sites_launched"]["value"] > 0 and len(by_key["sites_launched"]["series"]) == 12
-    assert by_key["open_sites"]["value"] == 10  # a fixture case open in each of the 10 stages
+    assert by_key["open_sites"]["value"] == _open_cases(preview_state["draft"])  # S3-42: mock
     assert by_key["loi_to_launch"]["value"] > 0
     assert by_key["stage_days"]["stages"]
 
@@ -506,19 +515,23 @@ def test_a_preview_role_with_scope_own_sees_figures_about_its_cases(
     preview_state: dict[str, Any],  # noqa: F811
     no_facts: None,
 ) -> None:
-    """Legal L1 (`own`) sees the fixture cases its case list shows; the made-up finished cases
-    are nobody's."""
+    """Legal L1 (`own`) sees the mock cases its case list shows (S3-42)."""
     out = preview_api.get("/app/kpis", headers=bearer(preview_token())).json()
     by_key = {k["key"]: k["value"] for k in out}
     assert "stage_days" not in by_key
-    seen = preview.seen_codes(preview.build("pilot-local", preview_state["draft"]), LEGAL_L1)
+    view = preview.view_of(
+        "pilot-local", preview.build("pilot-local", preview_state["draft"]), LEGAL_L1
+    )
+    seen = preview.seen_codes(view)
     cases = preview_api.get("/app/cases", headers=bearer(preview_token())).json()
-    assert seen == {c["code"] for c in cases} and 0 < len(seen) < 10
-    assert by_key["open_sites"] == len(seen) and by_key["sites_launched"] == 0
+    assert seen == {c["code"] for c in cases} and 0 < len(seen) < len(view.data.cases)
+    assert by_key["open_sites"] == sum(c["status"] == "open" for c in cases)
 
 
 def test_preview_history_is_the_same_for_the_same_draft_and_day() -> None:
-    first, again = preview.kpi_facts(release(), NOW), preview.kpi_facts(release(), NOW)
+    first, again = (
+        preview.kpi_facts(preview.view_of("pilot-local", release(), BD_L1, NOW)) for _ in "12"
+    )
     assert first == again
 
 
@@ -546,7 +559,9 @@ def test_a_new_client_from_a_template_shows_the_default_pack_on_its_home_hero(
     out = ui.visible_ui("Client", row, {"bd": 1})
     assert [p.key for p in out.pages][0] == "home"
     shown = kpis.visible(wf["kpis"], {"bd": 1}, tiles)
-    values_ = kpis.compute(wf, shown, preview.kpi_facts(row, NOW), NOW)
+    values_ = kpis.compute(
+        wf, shown, preview.kpi_facts(preview.view_of("pilot-local", row, BD_L1, NOW)), NOW
+    )
     assert [v.key for v in values_] == tiles
     assert all(v.value > 0 for v in values_)
 
@@ -556,8 +571,8 @@ def test_a_preview_role_switches_views_as_the_draft_allows(
     preview_state: dict[str, Any],  # noqa: F811
     no_facts: None,
 ) -> None:
-    """Under the draft's `switchable`, Legal L1's Mine is its fixture cases, Department adds the
-    made-up cases that reached Legal, All is every case; without it, only Mine."""
+    """Under the draft's `switchable`, Legal L1's Mine is its own mock cases, Department adds
+    those that reached Legal, All is every case; without it, only Mine."""
     who = bearer(preview_token())
 
     def opened(view: str) -> Any:
@@ -566,5 +581,5 @@ def test_a_preview_role_switches_views_as_the_draft_allows(
     assert opened("&scope=client").status_code == 403
     preview_state["draft"] = {**preview_state["draft"], "kpi_scope": "switchable"}
     mine, dept, every = (opened(f"&scope={v}").json()[0] for v in ("mine", "department", "client"))
-    assert mine["value"] < dept["value"] <= every["value"] == 10
+    assert mine["value"] < dept["value"] <= every["value"] == _open_cases(preview_state["draft"])
     assert dept["departments"] == ["Legal"]

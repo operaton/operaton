@@ -232,9 +232,8 @@ async def app_ui(ctx: ClientCtx, uid: Viewer) -> AppUi:
     start forms of the flows they may start. Under a preview token (#42): the draft's, as
     publishing it now would make them, for the role. 401 once the user is deactivated."""
     if isinstance(uid, Preview):
-        draft = await preview.draft_release(ctx)
-        levels = {uid.department: uid.level}
-        return visible_ui(ctx.client.name, draft, levels, slug=ctx.client.slug)
+        view = await preview.open_view(ctx, uid)
+        return visible_ui(ctx.client.name, view.release, view.levels, slug=ctx.client.slug)
     async with ctx.db.connect() as conn:
         me = await tasks.person(conn, uid)
         release = await releases.active_release(conn)

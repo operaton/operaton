@@ -200,8 +200,8 @@ async def list_tasks(
     of their departments. `flow` and `case` (a case code) narrow the list. Under a preview token
     (#42): the draft's tasks for the role, on made-up cases."""
     if isinstance(uid, Preview):
-        release = await preview.draft_release(ctx)
-        return [_task(t) for t in preview.list_tasks(release, uid, scope, flow, case)]
+        view = await preview.open_view(ctx, uid)
+        return [_task(t) for t in preview.list_tasks(view, scope, flow, case)]
     found = await tasks.list_tasks(ctx, uid, scope, flow, case)
     if scope == "team":  # only what opening it would show (#56): its case in their scope
         async with ctx.db.connect() as conn:
@@ -232,7 +232,7 @@ async def get_task(task_id: str, ctx: ClientCtx, uid: Viewer) -> TaskDetail:
     """One task with its case, its form as this user sees it, and the values it shows."""
     made_up = None
     if isinstance(uid, Preview):
-        view, made_up = preview.open_task(await preview.draft_release(ctx), uid, task_id)
+        view, made_up = preview.open_task(await preview.open_view(ctx, uid), task_id)
     else:
         view = await tasks.open_task(ctx, uid, task_id)  # 404 outside the user's scope (#56)
     # the task's release's rules and the active one's (#56), read once with the task

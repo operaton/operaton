@@ -163,6 +163,27 @@ class PreferencesIn(Preferences):
     model_config = ConfigDict(extra="forbid")
 
 
+class PreviewPersonaOut(BaseModel):
+    key: str
+    """`<department>:<level>` or `initiator`: what `X-Preview-As` takes (S3-42)."""
+    label: str
+
+
+class PreviewStudioOut(BaseModel):
+    """What a preview shows and what it can switch to (S3-42)."""
+
+    persona: str
+    """The persona shown, as `PreviewPersonaOut.key`."""
+    role: str
+    """Its name, e.g. "Legal L1" or "Initiator only"."""
+    personas: list[PreviewPersonaOut]
+    """Every department and level of the draft, then "Initiator only"."""
+    release: Literal["draft", "live"]
+    seed: int
+    placeholder_brand: bool
+    """The client has no logo yet: the shell shows a generated placeholder mark."""
+
+
 class Me(BaseModel):
     id: UUID
     email: str
@@ -172,8 +193,10 @@ class Me(BaseModel):
     memberships: list[Membership]
     preferences: Preferences
     preview: bool = False
-    """True under a preview token (#42): `name` is the role the draft is shown as, and nothing
-    can be changed."""
+    """True under a preview token (#42): `name` is the mock person the draft is shown as, and
+    nothing can be changed."""
+    preview_as: PreviewStudioOut | None = None
+    """Under a preview token: the persona, release and seed shown, and the personas (S3-42)."""
 
 
 class OwnerMe(BaseModel):
@@ -470,16 +493,9 @@ app_routes = client_router()
 async def me(ctx: ClientCtx, uid: Viewer) -> Me:
     """The signed-in user and memberships, read on every call so level changes apply at once."""
     if isinstance(uid, Preview):
-        return Me(
-            id=UUID(int=0),
-            email="",
-            name=uid.label,
-            is_client_admin=False,
-            client=ClientInfo(slug=ctx.client.slug, name=ctx.client.name),
-            memberships=[Membership(department=uid.department, level=uid.level, scope="own")],
-            preferences=Preferences(),
-            preview=True,
-        )
+        from zm_api import preview  # it imports this module
+
+        return preview.me(ctx.client, await preview.open_view(ctx, uid))
     async with ctx.db.connect() as conn:
         user = (
             (

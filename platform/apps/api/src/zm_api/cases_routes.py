@@ -241,10 +241,10 @@ async def list_cases(
 ) -> list[CaseRow]:
     """Every case of the client (newest first, up to 500) with its stage states. `status` is the
     lifecycle; `status_key` a business status of the flow (S3-33). Under a preview token (#42):
-    made-up cases of the draft's flows, one per stage."""
+    mock cases of the draft (S3-42)."""
     if isinstance(uid, Preview):
-        release = await preview.draft_release(ctx)
-        return [CaseRow(**_row(r)) for r in preview.list_cases(release, uid, flow, status)]
+        view = await preview.open_view(ctx, uid)
+        return [CaseRow(**_row(r)) for r in preview.list_cases(view, flow, status)]
     found, truncated = await cases.list_cases(ctx, uid, flow, status, status_key)
     if truncated:
         response.headers["X-Truncated"] = "true"
@@ -255,7 +255,7 @@ async def list_cases(
 async def get_case(code: str, ctx: ClientCtx, uid: Viewer) -> CaseDetail:
     """One case: its stages with times, values by section, open tasks, decisions and activity."""
     if isinstance(uid, Preview):
-        detail = preview.get_case(await preview.draft_release(ctx), uid, code)
+        detail = preview.get_case(await preview.open_view(ctx, uid), code)
     else:
         detail = await cases.get_case(ctx, uid, code)
     return CaseDetail(

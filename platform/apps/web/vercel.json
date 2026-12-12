@@ -5,5 +5,16 @@
   "buildCommand": "cd ../.. && corepack pnpm --filter @zm/web build",
   "outputDirectory": "dist",
   "ignoreCommand": "git diff --quiet HEAD^ HEAD -- ../../",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "frame-ancestors https://test-console.retailexpansion.in https://console.retailexpansion.in"
+        }
+      ]
+    }
+  ]
 }

@@ -4715,6 +4715,16 @@
             "default": false,
             "title": "Preview",
             "type": "boolean"
+          },
+          "preview_as": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PreviewStudioOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -5612,6 +5622,70 @@
           "as"
         ],
         "title": "PreviewIn",
+        "type": "object"
+      },
+      "PreviewPersonaOut": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label"
+        ],
+        "title": "PreviewPersonaOut",
+        "type": "object"
+      },
+      "PreviewStudioOut": {
+        "description": "What a preview shows and what it can switch to (S3-42).",
+        "properties": {
+          "persona": {
+            "title": "Persona",
+            "type": "string"
+          },
+          "personas": {
+            "items": {
+              "$ref": "#/components/schemas/PreviewPersonaOut"
+            },
+            "title": "Personas",
+            "type": "array"
+          },
+          "placeholder_brand": {
+            "title": "Placeholder Brand",
+            "type": "boolean"
+          },
+          "release": {
+            "enum": [
+              "draft",
+              "live"
+            ],
+            "title": "Release",
+            "type": "string"
+          },
+          "role": {
+            "title": "Role",
+            "type": "string"
+          },
+          "seed": {
+            "title": "Seed",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "persona",
+          "role",
+          "personas",
+          "release",
+          "seed",
+          "placeholder_brand"
+        ],
+        "title": "PreviewStudioOut",
         "type": "object"
       },
       "Probe": {
@@ -9583,7 +9657,7 @@
     },
     "/app/cases": {
       "get": {
-        "description": "Every case of the client (newest first, up to 500) with its stage states. `status` is the\nlifecycle; `status_key` a business status of the flow (S3-33). Under a preview token (#42):\nmade-up cases of the draft's flows, one per stage.",
+        "description": "Every case of the client (newest first, up to 500) with its stage states. `status` is the\nlifecycle; `status_key` a business status of the flow (S3-33). Under a preview token (#42):\nmock cases of the draft (S3-42).",
         "operationId": "list_cases_app_cases_get",
         "parameters": [
           {
@@ -10852,7 +10926,7 @@
     },
     "/app/kpis": {
       "get": {
-        "description": "The active release's KPIs the user may see (each KPI's `visible_to`; without one, every\nuser), those named in `keys` only when given, over `range`: `12m` is this month and the 11\nbefore, `8w` this week and the 7 before, months and weeks in `tz` (the client's,\nAsia/Kolkata). Over whose cases (`scope`) is what the client's `kpi_scope` allows, 403\notherwise: `viewer` (the default), `mine` only, the cases the user's scope admits (S3-D4), as\ntheir case list; `client`, every case only; `switchable`, any of `mine` (the default),\n`department` (the cases that reached one of the user's departments) and `client`. A KPI's own\n`scope` pins it. Counts and durations only, from the client's stage history, read at most\nonce per 5 minutes per client and cut to the user on every request: nothing of one user's is\nkept. Under a preview token (S2-08): the draft's KPIs over made-up history, cut to the role\nas its case list is.",
+        "description": "The active release's KPIs the user may see (each KPI's `visible_to`; without one, every\nuser), those named in `keys` only when given, over `range`: `12m` is this month and the 11\nbefore, `8w` this week and the 7 before, months and weeks in `tz` (the client's,\nAsia/Kolkata). Over whose cases (`scope`) is what the client's `kpi_scope` allows, 403\notherwise: `viewer` (the default), `mine` only, the cases the user's scope admits (S3-D4), as\ntheir case list; `client`, every case only; `switchable`, any of `mine` (the default),\n`department` (the cases that reached one of the user's departments) and `client`. A KPI's own\n`scope` pins it. Counts and durations only, from the client's stage history, read at most\nonce per 5 minutes per client and cut to the user on every request: nothing of one user's is\nkept. Under a preview token (S2-08): the draft's KPIs over the mock cases' history (S3-42),\ncut to the persona as its case list is.",
         "operationId": "get_kpis_app_kpis_get",
         "parameters": [
           {
@@ -14991,7 +15065,7 @@
     },
     "/owner/clients/{client_id}/preview-token": {
       "post": {
-        "description": "A 15-minute read-only token for the client app, showing the client's draft as one role\nwith made-up cases; 422 when the draft can't be published yet or has no such role.",
+        "description": "A 15-minute read-only token for the client app, showing the client's draft as one role\n(the default persona: the studio switches it per read) over mock cases; 422 when the draft\ncan't be published yet or has no such role.",
         "operationId": "preview_token_owner_clients__client_id__preview_token_post",
         "parameters": [
           {

@@ -163,22 +163,21 @@ async def get_kpis(
     `department` (the cases that reached one of the user's departments) and `client`. A KPI's own
     `scope` pins it. Counts and durations only, from the client's stage history, read at most
     once per 5 minutes per client and cut to the user on every request: nothing of one user's is
-    kept. Under a preview token (S2-08): the draft's KPIs over made-up history, cut to the role
-    as its case list is."""
+    kept. Under a preview token (S2-08): the draft's KPIs over the mock cases' history (S3-42),
+    cut to the persona as its case list is."""
     zone = _zone(tz)
     wanted = [k for k in keys.split(",") if k] if keys is not None else None
     now = _now()
     if isinstance(uid, Preview):
-        draft = await preview.draft_release(ctx)
-        wf = draft.workflow
-        levels = {uid.department: uid.level}
+        view = await preview.open_view(ctx, uid, now)
+        wf, levels = view.workflow, view.levels
         asked = _asked(wf, scope_)
         shown = kpis.visible(wf.get("kpis", []), levels, wanted)
-        made_up = preview.kpi_facts(draft, now)
-        restricted = scope.scope_of(wf, levels, admin=False) != "all"
+        made_up = preview.kpi_facts(view)
+        restricted = uid.initiator or scope.scope_of(wf, levels, admin=False) != "all"
 
         async def preview_mine() -> frozenset[str] | None:
-            return preview.seen_codes(draft, uid) if restricted else None
+            return preview.seen_codes(view) if restricted else None
 
         cuts = await _cuts(_needed(wf, shown, asked), preview_mine, wf, made_up, levels)
         found = kpis.answer(wf, shown, made_up, cuts, asked, now, range_, zone)

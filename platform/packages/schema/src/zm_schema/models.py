@@ -103,12 +103,40 @@ class Region(_Model):
     name: Text
 
 
+Weekday = Literal["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
+
+
+def _timezone(v: str) -> str:
+    from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+    try:
+        ZoneInfo(v)
+    except (ZoneInfoNotFoundError, ValueError) as e:
+        raise ValueError(f"'{v}' is not an IANA timezone, e.g. Asia/Kolkata") from e
+    return v
+
+
+class Calendar(_Model):
+    """Issue 257: the client's working week, for `count: working` SLAs and the dates people see.
+    Holidays are data (`app.holidays`), not part of the workflow."""
+
+    timezone: Annotated[str, AfterValidator(_timezone)] = "Asia/Kolkata"
+    """IANA name: deadlines and the times people see are in it."""
+    weekly_off: Annotated[list[Weekday], Field(max_length=6)] = ["sun"]
+    """The days nobody works, e.g. ["sat", "sun"]."""
+    region_field: str | None = None
+    """With regions set: a `select` field whose option ids are the region keys; a regional
+    holiday then moves only the deadlines of cases in that region. None: company-wide only."""
+
+
 class Org(_Model):
     departments: list[Department] = Field(min_length=1)
     roles: list[Role] = []
     regions: list[Region] = []
     """Issue 256, opt-in: set only for region-wise groups (`region_from` approvers); none, and
     no region group, column or approver exists."""
+    calendar: Calendar | None = None
+    """Issue 257; unset: Asia/Kolkata, Sunday off."""
 
 
 class DeptLevel(_Model):
@@ -511,6 +539,9 @@ class Sla(_SlaModel):
     """Due-soon reminders: how long before `due` the worker sends each."""
     escalate: list[Escalation] = []
     on_breach: Breach | None = None
+    count: Literal["calendar", "working"] = "calendar"
+    """Issue 257: `working` counts days on the client's working days (`org.calendar`, holidays
+    skipped) and is set by the worker; `calendar` counts every hour, as the engine does."""
 
 
 class ApprovalStatuses(_Model):

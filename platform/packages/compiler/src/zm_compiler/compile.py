@@ -219,6 +219,9 @@ class _Compiler:
             if key in self.wf.fields and key not in found:
                 found.append(key)
 
+        calendar = self.wf.org.calendar
+        if calendar is not None and calendar.region_field is not None:
+            add(calendar.region_field)  # issue 257: the worker reads a case's region holidays
         for stage in flat_stage_models(self.wf, flow):
             for name in fields_read(stage.run_if) if stage.run_if is not None else []:
                 add(name)  # #216: read at the main process's gateway
@@ -304,7 +307,13 @@ class _Compiler:
         `groups`: the task's own candidate groups, which a `reassign` removes."""
         if sla is None:
             return {}
-        due = f"${{{sla.due.field}}}" if isinstance(sla.due, DueField) else sla.due
+        due = (
+            f"${{{sla.due.field}}}"
+            if isinstance(sla.due, DueField)
+            else sla_timer(sla, sla.due)
+            if sla.due
+            else None
+        )
         timeouts: list[tuple[str, str, str]] = []
 
         def target(to: object) -> tuple[str, str]:
@@ -332,7 +341,7 @@ class _Compiler:
             if e.action == "reassign":
                 # the task is the target's alone: no assignee, and none of the links it has by
                 # then (its own groups, and what escalations before this one added) can claim it
-                timeouts.append((eid, e.after, "${task.setAssignee(null)}"))
+                timeouts.append((eid, sla_timer(sla, e.after), "${task.setAssignee(null)}"))
                 mine = duration_seconds(e.after)
                 gone = [("group", g) for g in groups] + [
                     targets[j]
@@ -343,13 +352,15 @@ class _Compiler:
                 for k, (gk, g) in enumerate(links):
                     call = "deleteCandidateGroup" if gk == "group" else "deleteCandidateUser"
                     arg = f"'{g}'" if gk == "group" else g
-                    timeouts.append((f"{eid}_del{k}", e.after, f"${{task.{call}({arg})}}"))
+                    drop = f"${{task.{call}({arg})}}"
+                    timeouts.append((f"{eid}_del{k}", sla_timer(sla, e.after), drop))
                 eid += "_add"
             if kind == "user":
                 call = "setAssignee" if e.action == "reassign" else "addCandidateUser"
-                timeouts.append((eid, e.after, f"${{task.{call}({who})}}"))
+                timeouts.append((eid, sla_timer(sla, e.after), f"${{task.{call}({who})}}"))
             else:
-                timeouts.append((eid, e.after, f"${{task.addCandidateGroup('{who}')}}"))
+                group = f"${{task.addCandidateGroup('{who}')}}"
+                timeouts.append((eid, sla_timer(sla, e.after), group))
         out: dict[str, object] = {"timeouts": timeouts}
         if due:
             out["due"] = due
@@ -1001,7 +1012,11 @@ class _Compiler:
         )
         if t.sla is not None and t.sla.on_breach is not None:  # close_case, checked by the schema
             p.node(
-                f"{tid}_breach", "boundary", "SLA breached", host=tid, timer=t.sla.on_breach.after
+                f"{tid}_breach",
+                "boundary",
+                "SLA breached",
+                host=tid,
+                timer=sla_timer(t.sla, t.sla.on_breach.after),
             )
             p.flow(f"{tid}_breach", CLOSED)
 
@@ -1216,7 +1231,9 @@ class _Compiler:
             p.flow(aid, gw)
             breach = t.approval.sla.on_breach if t.approval.sla else None
             if breach is not None:
-                p.node(f"{aid}_breach", "boundary", "SLA breached", host=aid, timer=breach.after)
+                assert t.approval.sla is not None  # it holds the breach
+                timer = sla_timer(t.approval.sla, breach.after)
+                p.node(f"{aid}_breach", "boundary", "SLA breached", host=aid, timer=timer)
                 if breach.do == "close_case":
                     p.flow(f"{aid}_breach", CLOSED)
                 else:
@@ -1277,6 +1294,16 @@ class _Compiler:
                 f["listeners"] += [
                     ("take", f"${{execution.setVariable('{v}', 0)}}") for v in counted[f["tgt"]]
                 ]
+
+
+DORMANT = "P3650D"
+"""Issue 257: a working-day SLA timer's duration until the worker sets its real due date
+(`zm_worker.working_days`): it never fires early, even with the worker down."""
+
+
+def sla_timer(sla: Sla, duration: str) -> str:
+    """An SLA duration as the engine times it: as written, or dormant for `count: working`."""
+    return DORMANT if sla.count == "working" else duration
 
 
 def _sla_fields(sla: Sla | None) -> list[str]:

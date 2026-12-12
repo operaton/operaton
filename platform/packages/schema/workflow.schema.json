@@ -636,6 +636,51 @@
       "title": "Broadcast",
       "type": "object"
     },
+    "Calendar": {
+      "additionalProperties": false,
+      "description": "Issue 257: the client's working week, for `count: working` SLAs and the dates people see.\nHolidays are data (`app.holidays`), not part of the workflow.",
+      "properties": {
+        "timezone": {
+          "default": "Asia/Kolkata",
+          "description": "IANA name: deadlines and the times people see are in it.",
+          "type": "string"
+        },
+        "weekly_off": {
+          "default": [
+            "sun"
+          ],
+          "description": "The days nobody works, e.g. [\"sat\", \"sun\"].",
+          "items": {
+            "enum": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "type": "string"
+          },
+          "maxItems": 6,
+          "type": "array"
+        },
+        "region_field": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "With regions set: a `select` field whose option ids are the region keys; a regional\nholiday then moves only the deadlines of cases in that region. None: company-wide only."
+        }
+      },
+      "title": "Calendar",
+      "type": "object"
+    },
     "CaseCode": {
       "additionalProperties": false,
       "properties": {
@@ -2614,6 +2659,18 @@
             "$ref": "#/$defs/Region"
           },
           "type": "array"
+        },
+        "calendar": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Calendar"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Issue 257; unset: Asia/Kolkata, Sunday off."
         }
       },
       "required": [
@@ -3647,6 +3704,15 @@
             }
           ],
           "default": null
+        },
+        "count": {
+          "default": "calendar",
+          "description": "Issue 257: `working` counts days on the client's working days (`org.calendar`, holidays\nskipped) and is set by the worker; `calendar` counts every hour, as the engine does.",
+          "enum": [
+            "calendar",
+            "working"
+          ],
+          "type": "string"
         }
       },
       "title": "Sla",

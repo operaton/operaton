@@ -148,3 +148,24 @@ def test_drafts_without_stage_rules_compile_as_before() -> None:
         for name, xml in sorted(compile(wf, "golden").bpmn.items())
     }
     check(GOLDEN / "bpmn_hashes.json", (json.dumps(hashes, indent=2) + "\n").encode())
+
+
+def test_working_day_sla_timers_are_dormant() -> None:
+    """Issue 257: a `count: working` SLA's due, escalations and breach wait at P3650D until the
+    worker sets their real due dates; the ids (`<task>_esc<i>`, `<task>_breach`) don't change,
+    and a calendar SLA compiles exactly as before."""
+    fixture = Path(__file__).parent / "fixtures" / "every_construct.json"
+    raw = json.loads(fixture.read_text())
+    before = compile(doc(json.loads(fixture.read_text())), "ec").bpmn["zm_ec__every__bd.bpmn"]
+    small = next(t for t in raw["flows"][0]["stages"][0]["tasks"] if t["id"] == "bd_small")
+    small["sla"]["count"] = "working"
+    xml = compile(doc(raw), "ec").bpmn["zm_ec__every__bd.bpmn"]
+    check(GOLDEN / "working_day_sla.bpmn", xml)
+    text = xml.decode()
+    for timer in ("P1D", "P1DT12H", "P3D"):
+        assert f">{timer}<" in before.decode() and f">{timer}<" not in text
+    assert 'operaton:dueDate="P2D"' in before.decode()
+    assert text.count("<bpmn:timeDuration>P3650D</bpmn:timeDuration>") == 3
+    assert 'operaton:dueDate="P3650D"' in text
+    for kept in ('id="bd_small_esc0"', 'id="bd_small_esc1"', 'id="bd_small_breach"'):
+        assert kept in text

@@ -813,6 +813,16 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
         """#219: `approval` set: the SLA of the chain's steps; else the task's own."""
         if sla.remind and sla.due is None:
             err(join(path, "remind"), "reminders need a due")
+        if sla.count == "working":  # issue 257: a week of working days isn't a fixed length
+            durations = [
+                *((("due", sla.due),) if isinstance(sla.due, str) else ()),
+                *((join("remind", i), w) for i, w in enumerate(sla.remind)),
+                *((join("escalate", i, "after"), e.after) for i, e in enumerate(sla.escalate)),
+                *((("on_breach.after", sla.on_breach.after),) if sla.on_breach else ()),
+            ]
+            for where, d in durations:
+                if "W" in d:
+                    err(join(path, where), "a working-day SLA counts days: use P5D, not P1W")
         if isinstance(sla.due, DueField):
             f = doc.fields.get(sla.due.field)
             if f is None or f.type != "date":
@@ -896,6 +906,12 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
     all_stage_keys = {s.key for s in units_stages}
     unreadable |= {f"{t}_{x}" for t in waits for x in ("child", "result")}
     unreadable |= {rule_tables.var(k, o.key) for k, tb in doc.rules.items() for o in tb.outputs}
+    if (cal := doc.org.calendar) is not None:  # issue 257
+        if len(set(cal.weekly_off)) != len(cal.weekly_off):
+            err("org.calendar.weekly_off", "each weekly off day once")
+        if cal.region_field is not None:
+            for problem in region_field_problems(cal.region_field):
+                err("org.calendar.region_field", problem)
 
     # ── rule tables (#228) ──
     org_groups = {group_id(d, n) for d, ns in levels.items() for n in ns}

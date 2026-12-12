@@ -1337,3 +1337,55 @@ test("issue 248: Bulk actions holds every Bengaluru case in Legal with a reason,
   const posts = await bodies(seen, "POST");
   expect(posts).toEqual([filter, { filter, reason: "City launch freeze" }, filter]);
 });
+
+// S3-58: the client admin's Holidays page
+const DIWALI = { id: 1, date: "2026-11-08", name: "Diwali", region: null };
+const RAJYOTSAVA = { id: 2, date: "2026-11-01", name: "Rajyotsava", region: "ka" };
+
+test("S3-58: with no regions the Holidays page has no region column; a holiday is added and removed", async () => {
+  let refused = true;
+  const seen = adminApi({
+    "GET /app/admin/holidays": () => json({ holidays: [DIWALI], regions: [], timezone: "Asia/Kolkata" }),
+    "POST /app/admin/holidays": () =>
+      refused
+        ? json({ type: "about:blank", title: "Unprocessable", status: 422, detail: "Invalid", request_id: "r", errors: [{ path: "/date", message: "There is already a holiday that day" }] }, 422)
+        : json({ id: 3, date: "2026-08-15", name: "Independence Day", region: null }, 201),
+    "DELETE /app/admin/holidays/1": () => new Response(null, { status: 204 }),
+  });
+  renderAt("/app/admin/holidays");
+  const table = await screen.findByRole("table", { name: "Holidays" });
+  expect(await within(table).findByText("Diwali")).toBeDefined();
+  expect(within(table).getByText("Sun, 8 Nov 2026")).toBeDefined();
+  expect(within(table).queryByRole("columnheader", { name: /Region/ })).toBeNull();
+  expect(screen.queryByLabelText("Region")).toBeNull();
+  expect(screen.getByText(/in Asia\/Kolkata time/)).toBeDefined();
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText(/^Date/), "2026-08-15");
+  await user.type(screen.getByLabelText(/^Name/), "Independence Day");
+  await user.click(screen.getByRole("button", { name: "Add holiday" }));
+  expect(await screen.findByText("There is already a holiday that day")).toBeDefined();
+  refused = false;
+  await user.click(screen.getByRole("button", { name: "Add holiday" }));
+  await vi.waitFor(async () => expect((await bodies(seen, "POST")).at(-1)).toEqual({ date: "2026-08-15", name: "Independence Day", region: null }));
+  await user.click(within(table).getByRole("button", { name: "Remove Diwali" }));
+  await vi.waitFor(() => expect(seen.some((r) => r.method === "DELETE")).toBe(true));
+});
+
+test("S3-58: with regions the Holidays page shows a region column and picks a region", async () => {
+  const seen = adminApi({
+    "GET /app/admin/holidays": () => json({ holidays: [RAJYOTSAVA, DIWALI], regions: [{ key: "ka", name: "Karnataka" }], timezone: "Asia/Kolkata" }),
+    "POST /app/admin/holidays": () => json({ ...RAJYOTSAVA, id: 4, date: "2027-11-01" }, 201),
+  });
+  renderAt("/app/admin/holidays");
+  const table = await screen.findByRole("table", { name: "Holidays" });
+  expect(await within(table).findByRole("columnheader", { name: /Region/ })).toBeDefined();
+  expect(within(table).getByText("Karnataka")).toBeDefined();
+  expect(within(table).getByText("All")).toBeDefined();
+  const user = userEvent.setup();
+  await user.type(screen.getByLabelText(/^Date/), "2027-11-01");
+  await user.type(screen.getByLabelText(/^Name/), "Rajyotsava");
+  await user.click(screen.getByLabelText("Region", { selector: "input" }));
+  await user.click(await screen.findByRole("option", { name: "Karnataka", hidden: true }));
+  await user.click(screen.getByRole("button", { name: "Add holiday" }));
+  await vi.waitFor(async () => expect((await bodies(seen, "POST")).at(-1)).toEqual({ date: "2027-11-01", name: "Rajyotsava", region: "ka" }));
+});

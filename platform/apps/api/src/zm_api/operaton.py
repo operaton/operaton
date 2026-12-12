@@ -254,6 +254,35 @@ class OperatonClient:
             "recalculate_due", "POST", f"job/{_id(job_id)}/duedate/recalculate", params=params
         )
 
+    async def all_jobs(self, query: Mapping[str, Any], *, page: int = 200) -> list[Json]:
+        """Every job `query` matches (`GET /job`, JobQueryDto), `page` at a time."""
+        out: list[Json] = []
+        while True:
+            params = {**query, "firstResult": len(out), "maxResults": page}
+            found = await self._call("jobs", "GET", "job", params=params)
+            out += found
+            if len(found) < page:
+                return out
+
+    async def job_definition(self, definition_id: str) -> Json:
+        """`GET /job-definition/{id}`: its `activityId` and `jobConfiguration` (a task listener
+        timer's is `<task>$taskListener~<listener id>`, TimerEventJobHandler at v2.2.2)."""
+        path = f"job-definition/{_id(definition_id)}"
+        return await self._call("job_definition", "GET", path)
+
+    async def set_job_due(self, job_id: str, at: datetime) -> None:
+        """`PUT /job/{id}/duedate` (JobResource, JobDuedateDto at v2.2.2): a timer fires then."""
+        body = {"duedate": at.astimezone(UTC).strftime(_STAMP), "cascade": False}
+        await self._call("set_job_due", "PUT", f"job/{_id(job_id)}/duedate", json=body)
+
+    async def set_task_due(self, task_id: str, at: datetime) -> None:
+        """The task's due date, by `PUT /task/{id}` sending the task back with only `due`
+        changed (see `set_follow_up`: there is no partial update)."""
+        task = await self.get_task(task_id)
+        body = {k: task.get(k) for k in _TASK_FIELDS}
+        body["due"] = at.astimezone(UTC).strftime(_STAMP)
+        await self._call("set_task_due", "PUT", f"task/{_id(task_id)}", json=body)
+
     async def process_definition(self, key: str) -> Json:
         """The latest version of a process definition."""
         return await self._call("process_definition", "GET", f"process-definition/key/{_id(key)}")

@@ -87,11 +87,11 @@ def _found(result: Any) -> dict:
 async def test_an_owner_sees_the_draft_tools_each_taking_client_id_and_no_publish(app) -> None:
     async with mcp_client(app, GOOD) as client:
         listed = {t.name: t for t in (await client.list_tools()).tools}
-    assert set(listed) == {"list_clients", "preview_link", *tools.TOOLS}
+    assert set(listed) == {"list_clients", *mcp_endpoint.OWN, *tools.TOOLS}
     # check_publish (#226) only tries the draft on the sandbox engine; nothing here publishes
     assert [n for n in listed if "publish" in n] == ["check_publish"]
     assert tools.TOOLS["check_publish"].edit is None
-    for name in [*tools.TOOLS, "preview_link"]:
+    for name in [*tools.TOOLS, *mcp_endpoint.OWN]:
         schema = listed[name].input_schema
         assert "client_id" in schema["required"], name
         assert schema["properties"]["client_id"]["type"] == "string"
@@ -154,6 +154,54 @@ async def test_preview_link_is_the_clients_console_page(app, monkeypatch) -> Non
     async with mcp_client(app, GOOD) as client:
         result = await client.call_tool("preview_link", {"client_id": CLIENT})
     assert _found(result)["url"] == f"https://console.example/clients/{CLIENT}"
+
+
+async def test_propose_import_mapping_maps_headers_and_never_imports(app, monkeypatch) -> None:
+    """S3-59: the agent's mapping of a sites sheet, from the published release."""
+    from contextlib import asynccontextmanager
+    from types import SimpleNamespace
+
+    from zm_api import releases
+
+    workflow = {
+        "fields": {
+            "city": {"type": "text", "label": "City"},
+            "monthly_rent": {"type": "currency", "label": "Monthly rent"},
+        },
+        "flows": [{"key": "site", "stages": [{"key": "bd", "name": "BD", "after": []}]}],
+    }
+
+    @asynccontextmanager
+    async def connect() -> Any:
+        yield None
+
+    found: list[Any] = [SimpleNamespace(workflow=workflow), None]
+
+    async def active_release(_conn: Any) -> Any:
+        return found.pop(0)
+
+    async def client_context(_request: Any, _client_id: Any) -> Any:
+        return SimpleNamespace(db=SimpleNamespace(connect=connect))
+
+    monkeypatch.setattr(mcp_endpoint, "client_context", client_context)
+    monkeypatch.setattr(releases, "active_release", active_release)
+    headers = ["Site ID", "City", "Rent (monthly)", "Status", "Landlord"]
+    async with mcp_client(app, GOOD) as client:
+        ok = _found(
+            await client.call_tool(
+                "propose_import_mapping", {"client_id": CLIENT, "flow": "site", "headers": headers}
+            )
+        )
+        bad = await client.call_tool(
+            "propose_import_mapping", {"client_id": CLIENT, "flow": "site", "headers": headers}
+        )
+    assert ok["mapping"]["id_column"] == "Site ID"
+    assert ok["mapping"]["status_column"] == "Status"
+    assert ok["mapping"]["columns"]["City"] == "city"
+    assert "Landlord" in ok["unmatched"]
+    assert ok["stages"] == [{"key": "bd", "name": "BD"}]
+    assert bad.is_error  # nothing published
+    assert app.state.calls == []
 
 
 async def test_resources_are_the_catalogues_read_only(app) -> None:

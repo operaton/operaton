@@ -251,6 +251,110 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/app/admin/imports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Imports
+         * @description The 50 latest imports.
+         */
+        get: operations["list_imports_app_admin_imports_get"];
+        put?: never;
+        /**
+         * Upload
+         * @description Read the sheet and keep its rows for the dry run; nothing is imported yet. The mapping
+         *     is the one saved for this kind and target, or one suggested from the headers.
+         */
+        post: operations["upload_app_admin_imports_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/imports/{import_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Import */
+        get: operations["get_import_app_admin_imports__import_id__get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/imports/{import_id}/dry-run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Dry Run
+         * @description What each row will become with this mapping, and its errors and warnings; nothing is
+         *     written but the mapping, kept for the import and for the next sheet like it.
+         */
+        post: operations["dry_run_app_admin_imports__import_id__dry_run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/imports/{import_id}/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run
+         * @description Import the next rows (20) with the last dry run's mapping; call again until `done`. A row
+         *     imported before is skipped, a refused one counted as failed with its reason.
+         */
+        post: operations["run_app_admin_imports__import_id__run_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/imports/{import_id}/undo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Undo Import
+         * @description Remove what the import made, while nothing has been done on it since.
+         */
+        post: operations["undo_import_app_admin_imports__import_id__undo_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/app/admin/lists": {
         parameters: {
             query?: never;
@@ -3758,6 +3862,19 @@ export interface components {
                 [key: string]: unknown;
             };
         };
+        /** DryRunOut */
+        DryRunOut: {
+            /** Ready */
+            ready: number;
+            /** Refused */
+            refused: number;
+            /** Rows */
+            rows: components["schemas"]["RowPlan"][];
+            /** Skipped */
+            skipped: number;
+            /** Warnings */
+            warnings: string[];
+        };
         /**
          * EngineHistory
          * @description The newest engine history reading (S3-60, `zm-worker history-size`): sizes and counts.
@@ -4222,6 +4339,134 @@ export interface components {
             notes: string[];
             /** Problems */
             problems: components["schemas"]["FieldError"][];
+        };
+        /** ImportField */
+        ImportField: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Required
+             * @default false
+             */
+            required: boolean;
+            /** Type */
+            type: string;
+        };
+        /** ImportMapping */
+        ImportMapping: {
+            /**
+             * Columns
+             * @default {}
+             */
+            columns: {
+                [key: string]: string;
+            };
+            /**
+             * Dates
+             * @default {}
+             */
+            dates: {
+                [key: string]: components["schemas"]["StageDates"];
+            };
+            /** Id Column */
+            id_column?: string | null;
+            /** Status Column */
+            status_column?: string | null;
+            /**
+             * Statuses
+             * @default {}
+             */
+            statuses: {
+                [key: string]: components["schemas"]["StatusMap"];
+            };
+        };
+        /** ImportOut */
+        ImportOut: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Failed */
+            failed: number;
+            /** Fields */
+            fields: components["schemas"]["ImportField"][];
+            /** File Name */
+            file_name: string;
+            /** Headers */
+            headers: string[];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Imported */
+            imported: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cases" | "people" | "list";
+            mapping: components["schemas"]["ImportMapping"];
+            /** Sample */
+            sample: {
+                [key: string]: string;
+            }[];
+            /** Skipped */
+            skipped: number;
+            /** Stages */
+            stages: components["schemas"]["ImportStage"][];
+            /** Status */
+            status: string;
+            /** Target */
+            target: string | null;
+            /** Total */
+            total: number;
+            /** Values */
+            values: {
+                [key: string]: string[];
+            };
+        };
+        /** ImportStage */
+        ImportStage: {
+            /** Key */
+            key: string;
+            /** Name */
+            name: string;
+        };
+        /** ImportSummary */
+        ImportSummary: {
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Failed */
+            failed: number;
+            /** File Name */
+            file_name: string;
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Imported */
+            imported: number;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cases" | "people" | "list";
+            /** Skipped */
+            skipped: number;
+            /** Status */
+            status: string;
+            /** Target */
+            target: string | null;
+            /** Total */
+            total: number;
         };
         /** InviteAcceptIn */
         InviteAcceptIn: {
@@ -4905,6 +5150,25 @@ export interface components {
              */
             type: string;
         };
+        /** ProgressOut */
+        ProgressOut: {
+            /** Done */
+            done: boolean;
+            /** Errors */
+            errors: string[];
+            /** Failed */
+            failed: number;
+            /** Imported */
+            imported: number;
+            /** Position */
+            position: number;
+            /** Skipped */
+            skipped: number;
+            /** Status */
+            status: string;
+            /** Total */
+            total: number;
+        };
         /** PublishOut */
         PublishOut: {
             /**
@@ -5284,6 +5548,30 @@ export interface components {
                 [key: string]: unknown;
             } | null;
         };
+        /** RowPlan */
+        RowPlan: {
+            /**
+             * Action
+             * @enum {string}
+             */
+            action: "import" | "skip" | "refuse";
+            /**
+             * Errors
+             * @default []
+             */
+            errors: string[];
+            /** Outcome */
+            outcome?: ("open" | "completed" | "closed") | null;
+            /** Ref */
+            ref?: string | null;
+            /** Row */
+            row: number;
+            /**
+             * Stages
+             * @default []
+             */
+            stages: string[];
+        };
         /** RowsOut */
         RowsOut: {
             /** Page */
@@ -5380,6 +5668,20 @@ export interface components {
             /** Required */
             required: boolean;
         };
+        /** SheetIn */
+        SheetIn: {
+            /** Content */
+            content: string;
+            /** File Name */
+            file_name: string;
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "cases" | "people" | "list";
+            /** Target */
+            target?: string | null;
+        };
         /** SignedUrl */
         SignedUrl: {
             /**
@@ -5397,6 +5699,13 @@ export interface components {
             code: string;
             /** Why */
             why: string;
+        };
+        /** StageDates */
+        StageDates: {
+            /** Ended */
+            ended?: string | null;
+            /** Started */
+            started?: string | null;
         };
         /** StageOut */
         StageOut: {
@@ -5447,6 +5756,20 @@ export interface components {
              * @default false
              */
             stuck: boolean;
+        };
+        /** StatusMap */
+        StatusMap: {
+            /**
+             * Outcome
+             * @default open
+             * @enum {string}
+             */
+            outcome: "open" | "completed" | "closed";
+            /**
+             * Stages
+             * @default []
+             */
+            stages: string[];
         };
         /** StepOut */
         StepOut: {
@@ -6440,6 +6763,196 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_imports_app_admin_imports_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportSummary"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    upload_app_admin_imports_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SheetIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    get_import_app_admin_imports__import_id__get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ImportOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    dry_run_app_admin_imports__import_id__dry_run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ImportMapping"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DryRunOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    run_app_admin_imports__import_id__run_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ProgressOut"];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    undo_import_app_admin_imports__import_id__undo_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                import_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Count"];
+                };
             };
             /** @description Problem details (RFC 9457) */
             default: {

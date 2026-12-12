@@ -307,11 +307,21 @@ class OperatonClient:
         *,
         business_key: str | None = None,
         values: Mapping[str, Any] | None = None,
+        before: list[str] | None = None,
     ) -> Json:
-        """Start one exact process definition (`POST /process-definition/{id}/start`)."""
+        """Start one exact process definition (`POST /process-definition/{id}/start`). With
+        `before` (S3-59: an imported case placed at its stage), the instance starts before each of
+        those activities instead of at its start event, listeners and IO mappings still running
+        (ProcessDefinitionResourceImpl.java:160-167, `startInstructions`)."""
         body: Json = {"variables": variables(values or {})}
         if business_key is not None:
             body["businessKey"] = business_key
+        if before:
+            body["startInstructions"] = [
+                {"type": "startBeforeActivity", "activityId": a} for a in before
+            ]
+            body["skipCustomListeners"] = False
+            body["skipIoMappings"] = False
         path = f"process-definition/{_id(definition_id)}/start"
         return await self._call("start", "POST", path, json=body)
 
@@ -355,6 +365,11 @@ class OperatonClient:
         (run/health/HealthController.java:58-72 at v2.1.5; on with
         `operaton.run.health.rest-endpoint.enabled`, infra/operaton/default.yml)."""
         return await self._call("health", "GET", str(self.base_url.join("../health")))
+
+    async def delete_history_instance(self, instance_id: str) -> None:
+        """Remove an ended instance's history (S3-59: an import undone)."""
+        path = f"history/process-instance/{_id(instance_id)}"
+        await self._call("delete_history_instance", "DELETE", path)
 
     async def delete_process_instance(self, instance_id: str) -> None:
         path = f"process-instance/{_id(instance_id)}"

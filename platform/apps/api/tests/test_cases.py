@@ -54,6 +54,26 @@ def test_a_case_at_legal_and_finance_has_both_open() -> None:
     }
 
 
+def test_an_imported_launched_site_has_every_stage_done_with_the_sheets_dates() -> None:
+    """S3-59: a completed import's instance ran no stage; `case_stage_imports` says they're done."""
+    loi, launch = datetime(2025, 3, 5, tzinfo=UTC), datetime(2025, 6, 15, tzinfo=UTC)
+    imported = {s["key"]: (None, None) for s in STAGES} | {"bd_loi": (None, loi)}
+    imported["launch"] = (loi, launch)
+    found = cases.stage_states(STAGES, {"case_status": "completed"}, [], imported=imported)
+    assert {s.state for s in found} == {"done"}
+    by_key = {s.key: s for s in found}
+    assert by_key["bd_loi"].ended_at == loi and by_key["launch"].started_at == loi
+    assert by_key["launch"].ended_at == launch
+    # open in Legal: the engine's run wins over an import row; Design still queued
+    activities = [{"activityId": "call_legal", "startTime": "2026-01-01T00:00:00.000+0000"}]
+    found = states(
+        cases.stage_states(
+            STAGES, {"case_status": "open"}, activities, imported={"bd_loi": (None, loi)}
+        )
+    )
+    assert (found["bd_loi"], found["legal"], found["design"]) == ("done", "open", "queued")
+
+
 def test_a_new_case_is_open_in_its_first_stage_only() -> None:
     found = states(
         cases.stage_states(STAGES, {"case_status": "open", "m_bd_qualification": "in progress"})

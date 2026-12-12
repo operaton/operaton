@@ -537,6 +537,7 @@ def test_the_case_detail_carries_can_correct_and_the_corrected_events(
         "is_client_admin": [True],
         "value_corrections": fixes,
         "case_repairs": [],
+        "case_stage_imports": [],
         "case_controls": [],
         "case_escalations": [],
         "case_broadcasts": [],

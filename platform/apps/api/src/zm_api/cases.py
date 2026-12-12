@@ -102,6 +102,7 @@ def stage_states(
     activities: list[Json] | None = None,
     started: Mapping[str, Any] | None = None,
     repaired: Mapping[str, StageState] | None = None,
+    imported: Mapping[str, tuple[datetime | None, datetime | None]] | None = None,
 ) -> list[Stage]:
     """Each stage's state from the main process's history.
 
@@ -117,7 +118,10 @@ def stage_states(
     `activities` are every main instance's call activities, the case's earlier instances first
     (a reopen restarts the process, #243), so the last run of a stage wins and a stage done before
     a restart stays done. A cancelled run whose activity instance id is in `repaired` reads that
-    state instead of `closed`: `skipped` for a skip, `queued` for a move or reopen."""
+    state instead of `closed`: `skipped` for a skip, `queued` for a move or reopen.
+
+    `imported` (S3-59): the stages a site imported from a sheet had finished before it came in,
+    with the sheet's start and end dates: done, though the engine never ran them."""
     status = str(variables.get("case_status") or "")
     # issue 247: while its cleanup runs, a closing case's stages read as once it closed
     closing = status.split(":", 1)[1] if status.startswith(("closed:", "closing:")) else None
@@ -146,6 +150,9 @@ def stage_states(
             state = "skipped"  # never called: no activity, the gateway's marker
         elif state == "done" and variables.get(f"{k}_result") == "rejected":
             state = "rejected"
+        mine = (imported or {}).get(k) if a is None else None
+        if mine is not None and state == "queued":
+            state = "done"
         if k == closing:
             state = "closed"
         elif k in later:
@@ -159,8 +166,8 @@ def stage_states(
                 name=s["name"],
                 department=s["department"],
                 state=state,
-                started_at=time_or_none(a.get("startTime") if a else since),
-                ended_at=time_or_none(a.get("endTime") if a else None),
+                started_at=mine[0] if mine else time_or_none(a.get("startTime") if a else since),
+                ended_at=mine[1] if mine else time_or_none(a.get("endTime") if a else None),
                 via=s.get("via"),
                 via_name=s.get("via_name"),
             )
@@ -264,6 +271,23 @@ async def _start_values(conn: AsyncConnection, case_ids: Iterable[UUID]) -> dict
     out: dict[UUID, dict[str, Any]] = {}
     for r in rows:
         out.setdefault(r.case_id, {})[r.field] = r.value
+    return out
+
+
+async def stage_imports(
+    conn: AsyncConnection, case_ids: Iterable[UUID]
+) -> dict[UUID, dict[str, tuple[datetime | None, datetime | None]]]:
+    """S3-59: each imported case's stages done before it came in, with the sheet's dates."""
+    rows = await conn.execute(
+        text(
+            "select case_id, stage, started_at, ended_at from app.case_stage_imports"
+            " where case_id = any(:ids)"
+        ),
+        {"ids": list(case_ids)},
+    )
+    out: dict[UUID, dict[str, tuple[datetime | None, datetime | None]]] = {}
+    for r in rows:
+        out.setdefault(r.case_id, {})[r.stage] = (r.started_at, r.ended_at)
     return out
 
 
@@ -373,6 +397,7 @@ async def list_cases(
     picked = picked[:MAX_CASES]
     async with ctx.db.connect() as conn:
         values = await _start_values(conn, [c.id for c in picked])
+        imported = await stage_imports(conn, [c.id for c in picked])
         ids = [
             tasks.person_ids(workflows[c.release_version].get("fields", {}), values.get(c.id, {}))
             for c in picked
@@ -436,6 +461,7 @@ async def list_cases(
                     variables,
                     activities.get(c.process_instance_id),
                     created.get(c.process_instance_id),
+                    imported=imported.get(c.id),
                 ),
                 fields=shown,
                 open_tasks=open_counts.get(c.code, 0),
@@ -1284,6 +1310,7 @@ async def get_case(ctx: ClientContext, user_id: UUID, code: str) -> CaseDetail:
             )
         ).one_or_none()
         values = (await _start_values(conn, [case.id])).get(case.id, {})
+        imported = (await stage_imports(conn, [case.id])).get(case.id)
         # the active release's rules too, from the rows already read: the case's own release when
         # it is the active one, `newer` when one is, else (a rollback) the one fetch
         active: Any
@@ -1422,7 +1449,9 @@ async def get_case(ctx: ClientContext, user_id: UUID, code: str) -> CaseDetail:
         flow=case.flow,
         title=title(workflow, flow_def, shown) or case.code,
         status=case_status(variables),
-        stages=stage_states(flow_def["stages"], variables, activities, repaired=repaired),
+        stages=stage_states(
+            flow_def["stages"], variables, activities, repaired=repaired, imported=imported
+        ),
         fields=shown,
         open_tasks=0,
         my_tasks=0,

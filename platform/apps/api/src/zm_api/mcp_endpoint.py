@@ -27,7 +27,7 @@ from sqlalchemy import text
 from starlette.requests import Request
 from starlette.types import Receive, Scope, Send
 
-from zm_api import drafts, mcp_oauth, owner_tokens, settings, templates
+from zm_api import drafts, imports, mcp_oauth, owner_tokens, releases, settings, templates
 from zm_api.agent import tools
 from zm_api.auth import RateLimit
 from zm_api.context import ClientContext
@@ -42,6 +42,8 @@ log = logging.getLogger("zm_api.mcp")
 
 PATH = "/mcp"
 VIA = "mcp"
+OWN = {"preview_link", "propose_import_mapping"}
+"""Tools this endpoint answers itself (besides list_clients), for a client."""
 """The change log's `tool` of an edit made here is `mcp:<tool>`."""
 _OWNER = "zm_owner"  # the signed-in owner, in the ASGI scope's state
 
@@ -95,6 +97,29 @@ def tool_list() -> list[types.Tool]:
             " as a role and publishes it.",
             input_schema=only_client,
         ),
+        types.Tool(
+            name="propose_import_mapping",
+            description="S3-59: a mapping of a sites sheet's headers to a flow's fields, from"
+            " the client's published release: `columns` (header → field key), `id_column`,"
+            " `status_column`, and the flow's `stages` to map each status value to. It never"
+            " imports: the client admin checks it in the Import wizard's dry run.",
+            input_schema=_with_client(
+                {
+                    "type": "object",
+                    "additionalProperties": False,
+                    "properties": {
+                        "flow": {"type": "string", "description": "The flow's key"},
+                        "headers": {
+                            "type": "array",
+                            "items": {"type": "string"},
+                            "maxItems": 200,
+                            "description": "The sheet's header row",
+                        },
+                    },
+                    "required": ["flow", "headers"],
+                }
+            ),
+        ),
     ]
     agent = [
         types.Tool(
@@ -145,7 +170,7 @@ async def call_tool(request: Request, name: str, args: dict[str, Any]) -> types.
     owner: TokenOwner = request.scope["state"][_OWNER]
     if name == "list_clients":
         return _result(await list_clients(request))
-    if name != "preview_link" and name not in tools.TOOLS:
+    if name not in OWN and name not in tools.TOOLS:
         return _refused(f"No tool '{name}'")
     if "client_id" not in args:
         return _refused("Name the client: `client_id`, from list_clients")
@@ -162,7 +187,35 @@ async def call_tool(request: Request, name: str, args: dict[str, Any]) -> types.
         return _result(
             {"ok": True, "summary": "Open it, pick Preview as, then Preview", "url": url}
         )
+    if name == "propose_import_mapping":
+        return _result(await propose_import_mapping(ctx, rest))
     return _result(await tools.call(ctx, owner.owner_id, name, rest, via=VIA))
+
+
+async def propose_import_mapping(ctx: ClientContext, args: dict[str, Any]) -> dict[str, Any]:
+    """S3-59: header similarity against the published release's fields; never imports."""
+    headers = [str(h) for h in args.get("headers", [])][:200]
+    async with ctx.db.connect() as conn:
+        release = await releases.active_release(conn)
+    if release is None:
+        return {"ok": False, "summary": "Nothing is published for this client yet"}
+    try:
+        stages = imports.flow_stages(release.workflow, str(args.get("flow", "")))
+    except ApiError:
+        return {"ok": False, "summary": "No such flow in the published release"}
+    mapping = imports.suggest_cases(release.workflow, headers)
+    left = [
+        h
+        for h in headers
+        if h not in mapping.columns and h not in (mapping.id_column, mapping.status_column)
+    ]
+    return {
+        "ok": True,
+        "summary": f"{len(mapping.columns)} of {len(headers)} columns matched a field",
+        "mapping": mapping.model_dump(),
+        "unmatched": left,
+        "stages": [{"key": s["key"], "name": s["name"]} for s in stages],
+    }
 
 
 # --- resources -----------------------------------------------------------------------------------

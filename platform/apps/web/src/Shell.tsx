@@ -28,6 +28,7 @@ function adminPage<P extends object>(pick: (pages: typeof import("./admin")) => 
 const Bulk = adminPage((pages) => pages.Bulk);
 const ChangeRequests = adminPage((pages) => pages.ChangeRequests);
 const Holidays = adminPage((pages) => pages.Holidays);
+const Import = adminPage((pages) => pages.Import);
 const Lists = adminPage((pages) => pages.Lists);
 const People = adminPage((pages) => pages.People);
 
@@ -37,6 +38,7 @@ const CHANGES = "admin/change-requests";
 const LISTS = "admin/lists";
 const HOLIDAYS = "admin/holidays";
 const BULK = "admin/bulk";
+const IMPORT = "admin/import";
 // the lead's page (S3-34): level 2 and above anywhere
 const TEAM = "team";
 const TEAM_NAV = { key: TEAM, label: "Team", icon: UsersRound };
@@ -45,6 +47,7 @@ const ADMIN_NAV = [
   { key: LISTS, label: "Lists", icon: ListTree },
   { key: HOLIDAYS, label: "Holidays", icon: CalendarOff },
   { key: BULK, label: "Bulk actions", icon: Layers },
+  { key: IMPORT, label: "Import", icon: ListTree },
   { key: CHANGES, label: "Change requests", icon: FilePen },
 ];
 
@@ -279,6 +282,8 @@ export function Shell({ workspace }: { workspace: Workspace | null }) {
           <Holidays />
         ) : admin && path === BULK && release ? (
           <Bulk ui={release} />
+        ) : admin && path === IMPORT ? (
+          <Import ui={release ?? null} />
         ) : admin && path === CHANGES ? (
           <ChangeRequests />
         ) : ui.isError ? (

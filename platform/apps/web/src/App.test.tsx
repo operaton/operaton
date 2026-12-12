@@ -1394,6 +1394,94 @@ test("issue 248: Bulk actions holds every Bengaluru case in Legal with a reason,
   expect(posts).toEqual([filter, { filter, reason: "City launch freeze" }, filter]);
 });
 
+// S3-59: the client admin's Import wizard
+const SHEET = {
+  id: "imp-1",
+  kind: "cases",
+  target: "store_launch",
+  file_name: "sites.xlsx",
+  status: "ready",
+  total: 2,
+  imported: 0,
+  skipped: 0,
+  failed: 0,
+  headers: ["Site ID", "Site", "Status"],
+  sample: [{ "Site ID": "S-01", Site: "Indiranagar", Status: "LOI signed" }],
+  values: { Status: ["LOI signed", "Launched"] },
+  fields: [{ key: "site_name", label: "Site name", type: "text", required: false }],
+  stages: [
+    { key: "bd_qualification", name: "BD qualification" },
+    { key: "legal", name: "Legal" },
+  ],
+  mapping: {
+    columns: { Site: "site_name" },
+    id_column: "Site ID",
+    status_column: "Status",
+    statuses: { "LOI signed": { outcome: "open", stages: ["legal"] }, Launched: { outcome: "completed", stages: [] } },
+    dates: {},
+  },
+  created_at: "2026-12-01T00:00:00Z",
+};
+const DRY = {
+  rows: [
+    { row: 2, ref: "S-01", action: "import", outcome: "open", stages: ["legal"], errors: [] },
+    { row: 3, ref: "S-02", action: "refuse", outcome: null, stages: [], errors: ["The status 'On hold' isn't mapped to a stage"] },
+  ],
+  ready: 1,
+  skipped: 0,
+  refused: 1,
+  warnings: ["1 row lacks Monthly rent, which a rule uses"],
+};
+const progress = (position: number, done: boolean) => ({
+  status: done ? "done" : "running",
+  total: 2,
+  position,
+  imported: position - 1,
+  skipped: 0,
+  failed: 1,
+  errors: ["Row 3: no status"],
+  done,
+});
+
+test("S3-59: Import uploads a sheet, dry-runs the mapping, imports in batches and undoes", { timeout: 20_000 }, async () => {
+  let runs = 0;
+  const seen = adminApi({
+    "GET /app/admin/lists": () => json([CITIES]),
+    "POST /app/admin/imports": () => json(SHEET, 201),
+    "POST /app/admin/imports/imp-1/dry-run": () => json(DRY),
+    "POST /app/admin/imports/imp-1/run": () => json(++runs === 1 ? progress(1, false) : progress(2, true)),
+    "POST /app/admin/imports/imp-1/undo": () => json({ count: 1 }),
+  });
+  renderAt("/app/admin/import");
+  const user = userEvent.setup();
+  await user.click(await screen.findByRole("combobox", { name: "What to import" }));
+  await user.click(await screen.findByRole("option", { name: "Sites (Store launch)", hidden: true }));
+  await user.upload(screen.getByLabelText("Sheet"), new File(["a,b\n1,2\n"], "sites.csv", { type: "text/csv" }));
+  expect(await screen.findByText("sites.xlsx: 2 rows.")).toBeDefined();
+  await user.click(screen.getByRole("button", { name: "Dry run" }));
+  expect(await screen.findByText("1 to import, 0 imported before, 1 refused.")).toBeDefined();
+  expect(screen.getByText("The status 'On hold' isn't mapped to a stage")).toBeDefined();
+  expect(screen.getByText("1 row lacks Monthly rent, which a rule uses")).toBeDefined();
+  const [upload, mapping] = (await bodies(seen, "POST")) as [{ kind: string; target: string; content: string }, unknown];
+  expect([upload.kind, upload.target, atob(upload.content)]).toEqual(["cases", "store_launch", "a,b\n1,2\n"]);
+  expect(mapping).toEqual(SHEET.mapping);
+  await user.click(screen.getByRole("button", { name: "Import 1 rows" }));
+  expect(await screen.findByText("1 imported, 0 skipped, 1 failed of 2.")).toBeDefined();
+  expect(runs).toBe(2);
+  await user.click(screen.getByRole("button", { name: "Undo this import" }));
+  expect(await screen.findByText("Undone: 1 removed.")).toBeDefined();
+  await user.click(screen.getByRole("button", { name: "Start over" }));
+  expect(await screen.findByLabelText("Sheet")).toBeDefined();
+});
+
+test("S3-59: a status's picks become where the case is", async () => {
+  const { statusOf } = await import("./Import");
+  expect(statusOf([])).toBeNull();
+  expect(statusOf(["legal", "finance"])).toEqual({ outcome: "open", stages: ["legal", "finance"] });
+  expect(statusOf(["legal", "completed"])).toEqual({ outcome: "completed", stages: [] });
+  expect(statusOf(["closed:legal"])).toEqual({ outcome: "closed", stages: ["legal"] });
+});
+
 // S3-58: the client admin's Holidays page
 const DIWALI = { id: 1, date: "2026-11-08", name: "Diwali", region: null };
 const RAJYOTSAVA = { id: 2, date: "2026-11-01", name: "Rajyotsava", region: "ka" };

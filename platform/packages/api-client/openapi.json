@@ -2892,6 +2892,45 @@
         "title": "DraftOut",
         "type": "object"
       },
+      "DryRunOut": {
+        "properties": {
+          "ready": {
+            "title": "Ready",
+            "type": "integer"
+          },
+          "refused": {
+            "title": "Refused",
+            "type": "integer"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RowPlan"
+            },
+            "title": "Rows",
+            "type": "array"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Warnings",
+            "type": "array"
+          }
+        },
+        "required": [
+          "rows",
+          "ready",
+          "skipped",
+          "refused",
+          "warnings"
+        ],
+        "title": "DryRunOut",
+        "type": "object"
+      },
       "EngineHistory": {
         "description": "The newest engine history reading (S3-60, `zm-worker history-size`): sizes and counts.",
         "properties": {
@@ -4157,6 +4196,298 @@
           "notes"
         ],
         "title": "ImpactOut",
+        "type": "object"
+      },
+      "ImportField": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "required": {
+            "default": false,
+            "title": "Required",
+            "type": "boolean"
+          },
+          "type": {
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "label",
+          "type"
+        ],
+        "title": "ImportField",
+        "type": "object"
+      },
+      "ImportMapping": {
+        "properties": {
+          "columns": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "default": {},
+            "title": "Columns",
+            "type": "object"
+          },
+          "dates": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StageDates"
+            },
+            "default": {},
+            "title": "Dates",
+            "type": "object"
+          },
+          "id_column": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Id Column"
+          },
+          "status_column": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Status Column"
+          },
+          "statuses": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/StatusMap"
+            },
+            "default": {},
+            "title": "Statuses",
+            "type": "object"
+          }
+        },
+        "title": "ImportMapping",
+        "type": "object"
+      },
+      "ImportOut": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "fields": {
+            "items": {
+              "$ref": "#/components/schemas/ImportField"
+            },
+            "title": "Fields",
+            "type": "array"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "headers": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Headers",
+            "type": "array"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "imported": {
+            "title": "Imported",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "cases",
+              "people",
+              "list"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "mapping": {
+            "$ref": "#/components/schemas/ImportMapping"
+          },
+          "sample": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Sample",
+            "type": "array"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "stages": {
+            "items": {
+              "$ref": "#/components/schemas/ImportStage"
+            },
+            "title": "Stages",
+            "type": "array"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          },
+          "values": {
+            "additionalProperties": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "file_name",
+          "status",
+          "total",
+          "imported",
+          "skipped",
+          "failed",
+          "headers",
+          "sample",
+          "values",
+          "fields",
+          "stages",
+          "mapping",
+          "created_at"
+        ],
+        "title": "ImportOut",
+        "type": "object"
+      },
+      "ImportStage": {
+        "properties": {
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "name"
+        ],
+        "title": "ImportStage",
+        "type": "object"
+      },
+      "ImportSummary": {
+        "properties": {
+          "created_at": {
+            "format": "date-time",
+            "title": "Created At",
+            "type": "string"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "file_name": {
+            "title": "File Name",
+            "type": "string"
+          },
+          "id": {
+            "format": "uuid",
+            "title": "Id",
+            "type": "string"
+          },
+          "imported": {
+            "title": "Imported",
+            "type": "integer"
+          },
+          "kind": {
+            "enum": [
+              "cases",
+              "people",
+              "list"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "target",
+          "file_name",
+          "status",
+          "total",
+          "imported",
+          "skipped",
+          "failed",
+          "created_at"
+        ],
+        "title": "ImportSummary",
         "type": "object"
       },
       "InviteAcceptIn": {
@@ -5807,6 +6138,57 @@
         "title": "Problem",
         "type": "object"
       },
+      "ProgressOut": {
+        "properties": {
+          "done": {
+            "title": "Done",
+            "type": "boolean"
+          },
+          "errors": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "failed": {
+            "title": "Failed",
+            "type": "integer"
+          },
+          "imported": {
+            "title": "Imported",
+            "type": "integer"
+          },
+          "position": {
+            "title": "Position",
+            "type": "integer"
+          },
+          "skipped": {
+            "title": "Skipped",
+            "type": "integer"
+          },
+          "status": {
+            "title": "Status",
+            "type": "string"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "status",
+          "total",
+          "position",
+          "imported",
+          "skipped",
+          "failed",
+          "errors",
+          "done"
+        ],
+        "title": "ProgressOut",
+        "type": "object"
+      },
       "PublishOut": {
         "properties": {
           "created": {
@@ -6679,6 +7061,72 @@
         "title": "RowPatch",
         "type": "object"
       },
+      "RowPlan": {
+        "properties": {
+          "action": {
+            "enum": [
+              "import",
+              "skip",
+              "refuse"
+            ],
+            "title": "Action",
+            "type": "string"
+          },
+          "errors": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "outcome": {
+            "anyOf": [
+              {
+                "enum": [
+                  "open",
+                  "completed",
+                  "closed"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Outcome"
+          },
+          "ref": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ref"
+          },
+          "row": {
+            "title": "Row",
+            "type": "integer"
+          },
+          "stages": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "required": [
+          "row",
+          "action"
+        ],
+        "title": "RowPlan",
+        "type": "object"
+      },
       "RowsOut": {
         "properties": {
           "page": {
@@ -6902,6 +7350,48 @@
         "title": "SetRequired",
         "type": "object"
       },
+      "SheetIn": {
+        "properties": {
+          "content": {
+            "maxLength": 27962030,
+            "title": "Content",
+            "type": "string"
+          },
+          "file_name": {
+            "maxLength": 200,
+            "minLength": 1,
+            "title": "File Name",
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "cases",
+              "people",
+              "list"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "target": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Target"
+          }
+        },
+        "required": [
+          "kind",
+          "file_name",
+          "content"
+        ],
+        "title": "SheetIn",
+        "type": "object"
+      },
       "SignedUrl": {
         "properties": {
           "expires_at": {
@@ -6939,6 +7429,34 @@
           "why"
         ],
         "title": "Skipped",
+        "type": "object"
+      },
+      "StageDates": {
+        "properties": {
+          "ended": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Ended"
+          },
+          "started": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Started"
+          }
+        },
+        "title": "StageDates",
         "type": "object"
       },
       "StageOut": {
@@ -7062,6 +7580,30 @@
           "name"
         ],
         "title": "StartingOut",
+        "type": "object"
+      },
+      "StatusMap": {
+        "properties": {
+          "outcome": {
+            "default": "open",
+            "enum": [
+              "open",
+              "completed",
+              "closed"
+            ],
+            "title": "Outcome",
+            "type": "string"
+          },
+          "stages": {
+            "default": [],
+            "items": {
+              "type": "string"
+            },
+            "title": "Stages",
+            "type": "array"
+          }
+        },
+        "title": "StatusMap",
         "type": "object"
       },
       "StepOut": {
@@ -9150,6 +9692,267 @@
           }
         },
         "summary": "Delete Holiday",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/imports": {
+      "get": {
+        "description": "The 50 latest imports.",
+        "operationId": "list_imports_app_admin_imports_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ImportSummary"
+                  },
+                  "title": "Response List Imports App Admin Imports Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "List Imports",
+        "tags": [
+          "app"
+        ]
+      },
+      "post": {
+        "description": "Read the sheet and keep its rows for the dry run; nothing is imported yet. The mapping\nis the one saved for this kind and target, or one suggested from the headers.",
+        "operationId": "upload_app_admin_imports_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SheetIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Upload",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/imports/{import_id}": {
+      "get": {
+        "operationId": "get_import_app_admin_imports__import_id__get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImportOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Get Import",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/imports/{import_id}/dry-run": {
+      "post": {
+        "description": "What each row will become with this mapping, and its errors and warnings; nothing is\nwritten but the mapping, kept for the import and for the next sheet like it.",
+        "operationId": "dry_run_app_admin_imports__import_id__dry_run_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImportMapping"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DryRunOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Dry Run",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/imports/{import_id}/run": {
+      "post": {
+        "description": "Import the next rows (20) with the last dry run's mapping; call again until `done`. A row\nimported before is skipped, a refused one counted as failed with its reason.",
+        "operationId": "run_app_admin_imports__import_id__run_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressOut"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Run",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/imports/{import_id}/undo": {
+      "post": {
+        "description": "Remove what the import made, while nothing has been done on it since.",
+        "operationId": "undo_import_app_admin_imports__import_id__undo_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "import_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Import Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Count"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Undo Import",
         "tags": [
           "app"
         ]

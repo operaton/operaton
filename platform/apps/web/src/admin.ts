@@ -3,5 +3,6 @@
 export { Bulk } from "./Bulk";
 export { ChangeRequests } from "./ChangeRequests";
 export { Holidays } from "./Holidays";
+export { Import } from "./Import";
 export { Lists } from "./Lists";
 export { People } from "./People";

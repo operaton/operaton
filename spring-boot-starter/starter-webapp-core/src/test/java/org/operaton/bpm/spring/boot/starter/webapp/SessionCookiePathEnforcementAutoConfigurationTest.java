@@ -60,19 +60,17 @@ class SessionCookiePathEnforcementAutoConfigurationTest {
   void sessionCookiePathEnforcement_disabled_should_not_register_filter() {
     contextRunner.withPropertyValues(
         "operaton.bpm.webapp.session-cookie-path-enforcement=false"
-    ).run(context -> {
+    ).run(context ->
       assertThat(context)
           .hasNotFailed()
-          .doesNotHaveBean("sessionCookiePathFilter");
-    });
+          .doesNotHaveBean("sessionCookiePathFilter"));
   }
 
   @Test
   void sessionCookiePathEnforcement_absent_should_not_register_filter() {
-    contextRunner.run(context -> {
+    contextRunner.run(context ->
       assertThat(context)
               .hasNotFailed()
-              .doesNotHaveBean("sessionCookiePathFilter");
-    });
+              .doesNotHaveBean("sessionCookiePathFilter"));
   }
 }

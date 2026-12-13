@@ -55,9 +55,8 @@ class JobExecutorConcurrentAcquisitionWithSkipLockedTest {
   @RegisterExtension
   static ProcessEngineExtension engineRule = ProcessEngineExtension.builder()
     .randomEngineName().closeEngineAfterAllTests()
-    .configurator(configuration -> {
-      configuration.setJobExecutorAcquireWithSkipLocked(true);
-    })
+    .configurator(configuration ->
+      configuration.setJobExecutorAcquireWithSkipLocked(true))
     .build();
 
   @RegisterExtension

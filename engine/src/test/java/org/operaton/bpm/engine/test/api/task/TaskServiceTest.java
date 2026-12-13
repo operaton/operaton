@@ -2727,10 +2727,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     ((TaskServiceImpl) taskService).updateVariablesLocal(currentTask.getId(), modifications, deletions);
 
@@ -2746,10 +2746,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     assertThatThrownBy(() -> ((TaskServiceImpl) taskService).updateVariablesLocal("nonExistingId", modifications, deletions)).isInstanceOf(ProcessEngineException.class);
   }
@@ -2760,10 +2760,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     assertThatThrownBy(() -> ((TaskServiceImpl) taskService).updateVariablesLocal(null, modifications, deletions)).isInstanceOf(ProcessEngineException.class);
   }
@@ -2787,10 +2787,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     ((TaskServiceImpl) taskService).updateVariables(currentTask.getId(), modifications, deletions);
 
@@ -2806,10 +2806,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     assertThatThrownBy(() -> ((TaskServiceImpl) taskService).updateVariables("nonExistingId", modifications, deletions)).isInstanceOf(ProcessEngineException.class);
   }
@@ -2820,10 +2820,10 @@ class TaskServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     assertThatThrownBy(() -> ((TaskServiceImpl) taskService).updateVariables(null, modifications, deletions)).isInstanceOf(ProcessEngineException.class);
   }

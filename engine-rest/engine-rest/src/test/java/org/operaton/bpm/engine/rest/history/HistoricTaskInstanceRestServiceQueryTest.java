@@ -639,9 +639,9 @@ public class HistoricTaskInstanceRestServiceQueryTest extends AbstractRestServic
   void testQueryByProcessInstanceBusinessKeyInAsPost() {
     String businessKey1 = "aBusinessKey";
     String businessKey2 = "anotherBusinessKey";
-    List<String> processInstanceBusinessKeyIn = new ArrayList<>();
-    processInstanceBusinessKeyIn.add(businessKey1);
-    processInstanceBusinessKeyIn.add(businessKey2);
+    List<String> processInstanceBusinessKeyIn = List.of(
+      businessKey1,
+      businessKey2);
 
     Map<String, Object> params = new HashMap<>();
     params.put("processInstanceBusinessKeyIn", processInstanceBusinessKeyIn);
@@ -732,9 +732,9 @@ public class HistoricTaskInstanceRestServiceQueryTest extends AbstractRestServic
     String activityInstanceId = MockProvider.EXAMPLE_HISTORIC_TASK_INST_ACT_INST_ID;
     String anotherActivityInstanceId = "anotherActivityInstanceId";
 
-    List<String> activityInstanceIds = new ArrayList<>();
-    activityInstanceIds.add(activityInstanceId);
-    activityInstanceIds.add(anotherActivityInstanceId);
+    List<String> activityInstanceIds = List.of(
+      activityInstanceId,
+      anotherActivityInstanceId);
 
     Map<String, Object> params = new HashMap<>();
     params.put("activityInstanceIdIn", activityInstanceIds);
@@ -2477,9 +2477,9 @@ public class HistoricTaskInstanceRestServiceQueryTest extends AbstractRestServic
     String taskDefinitionKey1 = "aTaskDefinitionKey";
     String taskDefinitionKey2 = "anotherTaskDefinitionKey";
 
-    List<String> taskDefinitionKeys = new ArrayList<>();
-    taskDefinitionKeys.add(taskDefinitionKey1);
-    taskDefinitionKeys.add(taskDefinitionKey2);
+    List<String> taskDefinitionKeys = List.of(
+      taskDefinitionKey1,
+      taskDefinitionKey2);
 
     Map<String, Object> queryParameters = new HashMap<>();
     queryParameters.put("taskDefinitionKeyIn", taskDefinitionKeys);

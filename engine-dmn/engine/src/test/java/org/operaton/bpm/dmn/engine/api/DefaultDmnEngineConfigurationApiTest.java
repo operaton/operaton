@@ -17,6 +17,7 @@
 package org.operaton.bpm.dmn.engine.api;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -85,9 +86,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.setCustomPreDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners())
@@ -104,9 +105,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.customPreDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners())
@@ -123,9 +124,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPreDecisionEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.customPreDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionEvaluationListeners())
@@ -142,9 +143,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.setCustomPostDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners())
@@ -161,9 +162,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPreDecisionEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.setCustomPreDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionEvaluationListeners())
@@ -180,9 +181,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPostDecisionEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.setCustomPostDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionEvaluationListeners())
@@ -199,9 +200,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.customPostDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners())
@@ -218,9 +219,9 @@ class DefaultDmnEngineConfigurationApiTest {
     assertThat(configuration.getCustomPostDecisionEvaluationListeners())
       .isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.customPostDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionEvaluationListeners())

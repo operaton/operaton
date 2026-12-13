@@ -41,10 +41,9 @@ class OperatonBpmConfigurationTest {
   }
 
   private List<ProcessEnginePlugin> createUnordedList() {
-    List<ProcessEnginePlugin> list = new ArrayList<>();
-    list.add(mock(ProcessEnginePlugin.class));
-    list.add(mock(ProcessEnginePlugin.class));
-    return list;
+    return new ArrayList<>(List.of(
+      mock(ProcessEnginePlugin.class),
+      mock(ProcessEnginePlugin.class)));
   }
 
 }

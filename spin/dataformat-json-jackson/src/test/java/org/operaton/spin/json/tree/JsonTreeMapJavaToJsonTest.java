@@ -16,7 +16,6 @@
  */
 package org.operaton.spin.json.tree;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -47,10 +46,10 @@ class JsonTreeMapJavaToJsonTest {
 
   @Test
   void shouldMapListToJson() {
-    List<String> names = new ArrayList<>();
-    names.add("Waldo");
-    names.add("Hugo");
-    names.add("Kermit");
+    List<String> names = List.of(
+      "Waldo",
+      "Hugo",
+      "Kermit");
 
     String json = JSON(names).toString();
 
@@ -103,10 +102,10 @@ class JsonTreeMapJavaToJsonTest {
 
   @Test
   void shouldMapListOfPrimitiveStrings() {
-    List<String> inputList = new ArrayList<>();
-    inputList.add("Waldo");
-    inputList.add("Hugo");
-    inputList.add("Kermit");
+    List<String> inputList = List.of(
+      "Waldo",
+      "Hugo",
+      "Kermit");
 
     SpinJsonNode node = JSON(inputList);
     assertThat(node.isArray()).isTrue();

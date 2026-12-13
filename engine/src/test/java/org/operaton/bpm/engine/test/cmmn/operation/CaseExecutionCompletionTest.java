@@ -80,13 +80,13 @@ class CaseExecutionCompletionTest {
     taskA.complete();
 
     // then
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transition:
-    // active --complete(A)--> completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(A)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transition:
+      // active --complete(A)--> completed
+      // active --complete(Case1)--> completed
+      "active --complete(A)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -142,13 +142,13 @@ class CaseExecutionCompletionTest {
     taskA.manualComplete();
 
     // then
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transition:
-    // active --complete(A)--> completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(A)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transition:
+      // active --complete(A)--> completed
+      // active --complete(Case1)--> completed
+      "active --complete(A)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -504,13 +504,13 @@ class CaseExecutionCompletionTest {
 
     // then
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transition:
-    // enabled --disable(A)-->      disabled
-    // active  --complete(Case1)--> completed
-    expectedStateTransitions.add("enabled --disable(A)--> disabled");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transition:
+      // enabled --disable(A)-->      disabled
+      // active  --complete(Case1)--> completed
+      "enabled --disable(A)--> disabled",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -570,13 +570,13 @@ class CaseExecutionCompletionTest {
 
     // then
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transition:
-    // active --terminate(A)-->    terminated
-    // active  --complete(Case1)--> completed
-    expectedStateTransitions.add("active --terminate(A)--> terminated");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transition:
+      // active --terminate(A)-->    terminated
+      // active  --complete(Case1)--> completed
+      "active --terminate(A)--> terminated",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -1353,17 +1353,17 @@ class CaseExecutionCompletionTest {
 
     // then ////////////////////////////////////////////////////////////////
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transitions:
-    // active --complete(A)-->     completed
-    // active --complete(B)-->     completed
-    // active --complete(X)-->     completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(A)--> completed");
-    expectedStateTransitions.add("active --complete(B)--> completed");
-    expectedStateTransitions.add("active --complete(X)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transitions:
+      // active --complete(A)-->     completed
+      // active --complete(B)-->     completed
+      // active --complete(X)-->     completed
+      // active --complete(Case1)--> completed
+      "active --complete(A)--> completed",
+      "active --complete(B)--> completed",
+      "active --complete(X)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -1458,17 +1458,17 @@ class CaseExecutionCompletionTest {
 
     // then ////////////////////////////////////////////////////////////////
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transitions:
-    // active --complete(A)-->     completed
-    // active --complete(B)-->     completed
-    // active --complete(X)-->     completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(A)--> completed");
-    expectedStateTransitions.add("active --complete(B)--> completed");
-    expectedStateTransitions.add("active --complete(X)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transitions:
+      // active --complete(A)-->     completed
+      // active --complete(B)-->     completed
+      // active --complete(X)-->     completed
+      // active --complete(Case1)--> completed
+      "active --complete(A)--> completed",
+      "active --complete(B)--> completed",
+      "active --complete(X)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -1565,13 +1565,13 @@ class CaseExecutionCompletionTest {
 
     // then ////////////////////////////////////////////////////////////////
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transitions:
-    // active --complete(X)-->     completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(X)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transitions:
+      // active --complete(X)-->     completed
+      // active --complete(Case1)--> completed
+      "active --complete(X)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -1666,13 +1666,13 @@ class CaseExecutionCompletionTest {
 
     // then ////////////////////////////////////////////////////////////////
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
 
-    // expected state transitions:
-    // active --complete(X)-->     completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(X)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transitions:
+      // active --complete(X)-->     completed
+      // active --complete(Case1)--> completed
+      "active --complete(X)--> completed",
+      "active --complete(Case1)--> completed"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -1791,13 +1791,13 @@ class CaseExecutionCompletionTest {
     assertThat(caseInstance.isCompleted()).isTrue();
     assertThat(stageX.isCompleted()).isTrue();
 
-    List<String> expectedStateTransitions = new ArrayList<>();
+    List<String> expectedStateTransitions = List.of(
 
-    // expected state transition:
-    // active --complete(X)-->     completed
-    // active --complete(Case1)--> completed
-    expectedStateTransitions.add("active --complete(X)--> completed");
-    expectedStateTransitions.add("active --complete(Case1)--> completed");
+      // expected state transition:
+      // active --complete(X)-->     completed
+      // active --complete(Case1)--> completed
+      "active --complete(X)--> completed",
+      "active --complete(Case1)--> completed");
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
   }

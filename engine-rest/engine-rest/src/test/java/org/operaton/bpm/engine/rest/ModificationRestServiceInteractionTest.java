@@ -90,12 +90,12 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
     json.put("skipIoMappings", true);
     json.put("processDefinitionId", "processDefinitionId");
     json.put("processInstanceIds", List.of("100", "20"));
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -128,12 +128,12 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
     json.put("skipCustomListeners", true);
     json.put("skipIoMappings", true);
     json.put("processInstanceIds", List.of("100", "20"));
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -166,12 +166,12 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
     json.put("skipCustomListeners", true);
     json.put("skipIoMappings", true);
     json.put("processInstanceIds", List.of("100", "20"));
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -202,9 +202,9 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
     doThrow(new BadUserRequestException(message))
     .when(modificationBuilderMock).execute();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId(EXAMPLE_ACTIVITY_ID).getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
+      ModificationInstructionBuilder.startAfter().activityId(EXAMPLE_ACTIVITY_ID).getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson()));
     json.put("processDefinitionId", "processDefinitionId");
     json.put("instructions", instructions);
 
@@ -222,11 +222,11 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
   @Test
   void executeModificationAsync() {
     Map<String, Object> json = new HashMap<>();
-    List<Map<String, Object>> instructions = new ArrayList<>();
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson()));
     json.put("processDefinitionId", "processDefinitionId");
     json.put("instructions", instructions);
     json.put("processInstanceIds", List.of("100", "20"));
@@ -257,9 +257,9 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
     doThrow(new BadUserRequestException(message))
     .when(modificationBuilderMock).executeAsync();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId(EXAMPLE_ACTIVITY_ID).getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
+      ModificationInstructionBuilder.startAfter().activityId(EXAMPLE_ACTIVITY_ID).getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -593,10 +593,10 @@ public class ModificationRestServiceInteractionTest extends AbstractRestServiceT
 
     Map<String, Object> json = new HashMap<>();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson()));
 
     json.put("instructions", instructions);
     json.put("processInstanceIds", List.of("200", "323"));

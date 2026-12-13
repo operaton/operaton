@@ -75,10 +75,10 @@ class CaseInstanceTest {
     // ()        --create(Case1)--> active
     // ()        --create(A)-->     available
     // available --enable(A)-->     enabled
-    List<String> expectedStateTransitions = new ArrayList<>();
-    expectedStateTransitions.add("() --create(Case1)--> active");
-    expectedStateTransitions.add("() --create(A)--> available");
-    expectedStateTransitions.add("available --enable(A)--> enabled");
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
+      "() --create(Case1)--> active",
+      "() --create(A)--> available",
+      "available --enable(A)--> enabled"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 
@@ -329,10 +329,10 @@ class CaseInstanceTest {
     // ()        --create(Case1)--> active
     // ()        --create(X)-->     available
     // available --enable(X)-->     enabled
-    List<String> expectedStateTransitions = new ArrayList<>();
-    expectedStateTransitions.add("() --create(Case1)--> active");
-    expectedStateTransitions.add("() --create(X)--> available");
-    expectedStateTransitions.add("available --enable(X)--> enabled");
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
+      "() --create(Case1)--> active",
+      "() --create(X)--> available",
+      "available --enable(X)--> enabled"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
     return expectedStateTransitions;
@@ -459,14 +459,14 @@ class CaseInstanceTest {
     // available --enable(X1)-->    enabled
     // ()        --create(Y)-->     available
     // available --enable(Y)-->     enabled
-    List<String> expectedStateTransitions = new ArrayList<>();
-    expectedStateTransitions.add("() --create(Case1)--> active");
-    expectedStateTransitions.add("() --create(A1)--> available");
-    expectedStateTransitions.add("available --enable(A1)--> enabled");
-    expectedStateTransitions.add("() --create(X1)--> available");
-    expectedStateTransitions.add("available --enable(X1)--> enabled");
-    expectedStateTransitions.add("() --create(Y)--> available");
-    expectedStateTransitions.add("available --enable(Y)--> enabled");
+    List<String> expectedStateTransitions = new ArrayList<>(List.of(
+      "() --create(Case1)--> active",
+      "() --create(A1)--> available",
+      "available --enable(A1)--> enabled",
+      "() --create(X1)--> available",
+      "available --enable(X1)--> enabled",
+      "() --create(Y)--> available",
+      "available --enable(Y)--> enabled"));
 
     assertThat(stateTransitionCollector.stateTransitions).isEqualTo(expectedStateTransitions);
 

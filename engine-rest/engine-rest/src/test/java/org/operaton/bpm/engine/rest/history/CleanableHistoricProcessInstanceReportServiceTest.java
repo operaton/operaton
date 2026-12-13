@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.rest.history;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -100,9 +99,9 @@ public class CleanableHistoricProcessInstanceReportServiceTest extends AbstractR
     when(anotherReportResult.getCleanableProcessInstanceCount()).thenReturn(0L);
     when(anotherReportResult.getTenantId()).thenReturn(ANOTHER_EXAMPLE_TENANT_ID);
 
-    List<CleanableHistoricProcessInstanceReportResult> mocks = new ArrayList<>();
-    mocks.add(reportResult);
-    mocks.add(anotherReportResult);
+    List<CleanableHistoricProcessInstanceReportResult> mocks = List.of(
+      reportResult,
+      anotherReportResult);
 
     when(report.list()).thenReturn(mocks);
     when(report.count()).thenReturn((long) mocks.size());

@@ -15,8 +15,8 @@
  * limitations under the License.
  */
 package org.operaton.bpm.engine.test.api.task;
-import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.junit.jupiter.api.Test;
@@ -129,14 +129,14 @@ class TaskVariablesTest {
 
     // typed variable API
 
-    ArrayList<String> serializableValue = new ArrayList<>();
-    serializableValue.add("1");
-    serializableValue.add("2");
+    List<String> serializableValue = List.of(
+      "1",
+      "2");
     taskService.setVariable(taskId, "objectVariable", objectValue(serializableValue).create());
 
-    ArrayList<String> serializableValueLocal = new ArrayList<>();
-    serializableValueLocal.add("3");
-    serializableValueLocal.add("4");
+    List<String> serializableValueLocal = List.of(
+      "3",
+      "4");
     taskService.setVariableLocal(taskId, "objectVariableLocal", objectValue(serializableValueLocal).create());
 
     Object value = taskService.getVariable(taskId, "objectVariable");

@@ -56,7 +56,7 @@ public class CompensationEventSubscriptionWalker extends ReferenceWalker<EventSu
   protected Collection<EventSubscriptionEntity> nextElements() {
     EventSubscriptionEntity eventSubscriptionEntity = getRequiredCurrentElement();
     ExecutionEntity compensatingExecution = CompensationUtil.getCompensatingExecution(eventSubscriptionEntity);
-    return (compensatingExecution != null) ? compensatingExecution.getCompensateEventSubscriptions() : emptyList();
+    return compensatingExecution != null ? compensatingExecution.getCompensateEventSubscriptions() : emptyList();
   }
 
 }

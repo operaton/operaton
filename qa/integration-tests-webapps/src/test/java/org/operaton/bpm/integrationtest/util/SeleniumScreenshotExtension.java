@@ -77,7 +77,7 @@ public class SeleniumScreenshotExtension implements AfterTestExecutionCallback, 
       return;
     }
 
-    WebDriver webDriver = (driver instanceof RemoteWebDriver) ? new Augmenter().augment(driver) : driver;
+    WebDriver webDriver = driver instanceof RemoteWebDriver ? new Augmenter().augment(driver) : driver;
     File scrFile = ((TakesScreenshot) webDriver).getScreenshotAs(OutputType.FILE);
     String now = new SimpleDateFormat("yyyyMMdd-HHmmss").format(new Date());
     String scrFilename = "%s-%s-%s.png".formatted(context.getRequiredTestClass().getSimpleName(), context.getRequiredTestMethod().getName(), now);

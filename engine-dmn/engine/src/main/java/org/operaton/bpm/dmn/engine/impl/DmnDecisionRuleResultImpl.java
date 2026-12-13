@@ -158,7 +158,7 @@ public @NullMarked class DmnDecisionRuleResultImpl implements DmnDecisionRuleRes
   @Override
   public @Nullable Object get(Object key) {
     TypedValue typedValue = outputValues.get(key);
-    return (typedValue != null ? typedValue.getValue() : null);
+    return typedValue != null ? typedValue.getValue() : null;
   }
 
   @Override
@@ -210,7 +210,7 @@ public @NullMarked class DmnDecisionRuleResultImpl implements DmnDecisionRuleRes
 
     @Override
     public @Nullable Object getValue() {
-      return (typedValue != null ? typedValue.getValue() : null);
+      return typedValue != null ? typedValue.getValue() : null;
     }
 
     @Override

@@ -55,7 +55,10 @@ from zm_schema.models import (
     Id,
     LegacyRule,
     NotifyRule,
+    OutcomeRule,
+    RuleOutputRule,
     RuleTable,
+    StageRule,
     StatusDef,
 )
 
@@ -3627,12 +3630,30 @@ def _rule_problem(cond: Condition, fields: Doc) -> str | None:
     return None
 
 
+def _rule_reads(c: Condition) -> set[str]:
+    """The names one leaf of a rule looks up in a case's values."""
+    if isinstance(c, FieldCondition):
+        return {k for k in (c.field, getattr(c.value, "field", None)) if k}
+    if isinstance(c, OutcomeRule):
+        return {f"{c.outcome.task}_outcome", f"{c.outcome.task}_result"}
+    if isinstance(c, StageRule):
+        return {f"{c.stage}_result"}
+    if isinstance(c, RuleOutputRule):
+        return {f"{c.rule}__{c.output}"}
+    return {"initiator_groups"}
+
+
 async def test_condition(ctx: ClientContext, a: ConditionTry) -> Result:
     doc = (await _draft(ctx))[0]
     rule, fields = _rule(a.condition), doc.get("fields", {})
     cond = TypeAdapter(Condition).validate_python(rule)
     if problem := _rule_problem(cond, fields):
         raise UnprocessableContent(f"Can't try this rule: {problem}")
+    reads = {k for c in conditions.leaves(cond) for k in _rule_reads(c)}
+    if unknown := sorted(a.values.keys() - fields.keys() - reads):
+        raise UnprocessableContent(
+            f"Can't try this rule: it reads no value '{unknown[0]}', and no field has that key"
+        )
     depts = doc["org"]["departments"]
     try:
         holds = conditions.evaluate(
@@ -3651,14 +3672,7 @@ async def test_condition(ctx: ClientContext, a: ConditionTry) -> Result:
         {d["key"]: d["name"] for d in depts},
         {t["id"]: t["name"] for _, t in _tasks(doc)},
     )
-    reads = {
-        k
-        for c in conditions.leaves(cond)
-        if isinstance(c, FieldCondition)
-        for k in (c.field, getattr(c.value, "field", None))
-        if k
-    }
-    blank = sorted(k for k in reads if a.values.get(k) in (None, "", []))
+    blank = sorted(k for k in reads & fields.keys() if a.values.get(k) in (None, "", []))
     why = f"{'Holds' if holds else 'Does not hold'}: {said}"
     if blank:
         why += f" (not filled: {', '.join(blank)})"

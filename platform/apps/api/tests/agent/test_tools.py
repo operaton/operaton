@@ -4130,6 +4130,11 @@ def test_skip_and_routes_are_removed_by_null_and_empty(held: SimpleNamespace) ->
             "Can't try this rule: a value isn't of its field's type",
         ),
         ({"legacy": "${x}"}, {}, "Can't try this rule: a v1 text rule"),
+        (  # a typo would read as "not filled"
+            {"outcome": {"task": "bd_review_draft", "is": "archive"}},
+            {"bd_reviw_draft_outcome": "archive"},
+            "Can't try this rule: it reads no value 'bd_reviw_draft_outcome'",
+        ),
     ],
 )
 def test_test_condition_says_whether_a_rule_holds_and_why(

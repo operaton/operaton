@@ -229,9 +229,10 @@ def reseal(conn: psycopg.Connection) -> list[str]:
 def reseal_events(
     clients: list[tuple[str, bytes | None]], connect: Callable[[str], Any] | None = None
 ) -> list[str]:
-    """Issue 244: every ready client's webhook secrets (`app.event_secrets` in its own vault),
-    moved the same way, one transaction a client; the slugs whose vault can't be reached or
-    whose secrets open with neither key (left as they are)."""
+    """Every ready client's webhook secrets (`app.event_secrets`, issue 244) and connections
+    (`app.connections`, #245) in its own vault, moved the same way, one transaction a client; the
+    slugs whose vault can't be reached or whose secrets open with neither key (left as they
+    are)."""
     connect = connect or (lambda dsn: psycopg.connect(libpq(dsn), autocommit=True))
     failed: list[str] = []
     for slug, box in clients:
@@ -240,16 +241,21 @@ def reseal_events(
             if not dsn:
                 continue  # no vault in the registry
             with connect(dsn) as conn, conn.transaction():
-                rows = conn.execute(
-                    "select event_key, sealed from app.event_secrets for update"
-                ).fetchall()
-                for key, secret in rows:
-                    conn.execute(
-                        "update app.event_secrets set sealed = %s where event_key = %s",
-                        (sealed.rotate(bytes(secret)), key),
-                    )
+                for table, name in (("event_secrets", "event_key"), ("connections", "key")):
+                    rows = conn.execute(
+                        f"select {name}, sealed from app.{table} for update"
+                    ).fetchall()
+                    for key, secret in rows:
+                        conn.execute(
+                            f"update app.{table} set sealed = %s where {name} = %s",
+                            (sealed.rotate(bytes(secret)), key),
+                        )
         except Exception as exc:  # only its type: a connection error names the host and role
-            log.error("event secrets not resealed (%s)", type(exc).__name__, extra={"client": slug})
+            log.error(
+                "event and connection secrets not resealed (%s)",
+                type(exc).__name__,
+                extra={"client": slug},
+            )
             failed.append(slug)
     return failed
 

@@ -72,3 +72,32 @@ root one is listed. Client admins see the count in the nav, and the owner sees i
   reasons (an external task's) go to both; `external_tasks.reason` keeps any other error's text out of them.
 - **Finding a stage from a process.** Read `definitionKey`, never the definition id: the engine's ids are at most 64
   characters, and it drops the key from a longer one, as ours nearly always are.
+
+## Connector steps (#245)
+
+A step with `integration` is an external task on the topic `zm.<connector>`: `http_post`, `email` or `pdf_letter`
+(`zm_schema.connectors` describes them, `zm_worker.connectors` runs them). One run, in order:
+
+1. The worker locks the task for 5 minutes and reads the step from the case's own release.
+2. It runs the connector.
+3. It saves the outputs as a submission by the client's system user: `form_key = integration:<connector>`,
+   `operaton_task_id` = the external task's id, so there is one per run.
+4. It completes the task with only the outputs a rule reads (D5).
+
+| What went wrong | What happens |
+|---|---|
+| A crash after 3 | The next run finds the submission and only completes: nothing is sent twice. |
+| A crash between 2 and 3 | It is sent again with the same `X-Zm-Delivery` (or mail key), so the other side can drop the repeat. |
+| No answer, 5xx, 408, 425, 429 | 3 tries, waiting 1 minute, then 10. Then an incident. |
+| 400, 409, 422: the data was refused | The BPMN error `ZM_<connector>_FAILED`, which the step's `on_error` catches. Without one, an incident. The reason is the submission's comment. |
+| Any other answer, or one without an output we need | An incident at once: trying again would change nothing. |
+
+An incident shows under Needs attention, with Retry and, for a client admin, **Do it by hand**: it locks the task (so no
+try runs meanwhile), saves the values as that person's submission (`outcome = by_hand`) and completes the task. A step
+that writes a document can only be retried.
+
+- **The last failure gives its lock back.** `failure` keeps the lock for `retryTimeout`, even at 0 retries; the worker
+  sends 0 then, or Retry and Do it by hand would wait a minute.
+- **Where it can send.** Only to a connection's URL, which a platform owner sets in the console. The worker refuses a
+  name that leads to a private address, connects to the address it checked, and follows no redirect.
+- **The sandbox has no worker.** `simulate_case` answers a connector's step from its script.

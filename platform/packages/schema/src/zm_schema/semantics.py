@@ -28,6 +28,7 @@ from zm_schema.conditions import (
     leaves,
     value_problem,
 )
+from zm_schema.connectors import CONNECTORS, placeholders
 from zm_schema.errors import Error, join
 from zm_schema.forms import pattern_problem
 from zm_schema.groups import group_id
@@ -42,6 +43,7 @@ from zm_schema.models import (
     DueField,
     FieldApprover,
     FieldCondition,
+    FieldDef,
     FieldPerformer,
     FieldRef,
     FieldValidate,
@@ -50,6 +52,8 @@ from zm_schema.models import (
     InitiatorAtLeastRule,
     InitiatorInRule,
     InitiatorPerformer,
+    Integration,
+    IntegrationStep,
     LegacyRule,
     LevelPerformer,
     ListSource,
@@ -92,7 +96,7 @@ EVENT_TYPES = {
     "yes_no",
     "rating",
 }
-"""Field types an event (issue 244) may fill: one plain value each."""
+"""Field types an event (issue 244) or a connector (#245) may fill: one plain value each."""
 
 FIELD_KEY = re.compile(r"^[a-z][a-z0-9_]{1,40}$")
 NUMBER_TYPES = {"number", "currency", "percent", "computed"}
@@ -168,13 +172,14 @@ RESERVED_KEY_PARTS = ("__appr_", "__split", "__join", "__lane", "__b", "__fe_", 
 def clashes_with_node_ids(key: str, task_ids: Iterable[str]) -> bool:
     """True when a block key could equal a BPMN node id the compiler makes (#215): the start and
     end events, a task's gateway (`<task>_gw`) or skip gateway (`<task>_skip`), a start-case
-    step's wait (`<step>_wait`, #223), the `__appr_`, `__split`, `__join`, `__lane`, `__b` and
-    `__fe_` ids of approvals and blocks, and a watch's `watch__<key>` (issue 249)."""
+    step's wait (`<step>_wait`, #223), a connector's refusal (`<step>__refused`, #245), the
+    `__appr_`, `__split`, `__join`, `__lane`, `__b` and `__fe_` ids of approvals and blocks, and a
+    watch's `watch__<key>` (issue 249)."""
     return (
         key in RESERVED_BLOCK_KEYS
         or key.endswith(RESERVED_KEY_ENDS)
         or any(part in key for part in RESERVED_KEY_PARTS)
-        or any(key in (f"{t}_gw", f"{t}_skip", f"{t}_wait") for t in task_ids)
+        or any(key in (f"{t}_gw", f"{t}_skip", f"{t}_wait", f"{t}__refused") for t in task_ids)
     )
 
 
@@ -228,6 +233,12 @@ def add_period(day: date, period: tuple[int, int, int, int]) -> date:
 
 
 _DURATION = re.compile(r"^P(?:(\d+)W)?(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$")
+
+
+def many_files(f: FieldDef) -> bool:
+    """A document field whose value is a list of files: one with a file count other than 1."""
+    d = f.document
+    return d is not None and (d.min_files or d.max_files) is not None and d.max_files != 1
 
 
 def duration_seconds(s: str) -> int:
@@ -601,6 +612,8 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
                 err(ip, "a for-each can't hold another for-each")
             elif isinstance(inner, StartCaseStep):
                 err(ip, "a step inside a for-each can't open a case")
+            elif isinstance(inner, IntegrationStep):  # every item would fill the same fields
+                err(ip, "a step inside a for-each can't run a connector")
             elif isinstance(inner, Task) and inner.approval is not None:
                 if inner.approval.on_reject == "end_stage":
                     err(
@@ -1200,6 +1213,57 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
     # (error path, source field, fields filled before the step inside the sub-flow), per sub-flow
     sub_steps: dict[str, list[tuple[str, str, set[str]]]] = {}
 
+    def check_integration(
+        it: Integration, path: str, here: Flow | Subflow, before: set[str], here_key: str = ""
+    ) -> None:
+        """A connector's step (#245): its connector's own inputs and outputs, each input read from
+        a field filled before the step, each output a field its result can fill."""
+        manifest = CONNECTORS[it.connector]
+        if manifest.connection and it.connection is None:
+            err(path, f"{it.connector} needs a `connection`: a name for the client's endpoint")
+        if not manifest.connection and it.connection is not None:
+            err(join(path, "connection"), f"{it.connector} takes no connection")
+        if not manifest.free:
+            for what, given, known in (
+                ("inputs", it.inputs, manifest.inputs),
+                ("outputs", it.outputs, manifest.outputs),
+            ):
+                for key in sorted(set(given) - set(known)):
+                    err(join(path, what, key), f"{it.connector} has no '{key}'")
+                for key in sorted(set(known) - set(given)):
+                    err(join(path, what), f"{it.connector} needs '{key}'")
+        for key, value in it.inputs.items():
+            at = join(path, "inputs", key)
+            ref = isinstance(value, FieldRef)
+            for name in [value.field] if ref else placeholders(str(value)):
+                if name not in doc.fields:
+                    err(at, f"unknown field '{name}'")
+                elif doc.fields[name].type in ("document", "info"):
+                    err(at, f"a connector can't send '{name}': it is a {doc.fields[name].type}")
+                elif isinstance(here, Flow):
+                    if name not in before:
+                        err(at, f"field '{name}' is not filled before this step")
+                else:  # as a start-case step's: checked for each flow that uses the sub-flow
+                    sub_steps.setdefault(here_key, []).append((at, name, before))
+        filled: set[str] = set()
+        for key, name in it.outputs.items():
+            at = join(path, "outputs", key)
+            target = doc.fields.get(name)
+            want = manifest.outputs.get(key)
+            if target is None:
+                err(at, f"unknown field '{name}'")
+            elif want is not None and target.type != want:
+                err(at, f"'{name}' is not a {want} field")
+            elif want == "document" and target.document and "pdf" not in target.document.accept:
+                err(at, f"'{name}' doesn't accept a pdf")
+            elif want == "document" and many_files(target):
+                err(at, f"'{name}' holds several files; a connector fills one")
+            elif want is None and target.type not in EVENT_TYPES:
+                err(at, f"a connector can't fill '{name}': it is a {target.type} field")
+            elif name in filled:
+                err(at, f"'{name}' is filled twice")
+            filled.add(name)
+
     def check_start_case(
         step: StartCaseStep, path: str, here: Flow | Subflow, before: set[str], here_key: str = ""
     ) -> None:
@@ -1422,7 +1486,10 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
                     starts.add(item.id)
                     if item.wait.event is not None and item.wait.event not in event_keys:
                         err(join(ip, "wait.event"), f"unknown event '{item.wait.event}'")
-                if isinstance(item, Task | StartCaseStep | RuleStep | WaitStep):
+                if isinstance(item, IntegrationStep):
+                    check_text(item.name, join(ip, "name"))
+                    starts.add(item.id)
+                if isinstance(item, Task | StartCaseStep | RuleStep | WaitStep | IntegrationStep):
                     if WATCH_PREFIX in item.id:  # a watch's node ids are `watch__<key>…`
                         err(join(ip, "id"), f"'{WATCH_PREFIX}' is reserved for watch rules")
                     if item.id in task_seen:
@@ -1463,9 +1530,12 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
                     block_keys.setdefault(item.key, ip)
             root = join(sp, "tasks")
             for item, ip, place in stage_items(stage.tasks, root, Place((root,))):
-                on = item.wait.on_timeout if isinstance(item, WaitStep) else None
+                on, at = None, join(ip, "wait.on_timeout.to")
+                if isinstance(item, WaitStep):
+                    on = item.wait.on_timeout
+                elif isinstance(item, IntegrationStep):  # #245
+                    on, at = item.integration.on_error, join(ip, "integration.on_error.to")
                 if isinstance(on, TimeoutTo):  # issue 244: as a route's `to`
-                    at = join(ip, "wait.on_timeout.to")
                     if on.to not in in_stage:
                         err(at, f"'{on.to}' is not a task in stage '{stage.key}'")
                     elif not place.reaches(in_stage[on.to]):
@@ -1746,6 +1816,11 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
                             msg = f"input '{key}' of '{item.rule}' is filled after this step"
                             err(join(ip, "rule"), msg)
                     decided.add(f"rule:{item.rule}")
+                elif isinstance(item, IntegrationStep):
+                    check_integration(
+                        item.integration, join(ip, "integration"), here, before, here_key
+                    )
+                    before |= set(item.integration.outputs.values())
                 elif isinstance(item, WaitStep) and item.wait.until is not None:
                     check_wait_until(item.wait.until, join(ip, "wait.until"), before)
                 elif isinstance(item, WaitStep) and item.wait.event in event_sets:
@@ -2323,8 +2398,12 @@ def watched_fields(w: Watch) -> set[str]:
 
 
 def stage_fills(doc: WorkflowV1, stage: Stage) -> set[str]:
-    """The fields the forms of a stage's steps hold (a watch's step's too)."""
+    """The fields the forms of a stage's steps hold (a watch's step's too), and its connectors'
+    outputs (#245)."""
     out: set[str] = set()
+    for item, _, _ in stage_items(stage.tasks, "", Place(())):
+        if isinstance(item, IntegrationStep):
+            out |= set(item.integration.outputs.values())
     for t, _, _ in stage_tasks(stage, ""):
         form = doc.forms.get(t.form) if t.form else None
         for section in form.sections if form else []:

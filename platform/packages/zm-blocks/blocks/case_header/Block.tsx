@@ -1,4 +1,4 @@
-import { Anchor, Badge, Button, Checkbox, Code, Group, Menu, Modal, Select, Stack, Text, Textarea, TextInput, Title } from "@mantine/core";
+import { Anchor, Badge, Button, Code, Group, Menu, Modal, Stack, Text, Textarea, Title } from "@mantine/core";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { notifyError, notifyInfo, RepairDialog, StageTracker, StatusPill, TONE_COLORS } from "@zm/ui";
 import { useState } from "react";
@@ -6,6 +6,7 @@ import { Link } from "react-router";
 import { useBlocksApi } from "../../src/api";
 import { FieldValue, flowOf, runsOf, startFieldText, STATUS, trackerStages, WithCase, type CaseDetail } from "../../src/cases";
 import { FieldHistory } from "../../src/FieldHistory";
+import { PlainInput } from "../../src/PlainInput";
 import type { BlockProps } from "../../src/registry";
 
 /** `props` as manifest.json allows them (the renderer has already validated them). */
@@ -177,25 +178,6 @@ function Controls({ c }: { c: CaseDetail }) {
 }
 
 type Receivable = CaseDetail["receivable"][number];
-const NUMERIC = new Set(["number", "currency", "percent", "rating"]);
-
-/** one input per field of an event, by the field's type: what "Mark received" sends */
-function EventInput({ f, value, set }: { f: Receivable["fields"][number]; value: unknown; set: (v: unknown) => void }) {
-  if (f.type === "yes_no") return <Checkbox label={f.label} checked={value === true} onChange={(e) => set(e.currentTarget.checked)} />;
-  if (f.type === "select") return <Select label={f.label} data={f.options} value={(value as string) ?? null} onChange={(v) => set(v ?? undefined)} clearable />;
-  if (NUMERIC.has(f.type))
-    // a plain number input: Mantine's NumberInput would pull its chunk into the initial bundle
-    return (
-      <TextInput
-        label={f.label}
-        type="number"
-        value={typeof value === "number" ? String(value) : ""}
-        onChange={(e) => set(e.currentTarget.value === "" ? undefined : Number(e.currentTarget.value))}
-      />
-    );
-  const type = f.type === "date" ? "date" : "text";
-  return <TextInput label={f.label} type={type} value={(value as string) ?? ""} onChange={(e) => set(e.currentTarget.value || undefined)} />;
-}
 
 /** mark an event from outside received by hand (issue 244): the fallback when the other system's
  * webhook doesn't come; offered for the events the API lists in `receivable`. */
@@ -251,7 +233,7 @@ function Received({ c }: { c: CaseDetail }) {
       <Modal opened={event !== null} onClose={close} title={event ? `${event.label}: ${c.code}` : ""}>
         <Stack gap="sm">
           <Text size="sm">Records it as received now, as you, and moves on the step waiting for it.</Text>
-          {event?.fields.map((f) => <EventInput key={f.key} f={f} value={values[f.key]} set={(v) => setValues((was) => ({ ...was, [f.key]: v }))} />)}
+          {event?.fields.map((f) => <PlainInput key={f.key} f={f} value={values[f.key]} set={(v) => setValues((was) => ({ ...was, [f.key]: v }))} />)}
           {refused && (
             <Text size="sm" c="red">
               {refused}

@@ -104,12 +104,19 @@ def check_values(
     workflow: Mapping[str, Any], event: Mapping[str, Any], values: Mapping[str, Any]
 ) -> dict[str, Any]:
     """Only the event's fields, each as its field's type allows (422 otherwise)."""
+    return check_fields(workflow, [s["field"] for s in event.get("sets", [])], values)
+
+
+def check_fields(
+    workflow: Mapping[str, Any], keys: list[str], values: Mapping[str, Any], required: bool = False
+) -> dict[str, Any]:
+    """Only those fields, each as its type allows; with `required`, every one of them."""
     defs = workflow.get("fields", {})
-    keys = [s["field"] for s in event.get("sets", [])]
     extra = sorted(set(values) - set(keys))
     props = {k: field_schema(k, FieldDef.model_validate(defs[k])) for k in keys if k in defs}
     schema = {"type": "object", "properties": {k: v for k, v in props.items() if v is not None}}
-    errors = [FieldError(path=f"/{k}", message="Not a field of this event") for k in extra]
+    schema["required"] = keys if required else []
+    errors = [FieldError(path=f"/{k}", message="Not a field of this step") for k in extra]
     errors += [FieldError(**e) for e in submission_errors(schema, dict(values))]
     if errors:
         raise FormInvalid(sorted(errors, key=lambda e: e.path))
@@ -186,21 +193,6 @@ async def _system_user(conn: AsyncConnection) -> UUID:
     return found
 
 
-async def _routing(
-    conn: AsyncConnection, case: tasks.Case, event_key: str, values: Mapping[str, Any]
-) -> dict:
-    """The values a rule of the case's release reads (D5, its `event:<key>` routing variables):
-    only those reach the engine."""
-    row = (
-        await conn.execute(
-            text("select workflow, routing_vars from app.releases where version = :v"),
-            {"v": case.release_version},
-        )
-    ).one()
-    names = set(row.routing_vars.get(f"event:{event_key}", []))
-    return tasks.routing_values(names, values, encode=tasks.encodes_lists(row.workflow))
-
-
 async def _held(conn: AsyncConnection, case_id: UUID) -> bool:
     """The case's last hold or resume (issue 220) was a hold."""
     last = (
@@ -234,26 +226,12 @@ async def deliver(
 ) -> UUID | None:
     """Save `values` as `by`'s submission for the event, then correlate its message to the case.
     The submission id, or None when nothing waited (the submission is gone again)."""
-    submission = uuid4()
+    key = f"event:{event_key}"
     async with ctx.db.begin() as conn:
-        await conn.execute(
-            text(
-                "insert into app.submissions (id, case_id, task_def_key, operaton_task_id,"
-                " form_key, release_version, values, status, submitted_by, idempotency_key)"
-                " values (:id, :c, :tdk, :src, :tdk, :rv, :vals, 'committed', :by, :src)"
-            ).bindparams(bindparam("vals", type_=JSONB)),
-            {
-                "id": submission,
-                "c": case.id,
-                "tdk": f"event:{event_key}",
-                "src": source,
-                "rv": case.release_version,
-                "vals": dict(values),
-                "by": by,
-            },
+        submission = await tasks.save_step(
+            conn, case, key=key, source=source, form_key=key, values=values, by=by
         )
-        await tasks._insert_values(conn, case.id, values, case.release_version, submission)
-        engine = await _routing(conn, case, event_key, values)
+        engine = await tasks.step_routing(conn, case, key, values)
     try:
         took = await ctx.operaton.correlate_all(event_message(event_key), case.code, engine)
     except OperatonError as e:
@@ -442,6 +420,17 @@ async def mark_received(
     return ReceivedOut(code=code, event=event_key)
 
 
+def field_input(defs: Mapping[str, Any], key: str) -> dict[str, Any]:
+    """What a form needs to ask for a field's value: an event's, or a connector's by hand (#245)."""
+    f = defs.get(key, {})
+    return {
+        "key": key,
+        "label": f.get("label", key),
+        "type": f.get("type", "text"),
+        "options": [{"value": o["id"], "label": o["label"]} for o in f.get("options") or []],
+    }
+
+
 def receivable(
     workflow: Mapping[str, Any], flow_key: str, levels: Mapping[str, int], admin: bool
 ) -> list[dict[str, Any]]:
@@ -451,15 +440,7 @@ def receivable(
     for ev in workflow.get("events", []):
         departments = wait_departments(workflow, flow_key, ev["key"])
         if departments and (admin or departments & set(levels)):
-            fields = [
-                {
-                    "key": s["field"],
-                    "label": defs.get(s["field"], {}).get("label", s["field"]),
-                    "type": defs.get(s["field"], {}).get("type", "text"),
-                    "options": [o["value"] for o in defs.get(s["field"], {}).get("options") or []],
-                }
-                for s in ev.get("sets", [])
-            ]
+            fields = [field_input(defs, s["field"]) for s in ev.get("sets", [])]
             out.append({"key": ev["key"], "label": ev["label"], "fields": fields})
     return out
 

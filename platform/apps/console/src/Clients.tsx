@@ -25,6 +25,7 @@ import { ClientCards } from "./ClientCards";
 import { EngineHistory } from "./EngineHistory";
 import { Attention } from "./Attention";
 import { Broadcasts } from "./Broadcasts";
+import { Connections } from "./Connections";
 import { Events } from "./Events";
 import { onWeb } from "./Preview";
 import { PublishDialog, SaveAsTemplate } from "./Publish";
@@ -558,6 +559,9 @@ export function ClientPage() {
 
             {/* webhooks of the live release's events (issue 244): the owner sets their secrets */}
             {c.status === "ready" && c.releases.length > 0 && <Events clientId={id} />}
+
+            {/* the endpoints the connector steps name (#245); a draft's too, so they're set up before Publish */}
+            {c.status === "ready" && <Connections clientId={id} />}
 
             {/* broadcast steps of the live release (issue 248): sent to many running cases */}
             {c.status === "ready" && c.releases.length > 0 && <Broadcasts clientId={id} />}

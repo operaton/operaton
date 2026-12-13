@@ -533,15 +533,21 @@ class OperatonClient:
 
     # External tasks and messages (#223): the worker's start-case steps
     async def fetch_and_lock(
-        self, worker_id: str, topics: list[str], lock_ms: int, max_tasks: int
+        self,
+        worker_id: str,
+        topics: list[str],
+        lock_ms: int,
+        max_tasks: int,
+        business_key: str | None = None,
     ) -> list[Json]:
         """`POST /external-task/fetchAndLock`: up to `max_tasks` open tasks of the topics, locked
         to `worker_id` for `lock_ms`; each with `id`, `topicName`, `activityId`, `retries`,
-        `processInstanceId` and `businessKey` (the case code)."""
+        `processInstanceId` and `businessKey` (the case code); `business_key`: one case's only."""
+        one = {"businessKey": business_key} if business_key else {}
         body = {
             "workerId": worker_id,
             "maxTasks": max_tasks,
-            "topics": [{"topicName": t, "lockDuration": lock_ms} for t in topics],
+            "topics": [{"topicName": t, "lockDuration": lock_ms, **one} for t in topics],
         }
         return await self._call("fetch_and_lock", "POST", "external-task/fetchAndLock", json=body)
 
@@ -552,6 +558,25 @@ class OperatonClient:
         body = {"workerId": worker_id, "variables": variables(values)}
         await self._call(
             "complete_external", "POST", f"external-task/{_id(task_id)}/complete", json=body
+        )
+
+    async def external_task(self, task_id: str) -> Json:
+        """`GET /external-task/{id}`: its `topicName`, `activityId` and `businessKey`."""
+        return await self._call("external_task", "GET", f"external-task/{_id(task_id)}")
+
+    async def lock_external(self, task_id: str, worker_id: str, lock_ms: int) -> None:
+        """`POST /external-task/{id}/lock`, whatever its retries; 400 while another worker holds
+        it (LockExternalTaskCmd.java `validateWorkerViolation` at v2.2.2)."""
+        body = {"workerId": worker_id, "lockDuration": lock_ms}
+        await self._call("lock_external", "POST", f"external-task/{_id(task_id)}/lock", json=body)
+
+    async def external_bpmn_error(
+        self, task_id: str, worker_id: str, code: str, message: str
+    ) -> None:
+        """`POST /external-task/{id}/bpmnError`: the step's error boundary takes it on."""
+        body = {"workerId": worker_id, "errorCode": code, "errorMessage": message[:500]}
+        await self._call(
+            "external_bpmn_error", "POST", f"external-task/{_id(task_id)}/bpmnError", json=body
         )
 
     async def external_failure(

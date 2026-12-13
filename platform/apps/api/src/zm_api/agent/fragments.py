@@ -21,7 +21,16 @@ from zm_api.errors import Conflict, NotFound, UnprocessableContent
 from zm_compiler.compile import IDENT
 from zm_schema import approvals as policy
 from zm_schema import flat_stages
-from zm_schema.blocks import blocks_in, is_block, sequences, stage_steps, steps_in, tasks_in
+from zm_schema.blocks import (
+    blocks_in,
+    is_block,
+    is_step,
+    sequences,
+    stage_steps,
+    steps_in,
+    tasks_in,
+)
+from zm_schema.connectors import PLACEHOLDER, input_fields
 
 Doc = dict[str, Any]
 _PUBLISH_MARKS = ("since", "required_from_version")
@@ -220,6 +229,12 @@ class _Needs:
                 self.level(approver)
                 self.field(approver.get("from_field"))
                 self.rule(step.get("when"))
+        for step in _connectors(stage):
+            it = step["integration"]
+            for key in [f for v in it["inputs"].values() for f in input_fields(v)]:
+                self.field(key)
+            for key in (it.get("outputs") or {}).values():
+                self.field(key)
         for b in blocks_in(stage["tasks"]):  # a decision's branch rules (#215)
             for br in b.get("branches", []):
                 self.rule(br.get("when"))
@@ -267,8 +282,10 @@ def _rename_stage(stage: Doc, m: _Maps, *, after: bool) -> Doc:
     for t in _tasks(out) if "tasks" in out else []:
         _rename_task(t, m)
     for step in steps_in(out.get("tasks")):
-        if "start_case" in step or "rule" in step or "wait" in step:  # steps, not tasks
+        if is_step(step):
             step["id"] = m.tasks.get(step["id"], step["id"])
+    for step in _connectors(out):
+        _rename_connector(step["integration"], m)
     for ref in _rule_refs(out):
         ref["rule"] = m.rules.get(ref["rule"], ref["rule"])
     for w in out.get("watch", []):
@@ -279,6 +296,27 @@ def _rename_stage(stage: Doc, m: _Maps, *, after: bool) -> Doc:
             if b.get("until") is not None:  # issue 262
                 b["until"] = _sub(b["until"], m.fields, m.tasks)
     return out
+
+
+def _connectors(stage: Doc) -> list[Doc]:
+    """The stage's steps a connector runs (#245)."""
+    return [s for s in steps_in(stage.get("tasks")) if "integration" in s]
+
+
+def _rename_connector(it: Doc, m: _Maps) -> None:
+    """The fields it reads, in a text's `{{field}}` too, and fills; its `on_error` task. Its
+    `connection` keeps its name: the owner sets it up for each client."""
+    for key, value in it["inputs"].items():
+        if isinstance(value, dict):
+            value["field"] = m.fields.get(value["field"], value["field"])
+        elif isinstance(value, str):
+            it["inputs"][key] = PLACEHOLDER.sub(
+                lambda x: "{{" + m.fields.get(x[1], x[1]) + "}}", value
+            )
+    it["outputs"] = {k: m.fields.get(f, f) for k, f in (it.get("outputs") or {}).items()}
+    if it.get("on_error"):
+        to = it["on_error"]["to"]
+        it["on_error"]["to"] = m.tasks.get(to, to)
 
 
 def _rename_watch(w: Doc, m: _Maps) -> None:
@@ -359,13 +397,17 @@ def _cells(doc: Doc, form: Any) -> set[str]:
 
 
 def _filled_by(doc: Doc, entry: Doc) -> set[str]:
-    """The fields the forms of a stage (or of a sub-flow use) fill."""
+    """The fields the forms and connectors of a stage (or of a sub-flow use) fill."""
     stages = (
         doc.get("subflows", {}).get(entry["use"], {}).get("stages", [])
         if "use" in entry
         else [entry]
     )
-    return {f for s in stages for t in _tasks(s) for f in _cells(doc, t.get("form"))}
+    found = {f for s in stages for t in _tasks(s) for f in _cells(doc, t.get("form"))}
+    for s in stages:
+        for c in _connectors(s):
+            found |= set((c["integration"].get("outputs") or {}).values())
+    return found
 
 
 def _drop_show(doc: Doc, src: Doc, target: Doc, entry: Doc, after: list[str]) -> list[str]:
@@ -403,7 +445,9 @@ def _drop_show(doc: Doc, src: Doc, target: Doc, entry: Doc, after: list[str]) ->
                 if "for_each" in item:  # issue 218: with no items, none of it ran
                     continue
                 before = set.intersection(*ends) if "branches" in item else before.union(*ends)
-            elif "start_case" not in item and "wait" not in item:
+            elif "integration" in item:  # #245: it fills its outputs
+                before |= set((item["integration"].get("outputs") or {}).values())
+            elif not is_step(item):
                 keep = [k for k in item.get("show", []) if k in before]
                 for k in item.get("show", []):
                     if k not in before and k not in dropped:

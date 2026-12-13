@@ -3,7 +3,9 @@
 Work the engine runs on its own (a stage's start, a rule step, a timer, the worker's steps) is tried
 again a few times, then becomes an *incident*, and the case waits with no task for anyone. This
 lists them by case, with Retry: the failed job or external task gets one more try at once, so it
-either goes on or is back in the list.
+either goes on or is back in the list. A connector's step (#245) also has Do it by hand: a client
+admin enters what it would have filled (the vendor code the ERP gave), saved as their submission,
+and the case goes on.
 
 An incident in a stage's process is copied to the case's main process (`IncidentEntity
 .createRecursiveIncidents`), without its message or job: only the root one is listed.
@@ -17,13 +19,14 @@ from typing import Annotated, Any
 from uuid import UUID
 
 from fastapi import APIRouter, Depends
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, JsonValue
 
-from zm_api import tasks
+from zm_api import connections, hooks, tasks
+from zm_api.cases_routes import ReceivableField
 from zm_api.context import ClientContext, ClientCtx, client_context, owner_router
 from zm_api.drafts import OwnedClient
 from zm_api.errors import Conflict
-from zm_api.operaton import time_of
+from zm_api.operaton import OperatonError, time_of
 from zm_api.people import client_admin
 from zm_schema.blocks import stage_steps, steps_in
 
@@ -47,6 +50,9 @@ class AttentionItem(BaseModel):
     message: str | None
     """Why. Null for a client admin when the reason is the engine's own, which can carry
     internals; the worker's reasons are written for people."""
+    by_hand: list[ReceivableField] | None = None
+    """A connector's step: the fields a client admin fills to do it by hand (none: they only say
+    it is done). Null: it can only be retried."""
 
 
 def where(
@@ -103,7 +109,8 @@ async def items(ctx: ClientContext, *, engine_messages: bool) -> list[AttentionI
                 activity,
             )
         )
-        shown = engine_messages or i.get("incidentType") == EXTERNAL
+        external = i.get("incidentType") == EXTERNAL
+        shown = engine_messages or external
         out.append(
             AttentionItem(
                 id=i["id"],
@@ -113,9 +120,63 @@ async def items(ctx: ClientContext, *, engine_messages: bool) -> list[AttentionI
                 step=step,
                 since=time_of(i["incidentTimestamp"]),
                 message=(i.get("incidentMessage") or None) if shown else None,
+                by_hand=by_hand(workflows[case.release_version], case.flow, activity)
+                if case and external and not engine_messages
+                else None,
             )
         )
     return sorted(out, key=lambda a: a.since)
+
+
+def by_hand(workflow: Mapping[str, Any], flow: str, step: str) -> list[ReceivableField] | None:
+    """The fields a person fills instead of the connector; None when the step isn't a connector's,
+    or it writes a document (Retry writes it; there is no upload here)."""
+    it = connections.integration_of(workflow, flow, step)
+    defs = workflow.get("fields", {})
+    keys = list(it.get("outputs", {}).values()) if it else []
+    if it is None or any(defs.get(k, {}).get("type") == "document" for k in keys):
+        return None
+    return [ReceivableField(**hooks.field_input(defs, k)) for k in keys]
+
+
+LOCK_MS = 60_000
+
+
+async def do_by_hand(
+    ctx: ClientContext, incident_id: str, uid: UUID, values: Mapping[str, Any]
+) -> None:
+    """Save `values` as the person's submission for the step, then complete it. 404: no such
+    incident; 409: it isn't a connector's step, its case is on hold, or a try is running now."""
+    incident = await ctx.operaton.incident(incident_id)
+    work = incident.get("configuration")
+    if not work or incident.get("incidentType") != EXTERNAL:
+        raise Conflict("This can't be done by hand")
+    task = await ctx.operaton.external_task(work)
+    step, code = str(task.get("activityId")), str(task.get("businessKey"))
+    async with ctx.db.connect() as conn:
+        case = (await tasks._cases_by_code(conn, [code])).get(code)
+        if case is None:
+            raise Conflict("This can't be done by hand")
+        workflow = (await tasks._workflows(conn, [case.release_version]))[case.release_version]
+        held = await hooks._held(conn, case.id)
+    fields = by_hand(workflow, case.flow, step)
+    it = connections.integration_of(workflow, case.flow, step)
+    if fields is None or it is None:
+        raise Conflict("This can't be done by hand")
+    if held:
+        raise Conflict(hooks.HELD)
+    checked = hooks.check_fields(workflow, [f.key for f in fields], values, required=True)
+    worker = f"by-hand-{uid}"
+    try:
+        await ctx.operaton.lock_external(work, worker, LOCK_MS)  # no try can run meanwhile
+    except OperatonError as e:
+        if e.upstream_status == 400:
+            raise Conflict("The step is being tried again now; wait a moment") from None
+        raise
+    run = connections.Run(checked, connections.BY_HAND, None)
+    engine = await connections.save_run(ctx, case, step, it, work, uid, run)
+    await ctx.operaton.complete_external(work, worker, engine)
+    _log.info("step %s of %s done by hand by %s", step, code, uid)
 
 
 async def retry(ctx: ClientContext, incident_id: str, by: str) -> None:
@@ -148,6 +209,21 @@ async def post_retry(
 ) -> None:
     """Try the failed step again, once, now. Still failing, it is back in the list."""
     await retry(ctx, incident, f"client admin {uid}")
+
+
+class ByHandIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    values: dict[str, JsonValue] = {}
+    """Every field of the item's `by_hand`."""
+
+
+@routes.post("/attention/{incident}/by-hand", status_code=204)
+async def post_by_hand(
+    incident: str, body: ByHandIn, ctx: ClientCtx, uid: Annotated[UUID, Depends(client_admin)]
+) -> None:
+    """Do a connector's failed step by hand: what it would have filled, as your submission."""
+    await do_by_hand(ctx, incident, uid, body.values)
 
 
 owner_routes = owner_router()

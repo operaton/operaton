@@ -6,6 +6,7 @@ from typing import Any
 
 from zm_compiler.release import FormSpec
 from zm_schema.models import FieldDef, Form, ListSource, Outcome, WorkflowV1
+from zm_schema.semantics import many_files
 
 DIALECT = "https://json-schema.org/draft/2020-12/schema"
 _DATE = {"type": "string", "format": "date"}
@@ -190,12 +191,6 @@ def lookup_source(f: FieldDef) -> str:
     """A lookup's source as its value names it: `list:<key>` or `flow:<key>` (S3-56)."""
     src = f.source
     return f"list:{src.list}" if isinstance(src, ListSource) else f"flow:{src.flow}"  # type: ignore[union-attr]
-
-
-def many_files(f: FieldDef) -> bool:
-    """A document field whose value is a list of files: one with a file count other than 1."""
-    d = f.document
-    return d is not None and (d.min_files or d.max_files) is not None and d.max_files != 1
 
 
 def _layout(form: Form | None) -> list[dict[str, Any]]:

@@ -12,6 +12,9 @@ const BREACHES = { approve: "Auto-approved", reject: "Auto-rejected", send_back:
 
 const REPAIRS = { move: "Moved to", skip: "Skipped", reopen: "Reopened at" } as const;
 
+/** how a connector's step ended (issue 245) */
+const CONNECTOR = { done: "done", refused: "refused: sent back to a person", by_hand: "done by hand" } as const;
+
 const CONTROLS = { withdrawn: "Withdrawn", held: "Put on hold", resumed: "Resumed" } as const;
 
 /** "Changes" (S3-53): who changed which field and at which step, without values. */
@@ -43,7 +46,7 @@ export function CaseActivity({ ui, page }: BlockProps) {
   const fieldOf = (c: CaseDetail, key: string) => c.sections.flatMap((s) => s.fields).find((f) => f.key === key);
   const title = (e: CaseEvent, label: string, c: CaseDetail) => {
     if (e.kind === "created") return `${label} created`;
-    if (e.kind === "submitted") return `${e.task_name ?? e.task} submitted`;
+    if (e.kind === "submitted") return `${e.task_name ?? e.task} ${e.connector ? CONNECTOR[e.connector] : "submitted"}`;
     // S3-12: names only when the user may see the person field; else just that it moved
     if (e.kind === "reassigned") return `${e.task_name ?? e.task} reassigned${e.to_name ? ` ${e.from_name ? `from ${e.from_name} ` : ""}to ${e.to_name}` : ""}`;
     if (e.kind === "repaired") return `${REPAIRS[e.action ?? "move"]} ${stageName(e.stage)}${e.reason ? `: ${e.reason}` : ""}`;

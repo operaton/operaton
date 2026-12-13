@@ -476,6 +476,9 @@
                 "$ref": "#/$defs/WaitStep"
               },
               {
+                "$ref": "#/$defs/IntegrationStep"
+              },
+              {
                 "$ref": "#/$defs/RuleStep"
               }
             ]
@@ -840,6 +843,9 @@
               },
               {
                 "$ref": "#/$defs/WaitStep"
+              },
+              {
+                "$ref": "#/$defs/IntegrationStep"
               },
               {
                 "$ref": "#/$defs/RuleStep"
@@ -2038,6 +2044,9 @@
                 "$ref": "#/$defs/WaitStep"
               },
               {
+                "$ref": "#/$defs/IntegrationStep"
+              },
+              {
                 "$ref": "#/$defs/RuleStep"
               }
             ]
@@ -2190,6 +2199,117 @@
         "initiator"
       ],
       "title": "InitiatorPerformer",
+      "type": "object"
+    },
+    "Integration": {
+      "additionalProperties": false,
+      "properties": {
+        "connector": {
+          "description": "Which built-in connector runs the step (`zm_schema.connectors` describes each).",
+          "enum": [
+            "http_post",
+            "email",
+            "pdf_letter"
+          ],
+          "type": "string"
+        },
+        "connection": {
+          "anyOf": [
+            {
+              "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "`http_post` only: the name of the client's endpoint, e.g. `erp`. The owner sets its URL and\nsecret in the console under this name; the workflow never holds them."
+        },
+        "inputs": {
+          "description": "What the connector gets: param <- a field filled before the step, or a literal, in whose\ntext `{{field}}` puts that field's value.",
+          "minProperties": 1,
+          "patternProperties": {
+            "^[A-Za-z0-9_-]{1,64}$": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/FieldRef"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "number"
+                },
+                {
+                  "maxLength": 10000,
+                  "minLength": 1,
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "type": "object"
+        },
+        "outputs": {
+          "default": {},
+          "description": "What it gives back: result -> the field it fills.",
+          "patternProperties": {
+            "^[A-Za-z0-9_-]+(\\.[A-Za-z0-9_-]+)*$": {
+              "type": "string"
+            }
+          },
+          "propertyNames": {
+            "maxLength": 200
+          },
+          "type": "object"
+        },
+        "on_error": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/TimeoutTo"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "Where the case goes when the other side refuses the data (e.g. an invalid GSTIN), so a\nperson can correct it. Null: the step waits under \"Needs attention\"."
+        }
+      },
+      "required": [
+        "connector",
+        "inputs"
+      ],
+      "title": "Integration",
+      "type": "object"
+    },
+    "IntegrationStep": {
+      "additionalProperties": false,
+      "description": "A step with no performer: the worker runs a connector (#245).",
+      "properties": {
+        "id": {
+          "pattern": "^[A-Za-z][A-Za-z0-9_]{0,63}$",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 200,
+          "minLength": 1,
+          "type": "string"
+        },
+        "integration": {
+          "$ref": "#/$defs/Integration"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "integration"
+      ],
+      "title": "IntegrationStep",
       "type": "object"
     },
     "Kpi": {
@@ -2857,6 +2977,9 @@
                 },
                 {
                   "$ref": "#/$defs/WaitStep"
+                },
+                {
+                  "$ref": "#/$defs/IntegrationStep"
                 },
                 {
                   "$ref": "#/$defs/RuleStep"
@@ -3821,6 +3944,9 @@
               },
               {
                 "$ref": "#/$defs/WaitStep"
+              },
+              {
+                "$ref": "#/$defs/IntegrationStep"
               },
               {
                 "$ref": "#/$defs/RuleStep"

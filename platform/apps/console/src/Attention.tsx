@@ -79,7 +79,7 @@ export function Attention({ clientId }: { clientId: string }) {
             ),
           },
           { key: "since", header: "Since", render: (i) => new Date(i.since).toLocaleString() },
-          { key: "retry", header: "", render: (i) => <Retry clientId={clientId} item={i} /> },
+          { key: "retry", header: "Action", render: (i) => <Retry clientId={clientId} item={i} /> },
         ]}
       />
     </Stack>

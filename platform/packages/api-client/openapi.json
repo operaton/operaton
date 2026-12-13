@@ -355,6 +355,21 @@
       },
       "AttentionItem": {
         "properties": {
+          "by_hand": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ReceivableField"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A connector's step: the fields a client admin fills to do it by hand (none: they only say\nit is done). Null: it can only be retried.",
+            "title": "By Hand"
+          },
           "case_code": {
             "title": "Case Code",
             "type": "string"
@@ -980,6 +995,21 @@
           "cases"
         ],
         "title": "BulkOut",
+        "type": "object"
+      },
+      "ByHandIn": {
+        "additionalProperties": false,
+        "properties": {
+          "values": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/JsonValue"
+            },
+            "default": {},
+            "title": "Values",
+            "type": "object"
+          }
+        },
+        "title": "ByHandIn",
         "type": "object"
       },
       "CancelOut": {
@@ -2332,6 +2362,99 @@
         "title": "CommentOut",
         "type": "object"
       },
+      "ConnectionIn": {
+        "additionalProperties": false,
+        "properties": {
+          "kind": {
+            "enum": [
+              "hmac",
+              "bearer"
+            ],
+            "title": "Kind",
+            "type": "string"
+          },
+          "secret": {
+            "maxLength": 2000,
+            "minLength": 16,
+            "title": "Secret",
+            "type": "string"
+          },
+          "url": {
+            "maxLength": 2000,
+            "title": "Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "url",
+          "kind",
+          "secret"
+        ],
+        "title": "ConnectionIn",
+        "type": "object"
+      },
+      "ConnectionOut": {
+        "properties": {
+          "host": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host"
+          },
+          "key": {
+            "title": "Key",
+            "type": "string"
+          },
+          "secret_kind": {
+            "anyOf": [
+              {
+                "enum": [
+                  "hmac",
+                  "bearer"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Secret Kind"
+          },
+          "set_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Set At"
+          },
+          "used_by": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Used By",
+            "type": "array"
+          }
+        },
+        "required": [
+          "key",
+          "used_by",
+          "host",
+          "secret_kind",
+          "set_at"
+        ],
+        "title": "ConnectionOut",
+        "type": "object"
+      },
       "ControlOut": {
         "properties": {
           "code": {
@@ -3321,6 +3444,23 @@
             ],
             "title": "By Name"
           },
+          "connector": {
+            "anyOf": [
+              {
+                "enum": [
+                  "done",
+                  "refused",
+                  "by_hand"
+                ],
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`submitted` by a connector's step (issue 245), not a person's form: how it ended.",
+            "title": "Connector"
+          },
           "field": {
             "anyOf": [
               {
@@ -3755,6 +3895,24 @@
           "entries"
         ],
         "title": "FieldHistoryOut",
+        "type": "object"
+      },
+      "FieldOption": {
+        "properties": {
+          "label": {
+            "title": "Label",
+            "type": "string"
+          },
+          "value": {
+            "title": "Value",
+            "type": "string"
+          }
+        },
+        "required": [
+          "value",
+          "label"
+        ],
+        "title": "FieldOption",
         "type": "object"
       },
       "FieldOut": {
@@ -6451,7 +6609,7 @@
             "default": [],
             "description": "select: the values it may take.",
             "items": {
-              "type": "string"
+              "$ref": "#/components/schemas/FieldOption"
             },
             "title": "Options",
             "type": "array"
@@ -9220,6 +9378,52 @@
           }
         },
         "summary": "Get Attention",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/attention/{incident}/by-hand": {
+      "post": {
+        "description": "Do a connector's failed step by hand: what it would have filled, as your submission.",
+        "operationId": "post_by_hand_app_admin_attention__incident__by_hand_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "incident",
+            "required": true,
+            "schema": {
+              "title": "Incident",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ByHandIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Post By Hand",
         "tags": [
           "app"
         ]
@@ -14987,6 +15191,110 @@
           }
         },
         "summary": "Invite Client Admin",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/owner/clients/{client_id}/connections": {
+      "get": {
+        "description": "The endpoints the client's connector steps name, and whether each is set up.",
+        "operationId": "list_connections_owner_clients__client_id__connections_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ConnectionOut"
+                  },
+                  "title": "Response List Connections Owner Clients  Client Id  Connections Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "List Connections",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/owner/clients/{client_id}/connections/{key}": {
+      "put": {
+        "description": "Set (or replace) where the connection sends and its secret.",
+        "operationId": "put_connection_owner_clients__client_id__connections__key__put",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "key",
+            "required": true,
+            "schema": {
+              "title": "Key",
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ConnectionIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Put Connection",
         "tags": [
           "owner"
         ]

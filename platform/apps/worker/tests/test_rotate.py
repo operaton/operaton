@@ -457,7 +457,8 @@ def test_reseal_command_exits_1_while_a_row_doesnt_open(monkeypatch) -> None:
 
 
 class FakeVault:
-    """A client's app.event_secrets for reseal_events: (event_key, sealed) rows."""
+    """A client's app.event_secrets and app.connections for reseal_events: "<table>.<key>" ->
+    sealed."""
 
     def __init__(self, rows: dict[str, bytes]) -> None:
         self.rows, self.committed = dict(rows), dict(rows)
@@ -476,7 +477,8 @@ class FakeVault:
     def execute(self, query: str, params: tuple = ()) -> Any:
         if query.startswith("select"):
             assert "for update" in query
-            rows = list(self.rows.items())
+            table = query.split("from app.")[1].split()[0]
+            rows = [(k.split(".")[1], v) for k, v in self.rows.items() if k.startswith(table)]
 
             class Rows:
                 def fetchall(_) -> list[tuple]:
@@ -484,15 +486,25 @@ class FakeVault:
 
             return Rows()
         box, key = params
-        self.rows[key] = box
+        self.rows[f"{query.split('update app.')[1].split()[0]}.{key}"] = box
         return None
 
 
 def test_reseal_events_moves_each_clients_webhook_secrets(monkeypatch, caplog) -> None:
     previous = os.environ["SECRETS_ENCRYPTION_KEY"]
-    good = FakeVault({"vendor_signed": sealed.seal({"kind": "hmac", "secret": "s"})})
+    good = FakeVault(
+        {
+            "event_secrets.vendor_signed": sealed.seal({"kind": "hmac", "secret": "s"}),
+            "connections.erp": sealed.seal({"url": "https://erp.example.com", "secret": "c"}),
+        }
+    )
     stranger = Fernet(Fernet.generate_key()).encrypt(b"{}")
-    bad = FakeVault({"x": sealed.seal({"kind": "bearer", "secret": "t"}), "y": stranger})
+    bad = FakeVault(
+        {
+            "event_secrets.x": sealed.seal({"kind": "bearer", "secret": "t"}),
+            "connections.y": stranger,
+        }
+    )
     vaults = {"dsn-a": good, "dsn-b": bad}
     clients = [
         ("a", sealed.seal({"zm_api_dsn": "dsn-a"})),
@@ -505,8 +517,9 @@ def test_reseal_events_moves_each_clients_webhook_secrets(monkeypatch, caplog) -
     assert security.reseal_events(clients, vaults.__getitem__) == ["b"]
 
     monkeypatch.delenv("SECRETS_ENCRYPTION_KEY_PREVIOUS")
-    assert sealed.unseal(good.committed["vendor_signed"]) == {"kind": "hmac", "secret": "s"}
-    assert bad.committed["y"] == stranger  # the client's transaction rolled back
+    opened = {k: sealed.unseal(v)["secret"] for k, v in good.committed.items()}
+    assert opened == {"event_secrets.vendor_signed": "s", "connections.erp": "c"}
+    assert bad.committed["connections.y"] == stranger  # the client's transaction rolled back
     assert any(getattr(r, "client", None) == "b" for r in caplog.records)
 
 

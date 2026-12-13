@@ -11,8 +11,8 @@ from typing import Any
 import httpx
 import pytest
 
-from zm_api import attention, tasks
-from zm_api.errors import Conflict, NotFound
+from zm_api import attention, connections, hooks, tasks
+from zm_api.errors import Conflict, FormInvalid, NotFound
 from zm_api.operaton import OperatonClient
 
 WORKFLOW = {
@@ -28,11 +28,29 @@ WORKFLOW = {
                         {"lanes": [[{"id": "pick", "name": "Pick the approver", "rule": "r"}]]},
                         {"id": "signed", "name": "Vendor signs", "wait": {"event": "e"}},
                         {"id": "open_vendor", "name": "Open the vendor", "start_case": {}},
+                        {
+                            "id": "create_vendor",
+                            "name": "Create vendor",
+                            "integration": {
+                                "connector": "http_post",
+                                "outputs": {"code": "vendor_code", "city": "city"},
+                            },
+                        },
+                        {
+                            "id": "loi",
+                            "name": "Write the LOI",
+                            "integration": {"connector": "pdf_letter", "outputs": {"file": "loi"}},
+                        },
                     ],
                 },
             ],
         }
-    ]
+    ],
+    "fields": {
+        "vendor_code": {"type": "text", "label": "Vendor code"},
+        "city": {"type": "select", "label": "City", "options": [{"id": "pnq", "label": "Pune"}]},
+        "loi": {"type": "document", "label": "LOI"},
+    },
 }
 
 
@@ -74,6 +92,8 @@ class Engine:
     def __init__(self, incidents: list[dict[str, Any]]) -> None:
         self.incidents = incidents
         self.puts: list[tuple[str, Any]] = []
+        self.posts: list[tuple[str, Any]] = []
+        self.step, self.trying = "create_vendor", False
 
     def __call__(self, request: httpx.Request) -> httpx.Response:
         path = request.url.path.removeprefix("/engine-rest/")
@@ -86,6 +106,14 @@ class Engine:
         if path.startswith("incident/"):
             found = next((i for i in self.incidents if path.endswith(i["id"])), None)
             return httpx.Response(200 if found else 404, json=found or {"message": "none"})
+        if path == "external-task/ext-1":
+            task = {"id": "ext-1", "activityId": self.step, "businessKey": "MX-0002"}
+            return httpx.Response(200, json=task)
+        if path.startswith("external-task/"):
+            self.posts.append((path.rpartition("/")[2], json.loads(request.content)))
+            if self.trying:
+                return httpx.Response(400, json={"type": "x", "message": "locked"})
+            return httpx.Response(204)
         ids = json.loads(request.content)["processInstanceIds"]
         return httpx.Response(200, json=[i for i in INSTANCES if i["id"] in ids])
 
@@ -204,3 +232,89 @@ def test_retry_gives_the_failed_work_one_more_try_now(monkeypatch: pytest.Monkey
     with pytest.raises(Conflict):
         asyncio.run(attention.retry(c, "copy", "the owner"))
     assert len(engine.puts) == 2
+
+
+# --- "Do it by hand" (#245) ----------------------------------------------------------------------
+
+ASHA = uuid.uuid4()
+CONNECTOR = {"incidentType": "failedExternalTask", "configuration": "ext-1"}
+
+
+def by_hand(engine: Engine, monkeypatch: pytest.MonkeyPatch, held: bool = False) -> Any:
+    """`do_by_hand` of the engine's one incident; what it saved is in `.saved`."""
+    c = ctx(engine, monkeypatch)
+    c.saved = []
+
+    async def save_run(
+        ctx: Any, case: Any, step: str, it: Any, task: str, by: Any, run: Any
+    ) -> Any:
+        assert [p for p, _ in engine.posts] == ["lock"]  # no try can run while it is saved
+        c.saved.append((case.code, step, task, by, run))
+        return {"vendor_code": run.values["vendor_code"]}
+
+    async def is_held(conn: Any, case_id: Any) -> bool:
+        return held
+
+    monkeypatch.setattr(connections, "save_run", save_run)
+    monkeypatch.setattr(hooks, "_held", is_held)
+    c.do = lambda **values: asyncio.run(attention.do_by_hand(c, "i1", ASHA, values))
+    return c
+
+
+def test_only_a_client_admin_is_asked_for_what_the_connector_would_have_filled(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    steps = ["create_vendor", "loi", "open_vendor"]
+    c = ctx(
+        Engine([incident(s, "legal-2", s, f"0{n}:00", **CONNECTOR) for n, s in enumerate(steps)]),
+        monkeypatch,
+    )
+    asked, letter, start = listed(c, owner=False)
+    assert asked.step == "Create vendor" and asked.by_hand is not None
+    assert [f.model_dump() for f in asked.by_hand] == [
+        {"key": "vendor_code", "label": "Vendor code", "type": "text", "options": []},
+        {
+            "key": "city",
+            "label": "City",
+            "type": "select",
+            "options": [{"value": "pnq", "label": "Pune"}],
+        },
+    ]
+    assert letter.by_hand is None and start.by_hand is None  # a file, and not a connector's
+    assert all(i.by_hand is None for i in listed(c, owner=True))
+
+
+def test_by_hand_saves_the_persons_values_then_moves_the_case_on(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    engine = Engine([incident("i1", "legal-2", "create_vendor", "08:00", **CONNECTOR)])
+    c = by_hand(engine, monkeypatch)
+    c.do(vendor_code="V-77", city="pnq")
+    run = connections.Run({"vendor_code": "V-77", "city": "pnq"}, "by_hand", None)
+    assert c.saved == [("MX-0002", "create_vendor", "ext-1", ASHA, run)]
+    (_, lock), (done, body) = engine.posts
+    assert done == "complete" and body["workerId"] == lock["workerId"]
+    assert body["variables"]["vendor_code"]["value"] == "V-77"
+
+
+@pytest.mark.parametrize(
+    ("change", "values", "error"),
+    [
+        ({}, {"vendor_code": "V-77"}, FormInvalid),  # every field it fills
+        ({}, {"vendor_code": "V-77", "city": "goa"}, FormInvalid),
+        ({}, {"vendor_code": "V-77", "city": "pnq", "rent": 1}, FormInvalid),
+        ({"step": "loi"}, {}, Conflict),
+        ({"step": "open_vendor"}, {}, Conflict),
+        ({"trying": True}, {"vendor_code": "V-77", "city": "pnq"}, Conflict),
+        ({"held": True}, {"vendor_code": "V-77", "city": "pnq"}, Conflict),
+    ],
+)
+def test_by_hand_refuses_and_saves_nothing(
+    monkeypatch: pytest.MonkeyPatch, change: dict[str, Any], values: dict[str, Any], error: Any
+) -> None:
+    engine = Engine([incident("i1", "legal-2", "create_vendor", "08:00", **CONNECTOR)])
+    engine.step, engine.trying = change.get("step", engine.step), change.get("trying", False)
+    c = by_hand(engine, monkeypatch, held=change.get("held", False))
+    with pytest.raises(error):
+        c.do(**values)
+    assert c.saved == [] and not any(p == "complete" for p, _ in engine.posts)

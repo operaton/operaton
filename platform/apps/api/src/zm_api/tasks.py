@@ -299,7 +299,12 @@ def flow_routing_names(routing_vars: Mapping[str, list[str]], flow: Mapping[str,
     them set to null, so a rule reading one that no form has filled yet sees null instead of
     failing, and a later form that leaves it out doesn't overwrite it."""
     ids = {t["id"] for t in _flow_tasks(flow)}
-    ids |= {i["id"] for st in flow["stages"] for i in steps_in(st["tasks"]) if "start_case" in i}
+    ids |= {
+        i["id"]
+        for st in flow["stages"]
+        for i in steps_in(st["tasks"])
+        if "start_case" in i or "integration" in i  # #245: a connector fills fields
+    }
     # issue 244: a wait's event fills fields as a form would
     ids |= {
         f"event:{e}"
@@ -456,6 +461,8 @@ def stage_of(workflow: Mapping[str, Any], task_def_key: str) -> dict[str, Any] |
         for stage in flow["stages"]:
             if any(t["id"] == task_id for t in tasks_in(stage_steps(stage))):
                 return stage
+            if any(i.get("id") == task_id and "integration" in i for i in steps_in(stage["tasks"])):
+                return stage  # #245: a connector's submission
             if wait != task_def_key and any(i.get("id") == wait for i in steps_in(stage["tasks"])):
                 return stage
         for b in flow.get("broadcasts") or []:  # issue 248: its step, in the first listed stage
@@ -873,6 +880,62 @@ async def _insert_values(
             for f, v in values.items()
         ],
     )
+
+
+async def save_step(
+    conn: AsyncConnection,
+    case: "Case",
+    *,
+    key: str,
+    source: str,
+    form_key: str,
+    values: Mapping[str, Any],
+    by: UUID,
+    outcome: str | None = None,
+    comment: str | None = None,
+) -> UUID | None:
+    """A committed submission no form made: an event's (issue 244) or a connector's (#245).
+    `source` names the run; None when that run already left one."""
+    saved = (
+        await conn.execute(
+            text(
+                "insert into app.submissions (case_id, task_def_key, operaton_task_id, form_key,"
+                ' release_version, "values", status, submitted_by, idempotency_key, outcome,'
+                " comment) values (:c, :k, :src, :f, :rv, :vals, 'committed', :by, :src, :o, :m)"
+                " on conflict do nothing returning id"
+            ).bindparams(bindparam("vals", type_=JSONB)),
+            {
+                "c": case.id,
+                "k": key,
+                "src": source,
+                "f": form_key,
+                "rv": case.release_version,
+                "vals": dict(values),
+                "by": by,
+                "o": outcome,
+                "m": comment,
+            },
+        )
+    ).scalar_one_or_none()
+    if saved is not None:
+        await _insert_values(conn, case.id, values, case.release_version, saved)
+        await _version_files(conn, case.id, values)
+    return saved
+
+
+async def step_routing(
+    conn: AsyncConnection, case: "Case", key: str, values: Mapping[str, Any]
+) -> dict[str, Any]:
+    """The values a rule of the case's release reads (D5) of what `key` fills (a connector step's
+    id, or `event:<key>`): only those reach the engine."""
+    row = (
+        await conn.execute(
+            text("select workflow, routing_vars from app.releases where version = :v"),
+            {"v": case.release_version},
+        )
+    ).one()
+    names = set(row.routing_vars.get(key, []))
+    return routing_values(names, values, encode=encodes_lists(row.workflow))
 
 
 FILES_LOCK = "zm_files_cleanup"
@@ -1565,6 +1628,18 @@ def named(
     return out
 
 
+async def latest_values(conn: AsyncConnection, case_id: UUID, fields: list[str]) -> dict[str, Any]:
+    """The latest value of each of `fields` recorded for the case."""
+    rows = await conn.execute(
+        text(
+            "select distinct on (field) field, value from app.case_values"
+            " where case_id = :c and field = any(:f) order by field, at desc, id desc"
+        ),
+        {"c": case_id, "f": fields},
+    )
+    return {r.field: r.value for r in rows}
+
+
 async def shown_values(
     ctx: ClientContext, case_id: UUID, fields: list[str], defs: Mapping[str, Any]
 ) -> dict[str, Any]:
@@ -1573,14 +1648,7 @@ async def shown_values(
     if not fields:
         return {}
     async with ctx.db.connect() as conn:
-        rows = await conn.execute(
-            text(
-                "select distinct on (field) field, value from app.case_values"
-                " where case_id = :c and field = any(:f) order by field, at desc, id desc"
-            ),
-            {"c": case_id, "f": fields},
-        )
-        values = {r.field: r.value for r in rows}
+        values = await latest_values(conn, case_id, fields)
         return named(defs, values, await names_of(conn, person_ids(defs, values)))
 
 
@@ -1623,11 +1691,13 @@ _SUB_COLUMNS = (
 
 
 async def latest_submitter(conn: AsyncConnection, case_id: UUID) -> UUID | None:
-    """Who submitted the case's latest step, or None when none has been submitted (#223)."""
+    """The person who submitted the case's latest step, or None when none has been (#223): an
+    event's or a connector's values, saved by the system user, aren't a person's step."""
     return (
         await conn.execute(
             text(
-                "select submitted_by from app.submissions where case_id = :c"
+                "select submitted_by from app.submissions where case_id = :c and submitted_by"
+                " not in (select id from app.users where is_system)"
                 " order by created_at desc, id desc limit 1"
             ),
             {"c": case_id},

@@ -58,7 +58,7 @@ class Engine:
     async def external_failure(
         self, task_id: str, worker: str, message: str, retries: int, retry_ms: int
     ) -> None:
-        assert retry_ms == 60000
+        assert retry_ms == (60000 if retries else 0)  # the last one gives its lock back (#245)
         self.failures.append((task_id, message, retries))
 
     async def correlate(self, message: str, instance: str, values: dict[str, Any]) -> bool:
@@ -428,7 +428,7 @@ def test_a_pass_runs_the_handler_of_each_task_then_the_waiting_links(
 
     class Fetching(Engine):
         async def fetch_and_lock(self, *args: Any) -> list[dict[str, Any]]:
-            assert args[1] == [ext.START_CASE_TOPIC]
+            assert args[1] == list(ext.TOPICS)
             return [
                 {"id": "a", "topicName": ext.START_CASE_TOPIC},
                 {"id": "b", "topicName": "other-topic"},  # not asked for: left to its lock

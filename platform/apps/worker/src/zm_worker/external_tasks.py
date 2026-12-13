@@ -31,13 +31,20 @@ import sentry_sdk
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from zm_api import tasks
+from zm_api import connections, hooks, tasks
 from zm_api.context import ClientContext, PlatformRegistry, Resolver
 from zm_api.errors import ApiError, ServiceUnavailable
 from zm_api.operaton import OperatonError
 from zm_api.registry import ready_clients
-from zm_compiler.compile import START_CASE_TOPIC, child_done_message
+from zm_compiler.compile import (
+    START_CASE_TOPIC,
+    child_done_message,
+    connector_error,
+    connector_topic,
+)
 from zm_schema.blocks import steps_in
+from zm_worker import connectors
+from zm_worker.connectors import Busy, DataRefused, Refused
 
 log = logging.getLogger("zm_worker.external_tasks")
 
@@ -48,6 +55,8 @@ MAX_TASKS = 10
 """Tasks one client's pass takes."""
 RETRIES = 3
 RETRY_TIMEOUT_MS = 60_000
+CONNECTOR_WAITS_MS = {2: 60_000, 1: 600_000}
+"""#245: a connector's tries left -> how long until the next one: 1 minute, then 10."""
 LINK_KEY = "zm-link:"
 
 
@@ -57,10 +66,6 @@ class Parent:
     created_by: UUID
     flow: str
     workflow: dict[str, Any]
-
-
-class Refused(Exception):
-    """The step can't run as written: an incident with this reason, no retries."""
 
 
 def transient(e: Exception) -> bool:
@@ -76,7 +81,7 @@ def transient(e: Exception) -> bool:
 def reason(e: Exception) -> str:
     """What the incident says, which client admins read (#245): an `ApiError`'s or `Refused`'s own
     words. Any other error's text can carry SQL or a host name, so only its type; the log has it."""
-    if not isinstance(e, ApiError | Refused):
+    if not isinstance(e, ApiError | Refused | Busy):
         return f"Something went wrong on our side ({type(e).__name__})"
     detail = str(e.args[0]) if e.args and e.args[0] else type(e).__name__
     errors = getattr(e, "errors", None)
@@ -154,14 +159,7 @@ async def _values(ctx: ClientContext, parent: Parent, mapping: Mapping[str, str]
     if not mapping:
         return {}
     async with ctx.db.connect() as conn:
-        rows = await conn.execute(
-            text(
-                "select distinct on (field) field, value from app.case_values"
-                " where case_id = :c and field = any(:f) order by field, at desc, id desc"
-            ),
-            {"c": parent.id, "f": list(mapping.values())},
-        )
-        have = {r.field: r.value for r in rows}
+        have = await tasks.latest_values(conn, parent.id, list(mapping.values()))
     return {child: have[src] for child, src in mapping.items() if have.get(src) is not None}
 
 
@@ -217,28 +215,80 @@ async def handle_start_case(ctx: ClientContext, task: Mapping[str, Any]) -> str:
         await ctx.operaton.complete_external(task["id"], WORKER_ID, {f"{step}_child": str(child)})
         return outcome
     except Exception as e:
-        if isinstance(e, Refused) or (isinstance(e, ApiError) and not transient(e)):
-            await _fail(ctx, task, reason(e), 0)
-            return "refused"
-        log.warning("start-case step %s failed: %r", step, e, extra={"client": ctx.client.slug})
-        left = (RETRIES if task.get("retries") is None else int(task["retries"])) - 1
-        await _fail(ctx, task, reason(e), max(left, 0))
-        return "retry"
+        return await _failed(ctx, task, e)
 
 
-async def _fail(ctx: ClientContext, task: Mapping[str, Any], message: str, retries: int) -> None:
-    """Report the failure; retries 0 is an incident with `message`. If even that fails the lock
-    runs out and the task comes back."""
+async def _failed(
+    ctx: ClientContext, task: Mapping[str, Any], e: Exception, waits: Mapping[int, int] = {}
+) -> str:
+    """Report a step's error: an incident at once when it can't run as written (`refused`), else
+    another try (`retry`) until none is left; `waits`: tries left -> how long until the next."""
+    if isinstance(e, Refused) or (isinstance(e, ApiError) and not transient(e)):
+        await _fail(ctx, task, reason(e), 0)
+        return "refused"
+    log.warning("step %s failed: %r", task["activityId"], e, extra={"client": ctx.client.slug})
+    left = max((RETRIES if task.get("retries") is None else int(task["retries"])) - 1, 0)
+    await _fail(ctx, task, reason(e), left, waits.get(left, RETRY_TIMEOUT_MS))
+    return "retry"
+
+
+async def _fail(
+    ctx: ClientContext,
+    task: Mapping[str, Any],
+    message: str,
+    retries: int,
+    wait_ms: int = RETRY_TIMEOUT_MS,
+) -> None:
+    """Report the failure; retries 0 is an incident with `message`, the lock given back at once so
+    Retry and Do it by hand need not wait for it. If even that fails the lock runs out and the
+    task comes back."""
     try:
         await ctx.operaton.external_failure(
-            task["id"], WORKER_ID, message, retries, RETRY_TIMEOUT_MS
+            task["id"], WORKER_ID, message, retries, wait_ms if retries else 0
         )
     except Exception:
         log.exception("could not report a failure of task %s", task["id"])
 
 
+# --- a connector's step (#245) -----------------------------------------------------------------
+
+
+async def handle_connector(ctx: ClientContext, task: Mapping[str, Any]) -> str:
+    """Run the step's connector, save its values as the client's system user, then complete the
+    task with the few a rule reads (D5). They are saved first and once per task, so a run repeated
+    after a crash only completes. Returns `ran`, `resumed` (an earlier try had saved it),
+    `sent_back` (to the step's `on_error`), `refused` (an incident) or `retry`."""
+    try:
+        step, run = await connectors.load(ctx, task)
+        it = step.integration
+        outcome = "resumed"
+        if run is None:
+            outcome = "ran"
+            try:
+                found = await connectors.CONNECTORS[it["connector"]](step)
+                keys = list(it.get("outputs", {}).values())
+                found = hooks.check_fields(step.workflow, keys, found, required=True)
+                run = connections.Run(found, connections.DONE, None)
+            except DataRefused as e:
+                if it.get("on_error") is None:
+                    raise Refused(str(e)) from e
+                run = connections.Run({}, connections.REFUSED, str(e))
+        engine = await connections.save_run(
+            ctx, step.case, step.id, it, task["id"], step.system, run
+        )
+        if run.outcome == connections.REFUSED:
+            code = connector_error(it["connector"])
+            await ctx.operaton.external_bpmn_error(task["id"], WORKER_ID, code, run.comment or "")
+            return "sent_back"
+        await ctx.operaton.complete_external(task["id"], WORKER_ID, engine)
+        return outcome
+    except Exception as e:
+        return await _failed(ctx, task, e, CONNECTOR_WAITS_MS)
+
+
 TOPICS: dict[str, Callable[[ClientContext, Mapping[str, Any]], Awaitable[str]]] = {
     START_CASE_TOPIC: handle_start_case,
+    **{connector_topic(c): handle_connector for c in connectors.CONNECTORS},
 }
 
 
@@ -320,8 +370,9 @@ async def run_client(ctx: ClientContext) -> Counter[str]:
 
 
 async def run_all() -> dict[str, Counter[str]]:
-    """Client slug → counts (`started`, `resumed`, `refused`, `retry`, `resulted`, `notified`,
-    `unreceived`, or `error`). One client failing is logged and doesn't stop the others."""
+    """Client slug → counts (`started`, `ran`, `resumed`, `sent_back`, `refused`, `retry`,
+    `resulted`, `notified`, `unreceived`, or `error`). One client failing is logged and doesn't stop
+    the others."""
     registry = PlatformRegistry()
     resolver = Resolver(registry)
     out: dict[str, Counter[str]] = {}

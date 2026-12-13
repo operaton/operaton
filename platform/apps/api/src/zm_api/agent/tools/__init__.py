@@ -20,7 +20,7 @@ import copy
 import json
 import re
 from collections.abc import Awaitable, Callable, Iterator
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from typing import Any, Literal, get_args
 from uuid import UUID
 
@@ -29,7 +29,7 @@ from jsonpointer import JsonPointer
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import text
 
-from zm_api import drafts, releases, sandbox, templates
+from zm_api import connections, drafts, releases, sandbox, templates
 from zm_api.agent import fragments
 from zm_api.context import ClientContext
 from zm_api.errors import (
@@ -44,7 +44,8 @@ from zm_compiler import process_key
 from zm_schema import SchemaVersionError, audience, catalogue, flat_stages, migrate
 from zm_schema import approvals as policy
 from zm_schema import rules as rule_tables
-from zm_schema.blocks import stage_steps, tasks_in
+from zm_schema.blocks import is_step, stage_steps, tasks_in
+from zm_schema.connectors import CONNECTORS
 from zm_schema.errors import loc_to_path
 from zm_schema.models import Condition, FieldDef, FieldType, Id, NotifyRule, RuleTable, StatusDef
 
@@ -677,8 +678,9 @@ class StepIn(_Edit):
     stage: str
     step: dict[str, Any]
     """The step: a start-case step is {id, name, start_case: {flow, map, wait}}, `map` being the
-    child's start-form field <- a field of this case filled before the step; the draft's
-    validation checks it."""
+    child's start-form field <- a field of this case filled before the step; a connector's is
+    {id, name, integration: {connector, connection, inputs, outputs, on_error}}, as
+    list_connectors describes; the draft's validation checks it."""
     before: str | None
     """Insert before this task of the stage; null = at its end."""
 
@@ -1316,8 +1318,8 @@ def _stage_keys(doc: Doc, flow: Doc) -> set[str]:
 
 
 def _tasks(doc: Doc, *, steps: bool = False) -> Iterator[tuple[str, Doc]]:
-    """(pointer, task) for every task of every flow, and of every sub-flow; `steps`: start-case
-    and rule steps too."""
+    """(pointer, task) for every task of every flow, and of every sub-flow; `steps`: the steps
+    that are no task (`STEP_KINDS`) too."""
     holders = [(_ptr("subflows", k), sub) for k, sub in doc.get("subflows", {}).items()]
     holders += [(_ptr("flows", fi), flow) for fi, flow in enumerate(doc["flows"])]
     for base, holder in holders:
@@ -1343,8 +1345,7 @@ def _seq_tasks(at: str, items: list[Doc], steps: bool = False) -> Iterator[tuple
             yield from _seq_tasks(f"{here}/otherwise", item.get("otherwise", []), steps)
         elif "for_each" in item:  # issue 218
             yield from _seq_tasks(f"{here}/steps", item["steps"], steps)
-        elif "start_case" in item or "rule" in item or "wait" in item:
-            # a step: no performer or form (#223, #228, issue 220)
+        elif is_step(item):  # no performer or form (#223, #228, #245, issue 220)
             if steps:
                 yield here, item
         elif "parallel" in item:  # a draft from before #215
@@ -3381,6 +3382,24 @@ async def list_field_types(_ctx: ClientContext, _: NoArgs) -> Result:
     return _ok("Field types", types)
 
 
+async def list_connectors(ctx: ClientContext, _: NoArgs) -> Result:
+    async with ctx.db.connect() as conn:
+        found = await connections.listed(conn)
+    return _ok(
+        "Connectors",
+        {
+            "connectors": {k: asdict(c) for k, c in CONNECTORS.items()},
+            "input": "a field filled before the step as {field: <key>}, or a literal, in whose text"
+            " {{<key>}} puts that field's value",
+            "on_error": "{to: <task of the stage>}: where the case goes when the data is refused;"
+            " null: it waits for the client admin under Needs attention",
+            "connections": [
+                {"key": c.key, "used_by": c.used_by, "set_up": c.host is not None} for c in found
+            ],
+        },
+    )
+
+
 async def list_templates(ctx: ClientContext, _: NoArgs) -> Result:
     found = [
         {"key": t.key, "name": t.name, "origin": "disk", "source": None}
@@ -3674,6 +3693,15 @@ TOOLS: dict[str, Tool] = {
         " whether the app can fill it yet.",
         NoArgs,
         read=list_field_types,
+    ),
+    "list_connectors": Tool(
+        "What a step without a person can do (add_step `integration`): send data to a system of"
+        " the client and save its answer, send an e-mail, write a PDF letter. Each with its inputs"
+        " and outputs, and the connections (the client's endpoints) the draft names and whether"
+        " the owner has set each up in the console. Only the owner sets a URL or a secret: never"
+        " ask for one or write one.",
+        NoArgs,
+        read=list_connectors,
     ),
     "list_templates": Tool(
         "The starter templates load_template takes.", NoArgs, read=list_templates
@@ -4014,8 +4042,8 @@ TOOLS: dict[str, Tool] = {
     "add_step": Tool(
         "Add a step that is not a task to a stage: one that opens a case of another flow"
         " (`start_case`: flow, map, wait), or one that looks the case up in a rule table"
-        " ({id, name, rule: <key>}, set_rule_table). With wait the stage waits until that case"
-        " ends.",
+        " ({id, name, rule: <key>}, set_rule_table), or one a connector runs (`integration`: see"
+        " list_connectors). With wait the stage waits until that case ends.",
         StepIn,
         edit=add_step,
         summary=lambda a: f"Added step: {a.step.get('name', a.step.get('id', ''))}",
@@ -4474,8 +4502,10 @@ TOOLS: dict[str, Tool] = {
         "Walks one made-up case of a flow on the sandbox engine by a script: the start form's"
         " values, then each step completes an open task with its values and button, runs every"
         " open task on its first button (`auto`), or lets time pass (`advance`, e.g. P2D) so"
-        " timers fire. Answers who each task went to, the path taken (branches, lanes), timers,"
-        " what is still open and the stages' state. Holds no real data; deleted afterwards.",
+        " timers fire. A connector's step is completed the same way, as the other system: values"
+        " for its outputs, or the outcome `refused`. Answers who each task went to, the path"
+        " taken (branches, lanes), timers, what is still open and the stages' state. Holds no"
+        " real data; deleted afterwards.",
         CaseScript,
         read=simulate_case,
         strict=False,  # the form values are free-form

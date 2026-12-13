@@ -988,14 +988,11 @@ READS: list[tuple[str, Doc, Callable[[Doc], Any], Any]] = [
         lambda r: [(t["type"], t["v1_renders"]) for t in r["data"]],
         [(t, t in drafts.FILLABLE) for t in get_args(FieldType)],
     ),
-    (  # #245: what each takes, and no connection's URL or secret
+    (
         "list_connectors",
         {},
-        lambda r: (list(r["data"]["connectors"]), r["data"]["connections"]),
-        (
-            ["http_post", "email", "pdf_letter"],
-            [{"key": "erp", "used_by": ["Vendor"], "set_up": True}],
-        ),
+        lambda r: list(r["data"]["connectors"]),
+        ["http_post", "email", "pdf_letter"],
     ),
     (
         "list_templates",
@@ -2704,6 +2701,11 @@ def test_an_invalid_op_applies_nothing_and_names_its_index(held: SimpleNamespace
     ops[17] = {"tool": "add_field", "args": {**ADD_FIELD, "key": "site_name"}}  # taken
     said = refused(held, "apply_batch", {"label": "x", "ops": ops})
     assert said.startswith("op 17 (add_field)")
+
+
+def test_list_connectors_names_the_connections_without_url_or_secret(held: SimpleNamespace) -> None:
+    found = call(held, "list_connectors", {})["data"]["connections"]
+    assert found == [{"key": "erp", "used_by": ["Vendor"], "set_up": True}]
 
 
 def test_list_brand_assets_gives_keys_and_alt_text_never_links(held: SimpleNamespace) -> None:

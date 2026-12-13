@@ -633,6 +633,36 @@ class OperatonClient:
         params = {"processInstanceId": instance_id}
         return await self._call("incidents", "GET", "incident", params=params)
 
+    async def root_incidents(self) -> list[Json]:
+        """`GET /incident`, every one where the failure happened (#245): not its copies on the
+        processes that called the failing one, which have another `rootCauseIncidentId`."""
+        out: list[Json] = []
+        while True:
+            params = {"firstResult": len(out), "maxResults": 200}
+            params |= {"sortBy": "incidentId", "sortOrder": "asc"}
+            found = await self._call("root_incidents", "GET", "incident", params=params)
+            out += found
+            if len(found) < 200:
+                return [i for i in out if i["id"] == i.get("rootCauseIncidentId")]
+
+    async def incident(self, incident_id: str) -> Json:
+        """`GET /incident/{id}`: its `incidentType` and `configuration`, the id of the failed job
+        or external task."""
+        return await self._call("incident", "GET", f"incident/{_id(incident_id)}")
+
+    async def retry_job(self, job_id: str) -> None:
+        """`PUT /job/{id}/retries`: one more try, which resolves the incident. No due date, as the
+        last failure moved it a minute on (`failedJobRetryTimeCycle`): it runs at once."""
+        body = {"retries": 1, "dueDate": None}
+        await self._call("retry_job", "PUT", f"job/{_id(job_id)}/retries", json=body)
+
+    async def retry_external(self, task_id: str) -> None:
+        """`PUT /external-task/{id}/retries`: the worker's next pass takes it once more."""
+        body = {"retries": 1}
+        await self._call(
+            "retry_external", "PUT", f"external-task/{_id(task_id)}/retries", json=body
+        )
+
     # Migration (#66): MigrationRestService.java:33-56, MigrationRestServiceImpl.java:51-138
     async def definitions_in(self, deployment_id: str) -> list[Json]:
         """Every process definition one deployment (a release) holds."""

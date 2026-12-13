@@ -1189,9 +1189,9 @@ async def _waiting_jobs(
         return out  # the usual case for a waiting stage start: nothing running to look inside
     for child in await ctx.operaton.find_instances({"superProcessInstance": instance_id}):
         inner = await ctx.operaton.activity_instances(child["id"])
-        # the root's activityId is the definition id, `<key>:<version>:<id>`; a stage's key ends
-        # in `__<stage>`, a sub-flow's names no stage (its own stages are one level down)
-        key = str(inner.get("activityId", "")).split(":")[0].rsplit("__", 1)[-1]
+        # a stage's process key ends in `__<stage>`, a sub-flow's names no stage (its own stages are
+        # one level down). Not from the definition id: past 64 characters it has no key in it
+        key = str(child.get("definitionKey") or "").rsplit("__", 1)[-1]
         out += await _waiting_jobs(ctx, child["id"], inner, names, key if key in names else None)
     return out
 

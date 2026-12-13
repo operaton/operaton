@@ -122,6 +122,7 @@ class Engine:
     up: bool = True
     hang: bool = False
     breaks: bool = False
+    incidents: list[dict[str, Any]] = field(default_factory=list)
     counts_fail: bool = False
     """/health answers; the instance counts fail."""
     slow_counts: bool = False
@@ -144,6 +145,8 @@ class Engine:
         if self.up and request.url.path == "/engine-rest/process-instance/count":
             key = request.url.params["processDefinitionKey"]
             return httpx.Response(200, json={"count": self.counts[key]})
+        if self.up and request.url.path == "/engine-rest/incident":
+            return httpx.Response(200, json=self.incidents)
         return httpx.Response(503, json={"type": "Down", "message": "engine down"})
 
 
@@ -278,10 +281,22 @@ def test_matrix_retail_shows_5_1_1_its_cases_per_flow_and_its_release(world: Wor
     assert health["operaton"]["up"] is True and health["operaton"]["ms"] >= 0
     assert health["db"]["up"] is True and health["db"]["ms"] >= 0
     assert sorted(world.engines["pilot-local"].calls) == [
+        "/engine-rest/incident?firstResult=0&maxResults=200&sortBy=incidentId&sortOrder=asc",
         "/engine-rest/process-instance/count?processDefinitionKey=zm_pilot__refit",
         "/engine-rest/process-instance/count?processDefinitionKey=zm_pilot__store_launch",
         "/health?",
     ]
+
+
+def test_a_stuck_case_counts_once_not_again_for_its_main_process(world: World) -> None:
+    """#245: the engine copies a stage's incident to the case's main process."""
+    world.engines["pilot-local"].incidents = [
+        {"id": "i1", "rootCauseIncidentId": "i1"},
+        {"id": "i2", "rootCauseIncidentId": "i1"},
+    ]
+    found = world.overview()
+    assert found["pilot-local"]["needs_attention"] == 1
+    assert found["qsr-local"]["needs_attention"] == 0
 
 
 def test_a_client_without_a_release_has_no_cases_yet(world: World) -> None:
@@ -352,6 +367,7 @@ def test_a_client_not_ready_shows_its_provisioning_status_unprobed(world: World)
         "status": "provisioning",
         "users": None,
         "cases_in_progress": None,
+        "needs_attention": None,
         "last_release": None,
         "health": None,
     }

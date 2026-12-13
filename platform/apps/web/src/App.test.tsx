@@ -1533,3 +1533,42 @@ test("S3-58: with regions the Holidays page shows a region column and picks a re
   await user.click(screen.getByRole("button", { name: "Add holiday" }));
   await vi.waitFor(async () => expect((await bodies(seen, "POST")).at(-1)).toEqual({ date: "2027-11-01", name: "Rajyotsava", region: "ka" }));
 });
+
+test("#245: an admin's nav counts the stuck cases; the page says where each stopped, and Retry tries it again", async () => {
+  let stuck = [
+    { id: "i1", case_code: "MX-0007", flow: "store_launch", stage: "Legal", step: null, since: "2026-12-13T08:00:00Z", message: null },
+    { id: "i2", case_code: "MX-0009", flow: "store_launch", stage: "BD", step: "Open the vendor", since: "2026-12-13T09:00:00Z", message: "No such flow" },
+  ];
+  const seen = adminApi({
+    "GET /app/admin/attention": () => json(stuck),
+    "POST /app/admin/attention/i1/retry": () => {
+      stuck = stuck.slice(1);
+      return new Response(null, { status: 204 });
+    },
+    "POST /app/admin/attention/i2/retry": () => json({ detail: "The engine didn't answer" }, 502),
+  });
+  renderAt("/app");
+  const user = userEvent.setup();
+  await screen.findByRole("navigation", { name: "Main" });
+  await user.click(await nav().findByRole("button", { name: /Needs attention.*2/ }));
+  const table = await screen.findByRole("table", { name: "Stuck cases" });
+  expect(await within(table).findByText("Couldn't start")).toBeDefined();
+  expect(within(table).getByText("Open the vendor didn't finish")).toBeDefined();
+  expect(within(table).getByText("No such flow")).toBeDefined();
+  expect(within(table).getByRole("link", { name: "MX-0007" }).getAttribute("href")).toBe("/app/cases/MX-0007");
+
+  await user.click(within(table).getByRole("button", { name: "Retry MX-0007" }));
+  expect(await screen.findByText(/MX-0007 moves on if it works/)).toBeDefined();
+  await vi.waitFor(() => expect(within(table).queryByText("MX-0007")).toBeNull());
+  await user.click(within(table).getByRole("button", { name: "Retry MX-0009" }));
+  expect(await screen.findByText("The engine didn't answer")).toBeDefined();
+  expect(seen.filter((r) => r.method === "POST").length).toBe(2);
+});
+
+test("#245: every admin page is the current one in the nav", async () => {
+  adminApi({ "GET /app/admin/holidays": () => json({ holidays: [], regions: [], timezone: "Asia/Kolkata" }), "GET /app/admin/attention": () => json([]) });
+  renderAt("/app/admin/holidays");
+  await screen.findByRole("table", { name: "Holidays" });
+  expect(nav().getByRole("button", { name: "Holidays" }).getAttribute("aria-current")).toBe("page");
+  expect(nav().getByRole("button", { name: "Needs attention" })).toBeDefined(); // nothing stuck: no count
+});

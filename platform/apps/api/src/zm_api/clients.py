@@ -212,6 +212,8 @@ class ClientOverview(BaseModel):
     users: UserCounts | None = None
     cases_in_progress: list[FlowCases] | None = None
     """Per flow of the active release; null when its vault or engine didn't answer."""
+    needs_attention: int | None = None
+    """Failed steps holding cases up (#245); null when its vault or engine didn't answer."""
     last_release: LastRelease | None = None
     """The active release."""
     health: Health | None = None
@@ -407,6 +409,18 @@ async def _cases(ctx: ClientContext, flows: dict[str, str]) -> list[FlowCases] |
     return [FlowCases(flow=f, count=n) for f, n in zip(flows, counts, strict=True)]
 
 
+async def _attention(ctx: ClientContext) -> int | None:
+    """How many failed steps hold cases up (#245), within QUERY_TIMEOUT."""
+    try:
+        async with asyncio.timeout(QUERY_TIMEOUT):
+            return len(await ctx.operaton.root_incidents())
+    except Exception:
+        _log.warning(
+            "dashboard: incidents failed", extra={"client": ctx.client.slug}, exc_info=True
+        )
+        return None
+
+
 def _unreachable(row: Client) -> ClientOverview:
     return ClientOverview(
         id=row.id, slug=row.slug, status=row.status, health=Health(operaton=_DOWN, db=_DOWN)
@@ -427,7 +441,11 @@ async def _overview(row: Client) -> ClientOverview:
     try:
         vault, operaton = await asyncio.gather(_vault(ctx), _engine(ctx))
         if operaton.up and vault.flows is not None:
-            out.cases_in_progress = await _cases(ctx, vault.flows)
+            out.cases_in_progress, out.needs_attention = (
+                await asyncio.gather(_cases(ctx, vault.flows), _attention(ctx))
+                if vault.flows
+                else ([], 0)
+            )
     finally:
         with suppress(Exception):  # closing is best effort; the answer stands
             await ctx.aclose()

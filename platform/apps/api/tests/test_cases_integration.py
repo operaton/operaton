@@ -842,3 +842,71 @@ def test_correct_rent_after_bd_submits(world: World) -> None:
     assert [(e["field"], e["old"], e["new"], e["reason"]) for e in events] == [
         ("monthly_rent", old, old + 1, "typo in LOI")
     ]
+
+
+def test_a_stuck_case_is_listed_and_a_retry_moves_it_on(world: World) -> None:
+    """#261, #245: a stage whose start fails for good is in "needs attention", with the engine's
+    reason for the owner only. Retried too early it is back in the list; once the cause is fixed,
+    a retry starts the stage."""
+    code = _case_at_legal(world, "Stuck Nagar")
+    (row,) = asyncio.run(
+        platform_sql("select id from platform.clients where slug = :s", s=world.slug)
+    )
+    client = row["id"]
+    owner = bearer(token("owner", client=None))
+    admin = world.users["bd2"]
+    vault_sql("pilot", "update app.users set is_client_admin = true where id = %s", admin)
+    with engine_client() as op:
+        found = op.get("process-instance", params={"businessKey": code}).json()
+        # what the stage lookup reads: our process keys don't fit in the engine's 64-character ids
+        assert all(i["definitionKey"] and ":" not in i["definitionId"] for i in found)
+        main = next(i["id"] for i in found if i["definitionKey"].endswith("__store_launch"))
+        groups = op.get(f"process-instance/{main}/variables/initiator_groups").json()
+
+        def give_up() -> None:
+            """Let the start fail, then spend its tries now rather than wait a minute for each."""
+            params = {"processInstanceId": main, "withException": "true"}
+            (job,) = eventually(lambda: op.get("job", params=params).json())
+            op.put(f"job/{job['id']}/retries", json={"retries": 0}).raise_for_status()
+
+        def listed(who: str) -> list[dict[str, Any]]:
+            if who == "owner":
+                response = world.http.get(f"/owner/clients/{client}/attention", headers=owner)
+                assert response.status_code == 200, response.text
+                rows = response.json()
+            else:
+                rows = world.get(who, "/app/admin/attention")
+            return [i for i in rows if i["case_code"] == code]
+
+        try:
+            # the first stage's first step is skipped by who started the case: make that fail
+            op.delete(f"process-instance/{main}/variables/initiator_groups").raise_for_status()
+            moved = _repair(world, "mgr", code, action="move", stage="bd_qualification")
+            assert moved.status_code == 200, moved.text
+            give_up()
+
+            (item,) = eventually(lambda: listed("bd2"))
+            assert item["stage"] == "BD - Site qualification" and item["step"] is None
+            assert item["message"] is None  # the engine's own words are for the owner
+            assert "initiator_groups" in listed("owner")[0]["message"]
+            assert world.get("bd1", f"/app/cases/{code}")["starting"][0]["stuck"] is True
+            assert (
+                world.http.get("/app/admin/attention", headers=world.auth("bd1")).status_code == 403
+            )
+
+            retry = f"/app/admin/attention/{item['id']}/retry"
+            assert world.http.post(retry, headers=world.auth("bd2")).status_code == 204
+            (again,) = eventually(  # one try, at once: no minute to wait
+                lambda: [i for i in listed("owner") if i["id"] != item["id"]]
+            )
+            assert world.http.post(retry, headers=world.auth("bd2")).status_code == 404  # resolved
+
+            fixed = {"value": groups["value"], "type": groups["type"]}
+            path = f"process-instance/{main}/variables/initiator_groups"
+            op.put(path, json=fixed).raise_for_status()
+            url = f"/owner/clients/{client}/attention/{again['id']}/retry"
+            assert world.http.post(url, headers=owner).status_code == 204
+            assert eventually(lambda: _open_keys(code)) == {"bd_review_draft"}
+            assert listed("owner") == []
+        finally:
+            vault_sql("pilot", "update app.users set is_client_admin = false where id = %s", admin)

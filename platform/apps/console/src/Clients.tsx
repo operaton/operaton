@@ -23,6 +23,7 @@ import { Dock } from "./agent/Dock";
 import { Brand } from "./Brand";
 import { ClientCards } from "./ClientCards";
 import { EngineHistory } from "./EngineHistory";
+import { Attention } from "./Attention";
 import { Broadcasts } from "./Broadcasts";
 import { Events } from "./Events";
 import { onWeb } from "./Preview";
@@ -511,6 +512,8 @@ export function ClientPage() {
                 ]}
               />
             </Stack>
+
+            {c.status === "ready" && c.releases.length > 0 && <Attention clientId={id} />}
 
             {c.status === "ready" && <EngineHistory clientName={c.name} reading={c.engine_history} />}
 

@@ -177,9 +177,11 @@ def test_a_transient_error_counts_retries_down(world: World) -> None:
     assert world.handle(retries=2) == "retry"
     assert world.handle(retries=1) == "retry"
     assert [r for _, _, r in world.engine.failures] == [2, 1, 0]
-    world.fail = OSError("vault down")
+    world.fail = OSError("no route to db.abc.supabase.co")
     world.handle(retries=3)
-    assert world.engine.failures[-1][2] == 2
+    _, message, retries = world.engine.failures[-1]
+    assert retries == 2 and "OSError" in message
+    assert "supabase" not in message  # client admins read it (#245)
 
 
 def test_a_message_without_receiver_is_retried_next_pass(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -354,7 +356,7 @@ def test_errors_are_transient_or_refusals() -> None:
     assert not ext.transient(OperatonError("start", 400, None))
     assert ext.transient(OSError("x")) and ext.transient(RuntimeError("x"))
     assert not ext.transient(NotFound("x"))
-    assert ext.reason(RuntimeError()) == "RuntimeError"
+    assert "RuntimeError" in ext.reason(RuntimeError())
 
 
 def _link(**kw: Any) -> dict[str, Any]:

@@ -35,6 +35,7 @@ const OVERVIEW: ClientOverview[] = [
       { flow: "store_launch", count: 4 },
       { flow: "refit", count: 0 },
     ],
+    needs_attention: 2,
     last_release: { version: 3, published_at: AT },
     health: { operaton: up(12.5), db: up(3.1) },
   },
@@ -44,10 +45,11 @@ const OVERVIEW: ClientOverview[] = [
     status: "ready",
     users: { active: 2, invited: 0, deactivated: 0 },
     cases_in_progress: null,
+    needs_attention: null,
     last_release: null,
     health: { operaton: down, db: up(2) },
   },
-  { id: ids.newco, slug: "new-co", status: "provisioning", users: null, cases_in_progress: null, last_release: null, health: null },
+  { id: ids.newco, slug: "new-co", status: "provisioning", users: null, cases_in_progress: null, needs_attention: null, last_release: null, health: null },
 ];
 
 const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
@@ -88,6 +90,7 @@ test("Matrix Retail's card shows 5 / 1 / 1, its cases per flow, v3 and both up",
   expect(within(card).getByText("Ready")).toBeDefined();
   expect(value(card, "Users")).toBe("5 active · 1 invited · 1 deactivated");
   expect(value(card, "Cases in progress")).toBe("store_launch 4 · refit 0");
+  expect(value(card, "Needs attention")).toBe("2 stuck");
   expect(value(card, "Last release")).toBe(`v3 · ${new Date(AT).toLocaleString()}`);
   expect(within(card).getByText("Operaton up · 12.5 ms")).toBeDefined();
   expect(within(card).getByText("Database up · 3.1 ms")).toBeDefined();
@@ -102,6 +105,7 @@ test("QSR's Operaton down reads red with its label; its database and counts stil
   expect(green?.getAttribute("style")).toContain("green");
   expect(value(card, "Users")).toBe("2 active · 0 invited · 0 deactivated");
   expect(value(card, "Cases in progress")).toBe("—");
+  expect(within(card).queryByText("Needs attention")).toBeNull();
   expect(value(card, "Last release")).toBe("Nothing published yet");
   // the other client's card is unaffected
   expect(within(screen.getByRole("region", { name: "Matrix Retail" })).getByText("Operaton up · 12.5 ms")).toBeDefined();

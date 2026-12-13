@@ -74,6 +74,10 @@ def transient(e: Exception) -> bool:
 
 
 def reason(e: Exception) -> str:
+    """What the incident says, which client admins read (#245): an `ApiError`'s or `Refused`'s own
+    words. Any other error's text can carry SQL or a host name, so only its type; the log has it."""
+    if not isinstance(e, ApiError | Refused):
+        return f"Something went wrong on our side ({type(e).__name__})"
     detail = str(e.args[0]) if e.args and e.args[0] else type(e).__name__
     errors = getattr(e, "errors", None)
     if errors:

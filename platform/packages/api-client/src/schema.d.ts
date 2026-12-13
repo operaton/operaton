@@ -4,6 +4,46 @@
  */
 
 export interface paths {
+    "/app/admin/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Attention
+         * @description The cases a failed step holds up, the longest wait first. Client admins only.
+         */
+        get: operations["get_attention_app_admin_attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/attention/{incident}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Retry
+         * @description Try the failed step again, once, now. Still failing, it is back in the list.
+         */
+        post: operations["post_retry_app_admin_attention__incident__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/app/admin/broadcasts": {
         parameters: {
             query?: never;
@@ -1895,6 +1935,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/owner/clients/{client_id}/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Owner Attention
+         * @description The client's cases a failed step holds up, with the engine's message.
+         */
+        get: operations["owner_attention_owner_clients__client_id__attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/owner/clients/{client_id}/attention/{incident}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Owner Retry
+         * @description Try the failed step again, once, now.
+         */
+        post: operations["owner_retry_owner_clients__client_id__attention__incident__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/owner/clients/{client_id}/broadcasts": {
         parameters: {
             query?: never;
@@ -2779,6 +2859,39 @@ export interface components {
             /** Redirect Hosts */
             redirect_hosts: string[];
         };
+        /** AttentionItem */
+        AttentionItem: {
+            /** Case Code */
+            case_code: string;
+            /**
+             * Flow
+             * @description Null when the process has no case recorded (its start failed half-way): the owner's only.
+             */
+            flow: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Message
+             * @description Why. Null for a client admin when the reason is the engine's own, which can carry
+             *     internals; the worker's reasons are written for people.
+             */
+            message: string | null;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /**
+             * Stage
+             * @description The stage's name.
+             */
+            stage: string | null;
+            /**
+             * Step
+             * @description The step's name; null when the stage itself couldn't start.
+             */
+            step: string | null;
+        };
         /** AuthorizeIn */
         AuthorizeIn: {
             /** Approve */
@@ -3526,6 +3639,8 @@ export interface components {
              */
             id: string;
             last_release: components["schemas"]["LastRelease"] | null;
+            /** Needs Attention */
+            needs_attention: number | null;
             /** Slug */
             slug: string;
             /**
@@ -6332,6 +6447,64 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_attention_app_admin_attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttentionItem"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    post_retry_app_admin_attention__incident__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_broadcasts_app_admin_broadcasts_get: {
         parameters: {
             query?: never;
@@ -9657,6 +9830,67 @@ export interface operations {
                 };
                 content: {
                     "text/event-stream": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    owner_attention_owner_clients__client_id__attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttentionItem"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    owner_retry_owner_clients__client_id__attention__incident__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+                incident: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
                 };
             };
         };

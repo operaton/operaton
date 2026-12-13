@@ -353,6 +353,82 @@
         "title": "AssistantOut",
         "type": "object"
       },
+      "AttentionItem": {
+        "properties": {
+          "case_code": {
+            "title": "Case Code",
+            "type": "string"
+          },
+          "flow": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Null when the process has no case recorded (its start failed half-way): the owner's only.",
+            "title": "Flow"
+          },
+          "id": {
+            "title": "Id",
+            "type": "string"
+          },
+          "message": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Why. Null for a client admin when the reason is the engine's own, which can carry\ninternals; the worker's reasons are written for people.",
+            "title": "Message"
+          },
+          "since": {
+            "format": "date-time",
+            "title": "Since",
+            "type": "string"
+          },
+          "stage": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The stage's name.",
+            "title": "Stage"
+          },
+          "step": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The step's name; null when the stage itself couldn't start.",
+            "title": "Step"
+          }
+        },
+        "required": [
+          "id",
+          "case_code",
+          "flow",
+          "stage",
+          "step",
+          "since",
+          "message"
+        ],
+        "title": "AttentionItem",
+        "type": "object"
+      },
       "AuthorizeIn": {
         "properties": {
           "approve": {
@@ -2031,6 +2107,17 @@
               }
             ]
           },
+          "needs_attention": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Needs Attention"
+          },
           "slug": {
             "title": "Slug",
             "type": "string"
@@ -2063,6 +2150,7 @@
           "status",
           "users",
           "cases_in_progress",
+          "needs_attention",
           "last_release",
           "health"
         ],
@@ -9101,6 +9189,78 @@
   },
   "openapi": "3.1.0",
   "paths": {
+    "/app/admin/attention": {
+      "get": {
+        "description": "The cases a failed step holds up, the longest wait first. Client admins only.",
+        "operationId": "get_attention_app_admin_attention_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AttentionItem"
+                  },
+                  "title": "Response Get Attention App Admin Attention Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Get Attention",
+        "tags": [
+          "app"
+        ]
+      }
+    },
+    "/app/admin/attention/{incident}/retry": {
+      "post": {
+        "description": "Try the failed step again, once, now. Still failing, it is back in the list.",
+        "operationId": "post_retry_app_admin_attention__incident__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "incident",
+            "required": true,
+            "schema": {
+              "title": "Incident",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Post Retry",
+        "tags": [
+          "app"
+        ]
+      }
+    },
     "/app/admin/broadcasts": {
       "get": {
         "description": "The live release's broadcasts.",
@@ -14205,6 +14365,100 @@
           }
         },
         "summary": "Send Message",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/owner/clients/{client_id}/attention": {
+      "get": {
+        "description": "The client's cases a failed step holds up, with the engine's message.",
+        "operationId": "owner_attention_owner_clients__client_id__attention_get",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Id",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/AttentionItem"
+                  },
+                  "title": "Response Owner Attention Owner Clients  Client Id  Attention Get",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Owner Attention",
+        "tags": [
+          "owner"
+        ]
+      }
+    },
+    "/owner/clients/{client_id}/attention/{incident}/retry": {
+      "post": {
+        "description": "Try the failed step again, once, now.",
+        "operationId": "owner_retry_owner_clients__client_id__attention__incident__retry_post",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "client_id",
+            "required": true,
+            "schema": {
+              "format": "uuid",
+              "title": "Client Id",
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "incident",
+            "required": true,
+            "schema": {
+              "title": "Incident",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "default": {
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Problem"
+                }
+              }
+            },
+            "description": "Problem details (RFC 9457)"
+          }
+        },
+        "summary": "Owner Retry",
         "tags": [
           "owner"
         ]

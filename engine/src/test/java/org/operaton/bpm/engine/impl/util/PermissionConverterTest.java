@@ -115,7 +115,7 @@ class PermissionConverterTest {
     assertThatThrownBy(() -> PermissionConverter.getPermissionsForNames(names, resourceType,
         processEngineConfiguration))
         .isInstanceOf(BadUserRequestException.class)
-        .hasMessageContaining(String.format("The permission '%s' is not valid for '%s' resource type.", names[0],
+        .hasMessageContaining("The permission '%s' is not valid for '%s' resource type.".formatted(names[0],
             Resources.PROCESS_DEFINITION.name()));
   }
 

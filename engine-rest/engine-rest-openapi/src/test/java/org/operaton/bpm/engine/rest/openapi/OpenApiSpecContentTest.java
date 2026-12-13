@@ -125,13 +125,13 @@ class OpenApiSpecContentTest {
 
           BANNED_EXACT_SUMMARIES.forEach(banned -> {
             if (trimmed.equals(banned)) {
-              violations.add(String.format("[%s %s] summary '%s' is a bare verb with no resource noun", method, path, summary));
+              violations.add("[%s %s] summary '%s' is a bare verb with no resource noun".formatted(method, path, summary));
             }
           });
 
           BANNED_SUMMARY_PATTERNS.forEach(pattern -> {
             if (trimmed.contains(pattern)) {
-              violations.add(String.format("[%s %s] summary '%s' contains banned pattern '%s'", method, path, summary, pattern));
+              violations.add("[%s %s] summary '%s' contains banned pattern '%s'".formatted(method, path, summary, pattern));
             }
           });
         }));
@@ -181,15 +181,14 @@ class OpenApiSpecContentTest {
             boolean r400SaysNotExist = r400.getDescription().toLowerCase().contains("does not exist");
             boolean r404SaysNegative = r404.getDescription().toLowerCase().contains("negative");
             if (r400SaysNotExist && r404SaysNegative) {
-              violations.add(String.format(
-                  "[%s %s] 400 and 404 descriptions are semantically inverted: 400 says 'does not exist' while 404 says 'negative'",
+              violations.add("[%s %s] 400 and 404 descriptions are semantically inverted: 400 says 'does not exist' while 404 says 'negative'".formatted(
                   method, path));
             }
           }
 
           // A 404 that describes a validation failure (negative value) is always wrong
           if (r404 != null && r404.getDescription() != null && r404.getDescription().toLowerCase().contains("negative")) {
-              violations.add(String.format("[%s %s] 404 description mentions 'negative' — this is a 400 validation condition: %s",
+              violations.add("[%s %s] 404 description mentions 'negative' — this is a 400 validation condition: %s".formatted(
                   method, path, r404.getDescription()));
           }
         }));
@@ -215,7 +214,7 @@ class OpenApiSpecContentTest {
           String method = httpMethod.toString();
           op.getParameters().forEach((Parameter param) -> {
             if (param.getDescription() == null || param.getDescription().isBlank()) {
-              violations.add(String.format("[%s %s] parameter '%s' has no description",
+              violations.add("[%s %s] parameter '%s' has no description".formatted(
                   method, path, param.getName()));
             }
           });
@@ -268,7 +267,7 @@ class OpenApiSpecContentTest {
                 content.getExamples().forEach((exampleName, exampleObj) -> {
                   if (exampleObj.getValue() == null && exampleObj.get$ref() == null
                       && (exampleObj.getExternalValue() == null || exampleObj.getExternalValue().isBlank())) {
-                    violations.add(String.format("[%s %s] request body example '%s' has no value, $ref, or externalValue",
+                    violations.add("[%s %s] request body example '%s' has no value, $ref, or externalValue".formatted(
                         method, path, exampleName));
                   }
                 });
@@ -288,7 +287,7 @@ class OpenApiSpecContentTest {
                     content.getExamples().forEach((exampleName, exampleObj) -> {
                       if (exampleObj.getValue() == null && exampleObj.get$ref() == null
                           && (exampleObj.getExternalValue() == null || exampleObj.getExternalValue().isBlank())) {
-                        violations.add(String.format("[%s %s] %s response example '%s' has no value, $ref, or externalValue",
+                        violations.add("[%s %s] %s response example '%s' has no value, $ref, or externalValue".formatted(
                             method, path, code, exampleName));
                       }
                     });
@@ -307,7 +306,7 @@ class OpenApiSpecContentTest {
   private void validateExampleAgainstSchema(Object example, String method, String path, String location, List<String> violations) {
     // Null examples are not allowed where an example field is present
     if (example == null) {
-      violations.add(String.format("[%s %s] %s: example is null", method, path, location));
+      violations.add("[%s %s] %s: example is null".formatted(method, path, location));
     }
   }
 

@@ -44,7 +44,7 @@ from zm_compiler import process_key
 from zm_schema import SchemaVersionError, audience, catalogue, conditions, flat_stages, migrate
 from zm_schema import approvals as policy
 from zm_schema import rules as rule_tables
-from zm_schema.blocks import is_step, stage_steps, tasks_in
+from zm_schema.blocks import blocks_in, is_step, stage_steps, tasks_in
 from zm_schema.connectors import CONNECTORS
 from zm_schema.errors import loc_to_path
 from zm_schema.models import (
@@ -1614,11 +1614,27 @@ def _escalations(t: Doc) -> Iterator[tuple[Doc, Doc]]:
                 yield e, e["to"]
 
 
+def _rule_levels(node: Any) -> Iterator[Doc]:
+    """The `{department, level}` of every `initiator_at_least` rule under `node`, however deep."""
+    if isinstance(node, dict):
+        if isinstance(at := node.get("initiator_at_least"), dict):
+            yield at
+    for child in (
+        node.values() if isinstance(node, dict) else node if isinstance(node, list) else []
+    ):
+        yield from _rule_levels(child)
+
+
 def _department_uses(doc: Doc, key: str, n: int | None = None) -> list[str]:
     """Everything in the draft that names department `key` (its level `n`, when given), each as
-    a phrase the agent can read out: performers, approval chains, skip rules, section and page
+    a phrase the agent can read out: performers, approval chains, rules, section and page
     and menu audiences; with no level also each stage and page of the department."""
     uses: list[str] = []
+
+    def ruled(node: Any, phrase: str) -> None:
+        if any(_hit(at["department"], at["level"], key, n) for at in _rule_levels(node)):
+            uses.append(phrase)
+
     for flow in doc["flows"]:
         for p in flow["start"]["performers"]:
             if _hit(p.get("department"), p.get("level"), key, n):
@@ -1641,11 +1657,14 @@ def _department_uses(doc: Doc, key: str, n: int | None = None) -> list[str]:
             uses.append(f"approval chain of {t['id']}")
         if any(_hit(to.get("department"), to.get("level"), key, n) for _, to in _escalations(t)):
             uses.append(f"escalation of {t['id']}")
-        rule = t.get("skip_if")
-        if isinstance(rule, dict):
-            at = rule["initiator_at_least"]
-            if _hit(at["department"], at["level"], key, n):
-                uses.append(f"skip rule of {t['id']}")
+        ruled(t.get("skip_if"), f"skip rule of {t['id']}")
+        ruled({k: v for k, v in t.items() if k != "skip_if"}, f"rule of {t['id']}")
+    for holder in [*doc["flows"], *doc.get("subflows", {}).values()]:
+        for st in holder["stages"]:
+            ruled({k: v for k, v in st.items() if k != "tasks"}, f"rule of stage '{st['key']}'")
+            for b in blocks_in(st.get("tasks", [])):
+                rules = [b.get("until"), *(br.get("when") for br in b.get("branches", []))]
+                ruled(rules, f"rule of '{b['key']}'")
     for fk, form in doc.get("forms", {}).items():
         for sec in form["sections"]:
             below = sec.get("hidden_below_level")
@@ -2763,6 +2782,9 @@ def _threshold_uses(doc: Doc, key: str) -> list[str]:
         if has(n["visible_to"])
     ]
     found += [f"KPI '{k['key']}'" for k in doc.get("kpis", []) if has(k.get("visible_to"))]
+    ruled = _rule_levels([doc["flows"], doc.get("subflows", {})])
+    if any(at["department"] == key for at in ruled):
+        found.append("a rule on the level of whoever started the case")
     return found
 
 
@@ -2798,8 +2820,8 @@ def _renumber(doc: Doc, key: str, move: dict[int, int]) -> None:
             level(policy.approver(c))
         for _, to in _escalations(t):
             level(to)
-        if isinstance(t.get("skip_if"), dict):
-            level(t["skip_if"]["initiator_at_least"])
+    for at in _rule_levels([doc["flows"], doc.get("subflows", {})]):
+        level(at)
     for form in doc.get("forms", {}).values():
         for sec in form["sections"]:
             if sec.get("hidden_below_level"):

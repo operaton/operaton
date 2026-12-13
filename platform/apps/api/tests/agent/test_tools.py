@@ -2318,6 +2318,26 @@ def test_add_nav_item_refuses_an_empty_audience_and_defaults_only_null_to_everyo
     assert held.doc["apps"]["nav"][-1]["visible_to"] == ["*"]
 
 
+def test_a_level_is_found_and_renumbered_in_every_rule(held: SimpleNamespace) -> None:
+    """A skip rule on a field has no level (it crashed these tools), and a level may sit deep in a
+    rule, on a decision or on a stage."""
+    senior = lambda: {"initiator_at_least": {"department": "legal", "level": 2}}  # noqa: E731
+    task(held.doc, "nso_comms")["skip_if"] = BIG
+    task(held.doc, "nso_readiness")["skip_if"] = {"any": [BIG, {"not": senior()}]}
+    stage(held.doc, "design")["run_if"] = {"all": [BIG, senior()]}
+    decision = {**DECISION, "branches": [{**DECISION["branches"][0], "when": senior()}]}
+    _nso(held.doc).append(copy.deepcopy(decision))
+    uses = tools._department_uses(held.doc, "legal", 2)
+    found = {"skip rule of nso_readiness", "rule of stage 'design'", "rule of 'big'"}
+    assert found <= set(uses) and "skip rule of nso_comms" not in uses
+    swap = {"department": "legal", "mapping": [{"from_n": 1, "to_n": 2}, {"from_n": 2, "to_n": 1}]}
+    assert "the level of whoever started" in refused(held, "renumber_levels", swap)
+    tools._renumber(held.doc, "legal", {2: 3})
+    assert [at["level"] for at in tools._rule_levels(held.doc["flows"])].count(3) == 3
+    said = refused(held, "remove_department", {"key": "design"})
+    assert "Department 'design' is still used by" in said
+
+
 def test_renumber_levels_refuses_a_reorder_while_a_threshold_names_the_department(
     held: SimpleNamespace,
 ) -> None:

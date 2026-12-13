@@ -17,7 +17,6 @@
 package org.operaton.bpm.engine.test.api.identity;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -252,7 +251,7 @@ class IdentityServiceTest {
     // Fetch and update the user
     user = identityService.createUserQuery().userId("johndoe").singleResult();
     assertThat(user).isNotNull();
-    assertThat(Arrays.equals("niceface".getBytes(), picture.getBytes())).as("byte arrays differ").isTrue();
+    assertThat(picture.getBytes()).as("byte arrays differ").isEqualTo("niceface".getBytes());
     assertThat(picture.getMimeType()).isEqualTo("image/string");
 
     identityService.deleteUserPicture("johndoe");

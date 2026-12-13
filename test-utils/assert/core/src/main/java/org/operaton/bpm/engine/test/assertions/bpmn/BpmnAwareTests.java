@@ -1110,9 +1110,9 @@ public class BpmnAwareTests extends AbstractAssertions {
        }
     }
     // look for name and return ID
-    Assertions.assertThat(nameToIDMapping.containsKey(name))
+    Assertions.assertThat(nameToIDMapping)
       .overridingErrorMessage("Element with name '%s' doesn't exist", name)
-      .isTrue();
+      .containsKey(name);
     Assertions.assertThat(nameToIDMapping.get(name))
       .overridingErrorMessage("Name '%s' is not unique", name)
       .isNotEqualTo(DUPLICATED_NAME);

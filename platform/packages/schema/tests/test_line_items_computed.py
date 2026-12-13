@@ -49,7 +49,10 @@ def test_formulas_are_parsed_and_read_number_fields(minimal: dict[str, Any]) -> 
     found = errors(doc)
     assert found["fields.bad.formula"] == "expected a field or a number, found the end"
     assert found["fields.texty.formula"] == "'site_name' is not a number field"
-    assert found["fields.summed.formula"] == "sum() takes a line_items field, not 'monthly_rent'"
+    assert (
+        found["fields.summed.formula"]
+        == "sum() and count() take a line_items field, not 'monthly_rent'"
+    )
     assert found["fields.stray.formula"] == "only a computed field has a formula"
 
 

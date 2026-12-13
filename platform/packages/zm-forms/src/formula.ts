@@ -3,14 +3,14 @@
 //
 //   expr   := term (("+" | "-") term)*
 //   term   := factor (("*" | "/") factor)*
-//   factor := NUMBER | FIELD | "sum" "(" FIELD ")" | "(" expr ")" | "-" factor
+//   factor := NUMBER | FIELD | ("sum" | "count") "(" FIELD ")" | "(" expr ")" | "-" factor
 
 export class FormulaError extends Error {}
 
 type Node =
   | { kind: "num"; value: number }
   | { kind: "field"; key: string }
-  | { kind: "sum"; key: string }
+  | { kind: "sum" | "count"; key: string }
   | { kind: "neg"; operand: Node }
   | { kind: "bin"; op: "+" | "-" | "*" | "/"; left: Node; right: Node };
 
@@ -93,11 +93,12 @@ export function parse(source: string): Node {
       return { kind: "num", value: Number(t.text) };
     }
     const name = take("name");
-    if (name === "sum") {
+    // `count` alone stays a field: only `sum` is a reserved key
+    if (name === "sum" || (name === "count" && isOp(peek(), "("))) {
       take("op", "(");
       const key = take("name");
       take("op", ")");
-      return { kind: "sum", key };
+      return { kind: name, key };
     }
     return { kind: "field", key: name };
   }
@@ -152,6 +153,10 @@ function evaluateNode(node: Node, values: Record<string, unknown>): number | nul
         total += amount;
       }
       return Number.isFinite(total) ? total : null;
+    }
+    case "count": {
+      const rows = values[node.key];
+      return Array.isArray(rows) ? rows.length : null;
     }
     case "neg": {
       const v = evaluateNode(node.operand, values);

@@ -638,6 +638,21 @@ EDITS: list[tuple[str, Doc, Callable[[Doc], Any], Any]] = [
         ["nso_comms", "nso_readiness", "nso_signoff", "nso_launch_ready"],
     ),
     (
+        "set_skip_if",
+        {"task_id": "nso_launch_ready", "skip_if": BIG},
+        lambda d: task(d, "nso_launch_ready")["skip_if"],
+        BIG,
+    ),
+    (
+        "set_routes",
+        {
+            "task_id": "nso_comms",
+            "routes": [{"label": "No name", "when": {"not": BIG}, "to": "nso_launch_ready"}],
+        },
+        lambda d: task(d, "nso_comms")["route"],
+        [{"label": "No name", "when": {"not": BIG}, "to": "nso_launch_ready"}],
+    ),
+    (
         "set_outcomes",
         {
             "task_id": "nso_launch_ready",
@@ -1016,6 +1031,12 @@ READS: list[tuple[str, Doc, Callable[[Doc], Any], Any]] = [
         lambda r: (r["ok"], r["summary"]),
         (False, "No rule table 'rent_matrix' in the draft"),
     ),
+    (
+        "test_condition",
+        {"condition": BIG, "values": {}},
+        lambda r: (r["summary"], r["data"]),
+        ("Does not hold: Site name is filled (not filled: site_name)", {"holds": False}),
+    ),
     (  # no table in the template: refused before the sandbox is asked
         "test_rule_table",
         {"key": "rent_matrix", "values": {}},
@@ -1213,6 +1234,12 @@ BAD: Doc = {
         },
         "update_task": {**ARGS["update_task"], "task_id": "nope"},
         "move_task": {**ARGS["move_task"], "stage": "nope"},
+        "set_skip_if": {"task_id": "nso_comms", "skip_if": {"field": "site_name"}},
+        "set_routes": {  # its buttons already say where it goes
+            "task_id": "bd_review_draft",
+            "routes": [{"label": "x", "when": BIG, "to": "bd_site_details"}],
+        },
+        "test_condition": {"condition": {"field": "nope", "op": "is_set"}, "values": {}},
         "remove_task": {"task_id": "bd_upload_loi"},  # bd_send_legal sends back to it
         "set_outcomes": {
             "task_id": "bd_send_legal",
@@ -1987,6 +2014,8 @@ NEW_TOOLS = [
     "remove_stage",
     "remove_department",
     "set_show",
+    "set_skip_if",
+    "set_routes",
     "set_performer",
     "add_nav_item",
     "remove_nav_item",
@@ -4029,3 +4058,51 @@ def test_set_calendar_sets_the_working_week(held: SimpleNamespace) -> None:
     assert call(held, "set_calendar", sent("set_calendar", named))["ok"] is False  # not a field
     bad = {**CALENDAR, "timezone": "Mars/Base"}
     assert call(held, "set_calendar", sent("set_calendar", bad))["ok"] is False
+
+
+# --- #214: the condition tools --------------------------------------------------------------------
+
+
+def test_skip_and_routes_are_removed_by_null_and_empty(held: SimpleNamespace) -> None:
+    assert "skip_if" in task(held.doc, "bd_review_draft")
+    off = {"task_id": "bd_review_draft", "skip_if": None}
+    assert call(held, "set_skip_if", sent("set_skip_if", off))["ok"]
+    assert "skip_if" not in task(held.doc, "bd_review_draft")
+    assert task(held.doc, "legal_licensing")["route"]
+    none = {"task_id": "legal_licensing", "routes": []}
+    assert call(held, "set_routes", sent("set_routes", none))["ok"]
+    assert "route" not in task(held.doc, "legal_licensing")
+
+
+@pytest.mark.parametrize(
+    ("condition", "values", "said"),
+    [
+        ({"field": "monthly_rent", "op": "gt", "value": 100}, {"monthly_rent": 101}, "Holds: "),
+        ({"field": "monthly_rent", "op": "ne", "value": 1}, {}, "Does not hold: "),
+        (
+            {"initiator_at_least": {"department": "bd", "level": 2}},
+            {"initiator_groups": ["bd__L2"]},
+            "Holds: the initiator is at least ",
+        ),
+        (
+            {"outcome": {"task": "bd_review_draft", "is": "archive"}},
+            {"bd_review_draft_outcome": "archive"},
+            "Holds: ",
+        ),
+        ({"field": "monthly_rent", "op": "contains", "value": "x"}, {}, "Can't try this rule: "),
+        ({"field": "monthly_rent", "op": "gt", "value": "x"}, {}, "Can't try this rule: "),
+        (
+            {"field": "monthly_rent", "op": "gt", "value": 1},
+            {"monthly_rent": "lots"},
+            "Can't try this rule: a value isn't of its field's type",
+        ),
+        ({"legacy": "${x}"}, {}, "Can't try this rule: a v1 text rule"),
+    ],
+)
+def test_test_condition_says_whether_a_rule_holds_and_why(
+    held: SimpleNamespace, condition: Doc, values: Doc, said: str
+) -> None:
+    result = call(held, "test_condition", {"condition": condition, "values": values})
+    assert result["summary"].startswith(said), result
+    assert result["ok"] is ("Can't" not in said)
+    assert not held.log

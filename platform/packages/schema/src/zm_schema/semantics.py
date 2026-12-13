@@ -694,7 +694,10 @@ def semantic_errors(doc: WorkflowV1, *, rules: bool = True) -> list[Error]:
                         err(join(p, "formula"), f"'{name}' is not a number field")
                 for name in sorted(sums):
                     if name not in doc.fields or doc.fields[name].type != "line_items":
-                        err(join(p, "formula"), f"sum() takes a line_items field, not '{name}'")
+                        err(
+                            join(p, "formula"),
+                            f"sum() and count() take a line_items field, not '{name}'",
+                        )
 
     # computed fields that read each other in a loop could never be computed
     reads_of: dict[str, set[str]] = {}

@@ -1275,7 +1275,7 @@
             }
           ],
           "default": null,
-          "description": "computed: arithmetic over this form's number, currency, percent and computed fields and\n`sum(<line_items field>)` (zm_schema.formula); the API computes it on start and submit."
+          "description": "computed: arithmetic over this form's number, currency, percent and computed fields and\n`sum(<line_items field>)` or `count(<line_items field>)` (zm_schema.formula); the API computes\nit on start and submit."
         },
         "since": {
           "anyOf": [

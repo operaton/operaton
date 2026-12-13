@@ -41,12 +41,22 @@ from zm_api.errors import (
     UnprocessableContent,
 )
 from zm_compiler import process_key
-from zm_schema import SchemaVersionError, audience, catalogue, flat_stages, migrate
+from zm_schema import SchemaVersionError, audience, catalogue, conditions, flat_stages, migrate
 from zm_schema import approvals as policy
 from zm_schema import rules as rule_tables
 from zm_schema.blocks import stage_steps, tasks_in
 from zm_schema.errors import loc_to_path
-from zm_schema.models import Condition, FieldDef, FieldType, Id, NotifyRule, RuleTable, StatusDef
+from zm_schema.models import (
+    Condition,
+    FieldCondition,
+    FieldDef,
+    FieldType,
+    Id,
+    LegacyRule,
+    NotifyRule,
+    RuleTable,
+    StatusDef,
+)
 
 Doc = dict[str, Any]
 Patch = drafts.Patch
@@ -337,6 +347,15 @@ class RuleTableTry(_Args):
     key: str
     values: dict[str, Any]
     """The table's inputs by field key, as a form fills them."""
+
+
+class ConditionTry(_Args):
+    condition: dict[str, Any]
+    """A rule, as `set_skip_if` takes it."""
+    values: dict[str, Any]
+    """Made-up values by field key, as a form fills them. An outcome is `<task>_outcome`, a stage's
+    result `<stage>_result`, a rule table's output `<rule>__<output>`, and the starter's levels
+    `initiator_groups`, e.g. `["legal__L2"]`. A field left out counts as not filled."""
 
 
 class LevelIn(_Args):
@@ -939,7 +958,8 @@ class NewField(_Edit):
     """line_items: an earlier line_items field whose rows a new list starts with; "" = none."""
     formula: str
     """computed: arithmetic over this form's number, currency, percent and computed fields, and
-    `sum(<line_items field>)`, e.g. `sum(capex) * (1 + gst / 100)`; "" for any other type."""
+    `sum(<line_items field>)` or `count(<line_items field>)`, e.g. `sum(capex) * (1 + gst / 100)`;
+    "" for any other type."""
     help: str
     """Guidance shown under the field's input, and an `info` field's text (its only content):
     paragraphs, `**bold**`, `[links](https://...)`, `- ` bullets; "" = none."""
@@ -1204,6 +1224,30 @@ class StageRef(_Edit):
 class DepartmentRef(_Edit):
     key: str
     """Department key, from get_overview."""
+
+
+class SkipIn(_Edit):
+    task_id: str
+    skip_if: dict[str, Any] | None
+    """The task is skipped when this rule holds as the case reaches it, e.g. `{"field": "spend",
+    "op": "lte", "value": 1000000}`, `{"outcome": {"task": "review", "is": "approve"}}`,
+    `{"initiator_at_least": {"department": "legal", "level": 2}}`, `{"all": [...]}`, `{"any":
+    [...]}`, `{"not": {...}}`. It reads only fields filled earlier. Null = never skipped."""
+
+
+class RouteIn(_Args):
+    label: str
+    when: dict[str, Any]
+    """A rule as a task's skip_if; it may also read this task's own form."""
+    to: str
+    """A task of the same stage, `@close` (ends the case) or `@end` (ends the stage)."""
+
+
+class RoutesIn(_Edit):
+    task_id: str
+    routes: list[RouteIn]
+    """Where the case goes once the task is done: the first rule that holds, else the next step.
+    Replaces any the task has; empty = always the next step."""
 
 
 class ShowIn(_Edit):
@@ -2642,6 +2686,25 @@ def set_show(doc: Doc, a: ShowIn) -> Patch:
     return _set(at, task, {"show": a.show})
 
 
+def set_skip_if(doc: Doc, a: SkipIn) -> Patch:
+    at, task = _task(doc, a.task_id)
+    return _set(at, task, {"skip_if": _rule(a.skip_if) if a.skip_if is not None else None})
+
+
+def set_routes(doc: Doc, a: RoutesIn) -> Patch:
+    at, task = _task(doc, a.task_id)
+    if a.routes and task.get("outcomes"):  # the compiler follows the buttons and drops the routes
+        raise UnprocessableContent(
+            f"{a.task_id} has outcomes, which already say where each button leads: set their `to`"
+            " with set_outcomes, or remove the outcomes first"
+        )
+    return _set(
+        at,
+        task,
+        {"route": [{"when": _rule(r.when), "to": r.to, "label": r.label} for r in a.routes]},
+    )
+
+
 def set_performer(doc: Doc, a: PerformerIn) -> Patch:
     at, _ = _task(doc, a.task_id)
     return [{"op": "add", "path": f"{at}/performer", "value": a.performer.model_dump()}]
@@ -3523,6 +3586,66 @@ async def test_rule_table(ctx: ClientContext, a: RuleTableTry) -> Result:
     return _ok(f"{said} in rule table '{a.key}'", found)
 
 
+def _rule_problem(cond: Condition, fields: Doc) -> str | None:
+    """Why `cond` can't be tried on the draft's fields. Where in the flow each is filled is
+    validate_draft's to check: a rule tried here has no place yet."""
+    for c in conditions.leaves(cond):
+        if isinstance(c, LegacyRule):
+            return "a v1 text rule runs only in the engine: write it as a condition"
+        if not isinstance(c, FieldCondition):
+            continue
+        f = fields.get(c.field)
+        if f is None:
+            return f"no field '{c.field}' in the draft"
+        ops = conditions.OPS.get(f["type"], ())
+        if c.op not in ops:
+            return f"'{c.op}' doesn't suit '{c.field}', a {f['type']} field: " + (
+                f"use {', '.join(ops)}" if ops else "no rule can test one"
+            )
+        listed = None if f.get("options_from") else [o["id"] for o in f.get("options") or []]
+        if problem := conditions.value_problem(c, f["type"], listed):
+            return f"{c.field}: {problem}"
+    return None
+
+
+async def test_condition(ctx: ClientContext, a: ConditionTry) -> Result:
+    doc = (await _draft(ctx))[0]
+    rule, fields = _rule(a.condition), doc.get("fields", {})
+    cond = TypeAdapter(Condition).validate_python(rule)
+    if problem := _rule_problem(cond, fields):
+        raise UnprocessableContent(f"Can't try this rule: {problem}")
+    depts = doc["org"]["departments"]
+    try:
+        holds = conditions.evaluate(
+            cond,
+            a.values,
+            {k: f["type"] for k, f in fields.items()},
+            {d["key"]: [lv["n"] for lv in d["levels"]] for d in depts},
+        )
+    except TypeError:  # text where the rule compares a number
+        raise UnprocessableContent(
+            "Can't try this rule: a value isn't of its field's type"
+        ) from None
+    said = sandbox.rule_words(
+        rule,
+        fields,
+        {d["key"]: d["name"] for d in depts},
+        {t["id"]: t["name"] for _, t in _tasks(doc)},
+    )
+    reads = {
+        k
+        for c in conditions.leaves(cond)
+        if isinstance(c, FieldCondition)
+        for k in (c.field, getattr(c.value, "field", None))
+        if k
+    }
+    blank = sorted(k for k in reads if a.values.get(k) in (None, "", []))
+    why = f"{'Holds' if holds else 'Does not hold'}: {said}"
+    if blank:
+        why += f" (not filled: {', '.join(blank)})"
+    return _ok(why, {"holds": holds})
+
+
 async def explain_flow(ctx: ClientContext, a: FlowToRead) -> Result:
     doc = (await _draft(ctx))[0]
     try:
@@ -4036,6 +4159,26 @@ TOOLS: dict[str, Tool] = {
         summary=lambda a: f"Shown on {a.task_id}: {', '.join(a.show) or 'none'}",
         strict=False,
     ),
+    "set_skip_if": Tool(
+        "Skip a task when a rule holds as the case reaches it; null = never. Nothing else changes."
+        " To choose between several steps use add_decision. Try the rule with test_condition.",
+        SkipIn,
+        edit=set_skip_if,
+        summary=lambda a: (
+            f"{a.task_id}: " + ("skipped by a rule" if a.skip_if else "never skipped")
+        ),
+        strict=False,  # the rule is free-form
+    ),
+    "set_routes": Tool(
+        "Where the case goes after a task by rule, not by button: the first that holds, else the"
+        " next step. Refused on a task with outcomes: those lead by their own `to`.",
+        RoutesIn,
+        edit=set_routes,
+        summary=lambda a: (
+            f"Routes of {a.task_id}: " + (", ".join(r.label for r in a.routes) or "none")
+        ),
+        strict=False,  # the rules are free-form
+    ),
     "set_flow_policy": Tool(
         "Set who may repair a flow's cases (repair_by), reassign or delegate its steps"
         " (reassign), correct submitted values (correct_by) and receive a step escalated by hand"
@@ -4479,6 +4622,13 @@ TOOLS: dict[str, Tool] = {
         CaseScript,
         read=simulate_case,
         strict=False,  # the form values are free-form
+    ),
+    "test_condition": Tool(
+        "Try a rule on made-up values before you use it: whether it holds, and why in words. It"
+        " answers as the process engine would. Changes nothing.",
+        ConditionTry,
+        read=test_condition,
+        strict=False,  # the rule and the values are free-form
     ),
     "test_rule_table": Tool(
         "Deploys the draft to the sandbox engine, evaluates one rule table there on the values"

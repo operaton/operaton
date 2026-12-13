@@ -1216,7 +1216,8 @@ export interface FieldDef {
   seed_from?: string | null;
   /**
    * computed: arithmetic over this form's number, currency, percent and computed fields and
-   * `sum(<line_items field>)` (zm_schema.formula); the API computes it on start and submit.
+   * `sum(<line_items field>)` or `count(<line_items field>)` (zm_schema.formula); the API computes
+   * it on start and submit.
    */
   formula?: string | null;
   /**

@@ -3,6 +3,7 @@
 export { BlocksApi, tasksQuery, useBlocksApi } from "./api";
 export { BrandImages, useBrandImage, type BrandImageResolver } from "./brand";
 export { Reassign } from "../blocks/case_tasks/Block";
+export { PlainInput } from "./PlainInput";
 export { PageRenderer, defaultCasePage } from "./PageRenderer";
 export {
   blocks,

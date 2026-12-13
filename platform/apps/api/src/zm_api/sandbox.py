@@ -17,7 +17,7 @@ import logging
 import re
 import time
 import uuid
-from collections.abc import AsyncIterator, Mapping, Sequence
+from collections.abc import AsyncIterator, Iterable, Mapping, Sequence
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -27,10 +27,12 @@ from zm_api import settings, tasks
 from zm_api.errors import ApiError, BadRequest, EngineMessage
 from zm_api.operaton import OperatonClient, OperatonError
 from zm_compiler import Release
+from zm_compiler.compile import connector_error, connector_topic
 from zm_schema import approvals as policy
 from zm_schema import flat_stages
 from zm_schema.blocks import stage_steps, steps_in, tasks_in
 from zm_schema.conditions import engine_value
+from zm_schema.connectors import input_fields
 
 _log = logging.getLogger(__name__)
 SOURCE = "zm-sandbox"
@@ -148,7 +150,8 @@ class ScriptStep(BaseModel):
     values: dict[str, Any] = Field(default_factory=dict)
     """What its form sends."""
     outcome: str | None = None
-    """Its button; null = its first (an approval step: `approve`)."""
+    """Its button; null = its first (an approval step: `approve`). A connector's step: null = it
+    works, `refused` = the other side refused the data."""
     auto: bool = False
     advance: str | None = None
     """An ISO duration, e.g. `P2D`: timers due by then fire."""
@@ -232,6 +235,13 @@ class _Case:
         self.offset = timedelta()
         """Time passed so far: `advance` adds to it, so P1D then P1D reaches a 2-day timer."""
         self.began = time.monotonic()
+        self.connectors = {
+            i["id"]: i
+            for flow in tasks.flat_flows(workflow)
+            for st in flow["stages"]
+            for i in steps_in(st["tasks"])
+            if "integration" in i
+        }
 
     def check_budget(self) -> None:
         if time.monotonic() - self.began > BUDGET_SECONDS:
@@ -258,10 +268,25 @@ class _Case:
             await asyncio.sleep(0.05)
 
     async def open_tasks(self) -> list[Json]:
-        return await self.engine.all_tasks({"processInstanceBusinessKey": self.key})
+        """The open tasks, then the connectors' steps (#245), which no worker runs here: the script
+        answers for the other system. Locked for 1 ms, so the next call finds them again."""
+        found = await self.engine.all_tasks({"processInstanceBusinessKey": self.key})
+        if not self.connectors:
+            return found
+        topics = {connector_topic(s["integration"]["connector"]) for s in self.connectors.values()}
+        waiting = await self.engine.fetch_and_lock(SOURCE, sorted(topics), 1, 50, self.key)
+        return found + [
+            {
+                "id": t["id"],
+                "taskDefinitionKey": t["activityId"],
+                "name": self.connectors[t["activityId"]]["name"],
+            }
+            for t in waiting
+        ]
 
     async def traced(self, task: Json, outcome: str | None) -> Traced:
-        links = await self.engine.identity_links(task["id"])
+        step = task["taskDefinitionKey"] in self.connectors  # nobody's task
+        links = [] if step else await self.engine.identity_links(task["id"])
         return Traced(
             task=task["taskDefinitionKey"],
             name=task.get("name") or task["taskDefinitionKey"],
@@ -274,6 +299,8 @@ class _Case:
         key = task["taskDefinitionKey"]
         outcome = outcome or _first_outcome(self.workflow, key)
         sent = dict(values)
+        if key in self.connectors:
+            return await self.answer(task, sent, outcome)
         if outcome is not None:
             sent[f"{key}_outcome"] = outcome
         names = self.release.routing_vars.get(key, [])
@@ -285,6 +312,26 @@ class _Case:
         )
         self.done.append(await self.traced(task, outcome))
         await self.engine.complete(task["id"], engine_values)
+
+    async def answer(self, task: Json, values: Mapping[str, Any], outcome: str | None) -> None:
+        """What the other system said to a connector's step: it worked, or `refused`."""
+        key = task["taskDefinitionKey"]
+        it = self.connectors[key]["integration"]
+        self.done.append(await self.traced(task, outcome))
+        if outcome is None:
+            names = self.release.routing_vars.get(key, [])
+            engine_values = tasks.routing_values(
+                names, values, encode=tasks.encodes_lists(self.workflow)
+            )
+            return await self.engine.complete_external(task["id"], SOURCE, engine_values)
+        if outcome != "refused" or not it.get("on_error"):
+            raise BadRequest(
+                f"'{key}' is a connector's step: its outcome is null"
+                + (" or `refused`" if it.get("on_error") else " (it has no `on_error`)")
+            )
+        await self.engine.external_bpmn_error(
+            task["id"], SOURCE, connector_error(it["connector"]), "Refused in the simulation"
+        )
 
     async def advance(self, by: timedelta, definitions: Sequence[str]) -> None:
         self.offset += by
@@ -411,6 +458,7 @@ async def _path(engine: OperatonClient, key: str) -> list[str]:
             "exclusiveGateway",
             "parallelGateway",
             "callActivity",
+            "serviceTask",  # a connector's step, or one that opens a case
         ):
             acts += await engine.history_activities(inst["id"], kind)
     acts.sort(key=lambda a: (a.get("startTime") or "", a.get("id") or ""))
@@ -613,9 +661,28 @@ def _items(
             sc = item["start_case"]
             wait = ", and waits until it ends" if sc.get("wait") else ""
             out.append(f"{pad}- {item['name']}: opens a {sc['flow']} case{wait}")
+        elif "integration" in item:  # #245: the worker runs it
+            out.append(f"{pad}- {item['name']}: {_connector(item['integration'], fields, steps)}")
         else:
             out += _task(item, fields, names, pad, steps, version)
     return out
+
+
+def _connector(it: Json, fields: Mapping[str, Any], steps: Mapping[str, str]) -> str:
+    """`sends data to erp from Rent, City and fills Vendor code; if it is refused, goes to Fix
+    it`."""
+
+    def labels(keys: Iterable[str]) -> str:
+        return ", ".join((fields.get(k) or {}).get("label") or k for k in dict.fromkeys(keys))
+
+    sent = labels(f for v in it["inputs"].values() for f in input_fields(v))
+    filled = labels((it.get("outputs") or {}).values())
+    does = {"email": "sends an e-mail", "pdf_letter": "writes a PDF letter"}.get(it["connector"])
+    out = does or f"sends data to {it.get('connection')}"
+    out += f" from {sent}" if sent else ""
+    out += f" and fills {filled}" if filled else ""
+    on = (it.get("on_error") or {}).get("to")
+    return out + (f"; if it is refused, goes to {steps.get(on, on)}" if on else "")
 
 
 def _task(

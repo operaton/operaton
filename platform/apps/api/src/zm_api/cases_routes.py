@@ -42,12 +42,17 @@ class StageOut(_Model):
     """That sub-flow's name: shown as a group label over its stages."""
 
 
+class FieldOption(_Model):
+    value: str
+    label: str
+
+
 class ReceivableField(_Model):
     key: str
     label: str
     type: str
     """The field's type: what input to show and what value to send."""
-    options: list[str] = []
+    options: list[FieldOption] = []
     """select: the values it may take."""
 
 
@@ -156,6 +161,8 @@ class EventOut(_Model):
     new: JsonValue | None = None
     outcome: Literal["approve", "reject", "send_back", "close_case"] | None = None
     """`sla_breach`: what the breach did."""
+    connector: Literal["done", "refused", "by_hand"] | None = None
+    """`submitted` by a connector's step (issue 245), not a person's form: how it ended."""
 
 
 class StartingOut(_Model):

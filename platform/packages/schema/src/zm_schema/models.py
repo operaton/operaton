@@ -304,6 +304,15 @@ Op = Literal[
 Number = StrictInt | Annotated[StrictFloat, AllowInfNan(False)]
 
 
+EventPath = Annotated[
+    str, StringConstraints(pattern=r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$", max_length=200)
+]
+"""A dot path into a JSON payload, e.g. `data.signed_on`; a number picks a list item."""
+EventKey = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9_-]{1,64}$")]
+"""One name in a JSON object."""
+InputText = Annotated[StrictStr, StringConstraints(min_length=1, max_length=10000)]
+
+
 class FieldRef(_Model):
     field: str
     """Compare with another field's value instead of a literal."""
@@ -779,6 +788,30 @@ class StartCaseStep(_Model):
     start_case: StartCase
 
 
+class Integration(_Model):
+    connector: Literal["http_post", "email", "pdf_letter"]
+    """Which built-in connector runs the step (`zm_schema.connectors` describes each)."""
+    connection: Id | None = None
+    """`http_post` only: the name of the client's endpoint, e.g. `erp`. The owner sets its URL and
+    secret in the console under this name; the workflow never holds them."""
+    inputs: dict[EventKey, FieldRef | StrictBool | Number | InputText] = Field(min_length=1)
+    """What the connector gets: param <- a field filled before the step, or a literal, in whose
+    text `{{field}}` puts that field's value."""
+    outputs: dict[EventPath, str] = {}
+    """What it gives back: result -> the field it fills."""
+    on_error: TimeoutTo | None = None
+    """Where the case goes when the other side refuses the data (e.g. an invalid GSTIN), so a
+    person can correct it. Null: the step waits under "Needs attention"."""
+
+
+class IntegrationStep(_Model):
+    """A step with no performer: the worker runs a connector (#245)."""
+
+    id: Id
+    name: Text
+    integration: Integration
+
+
 # ── rule tables (#228) ──────────────────────────────────────────────────────
 
 RuleCellOp = Literal[
@@ -861,6 +894,8 @@ def _stage_item_tag(v: Any) -> str:
             return "ForEachBlock"
         if "wait" in v:
             return "WaitStep"
+        if "integration" in v:
+            return "IntegrationStep"
         if "rule" in v:
             return "RuleStep"
         return "StartCaseStep" if "start_case" in v else "Task"
@@ -874,6 +909,7 @@ StageItem = Annotated[
     | Annotated[StartCaseStep, Tag("StartCaseStep")]
     | Annotated[ForEachBlock, Tag("ForEachBlock")]
     | Annotated[WaitStep, Tag("WaitStep")]
+    | Annotated[IntegrationStep, Tag("IntegrationStep")]
     | Annotated[RuleStep, Tag("RuleStep")],
     Discriminator(_stage_item_tag),
 ]
@@ -1456,12 +1492,6 @@ class DateRule(_Model):
     """Fields copied from the source case, under the same ids."""
     link: bool = True
     """Show the new case as started from the source case."""
-
-
-EventPath = Annotated[
-    str, StringConstraints(pattern=r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$", max_length=200)
-]
-"""A dot path into a JSON payload, e.g. `data.signed_on`; a number picks a list item."""
 
 
 class EventSet(_Model):

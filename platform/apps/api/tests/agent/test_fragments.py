@@ -500,3 +500,41 @@ def test_a_copied_wait_steps_id_is_renamed_on_a_collision() -> None:
     pick = SimpleNamespace(flow=None, stage=SimpleNamespace(flow="f", key="s"))
     out = fragments.plan(doc, src, pick, SimpleNamespace(flow="f", after=[]), "p")
     assert [t["id"] for t in out.patch[-1]["value"]["tasks"]] == ["p_w", "a"]
+
+
+def test_a_connectors_fields_come_along_and_follow_the_rename() -> None:
+    """#245: what it reads (in a text too) and fills, and the step its `on_error` goes to."""
+    task = {"id": "fix", "performer": {"initiator": True}, "show": ["code"]}
+    erp = {
+        "id": "erp",
+        "name": "Create vendor",
+        "integration": {
+            "connector": "http_post",
+            "connection": "books",
+            "inputs": {"name": {"field": "site"}, "line": "{{ site }} in {{city}}", "n": 1},
+            "outputs": {"code": "code"},
+            "on_error": {"to": "fix"},
+        },
+    }
+    src = {
+        "org": {"departments": [{"key": "d", "name": "D", "levels": [{"n": 1, "name": "L"}]}]},
+        "flows": [{"key": "f", "stages": [{"key": "s", "department": "d", "tasks": [erp, task]}]}],
+        "fields": {k: {"type": "text"} for k in ("site", "city", "code")},
+        "forms": {},
+    }
+    doc = copy.deepcopy(src)
+    doc["fields"] = {"site": {"type": "number"}}
+    doc["flows"][0]["stages"] = [{"key": "o", "department": "d", "tasks": [{"id": "fix"}]}]
+    pick = SimpleNamespace(flow=None, stage=SimpleNamespace(flow="f", key="s"))
+    out = fragments.plan(doc, src, pick, SimpleNamespace(flow="f", after=[]), "p")
+    step, fix = out.patch[-1]["value"]["tasks"]
+    assert step["integration"] == {
+        "connector": "http_post",
+        "connection": "books",
+        "inputs": {"name": {"field": "p_site"}, "line": "{{p_site}} in {{city}}", "n": 1},
+        "outputs": {"code": "code"},
+        "on_error": {"to": "p_fix"},
+    }
+    assert fix["show"] == ["code"]  # the connector fills it before the task
+    added = {op["path"] for op in out.patch if op["path"].startswith("/fields/")}
+    assert added == {"/fields/p_site", "/fields/city", "/fields/code"}

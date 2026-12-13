@@ -533,15 +533,21 @@ class OperatonClient:
 
     # External tasks and messages (#223): the worker's start-case steps
     async def fetch_and_lock(
-        self, worker_id: str, topics: list[str], lock_ms: int, max_tasks: int
+        self,
+        worker_id: str,
+        topics: list[str],
+        lock_ms: int,
+        max_tasks: int,
+        business_key: str | None = None,
     ) -> list[Json]:
         """`POST /external-task/fetchAndLock`: up to `max_tasks` open tasks of the topics, locked
         to `worker_id` for `lock_ms`; each with `id`, `topicName`, `activityId`, `retries`,
-        `processInstanceId` and `businessKey` (the case code)."""
+        `processInstanceId` and `businessKey` (the case code); `business_key`: one case's only."""
+        one = {"businessKey": business_key} if business_key else {}
         body = {
             "workerId": worker_id,
             "maxTasks": max_tasks,
-            "topics": [{"topicName": t, "lockDuration": lock_ms} for t in topics],
+            "topics": [{"topicName": t, "lockDuration": lock_ms, **one} for t in topics],
         }
         return await self._call("fetch_and_lock", "POST", "external-task/fetchAndLock", json=body)
 
@@ -552,6 +558,25 @@ class OperatonClient:
         body = {"workerId": worker_id, "variables": variables(values)}
         await self._call(
             "complete_external", "POST", f"external-task/{_id(task_id)}/complete", json=body
+        )
+
+    async def external_task(self, task_id: str) -> Json:
+        """`GET /external-task/{id}`: its `topicName`, `activityId` and `businessKey`."""
+        return await self._call("external_task", "GET", f"external-task/{_id(task_id)}")
+
+    async def lock_external(self, task_id: str, worker_id: str, lock_ms: int) -> None:
+        """`POST /external-task/{id}/lock`, whatever its retries; 400 while another worker holds
+        it (LockExternalTaskCmd.java `validateWorkerViolation` at v2.2.2)."""
+        body = {"workerId": worker_id, "lockDuration": lock_ms}
+        await self._call("lock_external", "POST", f"external-task/{_id(task_id)}/lock", json=body)
+
+    async def external_bpmn_error(
+        self, task_id: str, worker_id: str, code: str, message: str
+    ) -> None:
+        """`POST /external-task/{id}/bpmnError`: the step's error boundary takes it on."""
+        body = {"workerId": worker_id, "errorCode": code, "errorMessage": message[:500]}
+        await self._call(
+            "external_bpmn_error", "POST", f"external-task/{_id(task_id)}/bpmnError", json=body
         )
 
     async def external_failure(
@@ -632,6 +657,36 @@ class OperatonClient:
         its `activityId` and `incidentMessage`."""
         params = {"processInstanceId": instance_id}
         return await self._call("incidents", "GET", "incident", params=params)
+
+    async def root_incidents(self) -> list[Json]:
+        """`GET /incident`, every one where the failure happened (#245): not its copies on the
+        processes that called the failing one, which have another `rootCauseIncidentId`."""
+        out: list[Json] = []
+        while True:
+            params = {"firstResult": len(out), "maxResults": 200}
+            params |= {"sortBy": "incidentId", "sortOrder": "asc"}
+            found = await self._call("root_incidents", "GET", "incident", params=params)
+            out += found
+            if len(found) < 200:
+                return [i for i in out if i["id"] == i.get("rootCauseIncidentId")]
+
+    async def incident(self, incident_id: str) -> Json:
+        """`GET /incident/{id}`: its `incidentType` and `configuration`, the id of the failed job
+        or external task."""
+        return await self._call("incident", "GET", f"incident/{_id(incident_id)}")
+
+    async def retry_job(self, job_id: str) -> None:
+        """`PUT /job/{id}/retries`: one more try, which resolves the incident. No due date, as the
+        last failure moved it a minute on (`failedJobRetryTimeCycle`): it runs at once."""
+        body = {"retries": 1, "dueDate": None}
+        await self._call("retry_job", "PUT", f"job/{_id(job_id)}/retries", json=body)
+
+    async def retry_external(self, task_id: str) -> None:
+        """`PUT /external-task/{id}/retries`: the worker's next pass takes it once more."""
+        body = {"retries": 1}
+        await self._call(
+            "retry_external", "PUT", f"external-task/{_id(task_id)}/retries", json=body
+        )
 
     # Migration (#66): MigrationRestService.java:33-56, MigrationRestServiceImpl.java:51-138
     async def definitions_in(self, deployment_id: str) -> list[Json]:

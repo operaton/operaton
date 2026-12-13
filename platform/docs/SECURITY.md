@@ -15,7 +15,7 @@ Where every secret lives, who reads it, and how to rotate it, plus the recurring
 | `SUPABASE_PLATFORM_SERVICE_ROLE_KEY` | listed in `.env.example` | no code reads it | delete it wherever it is set; a follow-up if something starts needing it |
 | `RAILWAY_API_TOKEN` | worker | provisioning, rotation's variable update | Railway → Project → Settings → Tokens: create, set, delete the old one. A project token works in its own environment only |
 | `ANTHROPIC_API_KEY` | api | the agent loop | console.anthropic.com → API keys: create, set, revoke |
-| `RESEND_API_KEY` | worker | invite emails | resend.com → API Keys: create, set, revoke |
+| `RESEND_API_KEY` | worker | invite emails, `email` connector steps (#245) | resend.com → API Keys: create, set, revoke |
 | `DB_PASSWORD`, `ZM_ADMIN_USER_PASSWORD` | each `operaton-<slug>` | the client's engine | copies of the sealed `zm_engine_password` and `service_account_password`, set by the worker (rotation below) |
 
 ### Sealed registry (`platform.clients.secrets`, Fernet JSON per client)
@@ -30,6 +30,8 @@ Where every secret lives, who reads it, and how to rotate it, plus the recurring
 | `supabase_ref`, `pooler_host`, `project_name`, `storage_url`, `storage_public_url`, `deploy_pending` | not secrets, kept readable in errors | worker, api |
 
 Each client's vault also seals each **webhook secret** (`app.event_secrets`, issue 244): `reseal` moves them too, client by client, after the registry (a client whose vault it can't reach or whose secret neither key opens is named, and the command exits 1). One that no longer opens shows as "Not set" in the console, and its webhook refuses deliveries (401) until the owner sets it again.
+
+It also seals each **connection** (`app.connections`, #245): the URL and secret an `http_post` step sends with, named by the workflow and set only in the owner console. `reseal` moves them with the webhook secrets. One that no longer opens shows as "Not set up", and its steps wait under Needs attention until the owner sets it again. To rotate one, use **Replace** in the console, then change the secret on the other side: a request sent in between is refused and can be retried.
 
 Each client's vault also seals each **unsent invite token** (`app.invites.sealed`) until the worker emails it. `reseal` doesn't touch them: one sealed under a key that is gone is counted `unsent`, and the person is invited again.
 

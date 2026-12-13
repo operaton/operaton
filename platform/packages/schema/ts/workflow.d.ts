@@ -313,8 +313,8 @@ export interface Stage {
    * @minItems 1
    */
   tasks: [
-    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
   ];
   /**
    * Days a case may spend in this stage; longer shows it as overdue (S2-29).
@@ -792,16 +792,16 @@ export interface Parallel {
    */
   lanes: [
     [
-      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
     ],
     [
-      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
     ],
     ...[
-      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+      Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+      ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
     ][]
   ];
 }
@@ -818,7 +818,7 @@ export interface Decision {
    * @minItems 1
    */
   branches: [Branch, ...Branch[]];
-  otherwise?: (Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[];
+  otherwise?: (Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[];
 }
 export interface Branch {
   label: string;
@@ -837,8 +837,8 @@ export interface Branch {
    * @minItems 1
    */
   steps: [
-    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
   ];
 }
 /**
@@ -880,8 +880,8 @@ export interface ForEachBlock {
    * @minItems 1
    */
   steps: [
-    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
-    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep)[]
+    Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep,
+    ...(Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | IntegrationStep | RuleStep)[]
   ];
   /**
    * `parallel`: every item at once. `sequential` (issue 262): one item at a time, in the
@@ -945,6 +945,51 @@ export interface TimeoutTo {
    * A step of the same stage the case goes to instead.
    */
   to: string;
+}
+/**
+ * A step with no performer: the worker runs a connector (#245).
+ */
+export interface IntegrationStep {
+  id: string;
+  name: string;
+  integration: Integration;
+}
+export interface Integration {
+  /**
+   * Which built-in connector runs the step (`zm_schema.connectors` describes each).
+   */
+  connector: "http_post" | "email" | "pdf_letter";
+  /**
+   * `http_post` only: the name of the client's endpoint, e.g. `erp`. The owner sets its URL and
+   * secret in the console under this name; the workflow never holds them.
+   */
+  connection?: string | null;
+  /**
+   * What the connector gets: param <- a field filled before the step, or a literal, in whose
+   * text `{{field}}` puts that field's value.
+   */
+  inputs: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[A-Za-z0-9_-]{1,64}$".
+     */
+    [k: string]: FieldRef | boolean | number | string;
+  };
+  /**
+   * What it gives back: result -> the field it fills.
+   */
+  outputs?: {
+    /**
+     * This interface was referenced by `undefined`'s JSON-Schema definition
+     * via the `patternProperty` "^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$".
+     */
+    [k: string]: string;
+  };
+  /**
+   * Where the case goes when the other side refuses the data (e.g. an invalid GSTIN), so a
+   * person can correct it. Null: the step waits under "Needs attention".
+   */
+  on_error?: TimeoutTo | null;
 }
 /**
  * A step with no performer: the engine looks the case up in a rule table (#228).

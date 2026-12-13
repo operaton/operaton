@@ -4,6 +4,66 @@
  */
 
 export interface paths {
+    "/app/admin/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Get Attention
+         * @description The cases a failed step holds up, the longest wait first. Client admins only.
+         */
+        get: operations["get_attention_app_admin_attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/attention/{incident}/by-hand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post By Hand
+         * @description Do a connector's failed step by hand: what it would have filled, as your submission.
+         */
+        post: operations["post_by_hand_app_admin_attention__incident__by_hand_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/app/admin/attention/{incident}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Post Retry
+         * @description Try the failed step again, once, now. Still failing, it is back in the list.
+         */
+        post: operations["post_retry_app_admin_attention__incident__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/app/admin/broadcasts": {
         parameters: {
             query?: never;
@@ -1895,6 +1955,46 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/owner/clients/{client_id}/attention": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Owner Attention
+         * @description The client's cases a failed step holds up, with the engine's message.
+         */
+        get: operations["owner_attention_owner_clients__client_id__attention_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/owner/clients/{client_id}/attention/{incident}/retry": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Owner Retry
+         * @description Try the failed step again, once, now.
+         */
+        post: operations["owner_retry_owner_clients__client_id__attention__incident__retry_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/owner/clients/{client_id}/broadcasts": {
         parameters: {
             query?: never;
@@ -2049,6 +2149,46 @@ export interface paths {
          * @description The client's admin (they manage people, never the flow, forms or UI), with their link.
          */
         post: operations["invite_client_admin_owner_clients__client_id__client_admin_post"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/owner/clients/{client_id}/connections": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Connections
+         * @description The endpoints the client's connector steps name, and whether each is set up.
+         */
+        get: operations["list_connections_owner_clients__client_id__connections_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/owner/clients/{client_id}/connections/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Put Connection
+         * @description Set (or replace) where the connection sends and its secret.
+         */
+        put: operations["put_connection_owner_clients__client_id__connections__key__put"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2779,6 +2919,45 @@ export interface components {
             /** Redirect Hosts */
             redirect_hosts: string[];
         };
+        /** AttentionItem */
+        AttentionItem: {
+            /**
+             * By Hand
+             * @description A connector's step: the fields a client admin fills to do it by hand (none: they only say
+             *     it is done). Null: it can only be retried.
+             */
+            by_hand?: components["schemas"]["ReceivableField"][] | null;
+            /** Case Code */
+            case_code: string;
+            /**
+             * Flow
+             * @description Null when the process has no case recorded (its start failed half-way): the owner's only.
+             */
+            flow: string | null;
+            /** Id */
+            id: string;
+            /**
+             * Message
+             * @description Why. Null for a client admin when the reason is the engine's own, which can carry
+             *     internals; the worker's reasons are written for people.
+             */
+            message: string | null;
+            /**
+             * Since
+             * Format: date-time
+             */
+            since: string;
+            /**
+             * Stage
+             * @description The stage's name.
+             */
+            stage: string | null;
+            /**
+             * Step
+             * @description The step's name; null when the stage itself couldn't start.
+             */
+            step: string | null;
+        };
         /** AuthorizeIn */
         AuthorizeIn: {
             /** Approve */
@@ -3005,6 +3184,16 @@ export interface components {
              * @default []
              */
             skipped: components["schemas"]["Skipped"][];
+        };
+        /** ByHandIn */
+        ByHandIn: {
+            /**
+             * Values
+             * @default {}
+             */
+            values: {
+                [key: string]: components["schemas"]["JsonValue"];
+            };
         };
         /** CancelOut */
         CancelOut: {
@@ -3526,6 +3715,8 @@ export interface components {
              */
             id: string;
             last_release: components["schemas"]["LastRelease"] | null;
+            /** Needs Attention */
+            needs_attention: number | null;
             /** Slug */
             slug: string;
             /**
@@ -3599,6 +3790,31 @@ export interface components {
             task_def_key: string | null;
             /** Task Id */
             task_id: string | null;
+        };
+        /** ConnectionIn */
+        ConnectionIn: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "hmac" | "bearer";
+            /** Secret */
+            secret: string;
+            /** Url */
+            url: string;
+        };
+        /** ConnectionOut */
+        ConnectionOut: {
+            /** Host */
+            host: string | null;
+            /** Key */
+            key: string;
+            /** Secret Kind */
+            secret_kind: ("hmac" | "bearer") | null;
+            /** Set At */
+            set_at: string | null;
+            /** Used By */
+            used_by: string[];
         };
         /** ControlOut */
         ControlOut: {
@@ -4001,6 +4217,11 @@ export interface components {
             /** By Name */
             by_name?: string | null;
             /**
+             * Connector
+             * @description `submitted` by a connector's step (issue 245), not a person's form: how it ended.
+             */
+            connector?: ("done" | "refused" | "by_hand") | null;
+            /**
              * Field
              * @description `corrected`: the field's key and label, and its values (null when hidden from the user).
              */
@@ -4138,6 +4359,13 @@ export interface components {
              * @description Newest first, at most 500.
              */
             entries: components["schemas"]["FieldChangeOut"][];
+        };
+        /** FieldOption */
+        FieldOption: {
+            /** Label */
+            label: string;
+            /** Value */
+            value: string;
         };
         /** FieldOut */
         FieldOut: {
@@ -5246,7 +5474,7 @@ export interface components {
              * @description select: the values it may take.
              * @default []
              */
-            options: string[];
+            options: components["schemas"]["FieldOption"][];
             /**
              * Type
              * @description The field's type: what input to show and what value to send.
@@ -6332,6 +6560,97 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    get_attention_app_admin_attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttentionItem"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    post_by_hand_app_admin_attention__incident__by_hand_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ByHandIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    post_retry_app_admin_attention__incident__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                incident: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     get_broadcasts_app_admin_broadcasts_get: {
         parameters: {
             query?: never;
@@ -9661,6 +9980,67 @@ export interface operations {
             };
         };
     };
+    owner_attention_owner_clients__client_id__attention_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttentionItem"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    owner_retry_owner_clients__client_id__attention__incident__retry_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+                incident: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
     owner_broadcasts_owner_clients__client_id__broadcasts_get: {
         parameters: {
             query?: never;
@@ -9929,6 +10309,71 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["InviteOut"];
                 };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    list_connections_owner_clients__client_id__connections_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ConnectionOut"][];
+                };
+            };
+            /** @description Problem details (RFC 9457) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["Problem"];
+                };
+            };
+        };
+    };
+    put_connection_owner_clients__client_id__connections__key__put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                client_id: string;
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ConnectionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
             /** @description Problem details (RFC 9457) */
             default: {

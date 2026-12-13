@@ -489,7 +489,7 @@ def test_history_is_read_in_chunks_and_a_full_page_is_an_error() -> None:
 
 class FakeStarting:
     """`tree`: the main instance's; `inner`: each called instance's tree, by id, and `under` the
-    ids each instance calls; `incidents`: the main instance's, or by instance id."""
+    instances each one calls, id → process key; `incidents`: the main instance's, or by its id."""
 
     def __init__(
         self,
@@ -497,7 +497,7 @@ class FakeStarting:
         incidents: list[dict[str, Any]] | dict[str, list[dict[str, Any]]],
         gone: bool = False,
         inner: dict[str, dict[str, Any]] | None = None,
-        under: dict[str, list[str]] | None = None,
+        under: dict[str, dict[str, str]] | None = None,
     ):
         self.tree, self.found, self.gone = tree, incidents, gone
         self.inner, self.under = inner or {}, under or {}
@@ -512,7 +512,8 @@ class FakeStarting:
         return self.found.get(instance, []) if isinstance(self.found, dict) else self.found
 
     async def find_instances(self, query: dict[str, Any]) -> list[dict[str, Any]]:
-        return [{"id": i} for i in self.under.get(query["superProcessInstance"], [])]
+        called = self.under.get(query["superProcessInstance"], {})
+        return [{"id": i, "definitionKey": key} for i, key in called.items()]
 
 
 def test_a_case_between_stages_is_moving_to_the_next_and_stuck_once_retries_ran_out() -> None:
@@ -544,8 +545,11 @@ def test_a_stage_waiting_on_a_rule_steps_job_is_continuing_and_stuck_once_retrie
     legal = next(s["name"] for s in stages if s["key"] == "legal")
     main = {"childActivityInstances": [{"activityId": "call_legal"}]}
     rule = {"activityId": "pick", "activityName": "Pick the approver"}
+    key = "zm_qsr__store_launch__legal"
     stage = {
-        "activityId": "zm_qsr__store_launch__legal:3:abc",
+        # a root's activityId is the definition id, which is a bare uuid for a key this long: the
+        # engine's ids are at most 64 characters (AbstractDefinitionDeployer.generateDefinitionId)
+        "activityId": "6b1e7c52-d0c1-11f0-9a3e-0242ac120004",
         "childActivityInstances": [
             {"activityId": "each", "childTransitionInstances": [rule, rule]}
         ],
@@ -555,27 +559,27 @@ def test_a_stage_waiting_on_a_rule_steps_job_is_continuing_and_stuck_once_retrie
         ctx = SimpleNamespace(operaton=engine)
         return asyncio.run(cases.starting(ctx, "pi", stages))  # type: ignore[arg-type]
 
-    waiting = FakeStarting(main, {}, inner={"st": stage}, under={"pi": ["st"]})
+    waiting = FakeStarting(main, {}, inner={"st": stage}, under={"pi": {"st": key}})
     assert run(waiting) == [cases.Starting("legal", legal, False, "Pick the approver")]
     stuck = FakeStarting(
-        main, {"st": [{"activityId": "pick"}]}, inner={"st": stage}, under={"pi": ["st"]}
+        main, {"st": [{"activityId": "pick"}]}, inner={"st": stage}, under={"pi": {"st": key}}
     )
     assert run(stuck) == [cases.Starting("legal", legal, True, "Pick the approver")]
     # the stage under a sub-flow's process, whose key names no stage
     sub = {
-        "activityId": "zm_qsr__sub__fitout:1:x",
+        "activityId": "zm_qsr__sub__fitout:1:x",  # a key short enough to be in it
         "childActivityInstances": main["childActivityInstances"],
     }
     nested = FakeStarting(
         {"childActivityInstances": [{"activityId": "call_fitout"}]},
         {},
         inner={"sf": sub, "st": stage},
-        under={"pi": ["sf"], "sf": ["st"]},
+        under={"pi": {"sf": "zm_qsr__sub__fitout"}, "sf": {"st": key}},
     )
     assert run(nested) == [cases.Starting("legal", legal, False, "Pick the approver")]
     # a running stage at a task: nothing waits, and no incident call
     idle = FakeStarting(
-        main, {}, inner={"st": {"activityId": stage["activityId"]}}, under={"pi": ["st"]}
+        main, {}, inner={"st": {"activityId": stage["activityId"]}}, under={"pi": {"st": key}}
     )
     assert run(idle) == [] and not hasattr(idle, "asked")
 

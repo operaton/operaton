@@ -27,7 +27,7 @@ creation of the next task. So a bad route right after a rule step fails in the j
 not in the user's request. While that job waits, the stage reads as in progress with no open task. `GET
 /app/cases/{code}` lists it in `starting` too, with the step's name in `step`, so the case header says "Continuing
 <stage>…" and keeps reading the case until the next task exists; once the job is an incident (on the stage's own
-instance), it says "<step> couldn't run: waiting for the owner". The engine's message is for #245's view.
+instance), it says "<step> couldn't run: waiting for the owner". The engine's message is for #245's view (below).
 
 When a rule step is the last step of a lane, its job can reach the lanes' parallel join while a person finishes the
 other lane. The engine locks the join's parent execution, so one of the two loses with an optimistic lock. Both
@@ -45,7 +45,7 @@ recover: a job retried after a lost lock keeps its retries, and the API complete
 - **A failure becomes an incident instead of a rollback.** A job that fails runs 3 times in all, one minute apart
   (about 2 minutes). After that, it becomes an incident on `call_<stage>`. The case page then says the stage "couldn't start: waiting for the
   owner". It does not show the engine's message, which can carry internals. That message is for the owner's view (#245).
-  The owner fixes the cause and resets the job's retries (`PUT /job/{id}/retries`). The integration test
+  The owner fixes the cause and retries (see below). The integration test
   `test_a_stage_that_fails_to_start_is_an_incident_not_the_users_rollback` walks through this, and
   `test_a_rule_step_that_throws_is_an_incident_not_the_users_rollback` does the same for a rule step.
 - **Repair (#243) and sub-flows (#252).** A stage waiting to start (or stuck) counts as running for a repair: a move
@@ -59,6 +59,45 @@ recover: a job retried after a lost lock keeps its retries, and the API complete
 - **Tests.** Anything that reads "the next task" right after a start or a complete has to wait for it. The tests use
   `eventually(...)`. Production code never assumes the next task exists at once.
 
-## Later
+## Needs attention (#245)
 
-- The owner's retry action and the incident list, with #245's "needs attention" view.
+`GET /app/admin/attention` (client admins) and `GET /owner/clients/{id}/attention` (us) list every incident with its
+case, stage and step (`zm_api.attention`). The engine copies a stage's incident to the case's main process; only the
+root one is listed. Client admins see the count in the nav, and the owner sees it on the client's card.
+
+- **Retry** gives the failed work one more try, at once: `PUT /job/{id}/retries` with `{retries: 1, dueDate: null}`, or
+  `PUT /external-task/{id}/retries`. Without `dueDate: null` the job would wait out the minute its last failure added.
+  One that fails again is a new incident within seconds.
+- **Who reads the reason.** The engine's message can carry internals, so only the owner reads it. The worker's own
+  reasons (an external task's) go to both; `external_tasks.reason` keeps any other error's text out of them.
+- **Finding a stage from a process.** Read `definitionKey`, never the definition id: the engine's ids are at most 64
+  characters, and it drops the key from a longer one, as ours nearly always are.
+
+## Connector steps (#245)
+
+A step with `integration` is an external task on the topic `zm.<connector>`: `http_post`, `email` or `pdf_letter`
+(`zm_schema.connectors` describes them, `zm_worker.connectors` runs them). One run, in order:
+
+1. The worker locks the task for 5 minutes and reads the step from the case's own release.
+2. It runs the connector.
+3. It saves the outputs as a submission by the client's system user: `form_key = integration:<connector>`,
+   `operaton_task_id` = the external task's id, so there is one per run.
+4. It completes the task with only the outputs a rule reads (D5).
+
+| What went wrong | What happens |
+|---|---|
+| A crash after 3 | The next run finds the submission and only completes: nothing is sent twice. |
+| A crash between 2 and 3 | It is sent again with the same `X-Zm-Delivery` (or mail key), so the other side can drop the repeat. |
+| No answer, 5xx, 408, 425, 429 | 3 tries, waiting 1 minute, then 10. Then an incident. |
+| 400, 409, 422: the data was refused | The BPMN error `ZM_<connector>_FAILED`, which the step's `on_error` catches. Without one, an incident. The reason is the submission's comment. |
+| Any other answer, or one without an output we need | An incident at once: trying again would change nothing. |
+
+An incident shows under Needs attention, with Retry and, for a client admin, **Do it by hand**: it locks the task (so no
+try runs meanwhile), saves the values as that person's submission (`outcome = by_hand`) and completes the task. A step
+that writes a document can only be retried.
+
+- **The last failure gives its lock back.** `failure` keeps the lock for `retryTimeout`, even at 0 retries; the worker
+  sends 0 then, or Retry and Do it by hand would wait a minute.
+- **Where it can send.** Only to a connection's URL, which a platform owner sets in the console. The worker refuses a
+  name that leads to a private address, connects to the address it checked, and follows no redirect.
+- **The sandbox has no worker.** `simulate_case` answers a connector's step from its script.

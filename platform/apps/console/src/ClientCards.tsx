@@ -72,6 +72,12 @@ function ClientCard({ name, c }: { name: string; c: ClientOverview }) {
                         </span>
                       ))}
               </Row>
+              {/* only when something is stuck (#245): the client's page lists the cases */}
+              {Boolean(c.needs_attention) && (
+                <Row term="Needs attention">
+                  <Num value={c.needs_attention} /> stuck
+                </Row>
+              )}
               <Row term="Last release">
                 {c.last_release ? `v${c.last_release.version} · ${new Date(c.last_release.published_at).toLocaleString()}` : "Nothing published yet"}
               </Row>

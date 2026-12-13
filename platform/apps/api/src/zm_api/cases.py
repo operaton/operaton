@@ -32,7 +32,7 @@ from zm_api.errors import NotFound
 from zm_api.operaton import Json, time_of, time_or_none
 from zm_compiler import ESCALATION_TASK
 from zm_schema import group_id
-from zm_schema.blocks import stage_steps, tasks_in
+from zm_schema.blocks import stage_steps, steps_in, tasks_in
 
 _log = logging.getLogger("zm_api.cases")
 CLOSED_READS = 8  # closed cases' activity histories read at once (no batch query exists)
@@ -233,6 +233,13 @@ def task_name(workflow: Mapping[str, Any], task_def_key: str) -> str:
         for b in flow.get("broadcasts") or []:  # issue 248
             if b["step"]["id"] == task_def_key:
                 return str(b["step"]["name"])
+        for stage in flow["stages"]:
+            for i in steps_in(stage["tasks"]):  # #245: a connector's step
+                if i.get("id") == task_def_key:
+                    return str(i["name"])
+    for e in workflow.get("events") or []:  # issue 244
+        if task_def_key == f"event:{e['key']}":
+            return str(e["label"])
     return "Escalation" if task_def_key == ESCALATION_TASK else task_def_key
 
 
@@ -958,6 +965,9 @@ class Event:
     new: Any = None
     outcome: str | None = None
     """`sla_breach` (#219): what the breach did: `approve`, `reject`, `send_back`, `close_case`."""
+    connector: str | None = None
+    """`submitted` by a connector's step (#245): `done`, `refused` (the history's comment says
+    why) or `by_hand`."""
     # issue 248: `escalated` names its target in `to_name`, its step in `task`, and its reason;
     # `broadcast` names the broadcast in `label` and the stage it opened in
 
@@ -1189,9 +1199,9 @@ async def _waiting_jobs(
         return out  # the usual case for a waiting stage start: nothing running to look inside
     for child in await ctx.operaton.find_instances({"superProcessInstance": instance_id}):
         inner = await ctx.operaton.activity_instances(child["id"])
-        # the root's activityId is the definition id, `<key>:<version>:<id>`; a stage's key ends
-        # in `__<stage>`, a sub-flow's names no stage (its own stages are one level down)
-        key = str(inner.get("activityId", "")).split(":")[0].rsplit("__", 1)[-1]
+        # a stage's process key ends in `__<stage>`, a sub-flow's names no stage (its own stages are
+        # one level down). Not from the definition id: past 64 characters it has no key in it
+        key = str(child.get("definitionKey") or "").rsplit("__", 1)[-1]
         out += await _waiting_jobs(ctx, child["id"], inner, names, key if key in names else None)
     return out
 
@@ -1327,9 +1337,9 @@ async def get_case(ctx: ClientContext, user_id: UUID, code: str) -> CaseDetail:
             await conn.execute(
                 text(
                     "select s.task_def_key, s.submitted_by, u.name, s.outcome, s.comment, s.reason,"
-                    " s.created_at, s.updated_at from app.submissions s left join app.users u"
-                    " on u.id = s.submitted_by where s.case_id = :c and s.status = 'committed'"
-                    " order by s.created_at, s.id"
+                    " s.form_key, s.created_at, s.updated_at from app.submissions s"
+                    " left join app.users u on u.id = s.submitted_by"
+                    " where s.case_id = :c and s.status = 'committed' order by s.created_at, s.id"
                 ),
                 {"c": case.id},
             )
@@ -1565,6 +1575,7 @@ async def get_case(ctx: ClientContext, user_id: UUID, code: str) -> CaseDetail:
                     task_name=task_name(workflow, d.task_def_key),
                     by=d.submitted_by,
                     by_name=d.name,
+                    connector=d.outcome if d.form_key.startswith("integration:") else None,
                 )
                 for d in decisions
             ]

@@ -223,3 +223,40 @@ def test_a_simulated_sequential_for_each_stops_early() -> None:
     assert [s.task for s in trace.steps] == ["visit", "visit"]
     assert [t.task for t in trace.open_tasks] == ["review"]
     assert deployments_left() == []
+
+
+def test_a_script_answers_a_connectors_step_for_the_other_system() -> None:
+    """#245: no worker runs on the sandbox. Refused, the case goes to `on_error`; then it works,
+    and the code it gave skips the step that asks for it."""
+    from .test_connectors_integration import WORKFLOW
+
+    model = migrate(WORKFLOW)
+    workflow = model.model_dump(mode="json", by_alias=True, exclude_unset=True)
+    release = compile(model, "pilot")
+
+    def move(task: str, outcome: str | None = None, **values: str) -> sandbox.ScriptStep:
+        return sandbox.ScriptStep(task=task, values=values, outcome=outcome, auto=False)
+
+    gst = move("gst", gstin="27AAPFU0939F1ZV")
+    steps = [gst, move("create_vendor", "refused"), gst]
+    steps += [move("create_vendor", vendor_code="V-1"), move("letter")]
+    script = sandbox.Script(start={"name": "Phoenix"}, initiator_groups=[], steps=steps)
+
+    async def run() -> sandbox.Trace:
+        engine = sandbox.client()
+        assert engine is not None
+        try:
+            return await sandbox.simulate(engine, "pilot", workflow, release, "vendor", script)
+        finally:
+            await engine.aclose()
+
+    trace = asyncio.run(run())
+    assert [(s.task, s.outcome) for s in trace.steps] == [
+        ("gst", None),
+        ("create_vendor", "refused"),
+        ("gst", None),
+        ("create_vendor", None),
+        ("letter", None),
+    ]
+    assert [t.task for t in trace.open_tasks] == ["confirm"]
+    assert "Create vendor" in trace.path and deployments_left() == []

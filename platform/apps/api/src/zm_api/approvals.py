@@ -228,6 +228,10 @@ def chain(
     return out
 
 
+CONNECTOR_LABELS = {"done": "Done", "refused": "Refused", "by_hand": "Done by hand"}
+"""A connector step's outcomes (#245, `zm_api.connections`)."""
+
+
 def outcome_label(
     workflow: Mapping[str, Any], task_def_key: str, outcome: str | None
 ) -> str | None:
@@ -245,7 +249,7 @@ def outcome_label(
     for t, _ in _tasks(workflow):
         if t["id"] == task_def_key:
             return next((o["label"] for o in t.get("outcomes", []) if o["id"] == outcome), outcome)
-    return outcome
+    return CONNECTOR_LABELS.get(outcome, outcome)
 
 
 def reason_label(workflow: Mapping[str, Any], task_def_key: str, reason: str | None) -> str | None:

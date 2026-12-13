@@ -4,7 +4,7 @@ import { ActionIcon, Alert, Anchor, Box, Button, Center, Group, Indicator, Loade
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BlocksApi, PageRenderer, defaultCasePage, tasksQuery } from "@zm/blocks";
 import { AppFrame, ZmProvider } from "@zm/ui";
-import { Bell, CalendarOff, FilePen, Layers, ListTree, LogOut, UsersRound, Users } from "lucide-react";
+import { Bell, CalendarOff, CircleAlert, FilePen, Layers, ListTree, LogOut, UsersRound, Users } from "lucide-react";
 import { lazy, Suspense, useEffect, useState, type ComponentType } from "react";
 import { Link, Navigate, Route, Routes, useNavigate, useParams } from "react-router";
 import { Team } from "./Team";
@@ -25,6 +25,7 @@ function adminPage<P extends object>(pick: (pages: typeof import("./admin")) => 
     );
   };
 }
+const Attention = adminPage((pages) => pages.Attention);
 const Bulk = adminPage((pages) => pages.Bulk);
 const ChangeRequests = adminPage((pages) => pages.ChangeRequests);
 const Holidays = adminPage((pages) => pages.Holidays);
@@ -33,6 +34,7 @@ const Lists = adminPage((pages) => pages.Lists);
 const People = adminPage((pages) => pages.People);
 
 // the client admin's pages (S2-23, S2-24a), whatever the release holds
+const ATTENTION = "admin/attention";
 const PEOPLE = "admin/people";
 const CHANGES = "admin/change-requests";
 const LISTS = "admin/lists";
@@ -43,6 +45,7 @@ const IMPORT = "admin/import";
 const TEAM = "team";
 const TEAM_NAV = { key: TEAM, label: "Team", icon: UsersRound };
 const ADMIN_NAV = [
+  { key: ATTENTION, label: "Needs attention", icon: CircleAlert },
   { key: PEOPLE, label: "People", icon: Users },
   { key: LISTS, label: "Lists", icon: ListTree },
   { key: HOLIDAYS, label: "Holidays", icon: CalendarOff },
@@ -194,6 +197,17 @@ export function Shell({ workspace }: { workspace: Workspace | null }) {
   const ui = useQuery({ queryKey: ["ui"], queryFn: loadUi, enabled: Boolean(me.data) });
   // the nav's count badges (#94); the same request as a `mine` task_inbox, so Home shares it
   const mine = useQuery({ ...tasksQuery(api, "mine"), enabled: Boolean(ui.data) });
+  // the admin's count of stuck cases (#245), polled like the bell: nobody else hears of them
+  const stuck = useQuery({
+    queryKey: ["app", "admin", "attention"],
+    queryFn: async () => {
+      const { data } = await api.GET("/app/admin/attention");
+      if (!data) throw new Error("attention");
+      return data;
+    },
+    enabled: Boolean(me.data?.is_client_admin && !me.data.preview),
+    refetchInterval: BELL_POLL_MS,
+  });
   const path = useParams()["*"] ?? "";
   const section = path.split("/")[0] || undefined;
   const brand = brandLook(ui.data?.client.brand) ?? brandLook(workspace?.brand);
@@ -232,8 +246,8 @@ export function Shell({ workspace }: { workspace: Workspace | null }) {
       <AppFrame
         clientName={release?.client.name ?? me.data.client.name}
         brand={brand ?? { seed: me.data.client.slug }}
-        nav={[...nav, ...(lead ? [TEAM_NAV] : []), ...(admin ? ADMIN_NAV : [])]}
-        activeKey={path === PEOPLE || path === CHANGES || path === TEAM || path === BULK ? path : (section ?? home)}
+        nav={[...nav, ...(lead ? [TEAM_NAV] : []), ...(admin ? ADMIN_NAV.map((n) => (n.key === ATTENTION ? { ...n, badge: stuck.data?.length } : n)) : [])]}
+        activeKey={path === TEAM || ADMIN_NAV.some((n) => n.key === path) ? path : (section ?? home)}
         onNavigate={(key) => navigate(`/app/${key}`)}
         user={{ name: me.data.name, email: me.data.email }}
         notifications={me.data.preview ? undefined : <NotificationsBell me={me.data} />}
@@ -274,6 +288,8 @@ export function Shell({ workspace }: { workspace: Workspace | null }) {
           <BlocksApi value={api}>
             <Team />
           </BlocksApi>
+        ) : admin && path === ATTENTION ? (
+          <Attention />
         ) : admin && path === PEOPLE ? (
           <People selfId={me.data.id} />
         ) : admin && path === LISTS ? (

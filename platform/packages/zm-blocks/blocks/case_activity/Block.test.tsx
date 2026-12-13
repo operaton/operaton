@@ -156,6 +156,19 @@ test("SLA: an SLA breach reads what it did: Auto-rejected after SLA, or Closed a
   expect(titles(await items())).toEqual(["Site created", "Auto-rejected after SLA: Legal approval", "Closed after SLA: Legal review"]);
 });
 
+test("issue 245: a connector's step says how it ended, not that someone submitted it", async () => {
+  const at = "2026-12-13T09:00:00Z";
+  const step = { kind: "submitted", at, stage: "legal", task: "create_vendor", task_name: "Create vendor", by: "u-sys", by_name: "System" };
+  const events = ["refused", "by_hand", "done", null].map((connector) => ({ ...step, connector }));
+  drawPage(activityPage, { path: PATH, routes: { "GET /app/cases/MX-0001": () => sampleCase({ events: events as never }) } });
+  expect(titles(await items())).toEqual([
+    "Create vendor refused: sent back to a person",
+    "Create vendor done by hand",
+    "Create vendor done",
+    "Create vendor submitted",
+  ]);
+});
+
 test("issue 248: an escalation names its step, target, actor and reason; a broadcast its step and stage", async () => {
   const raised = sampleCase({
     events: [

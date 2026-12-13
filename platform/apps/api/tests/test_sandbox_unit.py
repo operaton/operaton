@@ -2,10 +2,12 @@
 refusal comes back as the engine's messages, and a flow reads in plain words."""
 
 import asyncio
+import copy
 import json
 from contextlib import asynccontextmanager
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import httpx
@@ -313,6 +315,117 @@ def test_auto_runs_every_open_task_on_its_first_button() -> None:
     script = sandbox.Script(start={}, initiator_groups=[], steps=[auto])
     trace = run(sandbox.simulate(fake, "pilot", workflow, release(), "store_launch", script))  # type: ignore[arg-type]
     assert [s.task for s in trace.steps] == ["bd_review_draft"] and trace.open_tasks == []
+
+
+# --- a connector's step (#245): the script answers for the other system --------------------------
+
+ERP = {
+    "id": "create_vendor",
+    "name": "Create vendor",
+    "integration": {
+        "connector": "http_post",
+        "connection": "erp",
+        "inputs": {"name": {"field": "site_name"}},
+        "outputs": {"code": "vendor_code"},
+        "on_error": {"to": "fix"},
+    },
+}
+CONNECTED = {
+    "flows": [
+        {
+            "key": "f",
+            "stages": [
+                {
+                    "key": "s",
+                    "department": "d",
+                    "name": "S",
+                    "tasks": [
+                        ERP,
+                        {"id": "fix", "name": "Fix it", "performer": {"initiator": True}},
+                    ],
+                }
+            ],
+        }
+    ],
+    "fields": {
+        "site_name": {"type": "text", "label": "Site name"},
+        "vendor_code": {"type": "text", "label": "Vendor code"},
+    },
+}
+
+
+class ErpEngine(FakeEngine):
+    """Only the connector's step is open; answering it ends the case."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.open = []
+        self.waiting = [{"id": "x1", "activityId": "create_vendor", "topicName": "zm.http_post"}]
+        self.answers: list[tuple] = []
+
+    async def fetch_and_lock(self, worker, topics, lock_ms, n, business_key=None):  # noqa: ANN001, ANN201
+        assert topics == ["zm.http_post"] and business_key.startswith("SIM-")
+        return list(self.waiting)
+
+    async def complete_external(self, task_id, worker, values):  # noqa: ANN001, ANN201
+        self.waiting = []
+        self.answers.append(("done", values))
+
+    async def external_bpmn_error(self, task_id, worker, code, message):  # noqa: ANN001, ANN201
+        self.waiting = []
+        self.answers.append(("refused", code))
+
+
+def connected(step: dict, workflow: dict = CONNECTED) -> tuple[sandbox.Trace, list[tuple]]:
+    fake = ErpEngine()
+    compiled = SimpleNamespace(
+        process_keys={"f": "zm_t__f"}, routing_vars={"create_vendor": ["vendor_code"]}
+    )
+    script = sandbox.Script(
+        start={}, initiator_groups=["d__L1"], steps=[sandbox.ScriptStep.model_validate(step)]
+    )
+
+    @asynccontextmanager
+    async def deployed(*_: object):  # noqa: ANN202
+        yield {"id": "d-1"}
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(sandbox, "deployed", deployed)
+        trace = run(sandbox.simulate(fake, "t", workflow, compiled, "f", script))  # type: ignore[arg-type]
+    return trace, fake.answers
+
+
+def test_a_script_answers_a_connectors_step_as_the_other_system() -> None:
+    trace, answers = connected({"task": "create_vendor", "values": {"vendor_code": "V1"}})
+    assert answers == [("done", {"vendor_code": "V1"})]
+    assert [(s.name, s.groups, s.outcome) for s in trace.steps] == [("Create vendor", [], None)]
+    assert connected({"auto": True})[1] == [("done", {})]
+    refused = connected({"task": "create_vendor", "outcome": "refused"})[1]
+    assert refused == [("refused", "ZM_http_post_FAILED")]
+    still = connected({"advance": "P1D"})[0]
+    assert [t.task for t in still.open_tasks] == ["create_vendor"]
+
+
+def test_only_a_step_with_on_error_can_be_refused() -> None:
+    for outcome, workflow in (("approve", CONNECTED), ("refused", copy.deepcopy(CONNECTED))):
+        if outcome == "refused":
+            del workflow["flows"][0]["stages"][0]["tasks"][0]["integration"]["on_error"]
+        with pytest.raises(BadRequest, match="connector's step"):
+            connected({"task": "create_vendor", "outcome": outcome}, workflow)
+
+
+def test_explain_says_what_a_connector_does() -> None:
+    items = sandbox._items(
+        CONNECTED["flows"][0]["stages"][0]["tasks"][:1],  # type: ignore[index]
+        CONNECTED["fields"],  # type: ignore[arg-type]
+        {},
+        "",
+        {"fix": "Fix it"},
+    )
+    assert items == [
+        "- Create vendor: sends data to erp from Site name and fills Vendor code; if it is"
+        " refused, goes to Fix it"
+    ]
 
 
 # --- a sandbox outage never blocks Publish -------------------------------------------------------

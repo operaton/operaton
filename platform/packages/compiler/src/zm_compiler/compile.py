@@ -29,6 +29,7 @@ from zm_schema.models import (
     Flow,
     ForEachBlock,
     InitiatorPerformer,
+    IntegrationStep,
     LegacyRule,
     LevelPerformer,
     ManagerApprover,
@@ -44,6 +45,7 @@ from zm_schema.models import (
     RuleStep,
     Sla,
     Stage,
+    StageItem,
     StartCaseStep,
     SubflowUse,
     Task,
@@ -99,6 +101,18 @@ APPROVAL_OUTCOMES = {
 
 
 START_CASE_TOPIC = "zm-start-case"
+
+
+def connector_topic(connector: str) -> str:
+    """The external-task topic of a connector's steps (#245)."""
+    return f"zm.{connector}"
+
+
+def connector_error(connector: str) -> str:
+    """The BPMN error the worker reports when the other side refuses the data."""
+    return f"ZM_{connector}_FAILED"
+
+
 ROOT = "execution.getProcessEngineServices().getRuntimeService()"
 """Reads and sets a variable of the case's main instance from a stage's (issue 249)."""
 
@@ -731,21 +745,19 @@ class _Compiler:
 
     @staticmethod
     def entry(
-        item: Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep,
+        item: StageItem,
     ) -> str:
         """Where the flow enters a step or block (#215)."""
         if isinstance(item, Parallel | Decision | ForEachBlock):
             return item.key
-        if isinstance(item, StartCaseStep | WaitStep | RuleStep):
+        if isinstance(item, StartCaseStep | WaitStep | RuleStep | IntegrationStep):
             return item.id
         return f"{item.id}_skip" if item.skip_if is not None else item.id
 
     def seq(
         self,
         p: Proc,
-        items: Sequence[
-            Task | Parallel | Decision | StartCaseStep | ForEachBlock | WaitStep | RuleStep
-        ],
+        items: Sequence[StageItem],
         nxt: str,
         rule_fields: list[str],
         skips: set[str],
@@ -766,6 +778,8 @@ class _Compiler:
                 self.wait(p, item, after, skips)
             elif isinstance(item, RuleStep):
                 self.rule_step(p, item, after)
+            elif isinstance(item, IntegrationStep):
+                self.integration(p, item, after, rule_fields, skips)
             else:
                 self.task(p, item, after, rule_fields, skips)
         return self.entry(items[0]) if items else nxt
@@ -870,6 +884,22 @@ class _Compiler:
         p.node(f"{sid}_wait", "message", step.name, message=child_done_message(sid))
         p.flow(sid, f"{sid}_wait")
         p.flow(f"{sid}_wait", nxt)
+
+    def integration(
+        self, p: Proc, step: IntegrationStep, nxt: str, rule_fields: list[str], skips: set[str]
+    ) -> None:
+        """A connector the worker runs (#245). With `on_error`, the worker's BPMN error (the other
+        side refused the data) takes the case to that step of the stage; without, it is an incident,
+        as a failure that is out of tries is."""
+        sid, it = step.id, step.integration
+        p.node(sid, "external", step.name, topic=connector_topic(it.connector))
+        self.routing[sid] = [f for f in it.outputs.values() if f in rule_fields]
+        p.flow(sid, nxt)
+        if it.on_error is not None:
+            error = connector_error(it.connector)
+            p.node(f"{sid}__refused", "boundary", "Refused", host=sid, error=error)
+            to = it.on_error.to
+            p.flow(f"{sid}__refused", f"{to}_skip" if to in skips else to)
 
     def rule_step(self, p: Proc, step: RuleStep, nxt: str) -> None:
         """A business rule task (#228): the release's decision for the table, each output into

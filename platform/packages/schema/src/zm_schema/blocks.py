@@ -35,9 +35,17 @@ def is_block(item: Any) -> bool:
     )
 
 
+STEP_KINDS = ("start_case", "rule", "wait", "integration")
+"""The keys of the steps that are no task (no performer or form): one that opens a case (#223), a
+rule table's (#228), a wait (issue 220) and a connector's (#245)."""
+
+
+def is_step(item: Mapping[str, Any]) -> bool:
+    return any(k in item for k in STEP_KINDS)
+
+
 def steps_in(items: Iterable[Any] | None) -> Iterator[dict[str, Any]]:
-    """Every step of `items`, in order, those inside blocks included: tasks, start-case steps
-    (#223), rule steps (#228) and waits (issue 220)."""
+    """Every step of `items`, in order, those inside blocks included: tasks and `STEP_KINDS`."""
     for item in items or []:
         if not isinstance(item, dict):
             continue
@@ -49,11 +57,8 @@ def steps_in(items: Iterable[Any] | None) -> Iterator[dict[str, Any]]:
 
 
 def tasks_in(items: Iterable[Any] | None) -> Iterator[dict[str, Any]]:
-    """Every task of `items`, in order, those inside blocks included; not a start-case step
-    (#223), a rule step (#228) or a wait (issue 220), which have no performer or form."""
-    return (
-        t for t in steps_in(items) if "start_case" not in t and "rule" not in t and "wait" not in t
-    )
+    """Every task of `items`, in order, those inside blocks included; none of the `STEP_KINDS`."""
+    return (t for t in steps_in(items) if not is_step(t))
 
 
 def blocks_in(items: Iterable[Any] | None) -> Iterator[dict[str, Any]]:

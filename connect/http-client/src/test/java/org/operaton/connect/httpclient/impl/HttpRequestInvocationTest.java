@@ -189,7 +189,7 @@ class HttpRequestInvocationTest {
           // ContentLengthInputStream in HttpClient 5
           InputStream entityStream = new InputStream() {
             private final ByteArrayInputStream delegate = new ByteArrayInputStream(bodyBytes);
-            private boolean closed = false;
+            private boolean closed;
 
             @Override
             public int read() throws IOException {

@@ -11,6 +11,8 @@
   </description>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Git ref to restrict spotless:check/apply to files changed since that ref; NONE checks all files -->
+    <spotless.ratchetFrom>NONE</spotless.ratchetFrom>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <!-- These properties are used in both the BOM as well as operaton-parent and subprojects -->
     <version.mybatis>3.5.19</version.mybatis>
@@ -117,6 +119,31 @@
         <configuration>
           <acceptPomPackaging>true</acceptPomPackaging>
           <excludedScopes>test</excludedScopes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- Java import style, run from the repository root only: ./mvnw -N spotless:check / spotless:apply -->
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>3.12.0</version>
+        <inherited>false</inherited>
+        <configuration>
+          <ratchetFrom>${spotless.ratchetFrom}</ratchetFrom>
+          <lineEndings>PRESERVE</lineEndings>
+          <java>
+            <includes>
+              <include>**/src/*/java/**/*.java</include>
+              <include>**/src/*/junit-shared/**/*.java</include>
+            </includes>
+            <excludes>
+              <exclude>**/target/**</exclude>
+              <exclude>**/node_modules/**</exclude>
+            </excludes>
+            <importOrder>
+              <order>java.|jakarta.,,org.operaton.,\#org.operaton.|\#</order>
+            </importOrder>
+            <removeUnusedImports/>
+          </java>
         </configuration>
       </plugin>
       <plugin>

@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.standalone.task;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Set;
@@ -270,10 +269,10 @@ class TaskDecoratorTest {
   @Test
   void testDecorateCandidateUsers() {
     // given
-    List<String> aCandidateUserList = new ArrayList<>();
-    aCandidateUserList.add("john");
-    aCandidateUserList.add("peter");
-    aCandidateUserList.add("mary");
+    List<String> aCandidateUserList = List.of(
+      "john",
+      "peter",
+      "mary");
 
     for (String candidateUser : aCandidateUserList) {
       Expression candidateUserExpression = expressionManager.createExpression(candidateUser);
@@ -314,10 +313,10 @@ class TaskDecoratorTest {
     taskService.setVariable(task.getId(), "peter", "peter");
     taskService.setVariable(task.getId(), "mary", "mary");
 
-    List<String> aCandidateUserList = new ArrayList<>();
-    aCandidateUserList.add("${john}");
-    aCandidateUserList.add("${peter}");
-    aCandidateUserList.add("${mary}");
+    List<String> aCandidateUserList = List.of(
+      "${john}",
+      "${peter}",
+      "${mary}");
 
     for (String candidateUser : aCandidateUserList) {
       Expression candidateUserExpression = expressionManager.createExpression(candidateUser);
@@ -353,10 +352,10 @@ class TaskDecoratorTest {
   @Test
   void testDecorateCandidateGroups() {
     // given
-    List<String> aCandidateGroupList = new ArrayList<>();
-    aCandidateGroupList.add("management");
-    aCandidateGroupList.add("accounting");
-    aCandidateGroupList.add("backoffice");
+    List<String> aCandidateGroupList = List.of(
+      "management",
+      "accounting",
+      "backoffice");
 
     for (String candidateGroup : aCandidateGroupList) {
       Expression candidateGroupExpression = expressionManager.createExpression(candidateGroup);
@@ -397,10 +396,10 @@ class TaskDecoratorTest {
     taskService.setVariable(task.getId(), "accounting", "accounting");
     taskService.setVariable(task.getId(), "backoffice", "backoffice");
 
-    List<String> aCandidateGroupList = new ArrayList<>();
-    aCandidateGroupList.add("${management}");
-    aCandidateGroupList.add("${accounting}");
-    aCandidateGroupList.add("${backoffice}");
+    List<String> aCandidateGroupList = List.of(
+      "${management}",
+      "${accounting}",
+      "${backoffice}");
 
     for (String candidateGroup : aCandidateGroupList) {
       Expression candidateGroupExpression = expressionManager.createExpression(candidateGroup);

@@ -150,9 +150,9 @@ class IdentityServiceTest {
     identityService.setUserInfo("testuser", "myinfo", "myvalue");
     identityService.setUserInfo("testuser", "myinfo2", "myvalue2");
 
-    List<String> expectedUserAccountNames = new ArrayList<>();
-    expectedUserAccountNames.add("google");
-    expectedUserAccountNames.add("alfresco");
+    List<String> expectedUserAccountNames = new ArrayList<>(List.of(
+      "google",
+      "alfresco"));
     List<String> userAccountNames = identityService.getUserAccountNames("testuser");
     assertListElementsMatch(expectedUserAccountNames, userAccountNames);
 

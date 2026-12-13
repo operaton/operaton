@@ -1079,9 +1079,9 @@ public class OperatonExtensionsTest {
     OperatonValue value = this.modelInstance.newInstance(OperatonValue.class);
     elements.add(value);
 
-    List<OperatonValue> newValues = new ArrayList<>();
-    newValues.add(this.modelInstance.newInstance(OperatonValue.class));
-    newValues.add(this.modelInstance.newInstance(OperatonValue.class));
+    List<OperatonValue> newValues = List.of(
+      this.modelInstance.newInstance(OperatonValue.class),
+      this.modelInstance.newInstance(OperatonValue.class));
     elements.addAll(newValues);
 
     assertThat(elements)

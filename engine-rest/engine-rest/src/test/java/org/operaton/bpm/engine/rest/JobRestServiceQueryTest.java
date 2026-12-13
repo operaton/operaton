@@ -513,9 +513,9 @@ public class JobRestServiceQueryTest extends AbstractRestServiceTest {
     anotherConditionJson.put("operator", "gt");
     anotherConditionJson.put("value", anotherValue);
 
-    List<Map<String, Object>> conditions = new ArrayList<>();
-    conditions.add(conditionJson);
-    conditions.add(anotherConditionJson);
+    List<Map<String, Object>> conditions = List.of(
+      conditionJson,
+      anotherConditionJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put(parameters.name(), conditions);

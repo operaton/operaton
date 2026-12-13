@@ -3356,20 +3356,20 @@ public class ProcessInstanceRestServiceInteractionTest extends AbstractRestServi
     json.put("skipCustomListeners", true);
     json.put("skipIoMappings", true);
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.cancellation().activityInstanceId("activityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.cancellation().transitionInstanceId("transitionInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore()
-        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter()
-        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition()
-        .transitionId("transitionId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.cancellation().activityInstanceId("activityInstanceId").getJson(),
+      ModificationInstructionBuilder.cancellation().transitionInstanceId("transitionInstanceId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson(),
+      ModificationInstructionBuilder.startTransition()
+        .transitionId("transitionId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -3408,24 +3408,22 @@ public class ProcessInstanceRestServiceInteractionTest extends AbstractRestServi
 
     Map<String, Object> json = new HashMap<>();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(
-        ModificationInstructionBuilder.startBefore()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", "value", "String", false)
-              .variable("varLocal", "valueLocal", "String", true)
-              .getVariables())
-          .getJson());
-    instructions.add(
-        ModificationInstructionBuilder.startAfter()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 52, "Integer", false)
-              .variable("varLocal", 74, "Integer", true)
-              .getVariables())
-          .getJson());
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", "value", "String", false)
+          .variable("varLocal", "valueLocal", "String", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 52, "Integer", false)
+          .variable("varLocal", 74, "Integer", true)
+          .getVariables())
+        .getJson()));
 
     json.put("instructions", instructions);
 
@@ -3561,24 +3559,22 @@ public class ProcessInstanceRestServiceInteractionTest extends AbstractRestServi
 
     Map<String, Object> json = new HashMap<>();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(
-        ModificationInstructionBuilder.startBefore()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", "value", "String", false)
-              .variable("varLocal", "valueLocal", "String", true)
-              .getVariables())
-          .getJson());
-    instructions.add(
-        ModificationInstructionBuilder.startAfter()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 52, "Integer", false)
-              .variable("varLocal", 74, "Integer", true)
-              .getVariables())
-          .getJson());
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", "value", "String", false)
+          .variable("varLocal", "valueLocal", "String", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 52, "Integer", false)
+          .variable("varLocal", 74, "Integer", true)
+          .getVariables())
+        .getJson()));
 
     json.put("instructions", instructions);
 
@@ -4030,20 +4026,20 @@ public class ProcessInstanceRestServiceInteractionTest extends AbstractRestServi
     json.put("skipCustomListeners", true);
     json.put("skipIoMappings", true);
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(ModificationInstructionBuilder.cancellation().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.cancellation().activityInstanceId("activityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.cancellation().transitionInstanceId("transitionInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startBefore()
-        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter().activityId("activityId").getJson());
-    instructions.add(ModificationInstructionBuilder.startAfter()
-        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson());
-    instructions.add(ModificationInstructionBuilder.startTransition()
-        .transitionId("transitionId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson());
+      ModificationInstructionBuilder.cancellation().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.cancellation().activityInstanceId("activityInstanceId").getJson(),
+      ModificationInstructionBuilder.cancellation().transitionInstanceId("transitionInstanceId").getJson(),
+      ModificationInstructionBuilder.startBefore().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson(),
+      ModificationInstructionBuilder.startAfter().activityId("activityId").getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson(),
+      ModificationInstructionBuilder.startTransition().transitionId("transitionId").getJson(),
+      ModificationInstructionBuilder.startTransition()
+        .transitionId("transitionId").ancestorActivityInstanceId("ancestorActivityInstanceId").getJson()));
 
     json.put("instructions", instructions);
 
@@ -4179,16 +4175,14 @@ public class ProcessInstanceRestServiceInteractionTest extends AbstractRestServi
 
     Map<String, Object> json = new HashMap<>();
 
-    List<Map<String, Object>> instructions = new ArrayList<>();
+    List<Map<String, Object>> instructions = new ArrayList<>(List.of(
 
-    instructions.add(
-        ModificationInstructionBuilder.startBefore()
-          .activityId("activityId")
-          .getJson());
-    instructions.add(
-        ModificationInstructionBuilder.startAfter()
-          .activityId("activityId")
-          .getJson());
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId")
+        .getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId")
+        .getJson()));
 
     json.put("instructions", instructions);
 

@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.rest.application;
 
-import java.util.ArrayList;
 import java.util.List;
 import jakarta.ws.rs.GET;
 import jakarta.ws.rs.Path;
@@ -68,12 +67,10 @@ public class UnannotatedResource {
   @GET
   @Path("/authorizationExceptionMultiple")
   public String throwAuthorizationExceptionMultiple() throws Exception {
-    List<MissingAuthorization> missingAuthorizations = new ArrayList<>();
+    List<MissingAuthorization> missingAuthorizations = List.of(
 
-    missingAuthorizations.add(
-        new MissingAuthorization("somePermission1", "someResourceName1", "someResourceId1"));
-    missingAuthorizations.add(
-        new MissingAuthorization("somePermission2", "someResourceName2", "someResourceId2"));
+      new MissingAuthorization("somePermission1", "someResourceName1", "someResourceId1"),
+      new MissingAuthorization("somePermission2", "someResourceName2", "someResourceId2"));
     throw new AuthorizationException("someUser", missingAuthorizations);
   }
 }

@@ -1232,9 +1232,9 @@ public class HistoricProcessInstanceRestServiceQueryTest extends AbstractRestSer
   private Map<String, List<String>> getCompleteProcessDefinitionKeyNotInListQueryParameters() {
     Map<String, List<String>> parameters = new HashMap<>();
 
-    List<String> processInstanceIds = new ArrayList<>();
-    processInstanceIds.add("firstProcessInstanceKey");
-    processInstanceIds.add("secondProcessInstanceKey");
+    List<String> processInstanceIds = List.of(
+      "firstProcessInstanceKey",
+      "secondProcessInstanceKey");
 
     parameters.put("processDefinitionKeyNotIn", processInstanceIds);
 
@@ -1280,9 +1280,9 @@ public class HistoricProcessInstanceRestServiceQueryTest extends AbstractRestSer
   protected Map<String, List<String>> getCompleteBusinessKeyInListQueryParameters() {
     Map<String, List<String>> parameters = new HashMap<>();
 
-    List<String> processInstanceBusinessKeys = new ArrayList<>();
-    processInstanceBusinessKeys.add("business-key-one");
-    processInstanceBusinessKeys.add("business-key-two");
+    List<String> processInstanceBusinessKeys = List.of(
+      "business-key-one",
+      "business-key-two");
 
     parameters.put("processInstanceBusinessKeyIn", processInstanceBusinessKeys);
 
@@ -1329,9 +1329,9 @@ public class HistoricProcessInstanceRestServiceQueryTest extends AbstractRestSer
   private Map<String, List<String>> getCompleteProcessDefinitionKeyInListQueryParameters() {
     Map<String, List<String>> parameters = new HashMap<>();
 
-    List<String> processInstanceIds = new ArrayList<>();
-    processInstanceIds.add("firstProcessDefinitionKey");
-    processInstanceIds.add("secondProcessDefinitionKey");
+    List<String> processInstanceIds = List.of(
+      "firstProcessDefinitionKey",
+      "secondProcessDefinitionKey");
 
     parameters.put("processDefinitionKeyIn", processInstanceIds);
 
@@ -1836,9 +1836,9 @@ public class HistoricProcessInstanceRestServiceQueryTest extends AbstractRestSer
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variables", variables);

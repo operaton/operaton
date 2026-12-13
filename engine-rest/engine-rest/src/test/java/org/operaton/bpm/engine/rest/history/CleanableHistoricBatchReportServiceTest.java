@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.rest.history;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import jakarta.ws.rs.core.Response.Status;
@@ -81,9 +80,9 @@ public class CleanableHistoricBatchReportServiceTest extends AbstractRestService
     when(anotherReportResult.getFinishedBatchesCount()).thenReturn(13L);
     when(anotherReportResult.getCleanableBatchesCount()).thenReturn(0L);
 
-    List<CleanableHistoricBatchReportResult> mocks = new ArrayList<>();
-    mocks.add(reportResult);
-    mocks.add(anotherReportResult);
+    List<CleanableHistoricBatchReportResult> mocks = List.of(
+      reportResult,
+      anotherReportResult);
 
     when(report.list()).thenReturn(mocks);
     when(report.count()).thenReturn((long) mocks.size());

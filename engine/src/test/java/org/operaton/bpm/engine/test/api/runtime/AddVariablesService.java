@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.runtime;
 
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -30,10 +29,10 @@ public class AddVariablesService implements JavaDelegate {
   @Override
   public void execute(DelegateExecution execution) throws Exception {
     Date now = new Date();
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     // Start process instance with different types of variables
     Map<String, Object> variables = new HashMap<>();

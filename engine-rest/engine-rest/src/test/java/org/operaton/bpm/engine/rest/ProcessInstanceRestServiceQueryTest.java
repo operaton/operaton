@@ -813,9 +813,9 @@ public class ProcessInstanceRestServiceQueryTest extends
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = new ArrayList<>(List.of(
+      variableJson,
+      anotherVariableJson));
 
     Map<String, Object> json = new HashMap<>();
     json.put("variables", variables);
@@ -1183,10 +1183,10 @@ public class ProcessInstanceRestServiceQueryTest extends
 
   @Test
   void testInstanceRetrievalByList() {
-    List<ProcessInstance> mockProcessInstanceList = new ArrayList<>();
+    List<ProcessInstance> mockProcessInstanceList = List.of(
 
-    mockProcessInstanceList.add(MockProvider.createMockInstance());
-    mockProcessInstanceList.add(MockProvider.createAnotherMockInstance());
+      MockProvider.createMockInstance(),
+      MockProvider.createAnotherMockInstance());
 
     ProcessInstanceQuery instanceQuery = mock(ProcessInstanceQuery.class);
 
@@ -1221,10 +1221,10 @@ public class ProcessInstanceRestServiceQueryTest extends
 
   @Test
   void testInstanceRetrievalByListAsPost() {
-    List<ProcessInstance> mockProcessInstanceList = new ArrayList<>();
+    List<ProcessInstance> mockProcessInstanceList = List.of(
 
-    mockProcessInstanceList.add(MockProvider.createMockInstance());
-    mockProcessInstanceList.add(MockProvider.createAnotherMockInstance());
+      MockProvider.createMockInstance(),
+      MockProvider.createAnotherMockInstance());
 
     ProcessInstanceQuery instanceQuery = mock(ProcessInstanceQuery.class);
 
@@ -1263,10 +1263,10 @@ public class ProcessInstanceRestServiceQueryTest extends
 
   @Test
   void testInstanceRetrievalByListWithDuplicate() {
-    List<ProcessInstance> mockProcessInstanceList = new ArrayList<>();
+    List<ProcessInstance> mockProcessInstanceList = List.of(
 
-    mockProcessInstanceList.add(MockProvider.createMockInstance());
-    mockProcessInstanceList.add(MockProvider.createAnotherMockInstance());
+      MockProvider.createMockInstance(),
+      MockProvider.createAnotherMockInstance());
 
     ProcessInstanceQuery instanceQuery = mock(ProcessInstanceQuery.class);
 
@@ -1301,10 +1301,10 @@ public class ProcessInstanceRestServiceQueryTest extends
 
   @Test
   void testInstanceRetrievalByListWithDuplicateAsPost() {
-    List<ProcessInstance> mockProcessInstanceList = new ArrayList<>();
+    List<ProcessInstance> mockProcessInstanceList = List.of(
 
-    mockProcessInstanceList.add(MockProvider.createMockInstance());
-    mockProcessInstanceList.add(MockProvider.createAnotherMockInstance());
+      MockProvider.createMockInstance(),
+      MockProvider.createAnotherMockInstance());
 
     ProcessInstanceQuery instanceQuery = mock(ProcessInstanceQuery.class);
 

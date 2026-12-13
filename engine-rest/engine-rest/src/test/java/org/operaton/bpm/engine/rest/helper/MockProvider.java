@@ -1368,11 +1368,9 @@ public abstract class MockProvider {
     anotherExampleIncidentList.add(anotherIncidentStaticits);
     when(anotherStatistics.getIncidentStatistics()).thenReturn(anotherExampleIncidentList);
 
-    List<ProcessDefinitionStatistics> processDefinitionResults = new ArrayList<>();
-    processDefinitionResults.add(statistics);
-    processDefinitionResults.add(anotherStatistics);
-
-    return processDefinitionResults;
+    return new ArrayList<>(List.of(
+      statistics,
+      anotherStatistics));
   }
 
   public static List<ActivityStatistics> createMockActivityStatistics() {
@@ -1402,11 +1400,9 @@ public abstract class MockProvider {
     anotherExampleIncidentList.add(anotherIncidentStaticits);
     when(anotherStatistics.getIncidentStatistics()).thenReturn(anotherExampleIncidentList);
 
-    List<ActivityStatistics> activityResults = new ArrayList<>();
-    activityResults.add(statistics);
-    activityResults.add(anotherStatistics);
-
-    return activityResults;
+    return new ArrayList<>(List.of(
+      statistics,
+      anotherStatistics));
   }
 
   // process definition
@@ -1417,10 +1413,9 @@ public abstract class MockProvider {
   }
 
   public static List<ProcessDefinition> createMockTwoDefinitions() {
-    List<ProcessDefinition> mocks = new ArrayList<>();
-    mocks.add(createMockDefinition());
-    mocks.add(createMockAnotherDefinition());
-    return mocks;
+    return new ArrayList<>(List.of(
+      createMockDefinition(),
+      createMockAnotherDefinition()));
   }
 
   public static MockDefinitionBuilder mockDefinition() {
@@ -2058,11 +2053,9 @@ public abstract class MockProvider {
     when(anotherStatistics.getResolvedIncidents()).thenReturn(ANOTHER_EXAMPLE_RESOLVED_INCIDENTS_LONG);
     when(anotherStatistics.getDeletedIncidents()).thenReturn(ANOTHER_EXAMPLE_DELETED_INCIDENTS_LONG);
 
-    List<HistoricActivityStatistics> activityResults = new ArrayList<>();
-    activityResults.add(statistics);
-    activityResults.add(anotherStatistics);
-
-    return activityResults;
+    return new ArrayList<>(List.of(
+      statistics,
+      anotherStatistics));
   }
 
   public static List<HistoricCaseActivityStatistics> createMockHistoricCaseActivityStatistics() {
@@ -2086,11 +2079,9 @@ public abstract class MockProvider {
     when(anotherStatistics.getEnabled()).thenReturn(ANOTHER_EXAMPLE_ENABLED_LONG);
     when(anotherStatistics.getTerminated()).thenReturn(ANOTHER_EXAMPLE_TERMINATED_LONG);
 
-    List<HistoricCaseActivityStatistics> activityResults = new ArrayList<>();
-    activityResults.add(statistics);
-    activityResults.add(anotherStatistics);
-
-    return activityResults;
+    return new ArrayList<>(List.of(
+      statistics,
+      anotherStatistics));
   }
 
   public static List<HistoricProcessInstance> createMockHistoricProcessInstances() {
@@ -2257,10 +2248,9 @@ public abstract class MockProvider {
   }
 
   public static List<ProcessInstance> createAnotherMockProcessInstanceList() {
-    List<ProcessInstance> mockProcessInstanceList = new ArrayList<>();
-    mockProcessInstanceList.add(createMockInstance());
-    mockProcessInstanceList.add(createAnotherMockInstance());
-    return mockProcessInstanceList;
+    return new ArrayList<>(List.of(
+      createMockInstance(),
+      createAnotherMockInstance()));
   }
 
   public static ProcessInstance createAnotherMockInstance() {
@@ -2477,10 +2467,9 @@ public abstract class MockProvider {
   }
 
   public static List<HistoricDetail> createMockHistoricDetails(String tenantId) {
-    List<HistoricDetail> entries = new ArrayList<>();
-    entries.add(mockHistoricVariableUpdate(tenantId).build());
-    entries.add(createMockHistoricFormField(tenantId));
-    return entries;
+    return new ArrayList<>(List.of(
+      mockHistoricVariableUpdate(tenantId).build(),
+      createMockHistoricFormField(tenantId)));
   }
 
   public static HistoricTaskInstance createMockHistoricTaskInstance() {
@@ -2613,10 +2602,9 @@ public abstract class MockProvider {
   }
 
   public static List<CaseDefinition> createMockTwoCaseDefinitions() {
-    List<CaseDefinition> mocks = new ArrayList<>();
-    mocks.add(createMockCaseDefinition());
-    mocks.add(createAnotherMockCaseDefinition());
-    return mocks;
+    return new ArrayList<>(List.of(
+      createMockCaseDefinition(),
+      createAnotherMockCaseDefinition()));
   }
 
   public static MockCaseDefinitionBuilder mockCaseDefinition() {
@@ -2705,10 +2693,9 @@ public abstract class MockProvider {
   }
 
   public static List<Filter> createMockFilters() {
-    List<Filter> mocks = new ArrayList<>();
-    mocks.add(createMockFilter(EXAMPLE_FILTER_ID));
-    mocks.add(createMockFilter(ANOTHER_EXAMPLE_FILTER_ID));
-    return mocks;
+    return new ArrayList<>(List.of(
+      createMockFilter(EXAMPLE_FILTER_ID),
+      createMockFilter(ANOTHER_EXAMPLE_FILTER_ID)));
   }
 
   public static Filter createMockFilter() {
@@ -2809,10 +2796,9 @@ public abstract class MockProvider {
   }
 
   public static List<DecisionDefinition> createMockTwoDecisionDefinitions() {
-    List<DecisionDefinition> mocks = new ArrayList<>();
-    mocks.add(createMockDecisionDefinition());
-    mocks.add(createAnotherMockDecisionDefinition());
-    return mocks;
+    return new ArrayList<>(List.of(
+      createMockDecisionDefinition(),
+      createAnotherMockDecisionDefinition()));
   }
 
   public static MockDecisionDefinitionBuilder mockDecisionDefinition() {
@@ -2875,10 +2861,9 @@ public abstract class MockProvider {
   }
 
   public static List<DecisionRequirementsDefinition> createMockTwoDecisionRequirementsDefinitions() {
-    List<DecisionRequirementsDefinition> mocks = new ArrayList<>();
-    mocks.add(createMockDecisionRequirementsDefinition());
-    mocks.add(createAnotherMockDecisionRequirementsDefinition());
-    return mocks;
+    return new ArrayList<>(List.of(
+      createMockDecisionRequirementsDefinition(),
+      createAnotherMockDecisionRequirementsDefinition()));
   }
 
   // Historic job log
@@ -3006,11 +2991,10 @@ public abstract class MockProvider {
   }
 
   public static List<HistoricDecisionInputInstance> createMockHistoricDecisionInputInstances() {
-    List<HistoricDecisionInputInstance> mockInputs = new ArrayList<>();
-    mockInputs.add(createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_STRING_VALUE));
-    mockInputs.add(createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_BYTE_ARRAY_VALUE));
-    mockInputs.add(createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_SERIALIZED_VALUE));
-    return mockInputs;
+    return new ArrayList<>(List.of(
+      createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_STRING_VALUE),
+      createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_BYTE_ARRAY_VALUE),
+      createMockHistoricDecisionInput(EXAMPLE_HISTORIC_DECISION_SERIALIZED_VALUE)));
   }
 
   public static HistoricDecisionInputInstance createMockHistoricDecisionInput(TypedValue typedValue) {
@@ -3029,11 +3013,10 @@ public abstract class MockProvider {
   }
 
   public static List<HistoricDecisionOutputInstance> createMockHistoricDecisionOutputInstances() {
-    List<HistoricDecisionOutputInstance> mockOutputs = new ArrayList<>();
-    mockOutputs.add(createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_STRING_VALUE));
-    mockOutputs.add(createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_BYTE_ARRAY_VALUE));
-    mockOutputs.add(createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_SERIALIZED_VALUE));
-    return mockOutputs;
+    return new ArrayList<>(List.of(
+      createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_STRING_VALUE),
+      createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_BYTE_ARRAY_VALUE),
+      createMockHistoricDecisionOutput(EXAMPLE_HISTORIC_DECISION_SERIALIZED_VALUE)));
   }
 
   public static HistoricDecisionOutputInstance createMockHistoricDecisionOutput(TypedValue typedValue) {
@@ -3220,10 +3203,9 @@ public abstract class MockProvider {
   }
 
   public static List<MessageCorrelationResult> createMessageCorrelationResultList(MessageCorrelationResultType type) {
-    List<MessageCorrelationResult> list = new ArrayList<>();
-    list.add(createMessageCorrelationResult(type));
-    list.add(createMessageCorrelationResult(type));
-    return list;
+    return new ArrayList<>(List.of(
+      createMessageCorrelationResult(type),
+      createMessageCorrelationResult(type)));
   }
 
   public static List<HistoricDecisionInstanceStatistics> createMockHistoricDecisionStatistics() {
@@ -3238,11 +3220,9 @@ public abstract class MockProvider {
     when(anotherStatistics.getDecisionDefinitionKey()).thenReturn(ANOTHER_DECISION_DEFINITION_KEY);
     when(anotherStatistics.getEvaluations()).thenReturn(2);
 
-    List<HistoricDecisionInstanceStatistics> decisionResults = new ArrayList<>();
-    decisionResults.add(statistics);
-    decisionResults.add(anotherStatistics);
-
-    return decisionResults;
+    return new ArrayList<>(List.of(
+      statistics,
+      anotherStatistics));
   }
 
   // historic external task log

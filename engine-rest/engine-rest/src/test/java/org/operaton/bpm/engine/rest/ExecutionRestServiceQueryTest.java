@@ -918,9 +918,9 @@ public class ExecutionRestServiceQueryTest extends
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variables", variables);
@@ -951,9 +951,9 @@ public class ExecutionRestServiceQueryTest extends
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("processVariables", variables);

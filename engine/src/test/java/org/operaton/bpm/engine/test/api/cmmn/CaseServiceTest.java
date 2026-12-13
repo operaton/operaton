@@ -1047,9 +1047,9 @@ class CaseServiceTest {
         .singleResult()
         .getId();
 
-    List<String> variableNames = new ArrayList<>();
-    variableNames.add("aVariableName");
-    variableNames.add("anotherVariableName");
+    List<String> variableNames = List.of(
+      "aVariableName",
+      "anotherVariableName");
 
     // when
     caseService
@@ -1102,9 +1102,9 @@ class CaseServiceTest {
         .singleResult()
         .getId();
 
-    List<String> variableNames = new ArrayList<>();
-    variableNames.add("aVariableName");
-    variableNames.add("anotherVariableName");
+    List<String> variableNames = List.of(
+      "aVariableName",
+      "anotherVariableName");
 
     // when
     caseService
@@ -1214,9 +1214,9 @@ class CaseServiceTest {
       .setVariableLocal("anotherVariableName", 999)
       .execute();
 
-    List<String> variableNames = new ArrayList<>();
-    variableNames.add("aVariableName");
-    variableNames.add("anotherVariableName");
+    List<String> variableNames = List.of(
+      "aVariableName",
+      "anotherVariableName");
 
     // when
     caseService
@@ -1273,9 +1273,9 @@ class CaseServiceTest {
       .setVariableLocal("aThirdVariable", 123)
       .execute();
 
-    List<String> variableNames = new ArrayList<>();
-    variableNames.add("aVariableName");
-    variableNames.add("anotherVariableName");
+    List<String> variableNames = List.of(
+      "aVariableName",
+      "anotherVariableName");
 
     // when
     caseService
@@ -1332,9 +1332,9 @@ class CaseServiceTest {
       .setVariableLocal("aThirdVariable", 123)
       .execute();
 
-    List<String> variableNames = new ArrayList<>();
-    variableNames.add("aVariableName");
-    variableNames.add("anotherVariableName");
+    List<String> variableNames = List.of(
+      "aVariableName",
+      "anotherVariableName");
 
     // when
     caseService
@@ -1530,9 +1530,9 @@ class CaseServiceTest {
          .singleResult()
          .getId();
 
-     List<String> names = new ArrayList<>();
-     names.add("aVariableName");
-     names.add("anotherVariableName");
+     List<String> names = List.of(
+       "aVariableName",
+       "anotherVariableName");
 
      // when
      Map<String, Object> variables = caseService.getVariables(caseExecutionId, names);
@@ -1569,9 +1569,9 @@ class CaseServiceTest {
          .singleResult()
          .getId();
 
-     List<String> names = new ArrayList<>();
-     names.add("aVariableName");
-     names.add("anotherVariableName");
+     List<String> names = List.of(
+       "aVariableName",
+       "anotherVariableName");
 
      // when
      VariableMap variables = caseService.getVariablesTyped(caseExecutionId, names, true);
@@ -1703,9 +1703,9 @@ class CaseServiceTest {
       .setVariableLocal("anotherVariableName", 999)
       .execute();
 
-     List<String> names = new ArrayList<>();
-     names.add("aVariableName");
-     names.add("anotherVariableName");
+     List<String> names = List.of(
+       "aVariableName",
+       "anotherVariableName");
 
      // when
      Map<String, Object> variables = caseService.getVariablesLocal(caseExecutionId, names);
@@ -1744,9 +1744,9 @@ class CaseServiceTest {
       .setVariableLocal("anotherVariableName", 999)
       .execute();
 
-     List<String> names = new ArrayList<>();
-     names.add("aVariableName");
-     names.add("anotherVariableName");
+     List<String> names = List.of(
+       "aVariableName",
+       "anotherVariableName");
 
      // when
      VariableMap variables = caseService.getVariablesLocalTyped(caseExecutionId, names, true);

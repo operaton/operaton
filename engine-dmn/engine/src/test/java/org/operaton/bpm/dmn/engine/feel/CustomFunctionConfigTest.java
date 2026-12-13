@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.dmn.engine.feel;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -35,9 +34,9 @@ class CustomFunctionConfigTest extends DmnEngineTest {
   @Override
   protected DmnEngineConfiguration getDmnEngineConfiguration() {
     DefaultDmnEngineConfiguration configuration = new DefaultDmnEngineConfiguration();
-    List<FeelCustomFunctionProvider> customFunctionProviders = new ArrayList<>();
-    customFunctionProviders.add(new CustomFunctionProvider("myFunctionOne", "foo"));
-    customFunctionProviders.add(new CustomFunctionProvider("myFunctionTwo", "bar"));
+    List<FeelCustomFunctionProvider> customFunctionProviders = List.of(
+      new CustomFunctionProvider("myFunctionOne", "foo"),
+      new CustomFunctionProvider("myFunctionTwo", "bar"));
     configuration.setFeelCustomFunctionProviders(customFunctionProviders);
     configuration.init();
     return configuration;

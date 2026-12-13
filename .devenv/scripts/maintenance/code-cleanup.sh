@@ -4,13 +4,20 @@ set -e
 
 show_help() {
   cat <<EOF
-Usage: $(basename "$0") [--cleanups=<list>] [--help]
+Usage: $(basename "$0") [--cleanups=<list>] [--ratchet-from=<ref>] [--help]
 
 Options:
-  --cleanups=LIST   Comma-separated list of cleanups to run. Valid values:
-                    imports, code, tests
-                    If not specified, all cleanups are run.
-  --help            Show this help and exit.
+  --cleanups=LIST     Comma-separated list of cleanups to run. Valid values:
+                      imports, code, tests
+                      If not specified, all cleanups are run.
+  --ratchet-from=REF  Git ref for the 'imports' cleanup (Spotless). Only files changed
+                      since REF are processed. Default: origin/main. Use NONE for all files.
+  --help              Show this help and exit.
+
+Cleanups:
+  imports   Order imports and remove unused imports (Spotless, see pom.xml)
+  code      OpenRewrite recipe org.operaton.recipe.CodeCleanup (see rewrite.yml)
+  tests     OpenRewrite recipe org.operaton.recipe.TestsCleanup (see rewrite.yml)
 
 Examples:
   $0
@@ -22,6 +29,7 @@ EOF
 
 VALID_CLEANUPS=("imports" "code" "tests")
 CLEANUPS=("${VALID_CLEANUPS[@]}")
+RATCHET_FROM=origin/main
 
 for arg in "$@"; do
   case $arg in
@@ -43,6 +51,9 @@ for arg in "$@"; do
           exit 1
         fi
       done
+      ;;
+    --ratchet-from=*)
+      RATCHET_FROM="${arg#*=}"
       ;;
     --help)
       show_help
@@ -76,19 +87,16 @@ for cleanup in "${CLEANUPS[@]}"; do
   esac
 done
 
-if [[ $RUN_IMPORTS -eq 1 ]]; then
-  echo "ℹ️  Running: ./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:run -Drewrite.activeRecipes=org.operaton.recipe.OperatonJavaFormat -Drewrite.exportDatatables=true -Dskip.frontend.build=true -P$PROFILES"
-  ./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:run \
-    -Drewrite.activeRecipes=org.operaton.recipe.OperatonJavaFormat \
-    -Drewrite.exportDatatables=true \
-    -Dskip.frontend.build=true \
-    -P$PROFILES
-fi
-
+# OpenRewrite recipes first: they may add imports, which Spotless orders afterwards
 if [[ ${#RECIPES[@]} -gt 0 ]]; then
   echo "ℹ️  Running: ./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:run -Drewrite.activeRecipes=$(IFS=,; echo "${RECIPES[*]}") -Dskip.frontend.build=true -P$PROFILES"
   ./mvnw -U org.openrewrite.maven:rewrite-maven-plugin:run \
     -Drewrite.activeRecipes="$(IFS=,; echo "${RECIPES[*]}")" \
     -Dskip.frontend.build=true \
     -P$PROFILES
+fi
+
+if [[ $RUN_IMPORTS -eq 1 ]]; then
+  echo "ℹ️  Running: ./mvnw -N spotless:apply -Dspotless.ratchetFrom=$RATCHET_FROM"
+  ./mvnw -N spotless:apply -Dspotless.ratchetFrom="$RATCHET_FROM"
 fi

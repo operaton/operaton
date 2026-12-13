@@ -36,7 +36,7 @@
 # Clean all modules
 ./mvnw clean
 
-# Clean up code to common coding standards using OpenRewrite and rules in `rewrite.yml`- ~12 minutes
+# Clean up code using OpenRewrite (`rewrite.yml`) and order imports using Spotless (`pom.xml`) - ~12 minutes
 .devenv/scripts/maintenance/code-cleanup.sh
 ```
 

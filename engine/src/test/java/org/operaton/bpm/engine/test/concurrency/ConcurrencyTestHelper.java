@@ -39,7 +39,7 @@ public abstract class ConcurrencyTestHelper {
   }
 
   @AfterEach
-  public void cleanUp() throws Exception {
+  public void cleanUp() {
 
     // wait for all spawned threads to end
     for (ControllableCommand<?> controllableCommand : controllableCommands) {

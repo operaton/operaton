@@ -19,30 +19,24 @@ recipeList:
         See the License for the specific language governing permissions and
         limitations under the License.
 ---
-type: specs.openrewrite.org/v1beta/recipe
-name: org.operaton.recipe.OperatonJavaFormat
-displayName: Operaton Java Style
-description: Order imports and format indentation according to the Operaton style.
-recipeList:
-  - org.openrewrite.java.OrderImports:
-      style: |
-        ---
-        type: specs.openrewrite.org/v1beta/style
-        name: org.operaton.style.OperatonJavaStyle
-        styleConfigs:
-          - org.openrewrite.java.style.ImportLayoutStyle:
-              classCountToUseStarImport: 15
-              nameCountToUseStarImport: 8
-              layout:
-                - import java.*
-                - import jakarta.*
-                - <blank line>
-                - import all other imports
-                - <blank line>
-                - import org.operaton.*
-                - <blank line>
-                - import static org.operaton.*
-                - import static all other imports
+# Import layout used when recipes add imports. Import order itself is enforced by Spotless (see pom.xml).
+# The high star import thresholds make sure that recipes never fold explicit imports into wildcard imports.
+type: specs.openrewrite.org/v1beta/style
+name: org.operaton.style.OperatonJavaStyle
+styleConfigs:
+  - org.openrewrite.java.style.ImportLayoutStyle:
+      classCountToUseStarImport: 999
+      nameCountToUseStarImport: 999
+      layout:
+        - import java.*
+        - import jakarta.*
+        - <blank line>
+        - import all other imports
+        - <blank line>
+        - import org.operaton.*
+        - <blank line>
+        - import static org.operaton.*
+        - import static all other imports
   - org.openrewrite.java.style.TabsAndIndentsStyle:
       useTabCharacter: false
       tabSize: 2
@@ -56,7 +50,77 @@ name: org.operaton.recipe.CodeCleanup
 displayName: Code cleanup
 description: Automatically cleanup code and common SAST issues, e.g. remove unnecessary parentheses, simplify expressions.
 recipeList:
-  - org.openrewrite.staticanalysis.CommonStaticAnalysis
+  # Members of org.openrewrite.staticanalysis.CommonStaticAnalysis (rewrite-static-analysis 2.41.1),
+  # without org.openrewrite.java.OrderImports (import order is enforced by Spotless) and the Kotlin recipes
+  - org.openrewrite.staticanalysis.AbstractClassPublicConstructor
+  - org.openrewrite.staticanalysis.AtomicPrimitiveEqualsUsesGet
+  - org.openrewrite.staticanalysis.BigDecimalDoubleConstructorRecipe
+  - org.openrewrite.staticanalysis.BigDecimalRoundingConstantsToEnums
+  - org.openrewrite.staticanalysis.BooleanChecksNotInverted
+  - org.openrewrite.staticanalysis.CaseInsensitiveComparisonsDoNotChangeCase
+  - org.openrewrite.staticanalysis.CatchClauseOnlyRethrows
+  - org.openrewrite.staticanalysis.ChainStringBuilderAppendCalls
+  - org.openrewrite.staticanalysis.CollectionToArrayShouldHaveProperType
+  - org.openrewrite.staticanalysis.CovariantEquals
+  - org.openrewrite.staticanalysis.DefaultComesLast
+  - org.openrewrite.staticanalysis.EmptyBlock
+  - org.openrewrite.staticanalysis.EqualsAvoidsNull
+  - org.openrewrite.staticanalysis.ExplicitInitialization
+  - org.openrewrite.staticanalysis.ExternalizableHasNoArgsConstructor
+  - org.openrewrite.staticanalysis.FinalizePrivateFields
+  - org.openrewrite.staticanalysis.FallThrough
+  - org.openrewrite.staticanalysis.FinalClass
+  - org.openrewrite.staticanalysis.FixStringFormatExpressions
+  - org.openrewrite.staticanalysis.ForLoopIncrementInUpdate
+  - org.openrewrite.staticanalysis.IndexOfChecksShouldUseAStartPosition
+  - org.openrewrite.staticanalysis.IndexOfReplaceableByContains
+  - org.openrewrite.staticanalysis.IndexOfShouldNotCompareGreaterThanZero
+  - org.openrewrite.staticanalysis.InlineVariable
+  - org.openrewrite.staticanalysis.IsEmptyCallOnCollections
+  - org.openrewrite.staticanalysis.LambdaBlockToExpression
+  - org.openrewrite.staticanalysis.MethodNameCasing
+  - org.openrewrite.staticanalysis.MinimumSwitchCases
+  - org.openrewrite.staticanalysis.ModifierOrder
+  - org.openrewrite.staticanalysis.MultipleVariableDeclarations
+  - org.openrewrite.staticanalysis.NeedBraces
+  - org.openrewrite.staticanalysis.NestedEnumsAreNotStatic
+  - org.openrewrite.staticanalysis.NewStringBuilderBufferWithCharArgument
+  - org.openrewrite.staticanalysis.NoDoubleBraceInitialization
+  - org.openrewrite.staticanalysis.NoEmptyCollectionWithRawType
+  - org.openrewrite.staticanalysis.NoEqualityInForCondition
+  - org.openrewrite.staticanalysis.NoFinalizer
+  - org.openrewrite.staticanalysis.NoPrimitiveWrappersForToStringOrCompareTo
+  - org.openrewrite.staticanalysis.NoRedundantJumpStatements
+  - org.openrewrite.staticanalysis.NoToStringOnStringType
+  - org.openrewrite.staticanalysis.NoValueOfOnStringType
+  - org.openrewrite.staticanalysis.ObjectFinalizeCallsSuper
+  - org.openrewrite.staticanalysis.PreferSystemGetPropertyOverGetenv
+  - org.openrewrite.staticanalysis.PrimitiveWrapperClassConstructorToValueOf
+  - org.openrewrite.staticanalysis.RedundantFileCreation
+  - org.openrewrite.staticanalysis.RemoveExtraSemicolons
+  - org.openrewrite.staticanalysis.RemoveRedundantNullCheckBeforeInstanceof
+  - org.openrewrite.staticanalysis.RemoveRedundantNullCheckBeforeLiteralEquals
+  - org.openrewrite.staticanalysis.RenameMethodsNamedHashcodeEqualOrToString
+  - org.openrewrite.staticanalysis.ReplaceClassIsInstanceWithInstanceof
+  - org.openrewrite.staticanalysis.ReplaceLambdaWithMethodReference
+  - org.openrewrite.staticanalysis.ReplaceStringBuilderWithString
+  - org.openrewrite.staticanalysis.ReplaceStringConcatenationWithStringValueOf
+  - org.openrewrite.staticanalysis.SimplifyArraysAsList
+  - org.openrewrite.staticanalysis.SimplifyBooleanExpression
+  - org.openrewrite.staticanalysis.SimplifyBooleanReturn
+  - org.openrewrite.staticanalysis.StaticMethodNotFinal
+  - org.openrewrite.staticanalysis.StringLiteralEquality
+  - org.openrewrite.staticanalysis.UnnecessaryCloseInTryWithResources
+  - org.openrewrite.staticanalysis.UnnecessaryExplicitTypeArguments
+  - org.openrewrite.staticanalysis.UnnecessaryParentheses
+  - org.openrewrite.staticanalysis.UnnecessaryPrimitiveAnnotations
+  - org.openrewrite.staticanalysis.UnnecessaryReturnAsLastStatement
+  - org.openrewrite.staticanalysis.UpperCaseLiteralSuffixes
+  - org.openrewrite.staticanalysis.UseDiamondOperator
+  - org.openrewrite.staticanalysis.UseJavaStyleArrayDeclarations
+  - org.openrewrite.staticanalysis.UsePortableNewlines
+  - org.openrewrite.staticanalysis.WhileInsteadOfFor
+  - org.openrewrite.staticanalysis.WriteOctalValuesAsDecimal
   # Java cleanups
   - org.openrewrite.staticanalysis.AddSerialAnnotationToSerialVersionUID
   - org.openrewrite.staticanalysis.AvoidBoxedBooleanExpressions
@@ -67,10 +131,8 @@ recipeList:
   - org.openrewrite.staticanalysis.UnnecessaryThrows
   - org.openrewrite.staticanalysis.UseLambdaForFunctionalInterface
   - org.openrewrite.staticanalysis.UseStandardCharset
-  - org.openrewrite.java.RemoveUnusedImports
   - org.openrewrite.java.SimplifySingleElementAnnotation
   - org.openrewrite.java.migrate.lang.StringFormatted
-  - org.openrewrite.java.migrate.UpgradeToJava17
   - org.openrewrite.java.migrate.DeprecatedLogRecordThreadID
   # Logging
   - org.openrewrite.java.logging.slf4j.ParameterizedLogging
@@ -80,17 +142,20 @@ type: specs.openrewrite.org/v1beta/recipe
 name: org.operaton.recipe.TestsCleanup
 displayName: Tests cleanup
 description: Automatically cleanup test code, use best practices for JUnit 5, AssertJ, and Mockito.
+preconditions:
+  # only apply to test sources; e.g. UseListOf changes semantics (immutability, null handling) of production code
+  - org.openrewrite.java.search.IsLikelyTest
 recipeList:
-  - org.openrewrite.java.RemoveUnusedImports
   # Java 9+ improvements
   - org.openrewrite.java.migrate.util.UseListOf
   # Testing
   - org.openrewrite.java.testing.assertj.AssertJShortRulesRecipes$AbstractShortAssertIsZeroRecipe
   - org.openrewrite.java.testing.assertj.CollapseConsecutiveAssertThatStatements
   - org.openrewrite.java.testing.assertj.SimplifyChainedAssertJAssertions
-  - org.openrewrite.java.testing.assertj.SimplifyAssertJAssertion
+  - org.openrewrite.java.testing.assertj.SimplifyAssertJAssertions
   - org.openrewrite.java.testing.cleanup.AssertionsArgumentOrder
-  - org.openrewrite.java.testing.mockito.SimplifyMockitoVerifyWhenGiven
+  # SimplifyMockitoVerifyWhenGiven expands 'import static org.mockito.Mockito.*' even when there is nothing to simplify
+  #- org.openrewrite.java.testing.mockito.SimplifyMockitoVerifyWhenGiven
   - org.openrewrite.java.testing.assertj.StaticImports
   # JUnit Jupiter best practices - org.openrewrite.java.testing.junit5.JUnit5BestPractices
   #- org.openrewrite.java.testing.junit5.JUnit4to5Migration
@@ -125,7 +190,6 @@ recipeList:
   - org.openrewrite.java.testing.assertj.JUnitTryFailToAssertThatThrownBy
   - org.openrewrite.java.testing.assertj.JUnitAssertInstanceOfToAssertThat
   # More AssertJ
-  - org.openrewrite.java.testing.assertj.AssertJBestPracticesTest
   - org.openrewrite.java.testing.assertj.AssertJShortRulesRecipes
   - org.openrewrite.java.testing.assertj.AssertJLongRulesRecipes
   # Very slow:

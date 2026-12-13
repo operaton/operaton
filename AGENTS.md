@@ -99,7 +99,10 @@ Before submitting changes, run the code cleanup script to ensure compliance with
 .devenv/scripts/maintenance/code-cleanup.sh
 ```
 
-This uses OpenRewrite with recipes defined in `rewrite.yml` to apply consistent formatting, import organization, and code quality improvements.
+This applies the OpenRewrite recipes defined in `rewrite.yml` (code quality improvements) and orders the imports of
+changed files with Spotless (configured in the root `pom.xml`). To only fix the imports of the files you changed, run
+`.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports`. Pull requests are checked by the *Java Import Style*
+workflow.
 
 ### Integration Tests
 
@@ -296,7 +299,7 @@ public class MyProcessEngineTest {
   empty strings, but does not reject whitespace-only strings.
 - When changing guard conditions, check related fields and code paths, not only the line that failed.
 - Add focused tests for relevant null, empty, and blank values.
-- Import order (defined in `rewrite.yml`):
+- Import order (enforced by Spotless, configured in the root `pom.xml`; wildcard imports are left unchanged):
   - `java.*`
   - `jakarta.*`
   - (blank line)

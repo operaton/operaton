@@ -240,6 +240,11 @@
             <artifactId>rewrite-logging-frameworks</artifactId>
             <version>3.32.0</version>
           </dependency>
+          <dependency>
+            <groupId>org.openrewrite.recipe</groupId>
+            <artifactId>rewrite-migrate-java</artifactId>
+            <version>3.42.1</version>
+          </dependency>
         </dependencies>
       </plugin>
     </plugins>

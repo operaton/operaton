@@ -192,8 +192,12 @@ Screenshots are saved to `.devenv/scripts/smoketest/screenshots/<image>/` during
 
 ## `code-cleanup.sh`
 
-Use this script to perform code cleanup tasks. 
-The cleanups are performed using OpenRewrite.
+Use this script to perform code cleanup tasks:
+
+- `imports`: orders imports and removes unused imports with [Spotless](https://github.com/diffplug/spotless)
+  (configured in the root `pom.xml`). By default only files changed since `origin/main` are processed.
+- `code`, `tests`: apply the OpenRewrite recipes `org.operaton.recipe.CodeCleanup` and
+  `org.operaton.recipe.TestsCleanup` defined in `rewrite.yml`.
 
 Execute this script from the root of the repository:
 
@@ -206,6 +210,9 @@ Execute this script from the root of the repository:
 - `--cleanups=LIST`  
   Comma-separated list of cleanups to run. Valid values: `imports`, `code`, `tests`.  
   If not specified, all cleanups are run.
+- `--ratchet-from=REF`  
+  Git ref for the `imports` cleanup. Only files changed since `REF` are processed (default: `origin/main`).
+  Use `NONE` to process all files.
 - `--help`  
   Show usage and exit.
 
@@ -221,6 +228,12 @@ Run only imports and code cleanups:
 
 ```bash
 .devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports,code
+```
+
+Order the imports of the files changed in the working tree only:
+
+```bash
+.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports --ratchet-from=HEAD
 ```
 
 Show help:

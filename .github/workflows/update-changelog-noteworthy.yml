@@ -3,7 +3,7 @@ name: Create Changelog Update Task for Noteworthy Changes
 on:
   issues:
     types: [closed]
-  pull_request:
+  pull_request_target:  # zizmor: ignore[dangerous-triggers] no checkout of PR code; PR data only read via context.payload, gated on merged + maintainer-set noteworthy label
     types: [closed]
 
 jobs:
@@ -16,7 +16,7 @@ jobs:
     # Only run if the issue/PR has the "noteworthy" label
     if: |
       (github.event_name == 'issues' && contains(github.event.issue.labels.*.name, 'noteworthy')) ||
-      (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'noteworthy'))
+      (github.event_name == 'pull_request_target' && contains(github.event.pull_request.labels.*.name, 'noteworthy'))
     steps:
       - name: Create Issue for Copilot
         uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
@@ -26,7 +26,7 @@ jobs:
             // Get the event data
             const eventName = context.eventName;
             const isIssue = eventName === 'issues';
-            const isPR = eventName === 'pull_request';
+            const isPR = eventName === 'pull_request_target';
 
             let sourceNumber, sourceTitle, sourceBody, sourceUrl, sourceLabels;
             let relatedPRs = [];

@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:6c8d9014-a4f9-49b6-bf6b-3f96b5e20589",
+  "serialNumber": "urn:uuid:b624ed3e-a10f-4a3f-8a11-61dede4baaae",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-13T19:43:37Z",
+    "timestamp": "2026-12-14T14:04:44Z",
     "tools": {
       "components": [
         {
@@ -19431,7 +19431,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "6a48f34e-39a8-4afe-927a-ec592ff84f8d",
+      "bom-ref": "ce922025-b51e-4a2d-b7b4-550986114d65",
       "name": "package-lock.json",
       "properties": [
         {
@@ -21270,9 +21270,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/chart.js@4.6.2",
+      "bom-ref": "pkg:npm/chart.js@4.6.3",
       "name": "chart.js",
-      "version": "4.6.2",
+      "version": "4.6.3",
       "licenses": [
         {
           "license": {
@@ -21280,11 +21280,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/chart.js@4.6.2",
+      "purl": "pkg:npm/chart.js@4.6.3",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "chart.js@4.6.2"
+          "value": "chart.js@4.6.3"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -24687,7 +24687,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "47659fe0-c550-49b6-864f-03144aa07da7",
+      "bom-ref": "eb5e44e2-79f7-42e2-ab8b-9fb544c32f79",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -24698,7 +24698,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "4b0c6ed0-9ae3-4054-b2f2-0a584974bb6a",
+      "bom-ref": "dc0e980c-5a98-417f-95b2-891cedb28f24",
       "name": "package-lock.json",
       "properties": [
         {
@@ -25807,7 +25807,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "9f7ebe01-b75f-4f8d-b80a-88ec77f1878e",
+      "bom-ref": "d1bfab7e-27c1-4974-8dd3-abcbe9ad8444",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -28230,13 +28230,7 @@
       "dependsOn": []
     },
     {
-      "ref": "47659fe0-c550-49b6-864f-03144aa07da7",
-      "dependsOn": [
-        "6a48f34e-39a8-4afe-927a-ec592ff84f8d"
-      ]
-    },
-    {
-      "ref": "6a48f34e-39a8-4afe-927a-ec592ff84f8d",
+      "ref": "ce922025-b51e-4a2d-b7b4-550986114d65",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -28258,7 +28252,7 @@
         "pkg:npm/bpmn-font@0.13.0",
         "pkg:npm/bpmn-js@18.33.1",
         "pkg:npm/camunda-dmn-js@3.9.0",
-        "pkg:npm/chart.js@4.6.2",
+        "pkg:npm/chart.js@4.6.3",
         "pkg:npm/clipboard@2.0.11",
         "pkg:npm/cmmn-js@0.20.0",
         "pkg:npm/core-js@3.51.0",
@@ -28283,6 +28277,12 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
+      ]
+    },
+    {
+      "ref": "eb5e44e2-79f7-42e2-ab8b-9fb544c32f79",
+      "dependsOn": [
+        "ce922025-b51e-4a2d-b7b4-550986114d65"
       ]
     },
     {
@@ -28820,7 +28820,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/chart.js@4.6.2",
+      "ref": "pkg:npm/chart.js@4.6.3",
       "dependsOn": [
         "pkg:npm/%40kurkle/color@0.6.6"
       ]
@@ -29681,7 +29681,13 @@
       "dependsOn": []
     },
     {
-      "ref": "4b0c6ed0-9ae3-4054-b2f2-0a584974bb6a",
+      "ref": "d1bfab7e-27c1-4974-8dd3-abcbe9ad8444",
+      "dependsOn": [
+        "dc0e980c-5a98-417f-95b2-891cedb28f24"
+      ]
+    },
+    {
+      "ref": "dc0e980c-5a98-417f-95b2-891cedb28f24",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -29698,12 +29704,6 @@
         "pkg:npm/preact@10.29.7",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
-      ]
-    },
-    {
-      "ref": "9f7ebe01-b75f-4f8d-b80a-88ec77f1878e",
-      "dependsOn": [
-        "4b0c6ed0-9ae3-4054-b2f2-0a584974bb6a"
       ]
     },
     {

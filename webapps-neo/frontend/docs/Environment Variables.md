@@ -38,7 +38,8 @@ with `operaton.bpm.webapp.neo.auth-mode`.
 it and the app rides the resulting session cookie — the embedded case. `pkce`
 means the browser talks to the identity provider directly, which is what the
 standalone image does, and then `authority`, `clientId` and `redirectUri` are
-required.
+required. When using `pkce`, `userIdClaim` defines the claim name for user id extraction
+(leaving it undefined uses `preferred_username` with `sub` as fallback).
 
 `user` is present only when the caller already has a session, letting the app
 skip the login screen on reload.

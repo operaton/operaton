@@ -138,8 +138,7 @@ Operaton follows consistent Java formatting standards to ensure code readability
 
   - Wildcard imports are left as they are
 
-**Import Check**: Pull requests are checked by the *Java Import Style* workflow, which runs Spotless on the Java files
-changed by the PR. To order the imports and remove unused imports of the files you changed (compared to `origin/main`), run:
+To order the imports and remove unused imports of the files you changed (compared to `origin/main`), run:
 ```bash
 .devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports
 ```

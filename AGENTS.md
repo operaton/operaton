@@ -101,8 +101,7 @@ Before submitting changes, run the code cleanup script to ensure compliance with
 
 This applies the OpenRewrite recipes defined in `rewrite.yml` (code quality improvements) and orders the imports of
 changed files with Spotless (configured in the root `pom.xml`). To only fix the imports of the files you changed, run
-`.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports`. Pull requests are checked by the *Java Import Style*
-workflow.
+`.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports`.
 
 ### Integration Tests
 

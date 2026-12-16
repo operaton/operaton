@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:e9d9b0db-81da-4fe6-8265-0020f8d28c45",
+  "serialNumber": "urn:uuid:84ce2f2e-0546-4527-a9df-d0db12440b82",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T08:31:06Z",
+    "timestamp": "2026-12-16T09:42:19Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-4fb9fc17a"
+          "version": "0.77.0-SNAPSHOT-24614970b"
         }
       ]
     },
@@ -22798,7 +22798,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "a41e8c0b-3238-46a9-8773-d6bc606a6bf8",
+      "bom-ref": "3d88ead9-5cc0-426e-a347-b2d95c7bcb03",
       "name": "package-lock.json",
       "properties": [
         {
@@ -28054,7 +28054,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "e4189f29-e442-4368-a040-79b52e665a2e",
+      "bom-ref": "fe84daac-b87b-4374-a369-9f1d63451338",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28065,7 +28065,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "757dd85f-a275-4dee-a734-8c5f5863587d",
+      "bom-ref": "fc53bcf5-9272-4539-b47e-5d8de9d43709",
       "name": "package-lock.json",
       "properties": [
         {
@@ -29078,9 +29078,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/semver@7.8.5",
+      "bom-ref": "pkg:npm/semver@7.8.6",
       "name": "semver",
-      "version": "7.8.5",
+      "version": "7.8.6",
       "licenses": [
         {
           "license": {
@@ -29088,11 +29088,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/semver@7.8.5",
+      "purl": "pkg:npm/semver@7.8.6",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "semver@7.8.5"
+          "value": "semver@7.8.6"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -29174,7 +29174,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "4ed07ceb-77f1-44bb-88fc-d59239b6c340",
+      "bom-ref": "b95f396d-3be0-418e-84ba-2c48f509da41",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -31989,7 +31989,7 @@
       "dependsOn": []
     },
     {
-      "ref": "a41e8c0b-3238-46a9-8773-d6bc606a6bf8",
+      "ref": "3d88ead9-5cc0-426e-a347-b2d95c7bcb03",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -32039,9 +32039,9 @@
       ]
     },
     {
-      "ref": "e4189f29-e442-4368-a040-79b52e665a2e",
+      "ref": "fe84daac-b87b-4374-a369-9f1d63451338",
       "dependsOn": [
-        "a41e8c0b-3238-46a9-8773-d6bc606a6bf8"
+        "3d88ead9-5cc0-426e-a347-b2d95c7bcb03"
       ]
     },
     {
@@ -33440,13 +33440,13 @@
       "dependsOn": []
     },
     {
-      "ref": "4ed07ceb-77f1-44bb-88fc-d59239b6c340",
+      "ref": "b95f396d-3be0-418e-84ba-2c48f509da41",
       "dependsOn": [
-        "757dd85f-a275-4dee-a734-8c5f5863587d"
+        "fc53bcf5-9272-4539-b47e-5d8de9d43709"
       ]
     },
     {
-      "ref": "757dd85f-a275-4dee-a734-8c5f5863587d",
+      "ref": "fc53bcf5-9272-4539-b47e-5d8de9d43709",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -33542,7 +33542,7 @@
     {
       "ref": "pkg:npm/%40bpmn-io/semver-compat@0.1.0",
       "dependsOn": [
-        "pkg:npm/semver@7.8.5"
+        "pkg:npm/semver@7.8.6"
       ]
     },
     {
@@ -33851,7 +33851,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/semver@7.8.5",
+      "ref": "pkg:npm/semver@7.8.6",
       "dependsOn": []
     },
     {

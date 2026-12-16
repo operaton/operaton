@@ -15,7 +15,7 @@
     <spotless.ratchetFrom>NONE</spotless.ratchetFrom>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <!-- These properties are used in both the BOM as well as operaton-parent and subprojects -->
-    <version.mybatis>3.5.19</version.mybatis>
+    <version.mybatis>3.5.20</version.mybatis>
     <version.joda-time>2.15.2</version.joda-time>
     <version.uuid-generator>5.2.0</version.uuid-generator>
     <version.feel-scala>1.22.1</version.feel-scala>
@@ -25,9 +25,9 @@
     <version.geny>1.1.1</version.geny>
     <version.sourcecode>0.4.6</version.sourcecode>
     <version.paranamer>2.8.3</version.paranamer>
-    <version.quarkus>3.40.1.1</version.quarkus>
+    <version.quarkus>3.40.2.1</version.quarkus>
     <version.java>17</version.java>
-    <version.spring>7.0.10</version.spring>
+    <version.spring>7.0.11</version.spring>
     <version.spring-boot>4.1.3</version.spring-boot>
     <version.liquibase>4.33.0</version.liquibase>
     <maven.compiler.release>17</maven.compiler.release>

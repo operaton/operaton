@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:84ce2f2e-0546-4527-a9df-d0db12440b82",
+  "serialNumber": "urn:uuid:90fb9fd8-d68f-431e-806f-edcf30984540",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T09:42:19Z",
+    "timestamp": "2026-12-16T12:11:41Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-24614970b"
+          "version": "0.77.0-SNAPSHOT-0cb44f24e"
         }
       ]
     },
@@ -18365,44 +18365,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
       "group": "com.konghq",
       "name": "unirest-java-core",
-      "version": "4.12.15",
+      "version": "4.13.1",
       "description": "Simplified, lightweight HTTP client library.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "e948444dd5d5d9cb71b6743b0d434f20"
+          "content": "1eef2448035afd48dda27046370282f6"
         },
         {
           "alg": "SHA-1",
-          "content": "c075c53e117ef78434a33c2511c95480a1c944b3"
+          "content": "66513e0b31b4280b0744f497ef52904bb3f51017"
         },
         {
           "alg": "SHA-256",
-          "content": "0ea9fbb9353868173fc660f4e0344a9efd4447dc6a873f9bafc7f228713f1581"
+          "content": "c0b6ff9815c82fe2d630556bbe94d675f2e840283a06a7f06a7c8561bfc0782b"
         },
         {
           "alg": "SHA-512",
-          "content": "504c99bb6a4adbc9d7cb4c91faedfda2aff5c5bb3e74d6a6baf684111bc2ed383b870b7fc50dfdbce00aae0772ce70741ea955f0481be12d30d746e7f91ddf4a"
+          "content": "a61b3caeb98c2bb883350b9c5ebf804eaa30b6336919bd2fc36271cb14593ae2dc5a084676e40dd485822d62e2eee240f480cc51d567f2ef46891e303ad8c3ae"
         },
         {
           "alg": "SHA-384",
-          "content": "8af8e3f0dcf90802421c239b5215abd359f32e7ec03081060084ab54e95807dc21332600558ada9a5cfceff64ec2299c"
+          "content": "44781a461a71939377da944b60dbba6640719848ed407594a890d11d726654aab1cc7a0da6fb41e4170cf70b55aadca7"
         },
         {
           "alg": "SHA3-384",
-          "content": "162c14fd6f02024a81a2b91e2d526386c185ed55332bb35c87c61da3adb813ff1ef4f92d84675c4e4a3c5e6220a817d8"
+          "content": "33d9c6d10519bc07033887d7f8566ad1c7639bb236c30eb16875566d42aa43cc5f2c59db587576932b4886dcef61f91e"
         },
         {
           "alg": "SHA3-256",
-          "content": "542cd9b94a38e3d782f40f00a2b4929720f18461cc2336fd95eb0e9383d99f78"
+          "content": "6d1dfadaa328251e97eca10b676699d1f2e8f1cd84f01251fa2e6b06aec9ee26"
         },
         {
           "alg": "SHA3-512",
-          "content": "3a49d409dc305794dd3a5db2b641129b1d7f2cb41bafaaca1199ed9d06f1e7c1b7a907ee56476343e65739656524779fa8535ebe404f899c24d7c2791f86afc2"
+          "content": "971e13dff49958c02ca4324b8592bf4915dff446455c482a991a928d717a9fad956c04d084d058321a71dc143e664bd08da6331262ee48cb2d226459c0dada04"
         }
       ],
       "licenses": [
@@ -18413,7 +18413,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-java-core/",
@@ -18431,44 +18431,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
       "group": "com.konghq",
       "name": "unirest-modules-gson",
-      "version": "4.12.15",
+      "version": "4.13.1",
       "description": "Gson based object mapper for Unirest",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "6e6f6c0c61a624eee4600883a83dd3f7"
+          "content": "b4dc928a211ea89959a6bace6d5c6c4e"
         },
         {
           "alg": "SHA-1",
-          "content": "98bc6576d9ddb0b0d07186582fdfdcb2900d2e0b"
+          "content": "097f5cd7391a985d872166197eb6776074837b54"
         },
         {
           "alg": "SHA-256",
-          "content": "e606e86dc057d14a9701fd9dd209a973986b058589e62147a4366644412781a3"
+          "content": "c34f7c1beaa0925761d47f60bd610703ea49b009a317d70f7b6d6e7b1de9d0bc"
         },
         {
           "alg": "SHA-512",
-          "content": "2dd53d119cfc6d0f3b71184aa055fb9bae89f81dd72317c5254935ef3026387d9070c528bbeebb4f0715ce29f21c4d8e66f1542d0d08d904be53095dd5941ce9"
+          "content": "23a0c7b524ff6426a4604941af1f8f987ac693eff305ae7d2ec7eb93e9bec8434b09a8014473e6106b0f0faefb50a1fc61af0d5702ed4f62199a33c08676fa42"
         },
         {
           "alg": "SHA-384",
-          "content": "25285926f957617b8ca32091616d9adf8652cb2d7d72b04eebf2db699923bef557f0f3b39dc0240e485f5a424d22bfc2"
+          "content": "a5d0e52bc51a0a6dfb4e28d1173f0f6f594eaee9f55b18124d511ecc3f2f7691483387d94cf43f5dcb9da9733412e16d"
         },
         {
           "alg": "SHA3-384",
-          "content": "099afe75e9725e02bfae6dfab68adaf651040d1f1bb3ce9512d2044425bdf8928dab9c6cf85b2126e018bc05c978e261"
+          "content": "3eb6d2e9de21dbe57c0e1a248c7add36cfb96fddb2b060ad578bcc48c3e593d12db1bd6e64e6d82efe3410a95be666e2"
         },
         {
           "alg": "SHA3-256",
-          "content": "c3a6334322b95f89e79236034d10b480616c23e80d48e46beaef911a5c7abdde"
+          "content": "5102cf5bfbe73a7d1a6577643bfbdfbced7f88f45cccc87b0c5834baef285e31"
         },
         {
           "alg": "SHA3-512",
-          "content": "26e938a21028c5eb825dc3892c5377692016b68f75d48a18b68507a70e6fb76e8dc7cb7da768aa2e4c8a25c5cd9175b075d2ae19c1d7cd8c08849b502bf141b8"
+          "content": "bd0013c1bcdf4eb3a79659b7816a094a84650dff28fdd81a71c4458c3144668b879c171ed4ba0c3af3fde1337fca4eeac6d3646c7ec89034f5d8dc99c2fffd68"
         }
       ],
       "licenses": [
@@ -18479,7 +18479,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-modules-gson/",
@@ -22798,7 +22798,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "3d88ead9-5cc0-426e-a347-b2d95c7bcb03",
+      "bom-ref": "9a4d4a04-387d-49ff-87e6-fe7874a4e86b",
       "name": "package-lock.json",
       "properties": [
         {
@@ -28054,7 +28054,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "fe84daac-b87b-4374-a369-9f1d63451338",
+      "bom-ref": "8016aec4-9e6e-4f18-a23e-d1790d02f61f",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28065,7 +28065,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "fc53bcf5-9272-4539-b47e-5d8de9d43709",
+      "bom-ref": "1b6151c8-ed8e-49f7-a540-40f75e6eb93c",
       "name": "package-lock.json",
       "properties": [
         {
@@ -29174,7 +29174,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "b95f396d-3be0-418e-84ba-2c48f509da41",
+      "bom-ref": "87f75d93-230e-49db-b644-762b8fb1abfd",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -30454,8 +30454,8 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
-        "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
+        "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
+        "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar"
       ]
     },
@@ -30920,11 +30920,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-java-core@4.12.15?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.12.15?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar"
       ]
@@ -31989,7 +31989,13 @@
       "dependsOn": []
     },
     {
-      "ref": "3d88ead9-5cc0-426e-a347-b2d95c7bcb03",
+      "ref": "8016aec4-9e6e-4f18-a23e-d1790d02f61f",
+      "dependsOn": [
+        "9a4d4a04-387d-49ff-87e6-fe7874a4e86b"
+      ]
+    },
+    {
+      "ref": "9a4d4a04-387d-49ff-87e6-fe7874a4e86b",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -32036,12 +32042,6 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
-      ]
-    },
-    {
-      "ref": "fe84daac-b87b-4374-a369-9f1d63451338",
-      "dependsOn": [
-        "3d88ead9-5cc0-426e-a347-b2d95c7bcb03"
       ]
     },
     {
@@ -33440,13 +33440,7 @@
       "dependsOn": []
     },
     {
-      "ref": "b95f396d-3be0-418e-84ba-2c48f509da41",
-      "dependsOn": [
-        "fc53bcf5-9272-4539-b47e-5d8de9d43709"
-      ]
-    },
-    {
-      "ref": "fc53bcf5-9272-4539-b47e-5d8de9d43709",
+      "ref": "1b6151c8-ed8e-49f7-a540-40f75e6eb93c",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -33463,6 +33457,12 @@
         "pkg:npm/preact@10.29.7",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
+      ]
+    },
+    {
+      "ref": "87f75d93-230e-49db-b644-762b8fb1abfd",
+      "dependsOn": [
+        "1b6151c8-ed8e-49f7-a540-40f75e6eb93c"
       ]
     },
     {

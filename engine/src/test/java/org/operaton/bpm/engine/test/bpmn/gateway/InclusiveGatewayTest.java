@@ -245,10 +245,10 @@ class InclusiveGatewayTest {
   @Deployment
   @Test
   void testDecideBasedOnListOrArrayOfBeans() {
-    List<InclusiveGatewayTestOrder> orders = new ArrayList<>();
-    orders.add(new InclusiveGatewayTestOrder(50));
-    orders.add(new InclusiveGatewayTestOrder(300));
-    orders.add(new InclusiveGatewayTestOrder(175));
+    List<InclusiveGatewayTestOrder> orders = new ArrayList<>(List.of(
+      new InclusiveGatewayTestOrder(50),
+      new InclusiveGatewayTestOrder(300),
+      new InclusiveGatewayTestOrder(175)));
 
     ProcessInstance pi;
     var variables = CollectionUtil.singletonMap("orders", orders);
@@ -266,9 +266,9 @@ class InclusiveGatewayTest {
     assertThat(tasks)
             .isNotNull()
             .hasSize(2);
-    List<String> expectedNames = new ArrayList<>();
-    expectedNames.add(BEAN_TASK2_NAME);
-    expectedNames.add(BEAN_TASK3_NAME);
+    List<String> expectedNames = new ArrayList<>(List.of(
+      BEAN_TASK2_NAME,
+      BEAN_TASK3_NAME));
     for (Task t : tasks) {
       expectedNames.remove(t.getName());
     }
@@ -305,9 +305,9 @@ class InclusiveGatewayTest {
             CollectionUtil.singletonMap("order", new InclusiveGatewayTestOrder(125)));
     List<Task> tasks = taskService.createTaskQuery().processInstanceId(pi.getId()).list();
     assertThat(tasks).hasSize(2);
-    List<String> expectedNames = new ArrayList<>();
-    expectedNames.add(BEAN_TASK2_NAME);
-    expectedNames.add(BEAN_TASK3_NAME);
+    List<String> expectedNames = new ArrayList<>(List.of(
+      BEAN_TASK2_NAME,
+      BEAN_TASK3_NAME));
     for (Task t : tasks) {
       expectedNames.remove(t.getName());
     }

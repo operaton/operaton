@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.authorization;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -166,9 +165,9 @@ class DisabledPermissionsAuthorizationTest {
   @Test
   void testQueryTaskIgnoreTaskRead() {
     // given
-    List<String> permissions = new ArrayList<>();
-    permissions.add(TaskPermissions.READ.name());
-    permissions.add(ProcessDefinitionPermissions.READ_TASK.name());
+    List<String> permissions = List.of(
+      TaskPermissions.READ.name(),
+      ProcessDefinitionPermissions.READ_TASK.name());
     processEngineConfiguration.setDisabledPermissions(permissions);
     String taskId = "taskId";
     Task task = taskService.newTask(taskId);
@@ -266,9 +265,9 @@ class DisabledPermissionsAuthorizationTest {
   @Deployment(resources = "org/operaton/bpm/engine/test/api/authorization/timerBoundaryEventProcess.bpmn20.xml")
   void testActivityStatisticsIgnoreRead() {
     // given
-    List<String> permissions = new ArrayList<>();
-    permissions.add(READ.name());
-    permissions.add(READ_INSTANCE.name());
+    List<String> permissions = List.of(
+      READ.name(),
+      READ_INSTANCE.name());
     processEngineConfiguration.setDisabledPermissions(permissions);
     String processDefinitionId = runtimeService.startProcessInstanceByKey("timerBoundaryProcess").getProcessDefinitionId();
 
@@ -290,9 +289,9 @@ class DisabledPermissionsAuthorizationTest {
   @Deployment(resources = "org/operaton/bpm/engine/test/api/externaltask/oneExternalTaskProcess.bpmn20.xml")
   void testFetchAndLockIgnoreRead() {
     // given
-    List<String> permissions = new ArrayList<>();
-    permissions.add(READ.name());
-    permissions.add(READ_INSTANCE.name());
+    List<String> permissions = List.of(
+      READ.name(),
+      READ_INSTANCE.name());
     processEngineConfiguration.setDisabledPermissions(permissions);
     ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("oneExternalTaskProcess");
     authRule.createGrantAuthorization(PROCESS_INSTANCE, "*", USER_ID, UPDATE);

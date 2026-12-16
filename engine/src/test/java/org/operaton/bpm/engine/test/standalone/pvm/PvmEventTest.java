@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.standalone.pvm;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -69,14 +68,14 @@ class PvmEventTest {
     PvmProcessInstance processInstance = processDefinition.createProcessInstance();
     processInstance.start();
 
-    List<String> expectedEvents = new ArrayList<>();
-    expectedEvents.add("start on ProcessDefinition(events)");
-    expectedEvents.add("start on Activity(start)");
-    expectedEvents.add("end on Activity(start)");
-    expectedEvents.add("take on (start)-->(end)");
-    expectedEvents.add("start on Activity(end)");
-    expectedEvents.add("end on Activity(end)");
-    expectedEvents.add("end on ProcessDefinition(events)");
+    List<String> expectedEvents = List.of(
+      "start on ProcessDefinition(events)",
+      "start on Activity(start)",
+      "end on Activity(start)",
+      "take on (start)-->(end)",
+      "start on Activity(end)",
+      "end on Activity(end)",
+      "end on ProcessDefinition(events)");
 
     assertThat(eventCollector.events).as("expected %s, but was %n%s%n".formatted(expectedEvents, eventCollector)).isEqualTo(expectedEvents);
   }
@@ -130,19 +129,19 @@ class PvmEventTest {
     PvmProcessInstance processInstance = processDefinition.createProcessInstance();
     processInstance.start();
 
-    List<String> expectedEvents = new ArrayList<>();
-    expectedEvents.add("start on ProcessDefinition(events)");
-    expectedEvents.add("start on Activity(start)");
-    expectedEvents.add("end on Activity(start)");
-    expectedEvents.add("start on Activity(embeddedsubprocess)");
-    expectedEvents.add("start on Activity(startInside)");
-    expectedEvents.add("end on Activity(startInside)");
-    expectedEvents.add("start on Activity(endInside)");
-    expectedEvents.add("end on Activity(endInside)");
-    expectedEvents.add("end on Activity(embeddedsubprocess)");
-    expectedEvents.add("start on Activity(end)");
-    expectedEvents.add("end on Activity(end)");
-    expectedEvents.add("end on ProcessDefinition(events)");
+    List<String> expectedEvents = List.of(
+      "start on ProcessDefinition(events)",
+      "start on Activity(start)",
+      "end on Activity(start)",
+      "start on Activity(embeddedsubprocess)",
+      "start on Activity(startInside)",
+      "end on Activity(startInside)",
+      "start on Activity(endInside)",
+      "end on Activity(endInside)",
+      "end on Activity(embeddedsubprocess)",
+      "start on Activity(end)",
+      "end on Activity(end)",
+      "end on ProcessDefinition(events)");
 
     assertThat(eventCollector.events).as("expected %s, but was %n%s%n".formatted(expectedEvents, eventCollector)).isEqualTo(expectedEvents);
   }
@@ -210,23 +209,23 @@ class PvmEventTest {
     PvmProcessInstance processInstance = processDefinition.createProcessInstance();
     processInstance.start();
 
-    List<String> expectedEvents = new ArrayList<>();
-    expectedEvents.add("start on ProcessDefinition(events)");
-    expectedEvents.add("start on Activity(start)");
-    expectedEvents.add("end on Activity(start)");
-    expectedEvents.add("start on Activity(fork)");
-    expectedEvents.add("end on Activity(fork)");
-    expectedEvents.add("start on Activity(c2)");
-    expectedEvents.add("end on Activity(c2)");
-    expectedEvents.add("start on Activity(join)");
-    expectedEvents.add("start on Activity(c1)");
-    expectedEvents.add("end on Activity(c1)");
-    expectedEvents.add("start on Activity(join)");
-    expectedEvents.add("end on Activity(join)");
-    expectedEvents.add("end on Activity(join)");
-    expectedEvents.add("start on Activity(end)");
-    expectedEvents.add("end on Activity(end)");
-    expectedEvents.add("end on ProcessDefinition(events)");
+    List<String> expectedEvents = List.of(
+      "start on ProcessDefinition(events)",
+      "start on Activity(start)",
+      "end on Activity(start)",
+      "start on Activity(fork)",
+      "end on Activity(fork)",
+      "start on Activity(c2)",
+      "end on Activity(c2)",
+      "start on Activity(join)",
+      "start on Activity(c1)",
+      "end on Activity(c1)",
+      "start on Activity(join)",
+      "end on Activity(join)",
+      "end on Activity(join)",
+      "start on Activity(end)",
+      "end on Activity(end)",
+      "end on ProcessDefinition(events)");
 
     assertThat(eventCollector.events).as("expected %s, but was %n%s%n".formatted(expectedEvents, eventCollector)).isEqualTo(expectedEvents);
   }
@@ -288,17 +287,17 @@ class PvmEventTest {
 
     processInstance.deleteCascade("");
 
-    List<String> expectedEvents = new ArrayList<>();
-    expectedEvents.add("start on ProcessDefinition(events)");
-    expectedEvents.add("start on Activity(start)");
-    expectedEvents.add("end on Activity(start)");
-    expectedEvents.add("start on Activity(embeddedsubprocess)");
-    expectedEvents.add("start on Activity(startInside)");
-    expectedEvents.add("end on Activity(startInside)");
-    expectedEvents.add("start on Activity(taskInside)");
-    expectedEvents.add("end on Activity(taskInside)");
-    expectedEvents.add("end on Activity(embeddedsubprocess)");
-    expectedEvents.add("end on ProcessDefinition(events)");
+    List<String> expectedEvents = List.of(
+      "start on ProcessDefinition(events)",
+      "start on Activity(start)",
+      "end on Activity(start)",
+      "start on Activity(embeddedsubprocess)",
+      "start on Activity(startInside)",
+      "end on Activity(startInside)",
+      "start on Activity(taskInside)",
+      "end on Activity(taskInside)",
+      "end on Activity(embeddedsubprocess)",
+      "end on ProcessDefinition(events)");
 
     assertThat(eventCollector.events).as("expected %s, but was %n%s%n".formatted(expectedEvents, eventCollector)).isEqualTo(expectedEvents);
   }

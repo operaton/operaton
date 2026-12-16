@@ -16,7 +16,6 @@
  */
 package org.operaton.spin.json;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.operaton.spin.impl.util.SpinIoUtil;
@@ -64,18 +63,18 @@ public final class JsonTestConstants {
     orderDetails.setPrice(1234567.13d);
     orderDetails.setRoundedPrice(1234567L);
 
-    List<String> currencies = new ArrayList<>();
-    currencies.add("euro");
-    currencies.add("dollar");
+    List<String> currencies = List.of(
+      "euro",
+      "dollar");
     orderDetails.setCurrencies(currencies);
 
     order.setOrderDetails(orderDetails);
 
-    List<RegularCustomer> customers = new ArrayList<>();
+    List<RegularCustomer> customers = List.of(
 
-    customers.add(new RegularCustomer("Kermit", 1354539722));
-    customers.add(new RegularCustomer("Waldo", 1320325322));
-    customers.add(new RegularCustomer("Johnny", 1286110922));
+      new RegularCustomer("Kermit", 1354539722),
+      new RegularCustomer("Waldo", 1320325322),
+      new RegularCustomer("Johnny", 1286110922));
 
     order.setCustomers(customers);
 

@@ -1102,9 +1102,9 @@ public class VariableInstanceRestServiceQueryTest extends AbstractRestServiceTes
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variableValues", variables);
@@ -1165,37 +1165,37 @@ public class VariableInstanceRestServiceQueryTest extends AbstractRestServiceTes
     String aProcessInstanceId = "aProcessInstanceId";
     String anotherProcessInstanceId = "anotherProcessInstanceId";
 
-    List<String> processDefinitionIdIn= new ArrayList<>();
-    processDefinitionIdIn.add(aProcessInstanceId);
-    processDefinitionIdIn.add(anotherProcessInstanceId);
+    List<String> processDefinitionIdIn= List.of(
+      aProcessInstanceId,
+      anotherProcessInstanceId);
 
     String anExecutionId = "anExecutionId";
     String anotherExecutionId = "anotherExecutionId";
 
-    List<String> executionIdIn= new ArrayList<>();
-    executionIdIn.add(anExecutionId);
-    executionIdIn.add(anotherExecutionId);
+    List<String> executionIdIn= List.of(
+      anExecutionId,
+      anotherExecutionId);
 
     String aTaskId = "aTaskId";
     String anotherTaskId = "anotherTaskId";
 
-    List<String> taskIdIn= new ArrayList<>();
-    taskIdIn.add(aTaskId);
-    taskIdIn.add(anotherTaskId);
+    List<String> taskIdIn= List.of(
+      aTaskId,
+      anotherTaskId);
 
     String aVariableScopeId = "aVariableScopeId";
     String anotherVariableScopeId = "anotherVariableScopeId";
 
-    List<String> variableScopeIdIn= new ArrayList<>();
-    variableScopeIdIn.add(aVariableScopeId);
-    variableScopeIdIn.add(anotherVariableScopeId);
+    List<String> variableScopeIdIn= List.of(
+      aVariableScopeId,
+      anotherVariableScopeId);
 
     String anActivityInstanceId = "anActivityInstanceId";
     String anotherActivityInstanceId = "anotherActivityInstanceId";
 
-    List<String> activityInstanceIdIn= new ArrayList<>();
-    activityInstanceIdIn.add(anActivityInstanceId);
-    activityInstanceIdIn.add(anotherActivityInstanceId);
+    List<String> activityInstanceIdIn= List.of(
+      anActivityInstanceId,
+      anotherActivityInstanceId);
 
     Map<String, Object> json = new HashMap<>();
     json.put("processInstanceIdIn", processDefinitionIdIn);

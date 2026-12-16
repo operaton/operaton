@@ -97,7 +97,7 @@ public class OperatonBpmWebappAutoConfiguration implements WebMvcConfigurer {
     }
 
     String contextPath = servletContext.getContextPath();
-    if (contextPath == null || contextPath.equals("/")) {
+    if (contextPath == null || "/".equals(contextPath)) {
       contextPath = "";
     }
 

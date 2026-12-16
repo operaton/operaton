@@ -1265,10 +1265,10 @@ public class RuntimeServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     ((RuntimeServiceImpl) runtimeService).updateVariablesLocal(currentTask.getExecutionId(), modifications, deletions);
 
@@ -2750,10 +2750,10 @@ public class RuntimeServiceTest {
   void testBasicVariableOperations() {
 
     Date now = new Date();
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
     byte[] bytes = "somebytes".getBytes();
     byte[] streamBytes = "morebytes".getBytes();
 

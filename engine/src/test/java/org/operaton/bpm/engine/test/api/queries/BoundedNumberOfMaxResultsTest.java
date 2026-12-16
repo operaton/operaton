@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.queries;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
@@ -596,10 +595,10 @@ class BoundedNumberOfMaxResultsTest {
 
     testHelper.deploy(simpleProcess);
 
-    List<String> instanceIds = new ArrayList<>();
-    instanceIds.add(runtimeService.startProcessInstanceByKey("process").getId());
-    instanceIds.add(runtimeService.startProcessInstanceByKey("process").getId());
-    instanceIds.add(runtimeService.startProcessInstanceByKey("process").getId());
+    List<String> instanceIds = List.of(
+      runtimeService.startProcessInstanceByKey("process").getId(),
+      runtimeService.startProcessInstanceByKey("process").getId(),
+      runtimeService.startProcessInstanceByKey("process").getId());
     var updateProcessInstanceSuspensionStateSelectBuilder = runtimeService.updateProcessInstanceSuspensionState()
           .byProcessInstanceIds(instanceIds);
 

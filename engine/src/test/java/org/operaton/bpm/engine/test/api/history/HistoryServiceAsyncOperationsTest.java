@@ -201,9 +201,9 @@ class HistoryServiceAsyncOperationsTest extends AbstractAsyncOperationsTest {
   @Test
   void testDeleteHistoryProcessInstancesAsyncWithFake() {
     //given
-    ArrayList<String> processInstanceIds = new ArrayList<>();
-    processInstanceIds.add(historicProcessInstances.get(0));
-    processInstanceIds.add("aFakeId");
+    List<String> processInstanceIds = List.of(
+      historicProcessInstances.get(0),
+      "aFakeId");
 
     //when
     Batch batch = historyService.deleteHistoricProcessInstancesAsync(processInstanceIds, TEST_REASON);
@@ -265,9 +265,9 @@ class HistoryServiceAsyncOperationsTest extends AbstractAsyncOperationsTest {
   @Test
   void testDeleteHistoryProcessInstancesAsyncWithNonExistingIDAsQuery() {
     //given
-    ArrayList<String> processInstanceIds = new ArrayList<>();
-    processInstanceIds.add(historicProcessInstances.get(0));
-    processInstanceIds.add("aFakeId");
+    List<String> processInstanceIds = List.of(
+      historicProcessInstances.get(0),
+      "aFakeId");
     HistoricProcessInstanceQuery query = historyService.createHistoricProcessInstanceQuery()
         .processInstanceIds(new HashSet<>(processInstanceIds));
 

@@ -216,13 +216,13 @@ class FilterPropertiesTest {
   @Test
   void testMapContainingMapContainingListProperty_DeserializePrimitives() {
     // given
-    List<Object> primitives = new ArrayList<>();
-    primitives.add("aStringValue");
-    primitives.add(47);
-    primitives.add(Integer.MAX_VALUE + 1L);
-    primitives.add(Long.MAX_VALUE);
-    primitives.add(3.14159265359D);
-    primitives.add(true);
+    List<Object> primitives = new ArrayList<>(List.of(
+      "aStringValue",
+      47,
+      Integer.MAX_VALUE + 1L,
+      Long.MAX_VALUE,
+      3.14159265359D,
+      true));
     primitives.add(null);
 
     Map properties = Collections.singletonMap("foo", Collections.singletonMap("bar", primitives));

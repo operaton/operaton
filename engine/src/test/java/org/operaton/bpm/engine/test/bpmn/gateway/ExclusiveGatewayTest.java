@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.bpmn.gateway;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -134,10 +133,10 @@ class ExclusiveGatewayTest {
   @Deployment
   @Test
   void testDecideBasedOnListOrArrayOfBeans() {
-    List<ExclusiveGatewayTestOrder> orders = new ArrayList<>();
-    orders.add(new ExclusiveGatewayTestOrder(50));
-    orders.add(new ExclusiveGatewayTestOrder(300));
-    orders.add(new ExclusiveGatewayTestOrder(175));
+    List<ExclusiveGatewayTestOrder> orders = List.of(
+      new ExclusiveGatewayTestOrder(50),
+      new ExclusiveGatewayTestOrder(300),
+      new ExclusiveGatewayTestOrder(175));
 
     ProcessInstance pi = runtimeService.startProcessInstanceByKey(
             "decisionBasedOnListOrArrayOfBeans", CollectionUtil.singletonMap("orders", orders));

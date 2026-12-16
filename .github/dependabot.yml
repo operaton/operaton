@@ -171,6 +171,8 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "main"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
     milestone: 32
@@ -184,7 +186,7 @@ updates:
     reviewers:
       - "kthoms"
     target-branch: "release/2.2.x"
-    cooldown:
+    cooldown:  # zizmor: ignore[dependabot-cooldown] Spring Boot patches wanted immediately; intentional zero cooldown
       exclude:
         - "org.springframework.boot:*"
     ignore:
@@ -192,7 +194,7 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     labels:
       - "dependencies:maven"
-    milestone: 34
+    milestone: 35
     groups:
       all:
         patterns:
@@ -209,7 +211,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 34
+    milestone: 35
     groups:
       all:
         patterns:
@@ -229,7 +231,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 34
+    milestone: 35
     groups:
       all:
         patterns:
@@ -248,7 +250,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:github-action"
-    milestone: 34
+    milestone: 35
     groups:
       github-actions:
         patterns:
@@ -261,6 +263,8 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "release/2.2.x"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
-    milestone: 34
+    milestone: 35

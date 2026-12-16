@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.identity;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.List;
@@ -1044,10 +1043,10 @@ class IdentityServiceAuthorizationsTest {
     accMaryAuth.addPermission(READ);
     authorizationService.saveAuthorization(accMaryAuth);
 
-    List<String> groups = new ArrayList<>();
-    groups.add("management");
-    groups.add("accounting");
-    groups.add("sales");
+    List<String> groups = List.of(
+      "management",
+      "accounting",
+      "sales");
 
     identityService.setAuthentication("demo", groups);
 

@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.dmn.feel;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
@@ -38,9 +37,9 @@ class FeelCustomFunctionConfigTest {
   static ProcessEngineExtension processEngineRule = ProcessEngineExtension.builder()
     .randomEngineName().closeEngineAfterAllTests()
     .configurator(config -> {
-      List<FeelCustomFunctionProvider> customFunctionProviders = new ArrayList<>();
-      customFunctionProviders.add(new CustomFunctionProvider("myFunctionOne", "foo"));
-      customFunctionProviders.add(new CustomFunctionProvider("myFunctionTwo", "bar"));
+      List<FeelCustomFunctionProvider> customFunctionProviders = List.of(
+        new CustomFunctionProvider("myFunctionOne", "foo"),
+        new CustomFunctionProvider("myFunctionTwo", "bar"));
       config.setDmnFeelCustomFunctionProviders(customFunctionProviders);
     })
     .build();

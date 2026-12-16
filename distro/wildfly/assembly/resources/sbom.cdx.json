@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:980fb3f0-6be2-4ed4-b901-ed6755e1bcde",
+  "serialNumber": "urn:uuid:9b03d108-ce4d-4826-8bd4-f91533309b54",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-15T19:08:11Z",
+    "timestamp": "2026-12-16T08:31:09Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-c022cf951"
+          "version": "0.77.0-SNAPSHOT-4fb9fc17a"
         }
       ]
     },
@@ -4449,45 +4449,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+      "bom-ref": "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
       "publisher": "Joda.org",
       "group": "joda-time",
       "name": "joda-time",
-      "version": "2.15.1",
+      "version": "2.15.2",
       "description": "Date and time library to replace JDK date handling",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "deb359e99b95117af7eba38c77e45818"
+          "content": "a91e79877c9d3b6e089698d6a1fbf93b"
         },
         {
           "alg": "SHA-1",
-          "content": "7b94a946a5e2e7b260f5abf708e49f592a27ec46"
+          "content": "25571c0438e03b50d82f3f186cacbe9e4b695a39"
         },
         {
           "alg": "SHA-256",
-          "content": "035f145e2f7a47e6eee02e4ff488c1a9a28c0d61dadd69861662039b9e88ca2a"
+          "content": "c902595aa95e026ac4f7fb4573df05661d716b6675215c1ab30e5b7473b28b17"
         },
         {
           "alg": "SHA-512",
-          "content": "328499bcb118ce6bf95e44849ab454b34170dda836899f63f07458a229da7574a0e0ccf17af6beed4a4f8d9eb851bf5253c20bad5813f7bf09978f787aa0cba2"
+          "content": "3b928e449ede114f9f507a5bd1da1bff937608e74820d14ebe339d8395a8055083ab9e37929508eaf8d5c1bd2d00b413aac47d0087612b7125d8102c3cf505a2"
         },
         {
           "alg": "SHA-384",
-          "content": "3eedb0547cef6ebbb38fc62e307a48b3ce424c2d4aaaa5b4b2e7c57af0c60cb2b9f6d96a480bd907ecb63c126e1d15e4"
+          "content": "6ade153b63c0d85b15a284636bcdd533f523b4477e0d2dd1410ce7bcc40714ee6432a741c6e42e28f83d2b2b0d340cd7"
         },
         {
           "alg": "SHA3-384",
-          "content": "d50e3bfacf492dcc0eabab769bd1879e5c0b41454e54592b8851a8030604fe01b4393bf13de85a2840fc0e2ffdc625c3"
+          "content": "487086758b1d3fcc2e7abf050bb7060b3e601af9c2e2eedf3af35cf9b8b004bb14ea40a4f01607c43f66caf048480c5e"
         },
         {
           "alg": "SHA3-256",
-          "content": "f9f424d5a4a6d07579010990450f45014de73a78a36b2f8b4c060d948980594c"
+          "content": "1ad30ddd9b6e5031e3f60789e7ec71e396a434fb1b854c0c4bb109c347583cd4"
         },
         {
           "alg": "SHA3-512",
-          "content": "ac0db24f5b1704e7893fd841f9944f2c22d678a3e6b2d27e7d6ae9590e953a7754a585b4cb182d4337362b15f344f06b425bfb6cd34f37afc91b657e0d393257"
+          "content": "8396fb9f67581880ab558a10bdcd7a5c2843f4cad26b008968fbdfc925e10e913d45039a9766d11c0e5ebb5230d307dbb33759873e5df420dbed407435d184ad"
         }
       ],
       "licenses": [
@@ -4497,7 +4497,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+      "purl": "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
       "externalReferences": [
         {
           "url": "https://www.joda.org/joda-time/",
@@ -5980,45 +5980,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
+      "bom-ref": "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
       "publisher": "MyBatis.org",
       "group": "org.mybatis",
       "name": "mybatis",
-      "version": "3.5.19",
+      "version": "3.5.20",
       "description": "The MyBatis SQL mapper framework makes it easier to use a relational database with object-oriented applications. MyBatis couples objects with stored procedures or SQL statements using a XML descriptor or annotations. Simplicity is the biggest advantage of the MyBatis data mapper over object relational mapping tools.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "c08c2e37b85829ca613dda4d5dbb6fcc"
+          "content": "8771e0b0536bf732a1a1446a47f48a88"
         },
         {
           "alg": "SHA-1",
-          "content": "79b20d963e38e66f41431ea49bc22f7cce718142"
+          "content": "3c90b22ab059fe3f2fc7eac499476b63386b9abf"
         },
         {
           "alg": "SHA-256",
-          "content": "93eea616ae355751bd5fbabb57f0732713fbe79f3196f33c51a0aeeb4255862a"
+          "content": "5a4ec6e63a81e228c644af3c85e4a268713fa9ea0700d8d473cb6d27d99a6114"
         },
         {
           "alg": "SHA-512",
-          "content": "2c9537965b3ffdfb68b161bc7d20db2f2dcb0e5b11ca2da1c9e5e7ea68558200ce9fc708101c0879bbfdb90bc4d46a18aad37441d4d960da1b6845cb03e0ade6"
+          "content": "af03b89c88bc2f66757089d370a2a65483ae19203306c398048b3fec5d8780b7680a221dfdab3337ab80764cfc7e90c294d361c3d0db126ba330f0a4290d5414"
         },
         {
           "alg": "SHA-384",
-          "content": "35c495d01912b8aa3343971b3df5386291cf7d4307528ef7771b15cd94a296ef04265243e00d5d38c144ed3b590c8ae3"
+          "content": "97c529b9b40333a829d2fe67c302ebc3d7b96cc5ca9dd995829adf9587c1cf016b9fbb2a166cfd5c44e36424972fefea"
         },
         {
           "alg": "SHA3-384",
-          "content": "ccf9821f76302c318f73469410a26798e8a02bf0a88167cd77614aec1f6a6c197375699dc88c53ab3e32823a8f2cd85f"
+          "content": "3970a36344607e6858c02f7bc3f45982e0a3ccdde11f73fd7df578372c1512c0c0b7b42cb6a575cbe2258cf7ae12086e"
         },
         {
           "alg": "SHA3-256",
-          "content": "376886a67042e04de1291bbefb17255f91239171e2470a7570ef9ccef2bb65cd"
+          "content": "4ef201374d110643d1b275a27237a18c996c5e0b23245efc9d40160f97a0712e"
         },
         {
           "alg": "SHA3-512",
-          "content": "48b5ed3cc65b7923448e7c29d18432a9154cf4b5e2cf43b7444db1a6cdc86a4afdf5dc8b1f09b61004b82ceef74a94d09bdc66c61dfe9540230e5753eca22ef6"
+          "content": "7c6f3fa8af9ccf1660cef72805a5bb2a603245775c1eab147b1a33269d8738d353f705d6eeb26a2be2d7bd98b7ae0161a8cfd3af07677d6392f25c69b1959a70"
         }
       ],
       "licenses": [
@@ -6028,7 +6028,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
+      "purl": "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
       "externalReferences": [
         {
           "url": "https://www.mybatis.org/mybatis-3/",
@@ -6037,10 +6037,6 @@
         {
           "url": "https://github.com/mybatis/mybatis-3/actions",
           "type": "build-system"
-        },
-        {
-          "url": "https://oss.sonatype.org/service/local/staging/deploy/maven2/",
-          "type": "distribution-intake"
         },
         {
           "url": "https://github.com/mybatis/mybatis-3/issues",
@@ -6058,45 +6054,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-beans",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Beans",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "3ad5531cabea3d24ecd883aab0c9e122"
+          "content": "85be2c45a4d55727dec021553ee4a9fe"
         },
         {
           "alg": "SHA-1",
-          "content": "ce7f7a9662191a18a4ce8abd40c604e98a2ebdc3"
+          "content": "baf6f80ff01a2d7a9c253ba662f026157fa06158"
         },
         {
           "alg": "SHA-256",
-          "content": "bd67c6fc887afa30cbcb489ff4f82bf19f818e79ab1cf1bef98dff8a289108ec"
+          "content": "3e9e2d03bae9f4b728e776ce08e5a17dcdf88cf6b1dcd0ce2a9ecd98f36bac68"
         },
         {
           "alg": "SHA-512",
-          "content": "24649cd2045cb6f3b00db31bc83b19758ec5d6a759424f7d7e4d1cd821e37613bc5f6006581ca70f3d81044d17b551aaae0c12dc58b5bec489c94140bdd331bf"
+          "content": "1557d5996f6de21f1d7c8f565587c0989a58bcf79dcd6917d550cb9b632fe6edb7f841b3b1e41576898819d33cabe90c95e394c542998cc9af9e1ae3e423af3f"
         },
         {
           "alg": "SHA-384",
-          "content": "e7c8c3a9bc4959d7306fa81f045d876a246add2196e2eefbaec7632f634f36a7faf1474cdbafa8c6c1650bf37c766040"
+          "content": "c34d92ae49f2367c58cde2494c3ee5f608ba35727d4f092c06e15d1b54a422e88f2a058afa50aa51286db744d98439fa"
         },
         {
           "alg": "SHA3-384",
-          "content": "0e8ff460ef25c38b38b8d412b2dd07bbd13acddc2b6b9f5d6bfdfa4037bd36bf204ab7f10076c7b91d61e3c463eaf753"
+          "content": "66c55643a9e8679852ae2adf1f091cea4c284221eeb7159590c3816790cd8d234c86a2b2ca65fbdb556432b7467183c3"
         },
         {
           "alg": "SHA3-256",
-          "content": "99412bfa5b4134eb7f0de7427092ad98ae173684e576a088395062f3905b08e2"
+          "content": "3694b29fac5582f4de8a39b9653edfd43335329846e924efa2de56b9d53c5fce"
         },
         {
           "alg": "SHA3-512",
-          "content": "8299685b86003e4a8d4eab5c1269c6b4e17878b55e9d1924f8a69373ced9c3340fcd53f13a2b7d4936a7555efe451fa0f39d648283e52dd2f747ceac8990907d"
+          "content": "56e72028021597a5e59ad4698134060e3e2f726fda6477ece975980a323dae6ddfe4e2fc6e6529c73b6bf26797c27b82e2f4595fda413be210f4cb6aa8f31568"
         }
       ],
       "licenses": [
@@ -6106,7 +6102,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -6124,45 +6120,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-core",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Core",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "d0f471a1d80bd6dfffefe621b2e56755"
+          "content": "782af0bb649f53645a83b10d7363f4f4"
         },
         {
           "alg": "SHA-1",
-          "content": "0746da81d290cf89a64b9659596cc851af34f60a"
+          "content": "8c76df2ca8b9dbac7e7edbba7fbbeb35d8a68539"
         },
         {
           "alg": "SHA-256",
-          "content": "a236f31a7c07e3a1a8e7839ec5c0d47b5cc75709132db50416d5dad320341f12"
+          "content": "0a062b6d1a31b75edb016f79ddb0c70387aa3b5331de0a3b768a70ed3e3aaf26"
         },
         {
           "alg": "SHA-512",
-          "content": "72954550c5ccb9b656875a2d58d445a444bd5bda21cae84be4a136984125d18aeab1e9acf49b1a3fb0aa546cc22d889fda331c7410e33cfcf743a6634aaa72c9"
+          "content": "8675c37abb6f66dd36fd4f82cfceedd27933d65b9c93ddca9a90ef2e012d46f1eb97fcfc9773a2882b40c1227ddbb5955e150bf51e24fb51ce380a3425c0c357"
         },
         {
           "alg": "SHA-384",
-          "content": "5bc05aa25d620783cdf388779dddb7c4e32ed33b4ced1613d0f5a1415d3517d2534e4c7b9b2a2ec2d183f9b4e7635a2a"
+          "content": "c07b3f27390985bc809568caaf6e15b1edf7e9a4a1f790521e7966781593bfab9e166b4324e83c5ccef6532ede97408d"
         },
         {
           "alg": "SHA3-384",
-          "content": "9218a76322d7f349c478e4fe41cfe43fb0a0019a3e45da2423ecbd84cae0f46c8ce77f1c278b2c7a5eb8c0905a51ff21"
+          "content": "f1d203fdf0ed8dc4ec6bb334d2d2d18d2a05091fef21becaac9672d8a3d566d56e9e045a5e6baef36d73e6f8e7743fd3"
         },
         {
           "alg": "SHA3-256",
-          "content": "553b15940861853f84eb5b7185fe6fb2b75cb9ba9d53b658fb3354d0c4b1ef24"
+          "content": "ceabb4ce80a95b19e3b1516184fab596b298b87816bc8d3fe1438b222f0dbdb4"
         },
         {
           "alg": "SHA3-512",
-          "content": "9a43505a77949d46d9c9637d1eb9bee28119ac0ba72bc0289c8efc23b1830a4a10934166414e75d4082aee56c14f164aced5570a59bb81e9328970076aa6ef3c"
+          "content": "42562f98620489740a70a1b7efb4e0917baa8526789112cf66c251a367885bf9f687359098f9e8425ce8ed55d4b96a559cb5d3d5c1007e8968f66aeeadcb99db"
         }
       ],
       "licenses": [
@@ -6172,7 +6168,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -11277,45 +11273,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-context@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-context",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Context",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "2d5a1cd0ef2f6cb79f92487f0ba697fe"
+          "content": "640e9263a61dc2840d6cd476bf29fbbe"
         },
         {
           "alg": "SHA-1",
-          "content": "d2ed91fdb563586a7e4185eeb7cf806d846bc12d"
+          "content": "758fc3f76843b7f619e8264fc8940a547d7537ba"
         },
         {
           "alg": "SHA-256",
-          "content": "f0065166b6a5101a871ab8702d6c4011cf39faed370a64e7ef14a3ad2bf2a99a"
+          "content": "23a1e8889b4e17acdac8b56011abe6bb760e5450fe6e2e6954cbeca7d1a2a09d"
         },
         {
           "alg": "SHA-512",
-          "content": "d7bf62f10a96ff7db27420f0b6df3f84cb697bdac19b9bfbbd053bb4b6a30851a0bed4d516967065940f0152eaef77616b75b6ba5e80598e6c8c32132bfeb8bb"
+          "content": "18a7504f4fe3194e57ffa56f13966fc48cd34455966c97123db8880dc894fe985861074098b4ef475bf87162d9a00373ed59d1c5102e84c8465c67edd778be93"
         },
         {
           "alg": "SHA-384",
-          "content": "46d98ab65991f6a039a0a05696dc573514911a89a82233d3586e1d665e9f0376d95db1d6caff546c433a303d3ece62fa"
+          "content": "aafe38ee96de9441df0ba87b29f2d3884a38b722f31b16775df7c289c09016345b5c683ae7d13be12a890559866e75c9"
         },
         {
           "alg": "SHA3-384",
-          "content": "62409b237beae861f202d4f23c2d0eee0e443ba46b0b855f931be7f7e92a00a5c26fb1648965cb69509f2e19f0b6acde"
+          "content": "38e0d9a26ae073999675783e5d95e7ef766f25446f1347829d8a2157961d384547dbf1e1fe0fef570733544024be7192"
         },
         {
           "alg": "SHA3-256",
-          "content": "d91fd2db6df666fc70eb36a056c5ada6663320bd9a5cfe3a4575fbc725f95f8d"
+          "content": "bceaf823bc9e0d25c516005692f0d60354d1fd6b775df24181e83ffcc5682f7e"
         },
         {
           "alg": "SHA3-512",
-          "content": "56459bf9d0f0ade213bc2307948b618bd4eee539de6bb99b2da0c795bebdff22551c9629bed72494730bbf311cc8892b9e039be2aa8bc38d5095928673f5aca2"
+          "content": "3fe6a3ebd37ca46fefa576b01adb1bdace306b0498937bdd23fe18251d459dc0009d19975999b685122d3de20e8ae0b75ebffae10b38bd032c98933f15111d66"
         }
       ],
       "licenses": [
@@ -11325,7 +11321,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-context@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -11343,45 +11339,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-aop@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-aop",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring AOP",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "3543c36c67fdc19a613df5ccb16e2b42"
+          "content": "598c2b4960246782d6da270fa8e2e3bc"
         },
         {
           "alg": "SHA-1",
-          "content": "411df71572415eef4f1223c0d536d15e30c269b1"
+          "content": "fe64db57491068dc9e4c319d719aec10c3bb11ed"
         },
         {
           "alg": "SHA-256",
-          "content": "babf50a645f4f788e1267078cf891e472f657cabf65518055cf5214220574e3f"
+          "content": "28d59e3ae4a1ee80732afec263e5d8f491e7afd3e4a99afeadba01ff912dc211"
         },
         {
           "alg": "SHA-512",
-          "content": "576d2ff9a493f97244ab7b52d5b6bfe1470f306480330949723aad731a18882ae6fb04a3736242b885715e08123cf3bd0839c2c8b8e2b4d7da31a19a64daf7e3"
+          "content": "8538d8d7e8613d392e55711a68e95525447908c84a0f6f3f154222c073edfe8261dc7760138ec4cc3eaddc9493b3ca07c37cb288c65ba9e1ea5c80a5c41a7198"
         },
         {
           "alg": "SHA-384",
-          "content": "e806eb0ccb06100df8a1b468d5c3a014a4797af136740bc1b990a368e7840b9e47ec535bf295f8ed1fa6b8e2fc68d4d9"
+          "content": "6e0b92569556ad7be427a686ee1c93bafee686b7aac6885020bde35254df48648b6d3b275118f3dde550338e52a78867"
         },
         {
           "alg": "SHA3-384",
-          "content": "8b93af82e8ec55145ee9c109baaaadb3070f4513e05d59451303d0b4832dbbe0c5066278b75d0eaa150f554336716cc2"
+          "content": "f0b26473eebeb2f8e637e57120a51d6840572363cc4d9282b33926a05b77ec7baa2e20b4664d151df11ef0374c1bb670"
         },
         {
           "alg": "SHA3-256",
-          "content": "4f1b81d01ecb1965a06034af40713221300811fb246039ed2b052b122b473eab"
+          "content": "fbb5d6f04d04cfedf8b0daa8b27576f9890a0668e493bef20224ff936f20cbe5"
         },
         {
           "alg": "SHA3-512",
-          "content": "46a9f0f2a5d5ecf1cd4a7067230ce308e3e0a19d26f92d0745bdf5998026481c9b347614accc76238efaf7ef1ed5680ce087e7902b4078d35375d7ca5d0875dc"
+          "content": "647a95aa78912c218b8826a1fffe7691e2757079dabfd7823e93acf1ae4f6525e7df27d1147a231f747a4305fb447b44e0f1430cff8d9789ba2acb0cca072b74"
         }
       ],
       "licenses": [
@@ -11391,7 +11387,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-aop@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -11409,45 +11405,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-expression@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-expression",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Expression Language (SpEL)",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "0ea71236844f7d2548889556d1b162e6"
+          "content": "f6ecdcfe92a1660156b2a8730abc174a"
         },
         {
           "alg": "SHA-1",
-          "content": "0cd3ae7f5f9e6c6a3ea4b1721f5cfa92949af1bb"
+          "content": "04030c110254cbe415bf6093e5275b9691d09e9b"
         },
         {
           "alg": "SHA-256",
-          "content": "12067b66548f7613fa8938ca6051a6d1dd8c397bf478e0bb1adb9936358ec81d"
+          "content": "a01dcd8612b8312bcc11eddfa55c0ef8f099b3e85604797d426cfd1d226eb9bc"
         },
         {
           "alg": "SHA-512",
-          "content": "c47bbfa124353723f43ac096e09c85d4f608430034d635401f5fcef6ac35b308f2b11a5cfc7843eb16a3cf6204b973e245aa14fb32704c56c16b00dccac3e942"
+          "content": "ae2c413155aad388614df1f9fb30f88e6f2fc64869dcd4086a221fd8a5d258c7ca120273ad882fcfddb214b283beb28ef0d154b41343d10f81990f2ffe50f984"
         },
         {
           "alg": "SHA-384",
-          "content": "cb7a462596283b5d3062d57945a650d90b94aa320e291010151c75b589051374d3b2a64de35816821a362b230d514d84"
+          "content": "7bc583378ef82b2620c1c52da723bda52a8046f680a1eda93662d5801d5610ff098bf5eab1c10509dd55fc64fe69d055"
         },
         {
           "alg": "SHA3-384",
-          "content": "d9ed4c889e934f6a71d54141dcf7b4e15c3e5b656af5bc9182723e68c5019d62a7b8fe33ea3fdba7541ce9227e141933"
+          "content": "587c868e6a10fccb5d3f488b8464d28db7eb70818de48b221050a1ee90fef1a1e1ff240be33504a50b727e607f3e28be"
         },
         {
           "alg": "SHA3-256",
-          "content": "09dd3aa68a9c16f62e9891193cc28fb5117ff737ea577d3dbc7d2c33d6dca230"
+          "content": "24d7a08a58271a33e73506f777177aaf48911c6db8e76b94b0a2c0d98e1b34a1"
         },
         {
           "alg": "SHA3-512",
-          "content": "b31bc9111371ffad4dcc3858da7c8ddebc16ea15e51a604f882a4234e44e5f33b1a945363513f99f2b5f65aa450777727aba4d24da17d258ec72f21904037054"
+          "content": "1eeec1d61fd3466633d3449cf531d0e00abf6ebef879066b596c7d87306aed2874c473f05ba095fe02a31faa1f868e8790cfd8fd56558549dd583fb023a4ebe8"
         }
       ],
       "licenses": [
@@ -11457,7 +11453,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-expression@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -16013,45 +16009,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-web@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-web",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Web",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "b378481a10aad2fed0b11802c87a962c"
+          "content": "1401496600088f6187ba10d572cd910f"
         },
         {
           "alg": "SHA-1",
-          "content": "0148e4d1a46b72daabe3e2d227b3e6f1d37e9574"
+          "content": "77e6dff8a3d739931ecc05bb29d0938d654e4285"
         },
         {
           "alg": "SHA-256",
-          "content": "76ddb03d236547f6852def8cb303e1cf2cd2c1954dec5bf2abd87d11b89dfee7"
+          "content": "04844c4992ea921b9da879fbdcab93de2936a69c89682d840c115d4a6bb45fb7"
         },
         {
           "alg": "SHA-512",
-          "content": "4d05e6945e3a854930cf06392583ae623d49ae0847386d885718305ceaf26b06c49b2ef5b2f9b2feb2d8b0c254c582fb6de0ac5ac8733a459492fa43d5be73c5"
+          "content": "f912cc685aa1468c6f9aa285539e8123902d10fc022bd19739a0ac8e1f735561e5bb7d5d0b033b9b3583f08f68c921a1f1d45ecf5199aee52450f565f6fb23ea"
         },
         {
           "alg": "SHA-384",
-          "content": "21dc1ed9c0c85dc7f0b18b06e79c43b7929a4406f8fe711dcbafba337a05181b0fcd88fa6a04f9ce0c54ed9ae5a3c3f2"
+          "content": "b430ba7ecfebf2f2e5591404725f1f5ca56af8a93e337ed5efcd2eca3301ffd699eddf37caab55c13a84fb5da15723db"
         },
         {
           "alg": "SHA3-384",
-          "content": "c66ffce7de6d2d331a2422fcf91f9672710c0680385cd74e7895eab84a0c185c1cd92c7ab3dafcda5cd34ccfe094a95a"
+          "content": "7338e9f967485237f42b5b7445f668b52ae61080f1ec8a3fdaadaad1b9e761c9393b136cffb59d43d7eb915c1534aa1f"
         },
         {
           "alg": "SHA3-256",
-          "content": "bec0a9163f9749409439bd2b992261afba32f5d6e0f1231c561ca708cd365472"
+          "content": "74f35cd6451507df6aa42bd30f3e3371bfe563bf9f6f90315aec0cf481289b03"
         },
         {
           "alg": "SHA3-512",
-          "content": "72e494c863b30a0cc129d2ddea29c728a9a28445e10f20bac8d9522c3b3e55fbc8d185b0dc993c602d0dc71d15eccecdcb65c6b354caf84e476e583541ac97d8"
+          "content": "723714d141d6b38b68e48d0632b499cc55f45627ab7ae5c9893fd1f92a6d26f89f5f00fe01d052d73812109c675e23a8fbefe7bb4eddee5e61ce642989955265"
         }
       ],
       "licenses": [
@@ -16061,7 +16057,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-web@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -18017,45 +18013,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-jdbc",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring JDBC",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "1f74ec8c1e83a4e754706422194e1f95"
+          "content": "f6027c81db21c59e77b6bd5c8cb7d471"
         },
         {
           "alg": "SHA-1",
-          "content": "d90307edeb17fada16c1a68714ea81a98b688f89"
+          "content": "9094e5b0f47cae81aa0cdfa614e4f290d5e60ddd"
         },
         {
           "alg": "SHA-256",
-          "content": "bc4ba6bd242f2db2642938960ae27589b53dd6a611d700a260af7b3383cd0c6c"
+          "content": "c8fa92f7112f8ceddef8b6410c7f6e99c1506a157f7139b19dece98c1fc72f37"
         },
         {
           "alg": "SHA-512",
-          "content": "bfa2317070b29c56bcc132d14c68cc247076c510e46cd282a5e9cec57835e2e044416be7033b4214082e3487f34fdcb8d67028d0c09c37c1efe32e43fb57efcb"
+          "content": "ef72583836f12e211445da449d83b5a20187e6c8d9e2c49f0344f4f330d645e7f33b7a01ea36da083a5afdf5e700be829512dfb8649f229b6b8f81499f24bfdb"
         },
         {
           "alg": "SHA-384",
-          "content": "7060a4a890b50652c2ee92416813690e01767e19595f9c5226cdaa4060ffc61fad02ae04c6b00861e58547b331521d52"
+          "content": "5d2d2042fe2bccc6b77ca688dca9dfecf9342c772cadb52472665fab3c3796b8106f037485e9e43ff09c2a82cdbbb998"
         },
         {
           "alg": "SHA3-384",
-          "content": "fe86a4f5aef53e83036a846912192d941cf38f4fb080a4b3dd179f7de4d15697df231434679c8dca48c6c5601a7a1624"
+          "content": "d481bdb4b741ee406dd3251c07f276d491de73a60b87e245e1c8250b21a9f981132d1ebbdb785f7dabb49762211dc6b5"
         },
         {
           "alg": "SHA3-256",
-          "content": "f68c8d5bcdb1f89755cbfd04b6c7abd3f1886564af67947f0243f9fb71f8abfe"
+          "content": "51883940e8de2c8c69977b153bc33d0e111249e3aae36b3d9c6d67908ebfcd6a"
         },
         {
           "alg": "SHA3-512",
-          "content": "e2180059d4ccb77de92143ab2f1d8d3300a6e5799fed422c432d39b7b0fd0de2257732c3009c2932737fac42e40c84860b84d0a54209bdf01c57e1aed2ac7df7"
+          "content": "97202ffabcf2f66d9c037330f3c7db3270caf35b281218712bdf9098ace1e19359f6d220b0d57e5f70cd3960a03e879cbf349645eecea36f07dff2d2d4be367a"
         }
       ],
       "licenses": [
@@ -18065,7 +18061,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -18083,45 +18079,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-tx",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Transaction",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "d88b9552163a118a45b343fd5b7f6078"
+          "content": "974115400fb55c2fde065fbf66fdffab"
         },
         {
           "alg": "SHA-1",
-          "content": "7a8de75d63e1ddce96c68030736ac069d2cded5f"
+          "content": "245266c8c5e2b215ae268466434485aa54baece9"
         },
         {
           "alg": "SHA-256",
-          "content": "9442610a8ed3d44e70fa97f49896ea810c831da62620101450f0feb522edb4cd"
+          "content": "818670a3002427cbd3db1cf3c53a1e3b9635730547e178558a2fc13f5ab56d5f"
         },
         {
           "alg": "SHA-512",
-          "content": "694c2fb12b069b429dd503ba211413fcd1e400c5ad2122df8d5583d8f64aef125d9553e9a6a43ec316c31ea87aad69f54c911a77a6f3912ca93e6f574f6d0283"
+          "content": "d3c0b10bf7a58a2681c59c4e06da695f50aafe0f10ae2ef7e6fe6a8459b478bafaebe0e0f8e1ed49a19ac31885f094086c0796f37848fd3094eeb4dd2b1fa306"
         },
         {
           "alg": "SHA-384",
-          "content": "e954e3f999e9a3ea18b163e60b3ab0a98e792a6911023b2a292dada76115358d42063b75b1411584916d8e2bae803f06"
+          "content": "1e4312beced9338592f99204aaea739f54e79ed0217cae5947cdbafd2201a300111a424ed5365e3c0ac5d0deaa245942"
         },
         {
           "alg": "SHA3-384",
-          "content": "6272fad28583661e7150ea94c0636690f3d9ba7322cca21f8cb764515f2155fbcf367be437c19b9aa3ed00cb1e40b0c9"
+          "content": "c98459f3ba1e6e240b838e1e425d7e26de1b9060523fde19f76ce7938f516737e764cff953d9485cd2061bff605d4c14"
         },
         {
           "alg": "SHA3-256",
-          "content": "d35d4af14c44cb7678d7dc6f0b8795b1ddec0eafccb88dfe2152f827385ff150"
+          "content": "ac32c71c3ee1816cc66b093324b114b7da1c16596e40818a9735197e5097cacf"
         },
         {
           "alg": "SHA3-512",
-          "content": "0f097e4d3c0f2b9e829dcde50ebe38b596a57b8166f717a23cf05373217929d6f1b0d6b2823a4f116a02acfd35a8f3396750e23b086a4a84fbef434d96023ae6"
+          "content": "227bf3a97b60c28049ad211426ae212d2a3661f8d4c82f2ec954ea33148f775cf1d6bfd85de4d7ceff0aea4b6ab1b8cc80c9bae8b5588c9c5256d18bb0c5902b"
         }
       ],
       "licenses": [
@@ -18131,7 +18127,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -18149,45 +18145,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.springframework/spring-orm@7.0.10?type=jar",
+      "bom-ref": "pkg:maven/org.springframework/spring-orm@7.0.11?type=jar",
       "publisher": "Spring IO",
       "group": "org.springframework",
       "name": "spring-orm",
-      "version": "7.0.10",
+      "version": "7.0.11",
       "description": "Spring Object/Relational Mapping",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "25ef24f7dec413138a2d8ac73af29333"
+          "content": "4fcbc7b249b802603cff85be224fbfc5"
         },
         {
           "alg": "SHA-1",
-          "content": "dd4a7a40394e896558e1a31ca283b5f0bf2f9288"
+          "content": "a6a35ed1fd73981569badb3e5a97976900a001e6"
         },
         {
           "alg": "SHA-256",
-          "content": "a158aabfbd760abd7d50ed352b46421affa46595321e09fe91bec048f2c3b54c"
+          "content": "4dc27655a2d23f150d233ff47cd4da4c04509ba24ccc6f1062043aaa7dcb2a42"
         },
         {
           "alg": "SHA-512",
-          "content": "6c2411958827e087952a17b0d03807f4c617cd8e100a1fc814b25eb9fb7c18b9eb69533b21f95aba457b4c5c02373ec7cf297b1f5ed5d77cdf7b9fae225da258"
+          "content": "a8da3cf75554454c69bba7336ce184573b50d82d23ffd5fc715a4893fc21912bbbb414d3f1a0f9af61701a072ce2a7d6f92c12b736b672c93750be38d6fd6581"
         },
         {
           "alg": "SHA-384",
-          "content": "67ab3b8b9160c6bdc61bd32d754db34a1f14b0fd03940917de1feb786270e945cf9ebbae015e62f1d381567f0b0ccd4b"
+          "content": "09836cd7df94d6e57197ea55ffca09fa60de615c773f47c03d648f383cf31b0b30f843cf931a886c7f1ac3b3c9b19261"
         },
         {
           "alg": "SHA3-384",
-          "content": "ed51f9cbe82b5d7496e4a868bd07a9605536ccf41a97f3d2d8806e38b5a0ddb861fcfc534ef639f5e2085e98da22f30c"
+          "content": "f9db3206f93a8bae57a3ca433c134fa04a09f08565fe4811ab316a37b62f3697d54472feea5aeaa9233236c0d35f6123"
         },
         {
           "alg": "SHA3-256",
-          "content": "0c58b2e9677384e08fc16a23376351a3a2270abcf268d4412339f86deec19d12"
+          "content": "1f0f8bd704db30f02439f3d769a33f4bdb144d1c606f5408d31542aaa7d1010c"
         },
         {
           "alg": "SHA3-512",
-          "content": "8fe2eef5e600c1edc8acf5f02f336432829ef0b14e91438af61978a5d9a3d7ae0f318f68d1785ff759d96dc72761818b1daa9541b735808288f6a7b1f8201240"
+          "content": "5d36e5ea93773c338e13c5d26a402d98bb3ee387ab448c655f4d4f3cbee7cf4dec0e1ee2a4d04b3caf79f9478687cf0f021d11ee234116f29f11436452756d2d"
         }
       ],
       "licenses": [
@@ -18197,7 +18193,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.springframework/spring-orm@7.0.10?type=jar",
+      "purl": "pkg:maven/org.springframework/spring-orm@7.0.11?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/spring-projects/spring-framework",
@@ -31018,7 +31014,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "1b3dbb8e-838a-4b2d-9a6d-0365a4a8475f",
+      "bom-ref": "a41e8c0b-3238-46a9-8773-d6bc606a6bf8",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36274,7 +36270,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "ac83cca1-c597-4bda-8ec0-dfeadc01d637",
+      "bom-ref": "e4189f29-e442-4368-a040-79b52e665a2e",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -36285,7 +36281,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "f18bf7f1-a897-44d9-9e08-4b215bdbe048",
+      "bom-ref": "757dd85f-a275-4dee-a734-8c5f5863587d",
       "name": "package-lock.json",
       "properties": [
         {
@@ -37394,7 +37390,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "37d9334c-384d-4844-ae65-ef090ac8d703",
+      "bom-ref": "4ed07ceb-77f1-44bb-88fc-d59239b6c340",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -37916,9 +37912,9 @@
         "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
-        "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+        "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
@@ -37941,17 +37937,17 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
+      "ref": "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
       "dependsOn": [
         "pkg:maven/commons-logging/commons-logging@1.3.6?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar"
@@ -37962,7 +37958,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+      "ref": "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
       "dependsOn": []
     },
     {
@@ -39205,35 +39201,35 @@
       "ref": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-orm@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+        "pkg:maven/org.springframework/spring-context@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-orm@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-web@7.0.11?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-context@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+        "pkg:maven/org.springframework/spring-aop@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-expression@7.0.11?type=jar",
         "pkg:maven/io.micrometer/micrometer-observation@1.17.3?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-aop@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-aop@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-expression@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-expression@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar"
       ]
     },
     {
@@ -39250,34 +39246,34 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-orm@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-orm@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.springframework/spring-web@7.0.10?type=jar",
+      "ref": "pkg:maven/org.springframework/spring-web@7.0.11?type=jar",
       "dependsOn": [
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-core@7.0.10?type=jar",
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-core@7.0.11?type=jar",
         "pkg:maven/io.micrometer/micrometer-observation@1.17.3?type=jar"
       ]
     },
@@ -39300,11 +39296,11 @@
         "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-joda@2.23.1?type=jar",
         "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.springframework/spring-context@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-jdbc@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-tx@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-orm@7.0.10?type=jar",
-        "pkg:maven/org.springframework/spring-web@7.0.10?type=jar"
+        "pkg:maven/org.springframework/spring-context@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-jdbc@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-tx@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-orm@7.0.11?type=jar",
+        "pkg:maven/org.springframework/spring-web@7.0.11?type=jar"
       ]
     },
     {
@@ -39313,7 +39309,7 @@
         "pkg:maven/com.fasterxml.jackson.core/jackson-annotations@2.23?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
-        "pkg:maven/joda-time/joda-time@2.15.1?type=jar"
+        "pkg:maven/joda-time/joda-time@2.15.2?type=jar"
       ]
     },
     {
@@ -39341,9 +39337,9 @@
         "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
-        "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+        "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
         "pkg:maven/com.cronutils/cron-utils@9.2.1?type=jar"
       ]
@@ -39408,9 +39404,9 @@
         "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
-        "pkg:maven/org.mybatis/mybatis@3.5.19?type=jar",
-        "pkg:maven/org.springframework/spring-beans@7.0.10?type=jar",
-        "pkg:maven/joda-time/joda-time@2.15.1?type=jar",
+        "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
+        "pkg:maven/org.springframework/spring-beans@7.0.11?type=jar",
+        "pkg:maven/joda-time/joda-time@2.15.2?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
         "pkg:maven/com.cronutils/cron-utils@9.2.1?type=jar"
       ]
@@ -41112,7 +41108,7 @@
       "dependsOn": []
     },
     {
-      "ref": "1b3dbb8e-838a-4b2d-9a6d-0365a4a8475f",
+      "ref": "a41e8c0b-3238-46a9-8773-d6bc606a6bf8",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -41162,9 +41158,9 @@
       ]
     },
     {
-      "ref": "ac83cca1-c597-4bda-8ec0-dfeadc01d637",
+      "ref": "e4189f29-e442-4368-a040-79b52e665a2e",
       "dependsOn": [
-        "1b3dbb8e-838a-4b2d-9a6d-0365a4a8475f"
+        "a41e8c0b-3238-46a9-8773-d6bc606a6bf8"
       ]
     },
     {
@@ -42563,13 +42559,13 @@
       "dependsOn": []
     },
     {
-      "ref": "37d9334c-384d-4844-ae65-ef090ac8d703",
+      "ref": "4ed07ceb-77f1-44bb-88fc-d59239b6c340",
       "dependsOn": [
-        "f18bf7f1-a897-44d9-9e08-4b215bdbe048"
+        "757dd85f-a275-4dee-a734-8c5f5863587d"
       ]
     },
     {
-      "ref": "f18bf7f1-a897-44d9-9e08-4b215bdbe048",
+      "ref": "757dd85f-a275-4dee-a734-8c5f5863587d",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",

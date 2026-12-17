@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.pa;
 
+import java.io.IOException;
 import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
@@ -27,6 +29,7 @@ import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
+import jakarta.servlet.ServletException;
 import org.joda.time.DateTime;
 
 import org.operaton.bpm.admin.impl.web.SetupResource;
@@ -358,7 +361,13 @@ public class DevProcessApplication extends ServletProcessApplication {
     user.setCredentials(credentials);
 
     // manually perform setup
-    new SetupResource().createInitialUser(engine.getName(), user);
+    try {
+      new SetupResource().createInitialUser(engine.getName(), user);
+    } catch (IOException e) {
+      throw new UncheckedIOException(e);
+    } catch (ServletException e) {
+      throw new IllegalStateException("Could not create initial demo user", e);
+    }
   }
 
   private void createTasklistDemoData(ProcessEngine engine) {

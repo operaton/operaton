@@ -19,6 +19,7 @@ package org.operaton.bpm.application.impl;
 import java.util.HashSet;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Predicate;
 
 import org.operaton.bpm.application.AbstractProcessApplication;
 import org.operaton.bpm.application.ProcessApplication;
@@ -36,6 +37,20 @@ public abstract class AbstractServletProcessApplicationDeployer {
   protected static final ProcessApplicationLogger LOG = ProcessEngineLogger.PROCESS_APPLICATION_LOGGER;
 
   protected void onStartUp(Set<Class<?>> c, String contextPath, Class<?> servletProcessApplicationClass, Consumer<String> processApplicationClassNameConsumer) throws Exception {
+    onStartUp(c, contextPath, servletProcessApplicationClass::isAssignableFrom, processApplicationClassNameConsumer);
+  }
+
+  /**
+   * Validates the {@link ProcessApplication} annotated classes found in a servlet context and
+   * passes the name of the detected process application class to the consumer if it should be
+   * registered as listener.
+   *
+   * @param c the classes annotated with {@link ProcessApplication}, as handed in by the container
+   * @param contextPath the context path of the servlet context, used for logging
+   * @param isServletProcessApplication decides whether the detected class is added as listener
+   * @param processApplicationClassNameConsumer receives the name of the class to add as listener
+   */
+  protected void onStartUp(Set<Class<?>> c, String contextPath, Predicate<Class<?>> isServletProcessApplication, Consumer<String> processApplicationClassNameConsumer) throws Exception {
     if (c == null || c.isEmpty()) {
       // skip deployments that do not carry a PA
       return;
@@ -61,7 +76,7 @@ public abstract class AbstractServletProcessApplicationDeployer {
       }
 
       // add it as listener if it's a servlet process application
-      if (servletProcessApplicationClass.isAssignableFrom(paClass)) {
+      if (isServletProcessApplication.test(paClass)) {
         LOG.detectedPa(paClass);
         processApplicationClassNameConsumer.accept(paClass.getName());
       }

@@ -36,7 +36,11 @@ import org.operaton.bpm.application.ProcessApplication;
  *
  * @author Daniel Meyer
  *
+ * @deprecated Not registered as {@link ServletContainerInitializer}. Use
+ *   {@link JakartaServletProcessApplicationDeployer}, which handles subclasses of
+ *   both {@link JakartaServletProcessApplication} and {@link ServletProcessApplication}.
  */
+@Deprecated(since = "2.3", forRemoval = true)
 @HandlesTypes(ProcessApplication.class)
 public class ServletProcessApplicationDeployer extends AbstractServletProcessApplicationDeployer implements ServletContainerInitializer {
 
@@ -44,10 +48,10 @@ public class ServletProcessApplicationDeployer extends AbstractServletProcessApp
   public void onStartup(Set<Class<?>> c, ServletContext ctx) throws ServletException {
     try {
       onStartUp(c, ctx.getContextPath(), ServletProcessApplication.class, ctx::addListener);
+    } catch (ServletException e) {
+      throw e;
     } catch (Exception e) {
-      if (e instanceof ServletException servletException) {
-        throw servletException;
-      }
+      throw new ServletException(LOG.exceptionWhileDetectingPa(ctx.getContextPath(), e), e);
     }
   }
 

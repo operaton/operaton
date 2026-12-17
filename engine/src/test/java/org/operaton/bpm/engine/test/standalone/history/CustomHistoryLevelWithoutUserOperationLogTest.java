@@ -486,11 +486,9 @@ public class CustomHistoryLevelWithoutUserOperationLogTest {
   }
 
   protected Collection<String> createCollectionForVariableDeletion() {
-    Collection<String> variables = new ArrayList<>();
-    variables.add("testVariable3");
-    variables.add("testVariable4");
-
-    return variables;
+    return new ArrayList<>(List.of(
+      "testVariable3",
+      "testVariable4"));
   }
 
   protected void verifyVariableOperationAsserts(String operationType) {

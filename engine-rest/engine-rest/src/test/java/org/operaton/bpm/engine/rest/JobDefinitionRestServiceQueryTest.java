@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.rest;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -399,9 +398,9 @@ public class JobDefinitionRestServiceQueryTest extends AbstractRestServiceTest {
     queryParameters.put("active", "true");
     queryParameters.put("withOverridingJobPriority", "true");
 
-    List<String> activityIdIn = new ArrayList<>();
-    activityIdIn.add(aActId);
-    activityIdIn.add(anotherActId);
+    List<String> activityIdIn = List.of(
+      aActId,
+      anotherActId);
     queryParameters.put("activityIdIn", activityIdIn);
 
     given().contentType(POST_JSON_CONTENT_TYPE).body(queryParameters)

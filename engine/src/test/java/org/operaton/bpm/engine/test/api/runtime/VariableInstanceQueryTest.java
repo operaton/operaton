@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.runtime;
 
-import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Date;
 import java.util.HashMap;
@@ -2121,10 +2120,10 @@ class VariableInstanceQueryTest {
   @Deployment(resources = {"org/operaton/bpm/engine/test/api/runtime/oneTaskProcess.bpmn20.xml"})
   void testGetValueOfSerializableVar() {
     // given
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     Map<String, Object> variables = new HashMap<>();
     variables.put("serializableVar", serializable);

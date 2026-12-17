@@ -57,11 +57,9 @@ public @NullMarked class EvaluateStartConditionCmd implements Command<List<Proce
       checkAuthorization(commandContext, ConditionHandlerResult);
     }
 
-    List<ProcessInstance> processInstances = results.stream()
+    return results.stream()
         .map(conditionHandlerResult -> instantiateProcess(commandContext, conditionHandlerResult))
         .toList();
-
-    return processInstances;
   }
 
   protected void checkAuthorization(CommandContext commandContext, ConditionHandlerResult result) {

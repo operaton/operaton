@@ -477,7 +477,7 @@ class AuthCacheTest {
       processEngines.add(processEngineMock);
 
       when(processEngineMock.getName()).thenReturn(engine);
-      mockedProcessEngineUtil.when(() -> ProcessEngineUtil.lookupProcessEngine(eq(engine))).thenReturn(processEngineMock);
+      mockedProcessEngineUtil.when(() -> ProcessEngineUtil.lookupProcessEngine(engine)).thenReturn(processEngineMock);
       mockedAuthenticationUtil.when(() -> AuthenticationUtil.updateCache(any(), any(), anyLong())).thenCallRealMethod();
       mockedAuthenticationUtil.when(() -> AuthenticationUtil.getSessionMutex(any())).thenCallRealMethod();
       mockedAuthenticationUtil.when(() -> AuthenticationUtil.createAuthentication(eq(engine), any())).thenCallRealMethod();

@@ -961,9 +961,9 @@ class MultiInstanceTest {
   @Deployment(resources = "org/operaton/bpm/engine/test/bpmn/multiinstance/MultiInstanceTest.testSequentialCallActivityWithList.bpmn20.xml")
   @Test
   void testSequentialCallActivityWithList() {
-    ArrayList<String> list = new ArrayList<>();
-    list.add("one");
-    list.add("two");
+    List<String> list = List.of(
+      "one",
+      "two");
 
     HashMap<String, Object> variables = new HashMap<>();
     variables.put("list", list);

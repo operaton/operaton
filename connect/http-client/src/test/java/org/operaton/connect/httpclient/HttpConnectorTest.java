@@ -183,7 +183,7 @@ public class HttpConnectorTest {
   @Test
   void shouldUseSetCharsetForPayloadEncoding() throws Exception {
     // given
-    Charset iso = Charset.forName("ISO-8859-1");
+    Charset iso = StandardCharsets.ISO_8859_1;
     ((AbstractHttpConnector<?, ?>) connector).setCharset(iso);
     String payload = "café"; // contains a non-ASCII character
 

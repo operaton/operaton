@@ -11,10 +11,12 @@
   </description>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- Git ref to restrict spotless:check/apply to files changed since that ref; NONE checks all files -->
+    <spotless.ratchetFrom>NONE</spotless.ratchetFrom>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <!-- These properties are used in both the BOM as well as operaton-parent and subprojects -->
-    <version.mybatis>3.5.19</version.mybatis>
-    <version.joda-time>2.15.1</version.joda-time>
+    <version.mybatis>3.5.20</version.mybatis>
+    <version.joda-time>2.15.2</version.joda-time>
     <version.uuid-generator>5.2.0</version.uuid-generator>
     <version.feel-scala>1.22.1</version.feel-scala>
     <version.scala>2.13.18</version.scala>
@@ -23,9 +25,9 @@
     <version.geny>1.1.1</version.geny>
     <version.sourcecode>0.4.6</version.sourcecode>
     <version.paranamer>2.8.3</version.paranamer>
-    <version.quarkus>3.40.1.1</version.quarkus>
+    <version.quarkus>3.40.2.1</version.quarkus>
     <version.java>17</version.java>
-    <version.spring>7.0.10</version.spring>
+    <version.spring>7.0.11</version.spring>
     <version.spring-boot>4.1.3</version.spring-boot>
     <version.liquibase>4.33.0</version.liquibase>
     <maven.compiler.release>17</maven.compiler.release>
@@ -117,6 +119,31 @@
         <configuration>
           <acceptPomPackaging>true</acceptPomPackaging>
           <excludedScopes>test</excludedScopes>
+        </configuration>
+      </plugin>
+      <plugin>
+        <!-- Java import style, run from the repository root only: ./mvnw -N spotless:check / spotless:apply -->
+        <groupId>com.diffplug.spotless</groupId>
+        <artifactId>spotless-maven-plugin</artifactId>
+        <version>3.12.0</version>
+        <inherited>false</inherited>
+        <configuration>
+          <ratchetFrom>${spotless.ratchetFrom}</ratchetFrom>
+          <lineEndings>PRESERVE</lineEndings>
+          <java>
+            <includes>
+              <include>**/src/*/java/**/*.java</include>
+              <include>**/src/*/junit-shared/**/*.java</include>
+            </includes>
+            <excludes>
+              <exclude>**/target/**</exclude>
+              <exclude>**/node_modules/**</exclude>
+            </excludes>
+            <importOrder>
+              <order>java.|jakarta.,,org.operaton.,\#org.operaton.|\#</order>
+            </importOrder>
+            <removeUnusedImports/>
+          </java>
         </configuration>
       </plugin>
       <plugin>
@@ -213,6 +240,11 @@
             <artifactId>rewrite-logging-frameworks</artifactId>
             <version>3.32.0</version>
           </dependency>
+          <dependency>
+            <groupId>org.openrewrite.recipe</groupId>
+            <artifactId>rewrite-migrate-java</artifactId>
+            <version>3.42.1</version>
+          </dependency>
         </dependencies>
       </plugin>
     </plugins>
@@ -295,7 +327,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-failsafe-plugin</artifactId>
-          <version>3.6.1</version>
+          <version>3.7.0</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -358,7 +390,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-surefire-plugin</artifactId>
-          <version>3.6.1</version>
+          <version>3.7.0</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>

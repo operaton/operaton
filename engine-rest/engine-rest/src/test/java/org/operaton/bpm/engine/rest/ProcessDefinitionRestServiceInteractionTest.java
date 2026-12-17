@@ -1078,32 +1078,29 @@ public class ProcessDefinitionRestServiceInteractionTest extends AbstractRestSer
     json.put("businessKey", "aBusinessKey");
     json.put("caseInstanceId", "aCaseInstanceId");
 
-    List<Map<String, Object>> startInstructions = new ArrayList<>();
+    List<Map<String, Object>> startInstructions = new ArrayList<>(List.of(
 
-    startInstructions.add(
-        ModificationInstructionBuilder.startBefore()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", "value", "String", false)
-              .variable("varLocal", "valueLocal", "String", true)
-              .getVariables())
-          .getJson());
-    startInstructions.add(
-        ModificationInstructionBuilder.startAfter()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 52, "Integer", false)
-              .variable("varLocal", 74, "Integer", true)
-              .getVariables())
-          .getJson());
-    startInstructions.add(
-        ModificationInstructionBuilder.startTransition()
-          .transitionId("transitionId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 53, "Integer", false)
-              .variable("varLocal", 75, "Integer", true)
-              .getVariables())
-          .getJson());
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", "value", "String", false)
+          .variable("varLocal", "valueLocal", "String", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 52, "Integer", false)
+          .variable("varLocal", 74, "Integer", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startTransition()
+        .transitionId("transitionId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 53, "Integer", false)
+          .variable("varLocal", 75, "Integer", true)
+          .getVariables())
+        .getJson()));
 
 
     json.put("startInstructions", startInstructions);
@@ -1227,32 +1224,29 @@ public class ProcessDefinitionRestServiceInteractionTest extends AbstractRestSer
     json.put("businessKey", "aBusinessKey");
     json.put("caseInstanceId", "aCaseInstanceId");
 
-    List<Map<String, Object>> startInstructions = new ArrayList<>();
+    List<Map<String, Object>> startInstructions = new ArrayList<>(List.of(
 
-    startInstructions.add(
-        ModificationInstructionBuilder.startBefore()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", "value", "String", false)
-              .variable("varLocal", "valueLocal", "String", true)
-              .getVariables())
-          .getJson());
-    startInstructions.add(
-        ModificationInstructionBuilder.startAfter()
-          .activityId("activityId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 52, "Integer", false)
-              .variable("varLocal", 74, "Integer", true)
-              .getVariables())
-          .getJson());
-    startInstructions.add(
-        ModificationInstructionBuilder.startTransition()
-          .transitionId("transitionId")
-          .variables(VariablesBuilder.create()
-              .variable("var", 53, "Integer", false)
-              .variable("varLocal", 75, "Integer", true)
-              .getVariables())
-          .getJson());
+      ModificationInstructionBuilder.startBefore()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", "value", "String", false)
+          .variable("varLocal", "valueLocal", "String", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startAfter()
+        .activityId("activityId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 52, "Integer", false)
+          .variable("varLocal", 74, "Integer", true)
+          .getVariables())
+        .getJson(),
+      ModificationInstructionBuilder.startTransition()
+        .transitionId("transitionId")
+        .variables(VariablesBuilder.create()
+          .variable("var", 53, "Integer", false)
+          .variable("varLocal", 75, "Integer", true)
+          .getVariables())
+        .getJson()));
 
 
     json.put("startInstructions", startInstructions);

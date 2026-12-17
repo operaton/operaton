@@ -155,9 +155,9 @@ class CompositeDbHistoryEventHandlerTest extends AbstractCompositeHistoryEventHa
   @Deployment(resources = {"org/operaton/bpm/engine/test/history/HistoryLevelTest.bpmn20.xml"})
   void shouldUseCompositeDbHistoryEventHandlerArgumentConstructorWithNotEmptyListNotNullTwoEvents() {
     // prepare the list with two events
-    List<HistoryEventHandler> historyEventHandlers = new ArrayList<>();
-    historyEventHandlers.add(new CustomDbHistoryEventHandler());
-    historyEventHandlers.add(new CustomDbHistoryEventHandler());
+    List<HistoryEventHandler> historyEventHandlers = List.of(
+      new CustomDbHistoryEventHandler(),
+      new CustomDbHistoryEventHandler());
 
     CompositeDbHistoryEventHandler compositeDbHistoryEventHandler = new CompositeDbHistoryEventHandler(historyEventHandlers);
     processEngineConfiguration.setHistoryEventHandler(compositeDbHistoryEventHandler);

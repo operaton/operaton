@@ -371,9 +371,9 @@ public class HistoricVariableInstanceRestServiceQueryTest extends AbstractRestSe
     String aVariableType = "string";
     String anotherVariableType = "integer";
 
-    List<String> variableTypeIn= new ArrayList<>();
-    variableTypeIn.add(aVariableType);
-    variableTypeIn.add(anotherVariableType);
+    List<String> variableTypeIn= List.of(
+      aVariableType,
+      anotherVariableType);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variableTypeIn", variableTypeIn);
@@ -597,16 +597,16 @@ public class HistoricVariableInstanceRestServiceQueryTest extends AbstractRestSe
     String anExecutionId = "anExecutionId";
     String anotherExecutionId = "anotherExecutionId";
 
-    List<String> executionIdIn= new ArrayList<>();
-    executionIdIn.add(anExecutionId);
-    executionIdIn.add(anotherExecutionId);
+    List<String> executionIdIn= List.of(
+      anExecutionId,
+      anotherExecutionId);
 
     String aTaskId = "aTaskId";
     String anotherTaskId = "anotherTaskId";
 
-    List<String> taskIdIn= new ArrayList<>();
-    taskIdIn.add(aTaskId);
-    taskIdIn.add(anotherTaskId);
+    List<String> taskIdIn= List.of(
+      aTaskId,
+      anotherTaskId);
 
     Map<String, Object> json = new HashMap<>();
     json.put("executionIdIn", executionIdIn);
@@ -638,9 +638,9 @@ public class HistoricVariableInstanceRestServiceQueryTest extends AbstractRestSe
     String aProcessInstanceId = "aProcessInstanceId";
     String anotherProcessInstanceId = "anotherProcessInstanceId";
 
-    List<String> processInstanceIdIn= new ArrayList<>();
-    processInstanceIdIn.add(aProcessInstanceId);
-    processInstanceIdIn.add(anotherProcessInstanceId);
+    List<String> processInstanceIdIn= new ArrayList<>(List.of(
+      aProcessInstanceId,
+      anotherProcessInstanceId));
     processInstanceIdIn.add(null);
 
     Map<String, Object> json = new HashMap<>();
@@ -671,9 +671,9 @@ public class HistoricVariableInstanceRestServiceQueryTest extends AbstractRestSe
     String anActivityInstanceId = "anActivityInstanceId";
     String anotherActivityInstanceId = "anotherActivityInstanceId";
 
-    List<String> activityInstanceIdIn= new ArrayList<>();
-    activityInstanceIdIn.add(anActivityInstanceId);
-    activityInstanceIdIn.add(anotherActivityInstanceId);
+    List<String> activityInstanceIdIn= List.of(
+      anActivityInstanceId,
+      anotherActivityInstanceId);
 
     Map<String, Object> json = new HashMap<>();
     json.put("activityInstanceIdIn", activityInstanceIdIn);
@@ -1031,9 +1031,9 @@ public class HistoricVariableInstanceRestServiceQueryTest extends AbstractRestSe
     String aVariableName = "aVariableName";
     String anotherVariableName = "anotherVariableName";
 
-    List<String> variableNameIn = new ArrayList<>();
-    variableNameIn.add(aVariableName);
-    variableNameIn.add(anotherVariableName);
+    List<String> variableNameIn = List.of(
+      aVariableName,
+      anotherVariableName);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variableNameIn", variableNameIn);

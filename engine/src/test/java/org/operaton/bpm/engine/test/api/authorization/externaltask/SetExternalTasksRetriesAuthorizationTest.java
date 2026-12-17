@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.test.api.authorization.externaltask;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -111,9 +110,9 @@ public class SetExternalTasksRetriesAuthorizationTest {
       .bindResource("processDefinitionKey", "oneExternalTaskProcess")
       .start();
 
-    ArrayList<String> externalTaskIds = new ArrayList<>();
-    externalTaskIds.add(tasks.get(0).getId());
-    externalTaskIds.add(tasks.get(1).getId());
+    List<String> externalTaskIds = List.of(
+      tasks.get(0).getId(),
+      tasks.get(1).getId());
 
     engineRule.getExternalTaskService().setRetries(externalTaskIds, 5);
 

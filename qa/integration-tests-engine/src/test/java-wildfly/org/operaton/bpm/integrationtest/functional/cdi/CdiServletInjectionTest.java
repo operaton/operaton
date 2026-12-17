@@ -32,6 +32,9 @@ import org.jboss.shrinkwrap.api.spec.WebArchive;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 
+import org.operaton.bpm.integrationtest.functional.cdi.beans.AssigneeBean;
+import org.operaton.bpm.integrationtest.functional.cdi.beans.DateTimeExpressionServlet;
+import org.operaton.bpm.integrationtest.functional.cdi.beans.EngineServicesInjectingServlet;
 import org.operaton.bpm.integrationtest.functional.cdi.beans.IdentityServiceInjectingProcessApplication;
 import org.operaton.bpm.integrationtest.functional.cdi.beans.IdentityServiceInjectingServlet;
 
@@ -39,8 +42,13 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.awaitility.Awaitility.await;
 
 /**
- * Regression test for WELD-001408 when injecting IdentityService into a Servlet
- * in a Process Application on WildFly.
+ * Regression tests for a Process Application on WildFly that uses operaton-engine-cdi
+ * provided as WildFly module (not bundled in the deployment):
+ * <ul>
+ *   <li>WELD-001408 when injecting IdentityService into a Servlet</li>
+ *   <li>injection of all engine services produced by operaton-engine-cdi</li>
+ *   <li>EL expressions like {@code ${dateTime().plusWeeks(1).toDate()}} next to CDI bean expressions</li>
+ * </ul>
  *
  * @since 2.2
  */
@@ -61,7 +69,11 @@ public class CdiServletInjectionTest {
       .addAsWebInfResource("org/operaton/bpm/integrationtest/beans.xml", "beans.xml")
       .addAsManifestResource("jboss-deployment-structure.xml")
       .addAsResource("META-INF/processes.xml", "META-INF/processes.xml")
+      .addAsResource("org/operaton/bpm/integrationtest/functional/cdi/CdiDateTimeExpression.bpmn20.xml")
       .addClass(IdentityServiceInjectingServlet.class)
+      .addClass(EngineServicesInjectingServlet.class)
+      .addClass(DateTimeExpressionServlet.class)
+      .addClass(AssigneeBean.class)
       .addClass(IdentityServiceInjectingProcessApplication.class);
   }
 
@@ -69,10 +81,28 @@ public class CdiServletInjectionTest {
   @RunAsClient
   void shouldDeployWithIdentityServiceServletInjectionUsingServerModule() throws Exception {
     assertDeploymentSucceeds(DEPLOYMENT_NAME,
-      "Deployment should be successful with operaton-engine-cdi provided by WildFly module");
+      "Deployment should be successful with operaton-engine-cdi provided by WildFly module",
+      "identity-service-check", "identityService=ok");
   }
 
-  private void assertDeploymentSucceeds(String deploymentName, String failureMessage) throws Exception {
+  @Test
+  @RunAsClient
+  void shouldInjectAllEngineServicesUsingServerModule() throws Exception {
+    assertDeploymentSucceeds(DEPLOYMENT_NAME,
+      "All engine services should be injectable with operaton-engine-cdi provided by WildFly module",
+      "engine-services-check", "engineServices=ok");
+  }
+
+  @Test
+  @RunAsClient
+  void shouldResolveDateTimeAndCdiBeanExpressionsUsingServerModule() throws Exception {
+    assertDeploymentSucceeds(DEPLOYMENT_NAME,
+      "dateTime() and CDI bean expressions should resolve with operaton-engine-cdi provided by WildFly module",
+      "datetime-expression-check", "dateTimeExpression=ok");
+  }
+
+  private void assertDeploymentSucceeds(String deploymentName, String failureMessage,
+                                        String servletPath, String expectedBody) throws Exception {
     try {
       try {
         deployer.deploy(deploymentName);
@@ -82,7 +112,7 @@ public class CdiServletInjectionTest {
           + formatExceptionChain(exception), exception);
       }
 
-      assertIdentityServiceServletResponse(deploymentName);
+      assertServletResponse(deploymentName, servletPath, expectedBody);
     } finally {
       try {
         deployer.undeploy(deploymentName);
@@ -107,10 +137,10 @@ public class CdiServletInjectionTest {
     }
   }
 
-  private void assertIdentityServiceServletResponse(String deploymentName) throws Exception {
+  private void assertServletResponse(String deploymentName, String servletPath, String expectedBody) throws Exception {
     HttpClient client = HttpClient.newHttpClient();
     int httpPort = resolveHttpPort();
-    URI servletUrl = URI.create("http://127.0.0.1:" + httpPort + "/" + deploymentName + "/identity-service-check");
+    URI servletUrl = URI.create("http://127.0.0.1:" + httpPort + "/" + deploymentName + "/" + servletPath);
     HttpRequest request = HttpRequest.newBuilder(servletUrl).GET().build();
     AtomicReference<HttpResponse<String>> responseReference = new AtomicReference<>();
 
@@ -122,7 +152,7 @@ public class CdiServletInjectionTest {
         .until(() -> {
           HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
           responseReference.set(response);
-          return response.statusCode() == 200 && "identityService=ok".equals(response.body());
+          return response.statusCode() == 200 && expectedBody.equals(response.body());
         });
     } catch (Exception exception) {
       throw new AssertionError("Servlet check failed for URL " + servletUrl
@@ -135,7 +165,7 @@ public class CdiServletInjectionTest {
     HttpResponse<String> response = responseReference.get();
     assertThat(response).isNotNull();
     assertThat(response.statusCode()).isEqualTo(200);
-    assertThat(response.body()).isEqualTo("identityService=ok");
+    assertThat(response.body()).isEqualTo(expectedBody);
   }
 
   private String formatResponse(HttpResponse<String> response) {

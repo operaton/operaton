@@ -218,4 +218,11 @@ public class ProcessApplicationLogger extends ProcessEngineLogger {
             ((CaseDefinitionEntity)execution.getCaseDefinition()).getDeploymentId(),
             processApplicationManager.getRegistrationSummary());
   }
+
+  public String exceptionWhileDetectingPa(String contextPath, Exception e) {
+    return exceptionMessage(
+        "025",
+        "Exception while detecting @ProcessApplication class in context '{}': {}",
+        contextPath, e.getMessage());
+  }
 }

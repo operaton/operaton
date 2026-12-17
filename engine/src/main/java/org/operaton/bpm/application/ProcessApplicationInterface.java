@@ -37,7 +37,7 @@ import org.operaton.bpm.engine.repository.DeploymentBuilder;
  * a process engine provided by the runtime container), deploy some BPMN 2.0 process definitions and
  * interact with process instances derived from these process definitions. Since most process applications
  * perform very similar bootstrapping, deployment and runtime tasks, we generalized this functionality.
- * The concept is similar to the javax.ws.rs.core.Application class in JAX-RS: adding the process
+ * The concept is similar to the jakarta.ws.rs.core.Application class in Jakarta RESTful Web Services: adding the process
  * application class allows you to bootstrap and configure the provided services.
  *
  * <p>

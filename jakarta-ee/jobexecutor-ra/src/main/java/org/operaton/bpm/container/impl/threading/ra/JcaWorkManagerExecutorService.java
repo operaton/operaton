@@ -95,7 +95,7 @@ public class JcaWorkManagerExecutorService implements Referenceable, ExecutorSer
     return new JcaInflowExecuteJobsRunnable(jobIds, processEngine, ra);
   }
 
-  // javax.resource.Referenceable /////////////////////////
+  // jakarta.resource.Referenceable /////////////////////////
 
   protected Reference reference;
 

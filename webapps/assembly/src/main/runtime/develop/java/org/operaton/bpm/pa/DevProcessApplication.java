@@ -28,14 +28,14 @@ import java.util.Map;
 import java.util.concurrent.ThreadLocalRandom;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-
 import jakarta.servlet.ServletException;
+
 import org.joda.time.DateTime;
 
 import org.operaton.bpm.admin.impl.web.SetupResource;
 import org.operaton.bpm.application.PostDeploy;
 import org.operaton.bpm.application.ProcessApplication;
-import org.operaton.bpm.application.impl.ServletProcessApplication;
+import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
 import org.operaton.bpm.engine.CaseService;
 import org.operaton.bpm.engine.ExternalTaskService;
 import org.operaton.bpm.engine.ProcessEngine;
@@ -65,7 +65,7 @@ import static org.operaton.bpm.engine.variable.Variables.fileValue;
  * @author nico.rehwaldt
  */
 @ProcessApplication("operaton-test-processes")
-public class DevProcessApplication extends ServletProcessApplication {
+public class DevProcessApplication extends JakartaServletProcessApplication {
 
   private static final Logger LOGGER = Logger.getLogger(DevProcessApplication.class.getName());
 

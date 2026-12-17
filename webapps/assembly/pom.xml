@@ -342,11 +342,26 @@
           <artifactId>resteasy-core</artifactId>
           <scope>runtime</scope>
         </dependency>
-        <!-- jakarta.ws.rs-api is "provided" in the main dependencies, but Jetty does not provide it -->
+        <!-- these APIs are "provided" in the main dependencies, but Jetty does not provide them -->
         <dependency>
           <groupId>jakarta.ws.rs</groupId>
           <artifactId>jakarta.ws.rs-api</artifactId>
           <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.xml.bind</groupId>
+          <artifactId>jakarta.xml.bind-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.activation</groupId>
+          <artifactId>jakarta.activation-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.glassfish.jaxb</groupId>
+          <artifactId>jaxb-runtime</artifactId>
+          <scope>runtime</scope>
         </dependency>
         <dependency>
           <groupId>jakarta.servlet</groupId>
@@ -485,11 +500,26 @@
           <artifactId>resteasy-core</artifactId>
           <scope>runtime</scope>
         </dependency>
-        <!-- jakarta.ws.rs-api is "provided" in the main dependencies, but Jetty does not provide it -->
+        <!-- these APIs are "provided" in the main dependencies, but Jetty does not provide them -->
         <dependency>
           <groupId>jakarta.ws.rs</groupId>
           <artifactId>jakarta.ws.rs-api</artifactId>
           <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.xml.bind</groupId>
+          <artifactId>jakarta.xml.bind-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.activation</groupId>
+          <artifactId>jakarta.activation-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.glassfish.jaxb</groupId>
+          <artifactId>jaxb-runtime</artifactId>
+          <scope>runtime</scope>
         </dependency>
       </dependencies>
       <build>
@@ -546,6 +576,7 @@
               <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-jdk14</artifactId>
+                <version>${version.slf4j}</version>
               </dependency>
               <dependency>
                 <groupId>com.h2database</groupId>

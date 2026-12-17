@@ -18,13 +18,13 @@
 package org.operaton.bpm.pa;
 
 import org.operaton.bpm.application.ProcessApplication;
-import org.operaton.bpm.application.impl.ServletProcessApplication;
+import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
 
 /**
  *
  * @author nico.rehwaldt
  */
 @ProcessApplication
-public class TestProcessApplication extends ServletProcessApplication {
+public class TestProcessApplication extends JakartaServletProcessApplication {
 
 }

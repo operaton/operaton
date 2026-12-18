@@ -64,6 +64,7 @@ updates:
           - "org.apache.felix:maven-bundle-plugin"
           - "org.codehaus.cargo:cargo-maven3-plugin"
           - "org.codehaus.mojo:*"
+          - "org.eclipse.jetty.ee11:jetty-ee11-maven-plugin"
           - "org.jacoco:jacoco-maven-plugin"
           - "org.openapitools:openapi-generator-maven-plugin"
           - "org.sonatype.central:central-publishing-maven-plugin"

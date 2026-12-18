@@ -193,7 +193,7 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     labels:
       - "dependencies:maven"
-    milestone: 35
+    milestone: 36
     groups:
       all:
         patterns:
@@ -210,7 +210,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 35
+    milestone: 36
     groups:
       all:
         patterns:
@@ -230,7 +230,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 35
+    milestone: 36
     groups:
       all:
         patterns:
@@ -249,7 +249,7 @@ updates:
     target-branch: "release/2.2.x"
     labels:
       - "dependencies:github-action"
-    milestone: 35
+    milestone: 36
     groups:
       github-actions:
         patterns:
@@ -266,4 +266,4 @@ updates:
       default-days: 7
     labels:
       - "dependencies:devcontainers"
-    milestone: 35
+    milestone: 36

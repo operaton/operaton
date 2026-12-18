@@ -65,8 +65,9 @@ See `references/perform-release.md`. In short:
 1. **Require a green PREPARE.** If none was run this session, run PREPARE first. Refuse on 🔴.
 2. **Confirm** the version, branch, and qualifier with the user explicitly.
 3. **Dry run:** `gh workflow run release.yml --ref <branch> -f dry_run=true [-f preliminary_release_qualifier=M1]`. Monitor to green.
+   Before it, `build.yml` and `integration-build.yml` must be green on the branch's **head commit** (auto-merged bumps do not trigger them). Rerun failed jobs once for Maven Central 429s and known flaky tests (`references/prepare-checklist.md` → 2).
 4. **Confirm again**, then real run with `-f dry_run=false`.
-5. **Verify:** GitHub release created, Maven Central artifacts present, `operaton-docker` build dispatched / `latest` tag updated, Helm chart PR opened on `operaton-helm` (merge it → chart auto-published), next `-SNAPSHOT` version committed.
+5. **Verify:** GitHub release created (a prerelease for `-M#`/`-RC#`, and `releases/latest` still the highest final release), Maven Central artifacts present, `operaton-docker` build dispatched / `latest` tag updated, Helm chart PR opened on `operaton-helm` (merge it → chart auto-published), next `-SNAPSHOT` version committed.
 5a. **Resolved vulnerabilities:** list every advisory whose `patched_versions` contains `VER` and whose fix is in tag `vVER` — in the report and the GitHub release body (`references/security-advisories.md` → 7).
 5b. **Publish advisories** once the Docker images for `VER` are on Docker Hub: show the list, get a yes, set each to `published` (`references/security-advisories.md` → 8).
 5c. **Documentation follow-ups** (mandatory, unasked): clean up the release body's contributors; PR the version references (`update_versions.py` in `operaton/documentation`); PR release-note additions for bumps that landed after PREPARE (see perform-release.md → "Documentation follow-ups").
@@ -90,6 +91,8 @@ PREPARE and PERFORM end with a structured report: per-release status, confidence
 
 ## Red flags — STOP
 
+- About to re-dispatch a real release after a failed run without checking what it already did → **STOP.** If the release commit landed but Maven Central did not publish, revert the release commit via PR first and never retry without the original qualifier (`references/perform-release.md` → "Recovering from a failed Maven Central publish").
+- About to run an unattended release from jobs scheduled inside this session (CronCreate) → they fire only while the session is active and idle; tell the user, or use a cloud routine (`/schedule`) for anything that must run at a set time.
 - About to publish a security advisory during PREPARE, or in PERFORM before the `VER` Docker images are on Docker Hub → **STOP.** Disclosure before users can upgrade.
 - About to `gh pr merge` inside an advisory's private fork → wrong target (merges into the fork). Use the advisory page's "Merge pull request(s)".
 - About to merge advisory PRs, delete a private fork, or publish an advisory without the user's explicit yes → STOP, ask.

@@ -20,11 +20,29 @@ gh run list --repo operaton/operaton --branch BRANCH --workflow migration-test.y
 - [ ] `integration-build.yml` latest = success
 - [ ] `migration-test.yml` latest = success
 
+- [ ] The green runs are for the **current head commit** of `BRANCH` (`headSha` in `gh run list --json headSha`).
+  A PR merged by the auto-merge workflow (e.g. a Dependabot group carrying the Spring bump) is pushed with
+  `GITHUB_TOKEN`, which does not trigger other workflows — the branch then has no `build.yml` /
+  `integration-build.yml` run for its head. Dispatch them:
+  `gh workflow run build.yml --repo operaton/operaton --ref BRANCH` (same for `integration-build.yml`).
+  A newer dispatch for the same branch cancels an older one ("higher priority waiting request") — watch the newest.
+
 ### Troubleshooting
 
 If `integration-build.yml` fails in the `Release` job due to a cache miss, re-trigger the `Documentation` job.
 
 If `integration-build.yml` failed in a subset of integration tests, but the previous scheduled run passed, re-trigger the failing tests.
+
+Transient failures — rerun the failed jobs once (`gh run rerun <id> --repo operaton/operaton --failed`):
+- **Maven Central HTTP 429** (`Could not transfer artifact … HTTP Status: 429`), in any workflow: build, integration
+  build, release, operaton-docker.
+- **Known flaky tests** (timing-dependent; check that the diff since the last green commit cannot explain them):
+  - `CompetingMessageCorrelationTest.testConcurrentMixedCorrelationCase2`
+  - `ExclusiveJobAcquisitionTest.shouldApplyExclusiveAcquisitionWhenAcquireExclusiveOverProcessHierarchiesIsEnabled`
+    (a job group acquired twice)
+  - `CdiBeanCaseTaskResolutionTest.testResolveBeanInCmmnCase` on Tomcat (`Cannot resolve identifier 'caseVariableBean'`)
+
+A failure that repeats on rerun is not transient — investigate.
 
 A red required build is a 🔴 blocker.
 

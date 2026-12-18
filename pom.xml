@@ -609,7 +609,7 @@
         <plugin>
           <groupId>org.eclipse.jetty.ee11</groupId>
           <artifactId>jetty-ee11-maven-plugin</artifactId>
-          <version>12.1.4</version>
+          <version>12.1.16</version>
         </plugin>
         <plugin>
           <groupId>org.eclipse.transformer</groupId>

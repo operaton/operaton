@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:90fb9fd8-d68f-431e-806f-edcf30984540",
+  "serialNumber": "urn:uuid:a6b6c4c3-5d6e-41d6-9cdf-fafc97640cf4",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-16T12:11:41Z",
+    "timestamp": "2026-12-18T00:29:51Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-0cb44f24e"
+          "version": "0.77.0-SNAPSHOT-ec07ddd21"
         }
       ]
     },
@@ -22798,7 +22798,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "9a4d4a04-387d-49ff-87e6-fe7874a4e86b",
+      "bom-ref": "9cde19ee-425b-4d35-b862-c8c4ee923d7f",
       "name": "package-lock.json",
       "properties": [
         {
@@ -28054,7 +28054,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "8016aec4-9e6e-4f18-a23e-d1790d02f61f",
+      "bom-ref": "64d09cef-9c94-4695-8c09-55ce0a825699",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28065,7 +28065,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "1b6151c8-ed8e-49f7-a540-40f75e6eb93c",
+      "bom-ref": "61b5e530-cdb9-449e-b0e5-a32aad1a7715",
       "name": "package-lock.json",
       "properties": [
         {
@@ -29174,7 +29174,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "87f75d93-230e-49db-b644-762b8fb1abfd",
+      "bom-ref": "653713ae-a8b5-48bf-81e5-a92657f625de",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -31989,13 +31989,13 @@
       "dependsOn": []
     },
     {
-      "ref": "8016aec4-9e6e-4f18-a23e-d1790d02f61f",
+      "ref": "64d09cef-9c94-4695-8c09-55ce0a825699",
       "dependsOn": [
-        "9a4d4a04-387d-49ff-87e6-fe7874a4e86b"
+        "9cde19ee-425b-4d35-b862-c8c4ee923d7f"
       ]
     },
     {
-      "ref": "9a4d4a04-387d-49ff-87e6-fe7874a4e86b",
+      "ref": "9cde19ee-425b-4d35-b862-c8c4ee923d7f",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -33440,7 +33440,7 @@
       "dependsOn": []
     },
     {
-      "ref": "1b6151c8-ed8e-49f7-a540-40f75e6eb93c",
+      "ref": "61b5e530-cdb9-449e-b0e5-a32aad1a7715",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -33460,9 +33460,9 @@
       ]
     },
     {
-      "ref": "87f75d93-230e-49db-b644-762b8fb1abfd",
+      "ref": "653713ae-a8b5-48bf-81e5-a92657f625de",
       "dependsOn": [
-        "1b6151c8-ed8e-49f7-a540-40f75e6eb93c"
+        "61b5e530-cdb9-449e-b0e5-a32aad1a7715"
       ]
     },
     {

@@ -28,7 +28,7 @@
     <version.quarkus>3.40.2.1</version.quarkus>
     <version.java>17</version.java>
     <version.spring>7.0.11</version.spring>
-    <version.spring-boot>4.1.3</version.spring-boot>
+    <version.spring-boot>4.1.4</version.spring-boot>
     <version.liquibase>4.33.0</version.liquibase>
     <maven.compiler.release>17</maven.compiler.release>
     <sonar.organization>operaton</sonar.organization>

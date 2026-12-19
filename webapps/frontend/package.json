@@ -64,7 +64,7 @@
     "superagent": "10.4.2"
   },
   "devDependencies": {
-    "@babel/core": "7.29.17",
+    "@babel/core": "7.29.19",
     "@babel/eslint-parser": "7.29.17",
     "@babel/plugin-transform-object-assign": "7.29.7",
     "@babel/plugin-transform-object-rest-spread": "7.29.17",

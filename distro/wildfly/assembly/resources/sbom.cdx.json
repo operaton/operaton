@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:50cdd4ca-950b-4456-afe8-e6add37e1cb2",
+  "serialNumber": "urn:uuid:df96d8a0-9e68-4ecd-bc92-939db3a8e485",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-21T11:20:44Z",
+    "timestamp": "2026-12-21T13:22:49Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-d44b6ba48"
+          "version": "0.77.0-SNAPSHOT-cf414f6ed"
         }
       ]
     },
@@ -9809,58 +9809,59 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
+      "bom-ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar",
       "publisher": "The Apache Software Foundation",
       "group": "org.apache.httpcomponents.client5",
       "name": "httpclient5",
-      "version": "5.6.6",
+      "version": "5.7",
       "description": "Apache HttpComponents Client",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "152c200196c8a2add005ecdfd64b345b"
+          "content": "608a67b4a10ed19f53a65dfae6454c63"
         },
         {
           "alg": "SHA-1",
-          "content": "534bad0df8077cb7534c7cb6377402e6eb25f785"
+          "content": "2585f68f70b7df29255cb58621086abbac3f6b05"
         },
         {
           "alg": "SHA-256",
-          "content": "2e2fb96fc27720398c93c90ce7564ccf1625cc26b101e92a3874814982ed51d4"
+          "content": "2b81445126eab0a58ec70c3b5e9ba80a10a5b2362c18c457c8a2a1c13e42b8ee"
         },
         {
           "alg": "SHA-512",
-          "content": "34e631eba9df1c903bf0b415c8e16aa098dd47283021957429bd22d60dcc2baab46795fa38553e55c3f2a8202389db2ca0798e8199713398a908b2ab39d0f269"
+          "content": "eb6aa31dcc657ffe180533d410eb2faacfe11dbdb0394b233f579edfa8fa330d01453ccf42492d418020a4a44764333c2b8d6f82ad664160bf5bf25e43bd8774"
         },
         {
           "alg": "SHA-384",
-          "content": "fb750d1007cfc5e16931551769d3c143dbfbd768438736727adc36f007ac3e7b7f32c92c54ded662345027443e8d5308"
+          "content": "158d7ee9c4d1fa13453054f728aa34935fb7dadb04894baf613154bf5e0373267bb7032273533fb66779654c9742fc3d"
         },
         {
           "alg": "SHA3-384",
-          "content": "eb3393c2278b209d1f9204b3bd266a8ecd96445f98a392207854cc7c03e5893d090fdbb70fc8cf1c25a1dbe838590ffc"
+          "content": "5cfe50fb6968aa4184cb7b27542186b84408a911297bd661ec6d153e1aa8fb95db2dae99a28bfb0509868246c20d9e0c"
         },
         {
           "alg": "SHA3-256",
-          "content": "3d3d3eb8b32fb40fba34db630bee90e5831ae1dc19bad92d27557a44692e81e4"
+          "content": "86834004df7ea0048813602d8dd0bed99eb6b0f9c8ece82a8e87caa3b7a63d31"
         },
         {
           "alg": "SHA3-512",
-          "content": "47ab22ea18b8a1530f16b92a58cd2a9d3619750e8e383caa5f481f1be2d0bd14ab0181a578ad913f2b36f0f95b2fcfe42a3a1ad2f9b62faa78c5a3dcb8150d75"
+          "content": "fd35322b59922738c6b8e03f8280d80a193eadc21bc65d9d84a19ca344011a04226e659b478795c7ed3c9c2c2a10cbb755fdd0a879d8613a43593e2da5806776"
         }
       ],
       "licenses": [
         {
           "license": {
-            "id": "Apache-2.0"
+            "id": "Apache-2.0",
+            "url": "https://www.apache.org/licenses/LICENSE-2.0"
           }
         }
       ],
-      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
+      "purl": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar",
       "externalReferences": [
         {
-          "url": "https://hc.apache.org/httpcomponents-client-5.6.x/5.6.6/httpclient5/",
+          "url": "https://hc.apache.org/httpcomponents-client-5.7.x/5.7/httpclient5/",
           "type": "website"
         },
         {
@@ -9876,7 +9877,7 @@
           "type": "mailing-list"
         },
         {
-          "url": "https://github.com/apache/httpcomponents-client/tree/5.6.6/httpclient5",
+          "url": "https://github.com/apache/httpcomponents-client/tree/5.7/httpclient5",
           "type": "vcs"
         }
       ]
@@ -31014,7 +31015,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "2e929a08-23dd-4fc7-8046-dfbc0a32bc24",
+      "bom-ref": "e790477e-66ec-4ffc-981c-5e9560ad69e4",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36270,7 +36271,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "699c4077-5412-4223-a7fc-08d0428c9027",
+      "bom-ref": "a375c302-9d37-4369-a92b-acd9ce2f198e",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -36281,7 +36282,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "183a9403-8da4-4318-984d-886e4a214cb8",
+      "bom-ref": "aed8ad5f-a903-400a-9fbd-f53164d4e463",
       "name": "package-lock.json",
       "properties": [
         {
@@ -37390,7 +37391,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "6fe6c80b-34d1-44dc-b37c-9c2929f61c05",
+      "bom-ref": "2b28a30d-93eb-4066-aa7a-9c8717c13eda",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -38335,11 +38336,11 @@
       "ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar"
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
+      "ref": "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar",
       "dependsOn": [
         "pkg:maven/org.apache.httpcomponents.core5/httpcore5@5.5.1?type=jar",
         "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
@@ -39473,7 +39474,7 @@
     {
       "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar",
         "pkg:maven/org.openapitools/jackson-databind-nullable@0.2.13?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar"
       ]
@@ -39585,7 +39586,7 @@
       "dependsOn": [
         "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
-        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
+        "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.7?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
@@ -41108,7 +41109,13 @@
       "dependsOn": []
     },
     {
-      "ref": "2e929a08-23dd-4fc7-8046-dfbc0a32bc24",
+      "ref": "a375c302-9d37-4369-a92b-acd9ce2f198e",
+      "dependsOn": [
+        "e790477e-66ec-4ffc-981c-5e9560ad69e4"
+      ]
+    },
+    {
+      "ref": "e790477e-66ec-4ffc-981c-5e9560ad69e4",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -41155,12 +41162,6 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
-      ]
-    },
-    {
-      "ref": "699c4077-5412-4223-a7fc-08d0428c9027",
-      "dependsOn": [
-        "2e929a08-23dd-4fc7-8046-dfbc0a32bc24"
       ]
     },
     {
@@ -42559,7 +42560,13 @@
       "dependsOn": []
     },
     {
-      "ref": "183a9403-8da4-4318-984d-886e4a214cb8",
+      "ref": "2b28a30d-93eb-4066-aa7a-9c8717c13eda",
+      "dependsOn": [
+        "aed8ad5f-a903-400a-9fbd-f53164d4e463"
+      ]
+    },
+    {
+      "ref": "aed8ad5f-a903-400a-9fbd-f53164d4e463",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -42576,12 +42583,6 @@
         "pkg:npm/preact@10.29.7",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
-      ]
-    },
-    {
-      "ref": "6fe6c80b-34d1-44dc-b37c-9c2929f61c05",
-      "dependsOn": [
-        "183a9403-8da4-4318-984d-886e4a214cb8"
       ]
     },
     {

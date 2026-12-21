@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:19a489c1-9eac-4c84-9d7a-cd793543f449",
+  "serialNumber": "urn:uuid:8cbd7d66-e41d-48a3-94b4-811fcd22b154",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-21T11:20:41Z",
+    "timestamp": "2026-12-21T12:13:30Z",
     "tools": {
       "components": [
         {
@@ -19425,7 +19425,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "53d4be9a-fa7e-46e6-b503-0839f25bdc7f",
+      "bom-ref": "edb6d96e-c96c-4b3f-9cd8-0ddc82ce5921",
       "name": "package-lock.json",
       "properties": [
         {
@@ -24681,7 +24681,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "9a230734-da9b-46a1-9cd3-35dd8f01b0d7",
+      "bom-ref": "dfc6f353-14a5-4820-941d-472e20a81234",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -24692,7 +24692,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "78d581c3-65c3-4d02-9c27-c6dbbfae1a20",
+      "bom-ref": "8d6a7cc5-3055-437e-a711-09e297a2ab2b",
       "name": "package-lock.json",
       "properties": [
         {
@@ -25847,7 +25847,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "35ccec6b-344a-45d7-a04d-eb92287d6f99",
+      "bom-ref": "90efe6a7-59d2-4fa5-ad05-2a5d958304da",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -28270,7 +28270,13 @@
       "dependsOn": []
     },
     {
-      "ref": "53d4be9a-fa7e-46e6-b503-0839f25bdc7f",
+      "ref": "dfc6f353-14a5-4820-941d-472e20a81234",
+      "dependsOn": [
+        "edb6d96e-c96c-4b3f-9cd8-0ddc82ce5921"
+      ]
+    },
+    {
+      "ref": "edb6d96e-c96c-4b3f-9cd8-0ddc82ce5921",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -28317,12 +28323,6 @@
         "pkg:npm/requirejs-angular-define@1.1.0",
         "pkg:npm/requirejs@2.3.8",
         "pkg:npm/superagent@10.4.2"
-      ]
-    },
-    {
-      "ref": "9a230734-da9b-46a1-9cd3-35dd8f01b0d7",
-      "dependsOn": [
-        "53d4be9a-fa7e-46e6-b503-0839f25bdc7f"
       ]
     },
     {
@@ -29721,13 +29721,7 @@
       "dependsOn": []
     },
     {
-      "ref": "35ccec6b-344a-45d7-a04d-eb92287d6f99",
-      "dependsOn": [
-        "78d581c3-65c3-4d02-9c27-c6dbbfae1a20"
-      ]
-    },
-    {
-      "ref": "78d581c3-65c3-4d02-9c27-c6dbbfae1a20",
+      "ref": "8d6a7cc5-3055-437e-a711-09e297a2ab2b",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -29745,6 +29739,12 @@
         "pkg:npm/react-bpmn@0.2.0",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
+      ]
+    },
+    {
+      "ref": "90efe6a7-59d2-4fa5-ad05-2a5d958304da",
+      "dependsOn": [
+        "8d6a7cc5-3055-437e-a711-09e297a2ab2b"
       ]
     },
     {

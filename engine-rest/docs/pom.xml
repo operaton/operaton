@@ -12,6 +12,7 @@
   <description>${project.name}</description>
   <properties>
     <skip-third-party-bom>true</skip-third-party-bom>
+    <deploy.skip>true</deploy.skip>
   </properties>
   <dependencies>
     <dependency>

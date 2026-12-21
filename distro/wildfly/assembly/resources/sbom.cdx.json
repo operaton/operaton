@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:df96d8a0-9e68-4ecd-bc92-939db3a8e485",
+  "serialNumber": "urn:uuid:b6922b09-bfd3-4598-9171-933fa6d95930",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-21T13:22:49Z",
+    "timestamp": "2026-12-21T13:47:38Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-cf414f6ed"
+          "version": "0.77.0-SNAPSHOT-efa177ad2"
         }
       ]
     },
@@ -119,7 +119,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -150,7 +150,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-core-internal-dependencies",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -613,7 +613,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-commons-logging",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -1533,7 +1533,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-commons-utils",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -1564,7 +1564,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-bpm-archunit",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -1931,7 +1931,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-model-apis",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -1962,7 +1962,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-model-apis/operaton-xml-model",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -1993,7 +1993,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-model-apis/operaton-bpmn-model",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2024,7 +2024,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-model-apis/operaton-cmmn-model",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2055,7 +2055,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-juel",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2166,7 +2166,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-commons-typed-values",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2469,7 +2469,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-model-apis/operaton-dmn-model",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2500,7 +2500,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-engine-dmn-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2531,7 +2531,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-engine-dmn-root/operaton-engine-feel-api",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2562,7 +2562,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-engine-dmn-root/operaton-engine-feel-juel",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -2593,7 +2593,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-engine-dmn-root/operaton-engine-feel-scala",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -3354,7 +3354,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-engine-dmn-root/operaton-engine-dmn",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -4539,7 +4539,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-commons-testing",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -4570,7 +4570,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -4668,7 +4668,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-test-utils-testcontainers",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -5973,7 +5973,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -8157,7 +8157,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -8188,7 +8188,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-ensure-clean-db",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -8219,7 +8219,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-arquillian-extensions",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -9771,7 +9771,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-connect-core",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -9802,7 +9802,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-connect-http-client",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10058,7 +10058,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-connect-soap-http-client",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10089,7 +10089,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-plugins",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10121,7 +10121,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10152,7 +10152,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-plugins/operaton-engine-plugin-connect",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10183,7 +10183,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-commons-bom",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10245,7 +10245,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-spin-core",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10536,7 +10536,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-spin-dataformat-json-jackson",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -10637,7 +10637,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-spin-dataformat-xml-dom",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11096,7 +11096,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-plugins/operaton-engine-plugin-spin",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11202,7 +11202,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-load-test",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11672,7 +11672,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-bom-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11703,7 +11703,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-bom-root/operaton-only-bom",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11734,7 +11734,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-bom-root/operaton-bom",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11765,7 +11765,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -11796,7 +11796,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -16990,7 +16990,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17022,7 +17022,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17054,7 +17054,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17085,7 +17085,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-integration-tests-webapps",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17534,7 +17534,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17566,7 +17566,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17597,7 +17597,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-ejb-client",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -17628,7 +17628,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-cdi",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18077,7 +18077,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-spring",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18385,7 +18385,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-integration-tests-engine",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18486,7 +18486,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/operaton-qa-performance-tests-engine",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18574,7 +18574,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-qa/large-data-tests",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18605,7 +18605,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-connect-connectors-all",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18636,7 +18636,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-spin-dataformat-all",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18768,7 +18768,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-bpm-junit5",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18799,7 +18799,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-bpm-assert-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18830,7 +18830,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-bpm-assert-root/operaton-bpm-assert",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18861,7 +18861,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-bpm-assert-root/operaton-bpm-assert-qa",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18892,7 +18892,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-engine-dmn-bom",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -18923,7 +18923,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-openapi-generator",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19158,7 +19158,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-openapi",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19260,7 +19260,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/docs",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19291,7 +19291,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-webapp-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19322,7 +19322,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-webapp-root/operaton-webapp",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19353,7 +19353,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-webapp-neo-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19384,7 +19384,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-webapp-neo-root/operaton-webapp-neo",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19415,7 +19415,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-example-root",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19446,7 +19446,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-example-root/operaton-example-invoice",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19477,7 +19477,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-plugins/operaton-identity-ldap",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19508,7 +19508,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-sql-scripts",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19539,7 +19539,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton-external-task-client-java",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19570,7 +19570,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton-external-task-client-java/operaton-external-task-client-qa",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19601,7 +19601,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton-external-task-client-java/operaton-external-task-client-qa/engine-variable-test",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19632,7 +19632,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton-external-task-client-java/operaton-external-task-client",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19733,7 +19733,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -19764,7 +19764,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-wildfly-subsystem",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30153,7 +30153,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-wildfly-modules",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30394,7 +30394,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-wildfly-assembly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30851,7 +30851,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-webapp-wildfly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30882,7 +30882,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-webapp-neo-wildfly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30913,7 +30913,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-bpm-wildfly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30945,7 +30945,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-wildfly/operaton-wildfly-assembly",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -30977,7 +30977,7 @@
           "type": "issue-tracker"
         },
         {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
+          "url": "https://github.com/operaton/operaton",
           "type": "vcs"
         }
       ]
@@ -31015,7 +31015,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "e790477e-66ec-4ffc-981c-5e9560ad69e4",
+      "bom-ref": "a36562b0-007d-4f0f-a4d1-2ab6f7474c37",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36271,7 +36271,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "a375c302-9d37-4369-a92b-acd9ce2f198e",
+      "bom-ref": "9ddb40a2-1238-45ab-b988-74720f5feb70",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -36282,7 +36282,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "aed8ad5f-a903-400a-9fbd-f53164d4e463",
+      "bom-ref": "7e100f24-29f4-4944-9264-2d429710f3eb",
       "name": "package-lock.json",
       "properties": [
         {
@@ -37391,7 +37391,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "2b28a30d-93eb-4066-aa7a-9c8717c13eda",
+      "bom-ref": "5760750e-e2f0-4cfe-b281-f4018e756386",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -41109,13 +41109,13 @@
       "dependsOn": []
     },
     {
-      "ref": "a375c302-9d37-4369-a92b-acd9ce2f198e",
+      "ref": "9ddb40a2-1238-45ab-b988-74720f5feb70",
       "dependsOn": [
-        "e790477e-66ec-4ffc-981c-5e9560ad69e4"
+        "a36562b0-007d-4f0f-a4d1-2ab6f7474c37"
       ]
     },
     {
-      "ref": "e790477e-66ec-4ffc-981c-5e9560ad69e4",
+      "ref": "a36562b0-007d-4f0f-a4d1-2ab6f7474c37",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -42560,13 +42560,13 @@
       "dependsOn": []
     },
     {
-      "ref": "2b28a30d-93eb-4066-aa7a-9c8717c13eda",
+      "ref": "5760750e-e2f0-4cfe-b281-f4018e756386",
       "dependsOn": [
-        "aed8ad5f-a903-400a-9fbd-f53164d4e463"
+        "7e100f24-29f4-4944-9264-2d429710f3eb"
       ]
     },
     {
-      "ref": "aed8ad5f-a903-400a-9fbd-f53164d4e463",
+      "ref": "7e100f24-29f4-4944-9264-2d429710f3eb",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",

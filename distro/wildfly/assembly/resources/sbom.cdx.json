@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:9d3084ef-e020-4b9e-a847-d92a5792b21d",
+  "serialNumber": "urn:uuid:6aaab1b8-fc42-4223-acc0-41182125184e",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-18T14:47:01Z",
+    "timestamp": "2026-12-21T10:54:56Z",
     "tools": {
       "components": [
         {
@@ -62,11 +62,11 @@
     },
     "component": {
       "type": "application",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-wildfly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "This pom defines the modules that make up the build. The parent pom for all Operaton projects can be found in the parent directory relative to this file.",
       "licenses": [
         {
@@ -75,7 +75,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org",
@@ -95,11 +95,11 @@
   "components": [
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-parent",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "This pom is the parent of all Operaton projects",
       "licenses": [
         {
@@ -108,7 +108,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org",
@@ -126,11 +126,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-core-internal-dependencies",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "This is a Bill of Materials (BOM) for internal dependencies of Operaton. All modules should import this BOM to ensure consistent versions of dependencies. By using this BOM, you can omit the version tag in dependency declarations.",
       "licenses": [
         {
@@ -139,7 +139,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-core-internal-dependencies",
@@ -558,11 +558,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - Root POM",
       "licenses": [
         {
@@ -571,7 +571,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-root",
@@ -589,11 +589,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-logging",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - Logging",
       "licenses": [
         {
@@ -602,7 +602,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-root/operaton-commons-logging",
@@ -1509,11 +1509,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-utils",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - Utils",
       "licenses": [
         {
@@ -1522,7 +1522,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-root/operaton-commons-utils",
@@ -1540,11 +1540,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-archunit",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - ArchUnit",
       "licenses": [
         {
@@ -1553,7 +1553,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-bpm-archunit",
@@ -1907,11 +1907,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.model",
       "name": "operaton-model-apis",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Model APIs",
       "licenses": [
         {
@@ -1920,7 +1920,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-model-apis",
@@ -1938,11 +1938,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.model",
       "name": "operaton-xml-model",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - XML Model API",
       "licenses": [
         {
@@ -1951,7 +1951,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-model-apis/operaton-xml-model",
@@ -1969,11 +1969,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.model",
       "name": "operaton-bpmn-model",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - BPMN Model API",
       "licenses": [
         {
@@ -1982,7 +1982,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-model-apis/operaton-bpmn-model",
@@ -2000,11 +2000,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.model",
       "name": "operaton-cmmn-model",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - CMMN Model API",
       "licenses": [
         {
@@ -2013,7 +2013,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-model-apis/operaton-cmmn-model",
@@ -2031,11 +2031,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.juel",
       "name": "operaton-juel",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - JUEL",
       "licenses": [
         {
@@ -2044,7 +2044,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-juel",
@@ -2142,11 +2142,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-typed-values",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - Typed Values",
       "licenses": [
         {
@@ -2155,7 +2155,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-typed-values",
@@ -2445,11 +2445,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.model",
       "name": "operaton-dmn-model",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Model API",
       "licenses": [
         {
@@ -2458,7 +2458,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-model-apis/operaton-dmn-model",
@@ -2476,11 +2476,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine - Root",
       "licenses": [
         {
@@ -2489,7 +2489,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-root",
@@ -2507,11 +2507,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-api",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine - FEEL - API",
       "licenses": [
         {
@@ -2520,7 +2520,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-root/operaton-engine-feel-api",
@@ -2538,11 +2538,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-juel",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine - FEEL - JUEL",
       "licenses": [
         {
@@ -2551,7 +2551,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-root/operaton-engine-feel-juel",
@@ -2569,11 +2569,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-scala",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine - FEEL - SCALA",
       "licenses": [
         {
@@ -2582,7 +2582,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-root/operaton-engine-feel-scala",
@@ -3330,11 +3330,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine",
       "licenses": [
         {
@@ -3343,7 +3343,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-root/operaton-engine-dmn",
@@ -4515,11 +4515,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-testing",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - Testing",
       "licenses": [
         {
@@ -4528,7 +4528,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-root/operaton-commons-testing",
@@ -4546,11 +4546,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-database-settings",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Provides general dependencies and profiles for database testing",
       "licenses": [
         {
@@ -4559,7 +4559,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings",
@@ -4644,11 +4644,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-test-utils-testcontainers",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Test Utils - Testcontainers",
       "licenses": [
         {
@@ -4657,7 +4657,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-test-utils-testcontainers",
@@ -5949,11 +5949,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine",
       "licenses": [
         {
@@ -5962,7 +5962,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine",
@@ -8064,44 +8064,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
+      "bom-ref": "pkg:maven/org.awaitility/awaitility@4.4.1?type=jar",
       "group": "org.awaitility",
       "name": "awaitility",
-      "version": "4.4.0",
+      "version": "4.4.1",
       "description": "A Java DSL for synchronizing asynchronous operations",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "dd81797385df146957f4adb85bbc9512"
+          "content": "ce4f2c9e8ad143cc6a0860046d038154"
         },
         {
           "alg": "SHA-1",
-          "content": "9088b0a2fe3cde9a51aec32d5f16e6a52c32b9e0"
+          "content": "e70e4f18d8eae9ed1db22804ef1fd2cd4fd61ad7"
         },
         {
           "alg": "SHA-256",
-          "content": "9cad476a9c2a19a650030ef12fb7d88418e6494c0a8a001b3213bb6438d51fb7"
+          "content": "bc1ebbad1db7a15931c5db8a385de7a678f8a15273b39e3504f5449a1e915fcb"
         },
         {
           "alg": "SHA-512",
-          "content": "6ec65ea7a0fdfd21c40d36d7f90297dabdd9f56957396b657261e54561c4df35b042514c171602a990421bd2b6dacc391657964c2677b7f746aab5057f49c6b7"
+          "content": "0acd58345dd32d3ff28a61144f6f50580da159e819e60283b7e4c3bbbbc7e5ae240f1f352b874ee7f153b350e9ce98b7c815101c1f0a81c946e97838f001d394"
         },
         {
           "alg": "SHA-384",
-          "content": "88f39d2f3b71907c97548a02b8f4627581c217f687ea308d265ebac79cc7485ff10ff4b0d18d5e9dff783690b75e81b0"
+          "content": "60a60e0cac0846e1b0aeba8c77ce8739489233f5185033d0cb4dba40902b223de71ec192d42952e9369986b65b3629be"
         },
         {
           "alg": "SHA3-384",
-          "content": "8d36e8be02e49738679cbc25f873c94b3546dbbf06c5cc40dafa5d351c557fc4146ab2ccc19f6822f552e5d827e4c0a0"
+          "content": "8da790b3a0e59f7f5a8c2db6b785847cab01211221c0c6021fb840b6c7dc3bdc70ad70ad743653cede6cc43b3759649e"
         },
         {
           "alg": "SHA3-256",
-          "content": "ccde6d0a02c79d2d2b51329fd1780a9171fff0a79f3fa74955376220d61c45cf"
+          "content": "984b21553096419d0376bd73154978a054d9d79997ea0332ae335a5eb32d2907"
         },
         {
           "alg": "SHA3-512",
-          "content": "da0a63eab76562801ed6c1b5edabe5abc103c4c250ddc57cdadad0c15dea05a05afb0d1e3a79d38b2debaf265ed6aba0e421540a1baab59899c1f69142d7cb69"
+          "content": "8d451c1344518cd7dc525869d0c38359f024ef6d96e7fe0eab58aa424c49b3303eff51b644b49e6ef4f3120c8187949191852d76eb5cec27d966539c628367a6"
         }
       ],
       "licenses": [
@@ -8111,10 +8111,10 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
+      "purl": "pkg:maven/org.awaitility/awaitility@4.4.1?type=jar",
       "externalReferences": [
         {
-          "url": "http://awaitility.org",
+          "url": "https://www.awaitility.org",
           "type": "website"
         },
         {
@@ -8133,11 +8133,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA",
       "licenses": [
         {
@@ -8146,7 +8146,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa",
@@ -8164,11 +8164,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-ensure-clean-db",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA - Ensure clean DB plugin",
       "licenses": [
         {
@@ -8177,7 +8177,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-ensure-clean-db",
@@ -8195,11 +8195,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-arquillian-extensions",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA - Arquillian extensions",
       "licenses": [
         {
@@ -8208,7 +8208,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-arquillian-extensions",
@@ -9716,11 +9716,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - Root",
       "licenses": [
         {
@@ -9729,7 +9729,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-root",
@@ -9747,11 +9747,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-core",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - Core",
       "licenses": [
         {
@@ -9760,7 +9760,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-root/operaton-connect-core",
@@ -9778,11 +9778,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-http-client",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - HTTP Client",
       "licenses": [
         {
@@ -9791,7 +9791,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-root/operaton-connect-http-client",
@@ -10033,11 +10033,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-soap-http-client",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - SOAP HTTP Client",
       "licenses": [
         {
@@ -10046,7 +10046,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-root/operaton-connect-soap-http-client",
@@ -10064,11 +10064,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugins",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine Plugins",
       "licenses": [
         {
@@ -10077,7 +10077,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-plugins",
@@ -10095,11 +10095,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit6&type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine",
       "scope": "required",
       "licenses": [
@@ -10109,7 +10109,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit6&type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine",
@@ -10127,11 +10127,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugin-connect",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine Plugins - Connect",
       "licenses": [
         {
@@ -10140,7 +10140,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-plugins/operaton-engine-plugin-connect",
@@ -10158,11 +10158,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.commons",
       "name": "operaton-commons-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Commons - BOM",
       "licenses": [
         {
@@ -10171,7 +10171,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-commons-bom",
@@ -10189,11 +10189,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - Root",
       "licenses": [
         {
@@ -10202,7 +10202,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-root",
@@ -10220,11 +10220,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-core",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - Core",
       "licenses": [
         {
@@ -10233,7 +10233,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-root/operaton-spin-core",
@@ -10511,11 +10511,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-json-jackson",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - Jackson JSON data format",
       "licenses": [
         {
@@ -10524,7 +10524,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-root/operaton-spin-dataformat-json-jackson",
@@ -10612,11 +10612,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-xml-dom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - DOM XML data format",
       "licenses": [
         {
@@ -10625,7 +10625,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-root/operaton-spin-dataformat-xml-dom",
@@ -11071,11 +11071,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugin-spin",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine Plugins - Spin",
       "licenses": [
         {
@@ -11084,7 +11084,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-plugins/operaton-engine-plugin-spin",
@@ -11177,11 +11177,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-load-test",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Load tests for memory leak reproduction and performance verification",
       "licenses": [
         {
@@ -11190,7 +11190,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-load-test",
@@ -11585,11 +11585,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - BOM",
       "licenses": [
         {
@@ -11598,7 +11598,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-bom",
@@ -11616,11 +11616,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - BOM",
       "licenses": [
         {
@@ -11629,7 +11629,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-bom",
@@ -11647,11 +11647,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bom-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - BOM Root",
       "licenses": [
         {
@@ -11660,7 +11660,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-bom-root",
@@ -11678,11 +11678,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-only-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton Only bill of material",
       "licenses": [
         {
@@ -11691,7 +11691,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://operaton.org",
@@ -11709,11 +11709,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton bill of material",
       "licenses": [
         {
@@ -11722,7 +11722,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://operaton.org",
@@ -11740,11 +11740,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - Root",
       "licenses": [
         {
@@ -11753,7 +11753,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root",
@@ -11771,11 +11771,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST",
       "licenses": [
         {
@@ -11784,7 +11784,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
@@ -16500,45 +16500,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.6.Final?type=jar",
+      "bom-ref": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.7.Final?type=jar",
       "publisher": "RESTEasy Community",
       "group": "org.jboss.resteasy",
       "name": "resteasy-core",
-      "version": "7.0.6.Final",
+      "version": "7.0.7.Final",
       "description": "A Jakarta REST implementation",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "fa5274655342ef6bb0d3133e0647e422"
+          "content": "af92866fda6bdabe3937f0209f4e3210"
         },
         {
           "alg": "SHA-1",
-          "content": "a355d351eff99e16d9a8936e8d21c97daf78261c"
+          "content": "757b084b125ef14bd7bc05d6f02bc3708a96f414"
         },
         {
           "alg": "SHA-256",
-          "content": "ec7b4ed1256e4d46da30a000ee26763963eae72d021aeee1b50031663979b2a4"
+          "content": "280590004981d0c78755a84fb0207d832560bf67605ab409bc97c59b8305e696"
         },
         {
           "alg": "SHA-512",
-          "content": "7b71768143a9c3266a66be54298784210b3d016add79d578d626b0623a5a093dfb2b4ec303488f863ac1f5f1b16d255a028388f91c559bac6f11d640099677ea"
+          "content": "edea06d64ed26849ec857603fd299e6edf1e16aa3bb579c93986e7a985cda598238d18f0cc20cfa494b3cdef1bcb3d1591a8c511ed8661e022921176736f6ad7"
         },
         {
           "alg": "SHA-384",
-          "content": "6484daf793b82e074d503984edb663f39332ce64e70afe9d16a478624b9a4e6974e1fd287cc39df664534412c930be89"
+          "content": "cc47b9a89d594eefe482f3fce7ab5d8d100653c9385c59e26a35ca3d1fdaaed6f0a66a3893f39c56bf1cff7a370425b5"
         },
         {
           "alg": "SHA3-384",
-          "content": "e5ac4533ec0473d12c20fe0d5a0b04d524cac1b33d00f853fe6e445896bee1909f2b1e9b7a87f895be464990f944e0ad"
+          "content": "aca86c5dde2d97cefaaec8af92e5b4f85782b6938715b65250cf6f3049048e016540286c99f9e1a8f98a53a738e5dd9a"
         },
         {
           "alg": "SHA3-256",
-          "content": "536b0d11ca3a58a71b648e059a940e6cc35ee1494eedfb4eb3f09d47e0e1960e"
+          "content": "151b498b38b83d1a0982ec72bd3933a096c684ed170af19bdf5b98218af45ea9"
         },
         {
           "alg": "SHA3-512",
-          "content": "ad9601ea39f0039032c72b706a4459dc5548141850f5e09f24f7b6f62203abacc0f0451d0b1d236fce5a3b70d072bed8b753ce717a4607ac1148d4bfd732c13b"
+          "content": "4da5388e8c277af43d924e05d37da2f8b68b4487f88ee5f785e1c2888d89d0a3d11f4413d308be839d6df4798495aff1bf2ba090a3effc1e67265af2be4d73e6"
         }
       ],
       "licenses": [
@@ -16549,7 +16549,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.6.Final?type=jar",
+      "purl": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.7.Final?type=jar",
       "externalReferences": [
         {
           "url": "https://resteasy.dev",
@@ -16640,45 +16640,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.6.Final?type=jar",
+      "bom-ref": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.7.Final?type=jar",
       "publisher": "RESTEasy Community",
       "group": "org.jboss.resteasy",
       "name": "resteasy-core-spi",
-      "version": "7.0.6.Final",
+      "version": "7.0.7.Final",
       "description": "A Jakarta REST implementation",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "69b816f9ed93160d5a7a059c9fff8a6d"
+          "content": "beec387d18139250dc41af3904667b94"
         },
         {
           "alg": "SHA-1",
-          "content": "57d9c096468a6c1719a7535e85f1ba742ce36c50"
+          "content": "d10abc43d87b46daac6291fdf1dd99d61cae8502"
         },
         {
           "alg": "SHA-256",
-          "content": "191bccc204b791d593cc7fbeb85b0cb7b1d1403160ac8da0b7c34bbb010ddbca"
+          "content": "f9549d11523fc89db491f1a5392e3baf7110b0d335ee42bb8e6cd07bac23f970"
         },
         {
           "alg": "SHA-512",
-          "content": "5e7d8c1f8d6931e8c2826389f06072c7229e349834dcd1c6790d256a74b9fee3a30988de5f68ac1b4a28b5e3a48be8428761ad4a01e91a2e4e10ad025ad561a4"
+          "content": "6ba31fb64818e76ec771818bddd5a82b81da95e582897d81241b96177e6718f79b6eba41334f2cad1cb7d45a74c987ca566e5074a310f95d55fbddd322a577db"
         },
         {
           "alg": "SHA-384",
-          "content": "9c6aedeeb6e8b7bd2ffa8e051cbcde348474352aa5f848c57aa12ef96adda9d4a63797145aa432dd95262281a94cf8f1"
+          "content": "f70b018e1eec9cbcb6e8a97b231f9e0fd7b3f5ff2245929b53d31d8f8f6dce4174501994bfab79d99c8181905d3ccf3d"
         },
         {
           "alg": "SHA3-384",
-          "content": "310ada3a9050e5bde7e741010c693821247d1a755952b1f1525771e0572744d1d19e1cb42a70ca9622076be1da60a0e3"
+          "content": "99f953191fde9c406377272dd03ae3b4ec0c287ca10f62e9210e27cd5ddef9a2fe7afb9a740449c1dd6abe0af74f855d"
         },
         {
           "alg": "SHA3-256",
-          "content": "0dba4a8e509a1a8bdff8d63d23bcb7a44a08d547b06670eb4600d591ada784a6"
+          "content": "fa657137ece01847691178724862c1cbe9356f4091c8f065886efb0834ffc3d7"
         },
         {
           "alg": "SHA3-512",
-          "content": "7b0455b719d735404604295a834e32aacddb5dc6270e363d0547ca55390f744b803f912ccc8d7e1e63b5018a83e4aedfcb78d1428bcfec59054784fdf4c8f60e"
+          "content": "07e6fd51698ea29d068cb14c4a170b8c83f47e89c59410e7e7116da970969d1d220958dbd04969f9d4353d651b62bfb6d3da06a4e53f97a93e76ba56cebf1f57"
         }
       ],
       "licenses": [
@@ -16689,7 +16689,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.6.Final?type=jar",
+      "purl": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.7.Final?type=jar",
       "externalReferences": [
         {
           "url": "https://resteasy.dev",
@@ -16965,11 +16965,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - Assembly",
       "licenses": [
         {
@@ -16978,7 +16978,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
@@ -16996,11 +16996,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=sources&type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=sources&type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST",
       "scope": "required",
       "licenses": [
@@ -17010,7 +17010,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=sources&type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=sources&type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
@@ -17028,11 +17028,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=tests&type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=tests&type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST",
       "scope": "required",
       "licenses": [
@@ -17042,7 +17042,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=tests&type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=tests&type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-core",
@@ -17060,11 +17060,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-integration-tests-webapps",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA Integration Tests - Webapps ITs",
       "licenses": [
         {
@@ -17073,7 +17073,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-integration-tests-webapps",
@@ -17376,44 +17376,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-java-core@4.13.3?type=jar",
       "group": "com.konghq",
       "name": "unirest-java-core",
-      "version": "4.13.1",
+      "version": "4.13.3",
       "description": "Simplified, lightweight HTTP client library.",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "1eef2448035afd48dda27046370282f6"
+          "content": "ddb71ca4eb0deeed7fa26111fc2bf3dd"
         },
         {
           "alg": "SHA-1",
-          "content": "66513e0b31b4280b0744f497ef52904bb3f51017"
+          "content": "257b2f6783d8e6303216c8db402855a091fa4271"
         },
         {
           "alg": "SHA-256",
-          "content": "c0b6ff9815c82fe2d630556bbe94d675f2e840283a06a7f06a7c8561bfc0782b"
+          "content": "891cefd798a9c860a8998acd86f4d1722bc6f62b7fb49f67b5acecbb934cb0b8"
         },
         {
           "alg": "SHA-512",
-          "content": "a61b3caeb98c2bb883350b9c5ebf804eaa30b6336919bd2fc36271cb14593ae2dc5a084676e40dd485822d62e2eee240f480cc51d567f2ef46891e303ad8c3ae"
+          "content": "8756e33cba6fb2e71c06145cbad99d92cba322cf52487432a0f43eced134334b1329b106377ee161419f860efd4ac3365e3e1ef4b2fec72290adac74bff38dfb"
         },
         {
           "alg": "SHA-384",
-          "content": "44781a461a71939377da944b60dbba6640719848ed407594a890d11d726654aab1cc7a0da6fb41e4170cf70b55aadca7"
+          "content": "a7b30ff59295931f1aad8a058c0c1ca9215348d5ca5761d03ea0f3aaf33de6d4a1f2abc39a58cb3503f13206194fae89"
         },
         {
           "alg": "SHA3-384",
-          "content": "33d9c6d10519bc07033887d7f8566ad1c7639bb236c30eb16875566d42aa43cc5f2c59db587576932b4886dcef61f91e"
+          "content": "91b5b3f03500c52f120eea7f2276f7a9ea3065abff6f84ed7cd8b08e877aa213292d22571777084eec42769ed6476bb1"
         },
         {
           "alg": "SHA3-256",
-          "content": "6d1dfadaa328251e97eca10b676699d1f2e8f1cd84f01251fa2e6b06aec9ee26"
+          "content": "fc45d6403bb590c09f51458a688fb5ab98f6797b7a8f5299d75c2dc25f351892"
         },
         {
           "alg": "SHA3-512",
-          "content": "971e13dff49958c02ca4324b8592bf4915dff446455c482a991a928d717a9fad956c04d084d058321a71dc143e664bd08da6331262ee48cb2d226459c0dada04"
+          "content": "87242661e7d7fd85f8563f53a666b91a0b88a654679f29fcd36c51fbcc0387c221ae66230db707f82630a570eca4e6f35c45df83bf15f3bba344f856bb4b48e0"
         }
       ],
       "licenses": [
@@ -17424,7 +17424,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-java-core@4.13.3?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-java-core/",
@@ -17442,44 +17442,44 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
+      "bom-ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.3?type=jar",
       "group": "com.konghq",
       "name": "unirest-modules-gson",
-      "version": "4.13.1",
+      "version": "4.13.3",
       "description": "Gson based object mapper for Unirest",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "b4dc928a211ea89959a6bace6d5c6c4e"
+          "content": "e990b2577d76c102423e9cb82feed424"
         },
         {
           "alg": "SHA-1",
-          "content": "097f5cd7391a985d872166197eb6776074837b54"
+          "content": "a43ca899db94bfc0f5eb4139a28e0c94e77c6420"
         },
         {
           "alg": "SHA-256",
-          "content": "c34f7c1beaa0925761d47f60bd610703ea49b009a317d70f7b6d6e7b1de9d0bc"
+          "content": "bf8c0969cb77e231cb183116482a3d212887283ecd9863eecf12f9c0bdec911e"
         },
         {
           "alg": "SHA-512",
-          "content": "23a0c7b524ff6426a4604941af1f8f987ac693eff305ae7d2ec7eb93e9bec8434b09a8014473e6106b0f0faefb50a1fc61af0d5702ed4f62199a33c08676fa42"
+          "content": "5acd91cb77904d5a8d82cc828ed813bb714ba4aa3b0dfe0296f5059418795da639e6240c8ee8508cefd8d3d36a0189e2342dcf2bfbf557bd1f1d513ea833c6a9"
         },
         {
           "alg": "SHA-384",
-          "content": "a5d0e52bc51a0a6dfb4e28d1173f0f6f594eaee9f55b18124d511ecc3f2f7691483387d94cf43f5dcb9da9733412e16d"
+          "content": "1a1a2fe38c6703619185f81fdd6ecf3b2ffcaac539f1d946e74854fa7da1b14ba574536215b9e9999c63ec5bb6a5845a"
         },
         {
           "alg": "SHA3-384",
-          "content": "3eb6d2e9de21dbe57c0e1a248c7add36cfb96fddb2b060ad578bcc48c3e593d12db1bd6e64e6d82efe3410a95be666e2"
+          "content": "347ca36c1cc8bc0f63fd7331503bf346ebcf098939b20e9aa03fd20e613698c31caf6b792087e23b95d4833ecc1d9179"
         },
         {
           "alg": "SHA3-256",
-          "content": "5102cf5bfbe73a7d1a6577643bfbdfbced7f88f45cccc87b0c5834baef285e31"
+          "content": "62acf3ce3121ebbf0125693ae4515f7eb5494943f01e207219d1d1a9e7a05a20"
         },
         {
           "alg": "SHA3-512",
-          "content": "bd0013c1bcdf4eb3a79659b7816a094a84650dff28fdd81a71c4458c3144668b879c171ed4ba0c3af3fde1337fca4eeac6d3646c7ec89034f5d8dc99c2fffd68"
+          "content": "a51e12e75bf1e4fd71e979e1c15dfb36dced33f76af2ce3acf4e3826cb13976455bafc1ade957fe71fc0ed7d0cc5409206ce33e56e1691f61e868e68321a37cc"
         }
       ],
       "licenses": [
@@ -17490,7 +17490,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
+      "purl": "pkg:maven/com.konghq/unirest-modules-gson@4.13.3?type=jar",
       "externalReferences": [
         {
           "url": "http://github.com/Kong/unirest-java/unirest-modules-gson/",
@@ -17508,11 +17508,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=classes&type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=classes&type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - Assembly",
       "scope": "required",
       "licenses": [
@@ -17522,7 +17522,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=classes&type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=classes&type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
@@ -17540,11 +17540,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit5&type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit5&type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine",
       "scope": "required",
       "licenses": [
@@ -17554,7 +17554,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit5&type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit5&type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine",
@@ -17572,11 +17572,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.jakartaee",
       "name": "operaton-ejb-client",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Client",
       "licenses": [
         {
@@ -17585,7 +17585,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-ejb-client",
@@ -17603,11 +17603,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-cdi",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - CDI",
       "licenses": [
         {
@@ -17616,7 +17616,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-cdi",
@@ -18052,11 +18052,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-spring",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - Spring",
       "licenses": [
         {
@@ -18065,7 +18065,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-spring",
@@ -18360,11 +18360,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-integration-tests-engine",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA Integration Tests - Engine",
       "licenses": [
         {
@@ -18373,7 +18373,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-integration-tests-engine",
@@ -18461,11 +18461,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-performance-tests-engine",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA Performance Tests Engine",
       "licenses": [
         {
@@ -18474,7 +18474,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/operaton-qa-performance-tests-engine",
@@ -18549,11 +18549,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "large-data-tests",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Large Data Tests",
       "licenses": [
         {
@@ -18562,7 +18562,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-qa/large-data-tests",
@@ -18580,11 +18580,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.connect",
       "name": "operaton-connect-connectors-all",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Connect - All connectors in one",
       "licenses": [
         {
@@ -18593,7 +18593,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-connect-root/operaton-connect-connectors-all",
@@ -18611,11 +18611,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-all",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Spin - All data formats in one",
       "licenses": [
         {
@@ -18624,7 +18624,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-spin-root/operaton-spin-dataformat-all",
@@ -18642,11 +18642,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.template-engines",
       "name": "operaton-template-engines-freemarker",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Template Engine - JSR223 Freemarker",
       "licenses": [
         {
@@ -18655,7 +18655,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-template-engines-freemarker",
@@ -18743,11 +18743,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-junit5",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "DEPRECATED since 1.1: This module is deprecated and will be removed in a future release. Use the following dependency instead: <dependency> <groupId>org.operaton.bpm</groupId> <artifactId>operaton-engine</artifactId> <classifier>junit5</classifier> <scope>test</scope> </dependency>",
       "licenses": [
         {
@@ -18756,7 +18756,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-bpm-junit5",
@@ -18774,11 +18774,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Assert - Root",
       "licenses": [
         {
@@ -18787,7 +18787,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-bpm-assert-root",
@@ -18805,11 +18805,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Assert",
       "licenses": [
         {
@@ -18818,7 +18818,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-bpm-assert-root/operaton-bpm-assert",
@@ -18836,11 +18836,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert-qa",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - QA - Assert",
       "licenses": [
         {
@@ -18849,7 +18849,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-bpm-assert-root/operaton-bpm-assert-qa",
@@ -18867,11 +18867,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn-bom",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - DMN - Engine - BOM",
       "licenses": [
         {
@@ -18880,7 +18880,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-engine-dmn-bom",
@@ -18898,11 +18898,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-openapi-generator",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - OpenAPI (JSON Generator)",
       "licenses": [
         {
@@ -18911,7 +18911,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-openapi-generator",
@@ -19133,11 +19133,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-openapi",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - OpenAPI",
       "licenses": [
         {
@@ -19146,7 +19146,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest-openapi",
@@ -19235,11 +19235,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/docs@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/docs@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "docs",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - Docs",
       "licenses": [
         {
@@ -19248,7 +19248,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/docs@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/docs@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/docs",
@@ -19266,11 +19266,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp - Root",
       "licenses": [
         {
@@ -19279,7 +19279,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-webapp-root",
@@ -19297,11 +19297,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp - Assembly",
       "licenses": [
         {
@@ -19310,7 +19310,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-webapp-root/operaton-webapp",
@@ -19328,11 +19328,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp-neo",
       "name": "operaton-webapp-neo-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp Neo - Root",
       "licenses": [
         {
@@ -19341,7 +19341,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-webapp-neo-root",
@@ -19359,11 +19359,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp-neo",
       "name": "operaton-webapp-neo",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp-Neo - Assembly",
       "licenses": [
         {
@@ -19372,7 +19372,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-webapp-neo-root/operaton-webapp-neo",
@@ -19390,11 +19390,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.example",
       "name": "operaton-example-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Example - Root",
       "licenses": [
         {
@@ -19403,7 +19403,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-example-root",
@@ -19421,11 +19421,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.example",
       "name": "operaton-example-invoice",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Example - Invoice",
       "licenses": [
         {
@@ -19434,7 +19434,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-example-root/operaton-example-invoice",
@@ -19452,11 +19452,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.identity",
       "name": "operaton-identity-ldap",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine Plugins - Identity - LDAP",
       "licenses": [
         {
@@ -19465,7 +19465,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-plugins/operaton-identity-ldap",
@@ -19483,11 +19483,42 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
+      "publisher": "Operaton",
+      "group": "org.operaton.bpm.distro",
+      "name": "operaton-sql-scripts",
+      "version": "7.26.0",
+      "description": "Operaton - SQL scripts",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ],
+      "purl": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
+      "externalReferences": [
+        {
+          "url": "https://www.operaton.org/operaton-database-settings/operaton-sql-scripts",
+          "type": "website"
+        },
+        {
+          "url": "https://github.com/operaton/operaton/issues/",
+          "type": "issue-tracker"
+        },
+        {
+          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-sql-scripts",
+          "type": "vcs"
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-external-task-client-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Java External Task Client - Root",
       "licenses": [
         {
@@ -19496,7 +19527,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-external-task-client-root",
@@ -19514,11 +19545,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "operaton-external-task-client-qa",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Java External Task Client - QA",
       "licenses": [
         {
@@ -19527,7 +19558,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-external-task-client-root/operaton-external-task-client-qa",
@@ -19545,11 +19576,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.qa",
       "name": "engine-variable-test",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Java External Task Client - QA Variable Test",
       "licenses": [
         {
@@ -19558,7 +19589,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-external-task-client-root/operaton-external-task-client-qa/engine-variable-test",
@@ -19576,11 +19607,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-external-task-client",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Java External Task Client - Client",
       "licenses": [
         {
@@ -19589,7 +19620,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-external-task-client-root/operaton-external-task-client",
@@ -19677,11 +19708,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-wildfly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Wildfly",
       "licenses": [
         {
@@ -19690,7 +19721,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly",
@@ -19708,11 +19739,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-wildfly-subsystem",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Wildfly Subsystem",
       "licenses": [
         {
@@ -19721,7 +19752,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-wildfly-subsystem",
@@ -30097,11 +30128,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-M1?type=jar",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-SNAPSHOT?type=jar",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-wildfly-modules",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Wildfly Modules",
       "licenses": [
         {
@@ -30110,7 +30141,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-M1?type=jar",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-SNAPSHOT?type=jar",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-wildfly-modules",
@@ -30338,11 +30369,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-wildfly-assembly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Assembles the Operaton and makes it ready for qa. The assembly is installed to maven later in the reactor, if the integration tests pass successfully",
       "licenses": [
         {
@@ -30351,7 +30382,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-wildfly-assembly",
@@ -30795,11 +30826,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp-wildfly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp - WildFly",
       "licenses": [
         {
@@ -30808,7 +30839,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-webapp-wildfly",
@@ -30826,11 +30857,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-M1?type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-SNAPSHOT?type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.webapp-neo",
       "name": "operaton-webapp-neo-wildfly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Webapp-Neo - WildFly",
       "licenses": [
         {
@@ -30839,7 +30870,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-M1?type=war",
+      "purl": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-SNAPSHOT?type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-webapp-neo-wildfly",
@@ -30857,11 +30888,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-bpm-wildfly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Wildfly Distro",
       "licenses": [
         {
@@ -30870,7 +30901,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-bpm-wildfly",
@@ -30888,11 +30919,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=tar.gz",
+      "bom-ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=tar.gz",
       "publisher": "Operaton",
       "group": "org.operaton.bpm.wildfly",
       "name": "operaton-wildfly-assembly",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Assembles the Operaton and makes it ready for qa. The assembly is installed to maven later in the reactor, if the integration tests pass successfully",
       "scope": "required",
       "licenses": [
@@ -30902,7 +30933,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=tar.gz",
+      "purl": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=tar.gz",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-wildfly/operaton-wildfly-assembly",
@@ -30920,43 +30951,11 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
-      "publisher": "Operaton",
-      "group": "org.operaton.bpm.distro",
-      "name": "operaton-sql-scripts",
-      "version": "7.26.0",
-      "description": "Operaton - SQL scripts",
-      "scope": "required",
-      "licenses": [
-        {
-          "license": {
-            "id": "Apache-2.0"
-          }
-        }
-      ],
-      "purl": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
-      "externalReferences": [
-        {
-          "url": "https://www.operaton.org/operaton-database-settings/operaton-sql-scripts",
-          "type": "website"
-        },
-        {
-          "url": "https://github.com/operaton/operaton/issues/",
-          "type": "issue-tracker"
-        },
-        {
-          "url": "https://github.com/operaton/operaton/operaton-parent/operaton-database-settings/operaton-sql-scripts",
-          "type": "vcs"
-        }
-      ]
-    },
-    {
-      "type": "library",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=wildfly&type=war",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=wildfly&type=war",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "Operaton - Engine - REST - Assembly",
       "scope": "required",
       "licenses": [
@@ -30966,7 +30965,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=wildfly&type=war",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=wildfly&type=war",
       "externalReferences": [
         {
           "url": "https://www.operaton.org/operaton-database-settings/operaton-engine-rest-root/operaton-engine-rest",
@@ -30984,11 +30983,11 @@
     },
     {
       "type": "application",
-      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-M1?type=pom",
+      "bom-ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-SNAPSHOT?type=pom",
       "publisher": "Operaton",
       "group": "org.operaton.bpm",
       "name": "operaton-root",
-      "version": "2.3.0-M1",
+      "version": "2.3.0-SNAPSHOT",
       "description": "This pom defines the modules that make up the build. The parent pom for all Operaton projects can be found in the parent directory relative to this file.",
       "licenses": [
         {
@@ -30997,7 +30996,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-M1?type=pom",
+      "purl": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-SNAPSHOT?type=pom",
       "externalReferences": [
         {
           "url": "https://www.operaton.org",
@@ -31015,7 +31014,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "5537f3b6-fb00-4c95-8f9c-75e6e1486a01",
+      "bom-ref": "c7308767-a818-42f9-b766-1e4bb9225a5e",
       "name": "package-lock.json",
       "properties": [
         {
@@ -36271,7 +36270,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "43895792-5c5e-4af5-87aa-37ad9909aa0d",
+      "bom-ref": "8ef933d9-1e62-4194-beed-82d91bd83f34",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -36282,7 +36281,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "d508ced9-ec19-4573-92eb-c5fd3fed8660",
+      "bom-ref": "8b7bb1b0-ee13-4163-bfd9-ab8357126905",
       "name": "package-lock.json",
       "properties": [
         {
@@ -37391,7 +37390,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "44524b4a-857f-40b6-a340-ffbdd9839861",
+      "bom-ref": "c845dcef-8361-449c-b89e-955e17a718ae",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -37403,48 +37402,48 @@
   ],
   "dependencies": [
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-parent@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-core-internal-dependencies@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"
@@ -37459,14 +37458,14 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-archunit@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/com.tngtech.archunit/archunit-junit4@1.5.1?type=jar"
       ]
@@ -37499,14 +37498,14 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.model/operaton-model-apis@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
@@ -37520,7 +37519,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
@@ -37552,25 +37551,25 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/jakarta.el/jakarta.el-api@6.0.1?type=jar"
       ]
@@ -37580,10 +37579,10 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar"
       ]
     },
@@ -37592,47 +37591,47 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-xml-model@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.camunda.feel/feel-engine@1.22.1?type=jar",
         "pkg:maven/org.scala-lang/scala-library@2.13.18?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
@@ -37706,19 +37705,19 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-dmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-api@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.camunda.feel/feel-engine@1.22.1?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.0.3?type=jar",
         "pkg:maven/junit/junit@4.13.2?type=jar",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar"
       ]
     },
@@ -37741,7 +37740,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-testing@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.10?type=jar",
@@ -37760,25 +37759,26 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-database-settings@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.testcontainers/testcontainers@2.0.5?type=jar",
         "pkg:maven/org.testcontainers/testcontainers-mysql@2.0.5?type=jar",
@@ -37903,14 +37903,14 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
         "pkg:maven/org.springframework/spring-beans@7.0.12?type=jar",
@@ -37933,7 +37933,7 @@
         "pkg:maven/ch.qos.logback/logback-core@1.6.10?type=jar",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.10?type=jar",
         "pkg:maven/junit/junit@4.13.2?type=jar",
-        "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar"
+        "pkg:maven/org.awaitility/awaitility@4.4.1?type=jar"
       ]
     },
     {
@@ -38132,33 +38132,33 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.awaitility/awaitility@4.4.0?type=jar",
+      "ref": "pkg:maven/org.awaitility/awaitility@4.4.1?type=jar",
       "dependsOn": [
         "pkg:maven/org.hamcrest/hamcrest@3.0?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-ensure-clean-db@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-arquillian-extensions@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-test-utils-testcontainers@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jboss.arquillian.junit5/arquillian-junit5-container@1.10.2.Final?type=jar"
       ]
     },
@@ -38316,25 +38316,25 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar"
       ]
     },
@@ -38357,53 +38357,53 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugins@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.commons/operaton-commons-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-core@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/com.jayway.jsonpath/json-path@2.10.0?type=jar"
@@ -38433,12 +38433,12 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
@@ -38448,14 +38448,14 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-feel-scala@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
         "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
@@ -38489,54 +38489,54 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-load-test@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bom-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-only-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?type=war",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/docs@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?type=war",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/docs@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/commons-fileupload/commons-fileupload@1.6.0?type=jar",
         "pkg:maven/commons-io/commons-io@2.22.0?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.1?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar"
       ]
@@ -38582,22 +38582,22 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=sources&type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=sources&type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
-        "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.6.Final?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=tests&type=jar"
+        "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.7.Final?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=tests&type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=sources&type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=sources&type=jar",
       "dependsOn": [
         "pkg:maven/commons-fileupload/commons-fileupload@1.6.0?type=jar",
         "pkg:maven/commons-io/commons-io@2.22.0?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.1?type=jar",
@@ -38606,7 +38606,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.6.Final?type=jar",
+      "ref": "pkg:maven/org.jboss.resteasy/resteasy-core@7.0.7.Final?type=jar",
       "dependsOn": [
         "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
@@ -38614,7 +38614,7 @@
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/io.smallrye/jandex@3.4.0?type=jar",
-        "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.6.Final?type=jar",
+        "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.7.Final?type=jar",
         "pkg:maven/org.reactivestreams/reactive-streams@1.0.4?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
         "pkg:maven/org.eclipse.angus/angus-activation@2.0.3?type=jar",
@@ -38630,7 +38630,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.6.Final?type=jar",
+      "ref": "pkg:maven/org.jboss.resteasy/resteasy-core-spi@7.0.7.Final?type=jar",
       "dependsOn": [
         "pkg:maven/org.jboss.logging/jboss-logging@3.6.3.Final?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
@@ -38650,11 +38650,11 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?classifier=tests&type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?classifier=tests&type=jar",
       "dependsOn": [
         "pkg:maven/commons-fileupload/commons-fileupload@1.6.0?type=jar",
         "pkg:maven/commons-io/commons-io@2.22.0?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-utils@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.1?type=jar",
@@ -38663,7 +38663,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-webapps@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.jboss.shrinkwrap.resolver/shrinkwrap-resolver-depchain@3.3.7?type=pom",
         "pkg:maven/org.glassfish.jersey.core/jersey-client@4.0.3?type=jar",
@@ -38671,8 +38671,8 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-engine@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
-        "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
+        "pkg:maven/com.konghq/unirest-java-core@4.13.3?type=jar",
+        "pkg:maven/com.konghq/unirest-modules-gson@4.13.3?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar"
       ]
     },
@@ -39137,28 +39137,28 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-java-core@4.13.1?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-java-core@4.13.3?type=jar",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.1?type=jar",
+      "ref": "pkg:maven/com.konghq/unirest-modules-gson@4.13.3?type=jar",
       "dependsOn": [
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
         "pkg:maven/jakarta.ejb/jakarta.ejb-api@4.0.1?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1?type=jar",
         "pkg:maven/jakarta.enterprise/jakarta.enterprise.cdi-api@4.1.0?type=jar",
         "pkg:maven/jakarta.interceptor/jakarta.interceptor-api@2.2.0?type=jar",
@@ -39198,9 +39198,9 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.springframework/spring-context@7.0.12?type=jar",
         "pkg:maven/org.springframework/spring-jdbc@7.0.12?type=jar",
         "pkg:maven/org.springframework/spring-tx@7.0.12?type=jar",
@@ -39278,7 +39278,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-integration-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/jakarta.annotation/jakarta.annotation-api@3.0.0?type=jar",
         "pkg:maven/jakarta.ejb/jakarta.ejb-api@4.0.1?type=jar",
@@ -39287,15 +39287,15 @@
         "pkg:maven/jakarta.inject/jakarta.inject-api@2.0.1?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?type=jar",
-        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-core@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-joda@2.23.1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-core@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.springframework/spring-context@7.0.12?type=jar",
         "pkg:maven/org.springframework/spring-jdbc@7.0.12?type=jar",
         "pkg:maven/org.springframework/spring-tx@7.0.12?type=jar",
@@ -39313,14 +39313,14 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-qa-performance-tests-engine@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-api@6.0.3?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit6&type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
         "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
         "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
         "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.0?type=jar",
@@ -39328,14 +39328,14 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit6&type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
         "pkg:maven/org.springframework/spring-beans@7.0.12?type=jar",
@@ -39351,24 +39351,24 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.qa/large-data-tests@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit6&type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.0.3?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.connect/operaton-connect-connectors-all@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.spin/operaton-spin-dataformat-all@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
         "pkg:maven/org.glassfish.jaxb/jaxb-core@4.0.9?type=jar",
         "pkg:maven/org.glassfish.jaxb/jaxb-runtime@4.0.10?type=jar"
@@ -39379,7 +39379,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.freemarker/freemarker@2.3.35?type=jar"
       ]
@@ -39389,20 +39389,20 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-junit5@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit5&type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit5&type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?classifier=junit5&type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit5&type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-bpmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.model/operaton-cmmn-model@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.juel/operaton-juel@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.jspecify/jspecify@1.0.1?type=jar",
         "pkg:maven/org.mybatis/mybatis@3.5.20?type=jar",
         "pkg:maven/org.springframework/spring-beans@7.0.12?type=jar",
@@ -39412,32 +39412,32 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-bpm-assert-qa@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.dmn/operaton-engine-dmn-bom@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi-generator@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.freemarker/freemarker@2.3.35?type=jar",
         "pkg:maven/com.google.code.gson/gson@2.15.0?type=jar",
@@ -39471,7 +39471,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
         "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
         "pkg:maven/org.openapitools/jackson-databind-nullable@0.2.13?type=jar",
@@ -39483,101 +39483,108 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/docs@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm/docs@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-openapi@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/jakarta.activation/jakarta.activation-api@2.1.3?type=jar",
         "pkg:maven/jakarta.ws.rs/jakarta.ws.rs-api@4.0.0?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.jackson.jakarta.rs/jackson-jakarta-rs-json-provider@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/com.fasterxml.jackson.datatype/jackson-datatype-jsr310@2.23.1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.example/operaton-example-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
+      "dependsOn": [
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar"
+      ]
+    },
+    {
+      "ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client-root@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
         "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.qa/operaton-external-task-client-qa@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
         "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar",
-        "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.qa/engine-variable-test@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-external-task-client@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-logging@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.commons/operaton-commons-typed-values@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.apache.httpcomponents.client5/httpclient5@5.6.6?type=jar",
         "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.23.1?type=jar",
         "pkg:maven/jakarta.xml.bind/jakarta.xml.bind-api@4.0.5?type=jar",
@@ -39592,20 +39599,20 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-M1?type=war",
-        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-M1?type=war",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-M1?type=pom"
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-SNAPSHOT?type=war",
+        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-SNAPSHOT?type=war",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-SNAPSHOT?type=pom"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.0?type=jar",
         "pkg:maven/org.wildfly/wildfly-ejb3@42.0.1.Final?type=jar",
         "pkg:maven/org.wildfly/wildfly-connector@42.0.1.Final?type=jar",
@@ -40819,18 +40826,18 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-M1?type=jar",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-SNAPSHOT?type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-subsystem@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-spin@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-json-jackson@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.spin/operaton-spin-dataformat-xml-dom@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-plugin-connect@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-http-client@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.apache.httpcomponents.core5/httpcore5-h2@5.5.1?type=jar",
-        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.connect/operaton-connect-soap-http-client@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
         "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
         "pkg:maven/org.apache.groovy/groovy-json@5.1.4?type=jar",
@@ -40842,7 +40849,7 @@
         "pkg:maven/org.graalvm.polyglot/polyglot@25.6.5.1?type=jar",
         "pkg:maven/org.graalvm.js/js-scriptengine@25.6.5.1?type=jar",
         "pkg:maven/org.freemarker/freemarker@2.3.35?type=jar",
-        "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.template-engines/operaton-template-engines-freemarker@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/com.h2database/h2@2.5.252?type=jar",
         "pkg:maven/net.minidev/accessors-smart@2.6.1?type=jar",
         "pkg:maven/net.minidev/json-smart@2.6.1?type=jar",
@@ -40988,16 +40995,16 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
         "pkg:maven/org.wildfly/wildfly-dist@42.0.1.Final?type=zip",
-        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/net.minidev/json-smart@2.6.1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=classes&type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=classes&type=jar",
         "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.0?type=jar",
         "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
         "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
@@ -41009,7 +41016,7 @@
         "pkg:maven/org.graalvm.polyglot/js@25.6.5.1?type=pom",
         "pkg:maven/org.graalvm.polyglot/polyglot@25.6.5.1?type=jar",
         "pkg:maven/org.graalvm.js/js-scriptengine@25.6.5.1?type=jar",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-modules@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
@@ -41043,46 +41050,46 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=classes&type=jar",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=classes&type=jar",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-M1?type=jar"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest-core@2.3.0-SNAPSHOT?type=jar"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-M1?type=war",
+      "ref": "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-SNAPSHOT?type=war",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-M1?type=pom",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-bpm-wildfly@2.3.0-SNAPSHOT?type=pom",
       "dependsOn": [
-        "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-M1?type=pom",
-        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=tar.gz",
+        "pkg:maven/org.operaton.bpm.qa/operaton-qa@2.3.0-SNAPSHOT?type=pom",
+        "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=tar.gz",
         "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=wildfly&type=war",
-        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-M1?type=war",
-        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-M1?type=war",
-        "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-M1?type=war"
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=wildfly&type=war",
+        "pkg:maven/org.operaton.bpm.webapp/operaton-webapp-wildfly@2.3.0-SNAPSHOT?type=war",
+        "pkg:maven/org.operaton.bpm.webapp-neo/operaton-webapp-neo-wildfly@2.3.0-SNAPSHOT?type=war",
+        "pkg:maven/org.operaton.bpm.example/operaton-example-invoice@2.3.0-SNAPSHOT?type=war"
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-M1?type=tar.gz",
+      "ref": "pkg:maven/org.operaton.bpm.wildfly/operaton-wildfly-assembly@2.3.0-SNAPSHOT?type=tar.gz",
       "dependsOn": [
         "pkg:maven/org.wildfly/wildfly-dist@42.0.1.Final?type=zip",
-        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-M1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-M1?type=jar",
+        "pkg:maven/org.operaton.bpm.jakartaee/operaton-ejb-client@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm.identity/operaton-identity-ldap@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-cdi@2.3.0-SNAPSHOT?type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-spring@2.3.0-SNAPSHOT?type=jar",
         "pkg:maven/net.minidev/json-smart@2.6.1?type=jar",
-        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=classes&type=jar",
+        "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=classes&type=jar",
         "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.0?type=jar",
         "pkg:maven/org.apache.groovy/groovy@5.1.4?type=jar",
         "pkg:maven/org.apache.groovy/groovy-jsr223@5.1.4?type=jar",
@@ -41097,23 +41104,17 @@
       ]
     },
     {
-      "ref": "pkg:maven/org.operaton.bpm.distro/operaton-sql-scripts@7.26.0?type=jar",
-      "dependsOn": [
-        "pkg:maven/org.junit.jupiter/junit-jupiter@6.0.3?type=jar"
-      ]
-    },
-    {
-      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-M1?classifier=wildfly&type=war",
+      "ref": "pkg:maven/org.operaton.bpm/operaton-engine-rest@2.3.0-SNAPSHOT?classifier=wildfly&type=war",
       "dependsOn": []
     },
     {
-      "ref": "43895792-5c5e-4af5-87aa-37ad9909aa0d",
+      "ref": "8ef933d9-1e62-4194-beed-82d91bd83f34",
       "dependsOn": [
-        "5537f3b6-fb00-4c95-8f9c-75e6e1486a01"
+        "c7308767-a818-42f9-b766-1e4bb9225a5e"
       ]
     },
     {
-      "ref": "5537f3b6-fb00-4c95-8f9c-75e6e1486a01",
+      "ref": "c7308767-a818-42f9-b766-1e4bb9225a5e",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -42558,13 +42559,7 @@
       "dependsOn": []
     },
     {
-      "ref": "44524b4a-857f-40b6-a340-ffbdd9839861",
-      "dependsOn": [
-        "d508ced9-ec19-4573-92eb-c5fd3fed8660"
-      ]
-    },
-    {
-      "ref": "d508ced9-ec19-4573-92eb-c5fd3fed8660",
+      "ref": "8b7bb1b0-ee13-4163-bfd9-ab8357126905",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -42581,6 +42576,12 @@
         "pkg:npm/preact@10.29.7",
         "pkg:npm/react-hotkeys-hook@5.3.3",
         "pkg:npm/react-i18next@17.0.10"
+      ]
+    },
+    {
+      "ref": "c845dcef-8361-449c-b89e-955e17a718ae",
+      "dependsOn": [
+        "8b7bb1b0-ee13-4163-bfd9-ab8357126905"
       ]
     },
     {

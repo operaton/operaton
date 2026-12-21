@@ -38,12 +38,6 @@
       <artifactId>junit-jupiter</artifactId>
     </dependency>
   </dependencies>
-  <scm>
-    <url>https://github.com/operaton/operaton-external-task-client-java</url>
-    <connection>scm:git:git@github.com:operaton/operaton-external-task-client-java.git</connection>
-    <developerConnection>scm:git:git@github.com:operaton/operaton-external-task-client-java.git</developerConnection>
-    <tag>HEAD</tag>
-  </scm>
   <profiles>
     <profile>
       <id>distro</id>

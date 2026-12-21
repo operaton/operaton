@@ -956,7 +956,39 @@
         <enabled>false</enabled>
       </snapshots>
     </repository>
+    <!--
+      Fallback: Google's official mirror of Maven Central. Repositories are tried in
+      declaration order, and the resolver moves on to the next one not only when an
+      artifact is missing but also on a transfer error (HTTP 429 after retries,
+      timeouts). This keeps CI builds going when Maven Central rate-limits or stalls.
+    -->
+    <repository>
+      <id>google-maven-central</id>
+      <name>Google Maven Central mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
   </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>central</id>
+      <name>Maven Central</name>
+      <url>https://repo1.maven.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+    <pluginRepository>
+      <id>google-maven-central</id>
+      <name>Google Maven Central mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+  </pluginRepositories>
   <licenses>
     <license>
       <name>The Apache Software License, Version 2.0</name>

@@ -193,6 +193,9 @@ Follow standard Java naming conventions:
 
 ### Javadoc Requirements
 
+The detailed rules are in the [Javadoc Guidelines](docs/api/javadoc-guidelines.md). They define which code needs
+Javadoc, how to write it, and what to leave out.
+
 All public APIs must include comprehensive Javadoc documentation:
 
 * **Classes**: Describe purpose, main responsibilities, and usage examples

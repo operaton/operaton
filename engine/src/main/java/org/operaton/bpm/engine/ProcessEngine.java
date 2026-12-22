@@ -23,8 +23,10 @@ import org.jspecify.annotations.NullMarked;
  *
  * <ul>
  * <li>
- * <b>{@link org.operaton.bpm.engine.RuntimeService}: </b> Allows the creation of
- * {@link org.operaton.bpm.engine.repository.Deployment}s and the starting of and searching on
+ * <b>{@link org.operaton.bpm.engine.RepositoryService}: </b> Allows the creation of
+ * {@link org.operaton.bpm.engine.repository.Deployment}s.</li>
+ * <li>
+ * <b>{@link org.operaton.bpm.engine.RuntimeService}: </b> Allows the starting of and searching on
  * {@link org.operaton.bpm.engine.runtime.ProcessInstance}s.</li>
  * <li>
  * <b>{@link org.operaton.bpm.engine.TaskService}: </b> Exposes operations to manage human
@@ -33,18 +35,15 @@ import org.jspecify.annotations.NullMarked;
  * <li>
  * <b>{@link org.operaton.bpm.engine.IdentityService}: </b> Used for managing
  * {@link org.operaton.bpm.engine.identity.User}s, {@link org.operaton.bpm.engine.identity.Group}s and
- * the relations between them<</li>
+ * the relations between them</li>
  * <li>
  * <b>{@link org.operaton.bpm.engine.ManagementService}: </b> Exposes engine admin and
  * maintenance operations</li>
  *  <li>
  * <b>{@link org.operaton.bpm.engine.HistoryService}: </b> Service exposing information about
  * ongoing and past process instances.</li>
- * </p>
- *
- * <p>
  * <li><b>{@link org.operaton.bpm.engine.AuthorizationService}:</b> Service allowing
- * to manage access permissions for users and groups.</b>
+ * to manage access permissions for users and groups.</li>
  * </ul>
  *
  * <p>

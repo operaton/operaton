@@ -46,7 +46,7 @@ public interface DelegateExecution extends BaseDelegateExecution, BpmnModelExecu
   void setProcessBusinessKey(String businessKey);
 
   /**
-   * The process definition key for the process instance this execution is
+   * The id of the process definition of the process instance this execution is
    * associated with.
    */
   String getProcessDefinitionId();
@@ -122,7 +122,7 @@ public interface DelegateExecution extends BaseDelegateExecution, BpmnModelExecu
    * Create an incident associated with this execution
    *
    * @param incidentType the type of incident
-   * @param configuration
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
    * @return a new incident
    */
   Incident createIncident(String incidentType, String configuration);
@@ -131,8 +131,8 @@ public interface DelegateExecution extends BaseDelegateExecution, BpmnModelExecu
    * Create an incident associated with this execution
    *
    * @param incidentType the type of incident
-   * @param configuration
-   * @param message
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
+   * @param message the incident message, see {@link Incident#getIncidentMessage()}
    * @return a new incident
    */
   Incident createIncident(String incidentType, String configuration, String message);
@@ -140,7 +140,7 @@ public interface DelegateExecution extends BaseDelegateExecution, BpmnModelExecu
   /**
    * Resolve and remove an incident with given id
    *
-   * @param incidentId
+   * @param incidentId the id of the incident to resolve
    */
   void resolveIncident(String incidentId);
 }

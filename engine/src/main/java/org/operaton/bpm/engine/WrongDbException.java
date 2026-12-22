@@ -22,11 +22,11 @@ import java.io.Serial;
 
 
 /**
- * Exception that is thrown when the Activiti engine discovers a mismatch between the
+ * Exception that is thrown when the process engine discovers a mismatch between the
  * database schema version and the engine version.
  *
  * <p>
- * The check is done when the engine is created in {@link ProcessEngineBuilder#buildProcessEngine()}.
+ * The check is done when the engine is created in {@link ProcessEngineConfiguration#buildProcessEngine()}.
  * </p>
  *
  * @author Tom Baeyens

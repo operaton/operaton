@@ -31,7 +31,7 @@ public interface ExternalTaskQueryBuilder {
    * @param topicName the name of the topic
    * @param lockDuration the duration in milliseconds for which tasks should be locked;
    *   begins at the time of fetching
-   * @return
+   * @return a builder to further configure the fetching for this topic or to add another topic
    */
   ExternalTaskQueryTopicBuilder topic(String topicName, long lockDuration);
 

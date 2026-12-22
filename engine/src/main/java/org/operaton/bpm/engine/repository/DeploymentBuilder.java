@@ -47,7 +47,7 @@ import org.operaton.bpm.model.dmn.DmnModelInstance;
  * <table>
  * <thead>
  *   <tr><th>Resource name suffix</th><th>Will be treated as</th></tr>
- * <thead>
+ * </thead>
  * <tbody>
  *    <tr>
  *      <td>.bpmn20.xml, .bpmn</td><td>BPMN process definition</td>
@@ -75,25 +75,22 @@ public interface DeploymentBuilder {
 
   /**
    * Adds a BPMN model to the deployment.
-   * @param resourceName resource name. See suffix requirements for resource names: {@see DeploymentBuilder}.
+   * @param resourceName resource name. See suffix requirements for resource names: {@link DeploymentBuilder}.
    * @param modelInstance model instance
-   * @return
    */
   DeploymentBuilder addModelInstance(String resourceName, BpmnModelInstance modelInstance);
 
   /**
    * Adds a DMN model to the deployment.
-   * @param resourceName resource name. See suffix requirements for resource names: {@see DeploymentBuilder}.
+   * @param resourceName resource name. See suffix requirements for resource names: {@link DeploymentBuilder}.
    * @param modelInstance model instance
-   * @return
    */
   DeploymentBuilder addModelInstance(String resourceName, DmnModelInstance modelInstance);
 
   /**
    * Adds a CMMN model to the deployment.
-   * @param resourceName resource name. See suffix requirements for resource names: {@see DeploymentBuilder}.
+   * @param resourceName resource name. See suffix requirements for resource names: {@link DeploymentBuilder}.
    * @param modelInstance model instance
-   * @return
    */
   DeploymentBuilder addModelInstance(String resourceName, CmmnModelInstance modelInstance);
 

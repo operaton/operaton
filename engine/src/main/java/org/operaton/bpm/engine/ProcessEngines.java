@@ -45,16 +45,17 @@ import org.operaton.commons.utils.CollectionUtil;
  * Helper for initializing and closing process engines in server environments.
  * <br>
  * All created {@link ProcessEngine}s will be registered with this class. <br>
- * The activiti-webapp-init webapp will call the {@link #init()} method when the
- * webapp is deployed and it will call the {@link #destroy()} method when the
- * webapp is destroyed, using a context-listener
- * (<code>org.operaton.bpm.engine.test.impl.servlet.listener.ProcessEnginesServletContextListener</code>).
+ * A web application typically calls the {@link #init()} method when it
+ * is deployed and the {@link #destroy()} method when it is destroyed,
+ * for example from a servlet context listener.
  * That way, all applications can just use the {@link #getProcessEngines()} to
  * obtain pre-initialized and cached process engines. <br>
  * <br>
- * Please note that there is <b>no lazy initialization</b> of process engines,
- * so make sure the context-listener is configured or {@link ProcessEngine}s are
- * already created so they were registered on this class.<br>
+ * Please note that {@link #getProcessEngines()} does <b>not initialize</b> process engines,
+ * so make sure {@link #init()} was called or {@link ProcessEngine}s are
+ * already created so they were registered on this class.
+ * {@link #getDefaultProcessEngine()} and {@link #getProcessEngine(String)} call
+ * {@link #init()} if it has not been called yet.<br>
  * <br>
  * The {@link #init()} method will try to build one {@link ProcessEngine} for
  * each operaton.cfg.xml file found on the classpath. If you have more than one,
@@ -85,7 +86,7 @@ public final class ProcessEngines {
 
   /**
    * Initializes all process engines that can be found on the classpath for
-   * resources <code>operaton.cfg.xml</code> (plain Activiti style
+   * resources <code>operaton.cfg.xml</code> (plain
    * configuration) and for resources <code>activiti-context.xml</code> (Spring
    * style configuration).
    */

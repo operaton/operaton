@@ -124,7 +124,7 @@ public @NullMarked interface DecisionService {
    * instructions.
    *
    * @param decisionDefinitionId
-   *          the id of the decision definition, cannot be <code>null<code>.
+   *          the id of the decision definition, cannot be {@code null}.
    *
    * @return a builder to evaluate a decision table
    *
@@ -150,7 +150,7 @@ public @NullMarked interface DecisionService {
    * instructions.
    *
    * @param decisionDefinitionId
-   *          the id of the decision definition, cannot be <code>null<code>.
+   *          the id of the decision definition, cannot be {@code null}.
    *
    * @return a builder to evaluate a decision
    */

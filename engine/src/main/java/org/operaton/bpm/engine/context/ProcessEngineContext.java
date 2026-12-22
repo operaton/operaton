@@ -107,20 +107,18 @@ public final class ProcessEngineContext {
    * An alternative to calling:
    * </p>
    *
-   * <p>
-   * <code>
-   *   try {
-   *     requiresNew();
-   *     callable.call();
-   *   } finally {
-   *     clear();
-   *   }
-   * </code>
-   * </p>
+   * <pre>{@code
+   * try {
+   *   requiresNew();
+   *   callable.call();
+   * } finally {
+   *   clear();
+   * }
+   * }</pre>
    *
    * @param callable the callable to execute
    * @return what is defined by the callable passed to the method
-   * @throws Exception
+   * @throws Exception if the callable throws an exception
    */
   public static <T> T withNewProcessEngineContext(Callable<T> callable) throws Exception {
     try {

@@ -17,10 +17,19 @@
 package org.operaton.bpm.engine.impl.jobexecutor;
 
 /**
+ * The data a {@link JobHandler} needs to execute one job. It is stored with the job in string form and recreated
+ * by {@link JobHandler#newConfiguration(String)} when the job is executed or deleted.
+ *
  * @author Thorben Lindhauer
  *
  */
 public interface JobHandlerConfiguration {
 
+  /**
+   * Returns the string form of this configuration that is stored with the job. The database column holds at most
+   * 4000 characters, on Oracle 2000.
+   *
+   * @return the string that {@link JobHandler#newConfiguration(String)} turns back into a configuration
+   */
   String toCanonicalString();
 }

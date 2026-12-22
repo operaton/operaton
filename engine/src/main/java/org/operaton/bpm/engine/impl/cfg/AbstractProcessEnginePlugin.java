@@ -19,7 +19,8 @@ package org.operaton.bpm.engine.impl.cfg;
 import org.operaton.bpm.engine.ProcessEngine;
 
 /**
- * <p>Adapter class for implementing process engine plugins</p>
+ * Base class for process engine plugins whose lifecycle methods do nothing. Subclasses override only the methods
+ * they need.
  *
  * @author Daniel Meyer
  *

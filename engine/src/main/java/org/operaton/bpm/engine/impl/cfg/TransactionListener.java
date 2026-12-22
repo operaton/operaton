@@ -21,13 +21,23 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 
 
 /**
- * Implementations may not assume that this is executed by the same thread as the command itself.
+ * A callback that is invoked when the transaction of a command reaches a given {@link TransactionState}.
+ * A listener is registered for the current transaction with
+ * {@link TransactionContext#addTransactionListener(TransactionState, TransactionListener)}, which is available
+ * from {@link CommandContext#getTransactionContext()}.
+ *
+ * <p>Implementations may not assume that this is executed by the same thread as the command itself.
  * Especially thread locals such as those available in {@link Context} should not be accessed
- * in an implementation of this interface. See CAM-3684 for details.
+ * in an implementation of this interface. See CAM-3684 for details.</p>
  *
  * @author Tom Baeyens
  */
 public interface TransactionListener {
 
+  /**
+   * Invoked when the transaction reaches the state the listener was registered for.
+   *
+   * @param commandContext the command context in which the listener was registered
+   */
   void execute(CommandContext commandContext);
 }

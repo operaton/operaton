@@ -18,10 +18,33 @@ package org.operaton.bpm.engine.impl.pvm.delegate;
 
 
 /**
+ * An {@link ActivityBehavior} for a wait state: the execution stays in the activity when
+ * {@link #execute(ActivityExecution)} returns and continues when the activity is signalled.
+ *
+ * <p>
+ * Although this interface is located in an internal package, it is a supported extension point.
+ * </p>
+ *
  * @author Tom Baeyens
  */
 public interface SignallableActivityBehavior extends ActivityBehavior {
 
+  /**
+   * Invoked when the execution that waits in the activity is signalled. The implementation
+   * decides whether the execution leaves the activity or keeps waiting.
+   *
+   * <p>
+   * The execution is signalled by {@link org.operaton.bpm.engine.RuntimeService#signal(String)}
+   * and its overloads, and by the engine itself, for example when a user task or an external task
+   * is completed or when a message, signal or timer that the activity waits for arrives.
+   * </p>
+   *
+   * @param execution the execution that waits in the activity
+   * @param signalEvent the name of the signal; {@code null} if the caller did not pass a name
+   * @param signalData the payload of the signal; {@code null} if the caller did not pass any
+   * @throws Exception if the behavior fails; handled as described for
+   *   {@link ActivityBehavior#execute(ActivityExecution)}
+   */
   void signal(ActivityExecution execution, String signalEvent, Object signalData) throws Exception;
 
 }

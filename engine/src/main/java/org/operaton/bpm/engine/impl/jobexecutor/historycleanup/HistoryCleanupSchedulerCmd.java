@@ -19,9 +19,10 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 import java.util.Date;
 import java.util.Map;
 
-import org.operaton.bpm.engine.impl.ProcessEngineLogger;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -33,7 +34,7 @@ import org.operaton.bpm.engine.impl.util.ClockUtil;
 /**
  * @author Tassilo Weidner
  */
-public class HistoryCleanupSchedulerCmd implements Command<Void> {
+public @NullMarked class HistoryCleanupSchedulerCmd implements Command<Void> {
 
   protected static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 

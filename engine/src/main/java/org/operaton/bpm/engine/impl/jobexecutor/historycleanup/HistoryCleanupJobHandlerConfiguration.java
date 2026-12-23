@@ -20,6 +20,7 @@ import java.util.Calendar;
 import java.util.Date;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.jobexecutor.JobHandlerConfiguration;
 import org.operaton.bpm.engine.impl.util.JsonUtil;
@@ -27,7 +28,7 @@ import org.operaton.bpm.engine.impl.util.JsonUtil;
 /**
  * @author Svetlana Dorokhova
  */
-public class HistoryCleanupJobHandlerConfiguration implements JobHandlerConfiguration {
+public @NullMarked class HistoryCleanupJobHandlerConfiguration implements JobHandlerConfiguration {
 
   public static final int START_DELAY = 10;  //10 seconds
   public static final int MAX_DELAY = 60*60;  //hour

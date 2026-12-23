@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.tree;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.pvm.PvmScope;
 import org.operaton.bpm.engine.impl.pvm.delegate.ActivityExecution;
 
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.impl.pvm.delegate.ActivityExecution;
  * @author Philipp Ossler
  *
  */
-public class ActivityExecutionTuple {
+public @NullMarked class ActivityExecutionTuple {
 
   private final ActivityExecution execution;
   private final PvmScope scope;

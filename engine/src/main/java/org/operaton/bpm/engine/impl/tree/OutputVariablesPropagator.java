@@ -16,10 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.tree;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.pvm.delegate.ActivityExecution;
 import org.operaton.bpm.engine.impl.pvm.delegate.SubProcessActivityBehavior;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * Pass the output variables from the process instance of a subprocess to the
@@ -28,15 +32,15 @@ import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
  * @author Philipp Ossler
  *
  */
-public class OutputVariablesPropagator implements TreeVisitor<ActivityExecution> {
+public @NullMarked class OutputVariablesPropagator implements TreeVisitor<ActivityExecution> {
 
   @Override
   public void visit(ActivityExecution execution) {
 
     if (isProcessInstanceOfSubprocess(execution)) {
 
-      PvmExecutionImpl superExecution = (PvmExecutionImpl) execution.getSuperExecution();
-      ActivityImpl activity = superExecution.getActivity();
+      PvmExecutionImpl superExecution = (PvmExecutionImpl) requireNonNull(execution.getSuperExecution());
+      ActivityImpl activity = requireNonNull(superExecution.getActivity());
       SubProcessActivityBehavior subProcessActivityBehavior = (SubProcessActivityBehavior) activity.getActivityBehavior();
 
       subProcessActivityBehavior.passOutputVariables(superExecution, execution);

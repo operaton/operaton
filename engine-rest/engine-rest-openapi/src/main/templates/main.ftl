@@ -46,7 +46,7 @@
     },
     {
       "name": "Condition",
-      "description": "Provides an endpoint to trigger evaluation of condition-based start events. Send a condition variable map; the engine evaluates all condition start events and starts matching process instances."
+      "description": "Provides an endpoint to trigger evaluation of condition-based start events. Send a condition variable map; the engine evaluates all condition start events and starts matching process instances. See [Conditional Events](${docsUrl}/reference/bpmn20/events/conditional-events/) in the BPMN 2.0 Reference."
     },
     {
       "name": "Decision Definition",
@@ -66,7 +66,7 @@
     },
     {
       "name": "Event Subscription",
-      "description": "Represents a registered subscription to a BPMN event (message, signal, conditional, or compensate). Endpoints support listing and counting active event subscriptions across all process instances."
+      "description": "Represents a registered subscription to a BPMN event (message, signal, conditional, or compensate). Endpoints support listing and counting active event subscriptions across all process instances. See [Events](${docsUrl}/reference/bpmn20/events/) in the BPMN 2.0 Reference."
     },
     {
       "name": "Execution",
@@ -74,7 +74,7 @@
     },
     {
       "name": "External Task",
-      "description": "Represents a service task configured for external handling: the engine publishes the task, and an external worker process fetches, locks, and completes it. Endpoints support the full external task lifecycle: fetch-and-lock, complete, report failure, report BPMN error, extend lock, and unlock."
+      "description": "Represents a service task configured for external handling: the engine publishes the task, and an external worker process fetches, locks, and completes it. Endpoints support the full external task lifecycle: fetch-and-lock, complete, report failure, report BPMN error, extend lock, and unlock. See [Service Task](${docsUrl}/reference/bpmn20/tasks/service-task/#external-tasks) in the BPMN 2.0 Reference."
     },
     {
       "name": "Filter",
@@ -166,7 +166,7 @@
     },
     {
       "name": "Message",
-      "description": "Provides a single endpoint for correlating a named BPMN message to one or more waiting process instances or start events. Used to trigger message start events and resume processes waiting at intermediate message catch events."
+      "description": "Provides a single endpoint for correlating a named BPMN message to one or more waiting process instances or start events. Used to trigger message start events and resume processes waiting at intermediate message catch events. See [Message Events](${docsUrl}/reference/bpmn20/events/message-events/) in the BPMN 2.0 Reference."
     },
     {
       "name": "Metrics",
@@ -182,7 +182,7 @@
     },
     {
       "name": "Process Definition",
-      "description": "Represents a deployed BPMN process definition — the blueprint for creating process instances. Endpoints support listing, retrieving, starting instances, retrieving XML source and diagram images, suspending and activating, deleting, and querying statistics."
+      "description": "Represents a deployed BPMN process definition — the blueprint for creating process instances. Endpoints support listing, retrieving, starting instances, retrieving XML source and diagram images, suspending and activating, deleting, and querying statistics. See the [BPMN 2.0 Reference](${docsUrl}/reference/bpmn20/) for the supported BPMN elements."
     },
     {
       "name": "Process Instance",
@@ -190,7 +190,7 @@
     },
     {
       "name": "Signal",
-      "description": "Provides a single endpoint for throwing a named BPMN signal event to all active signal event handlers. Signals have global broadcast semantics — all matching handlers receive the signal simultaneously."
+      "description": "Provides a single endpoint for throwing a named BPMN signal event to all active signal event handlers. Signals have global broadcast semantics — all matching handlers receive the signal simultaneously. See [Signal Events](${docsUrl}/reference/bpmn20/events/signal-events/) in the BPMN 2.0 Reference."
     },
     {
       "name": "Schema Log",

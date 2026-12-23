@@ -19,12 +19,15 @@ package org.operaton.bpm.engine.runtime;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * <p>A fluent builder for defining conditional start event correlation</p>
  *
  * @author Yana Vasileva
  */
-public interface ConditionEvaluationBuilder {
+public @NullMarked interface ConditionEvaluationBuilder {
 
   /**
    * <p>
@@ -57,7 +60,7 @@ public interface ConditionEvaluationBuilder {
    * @param variableValue the value of the variable to set
    * @return the builder
    */
-  ConditionEvaluationBuilder setVariable(String variableName, Object variableValue);
+  ConditionEvaluationBuilder setVariable(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a variables to the condition.</p>
@@ -66,7 +69,7 @@ public interface ConditionEvaluationBuilder {
    *          the map of variables
    * @return the builder
    */
-  ConditionEvaluationBuilder setVariables(Map<String, Object> variables);
+  ConditionEvaluationBuilder setVariables(Map<String, @Nullable Object> variables);
 
   /**
    * Specify a tenant to correlate a condition to. The condition can only be

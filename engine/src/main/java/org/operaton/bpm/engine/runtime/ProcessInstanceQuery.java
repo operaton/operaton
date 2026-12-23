@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.runtime;
 import java.io.Serializable;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.query.Query;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Frederik Heremans
  * @author Falko Menge
  */
-public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, ProcessInstance> {
+public @NullMarked interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, ProcessInstance> {
 
   /**
    * Select the process instance with the given id
@@ -56,7 +59,7 @@ public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, Proces
   /**
    * Select process instance with the given business key, unique for the given process definition
    */
-  ProcessInstanceQuery processInstanceBusinessKey(String processInstanceBusinessKey, String processDefinitionKey);
+  ProcessInstanceQuery processInstanceBusinessKey(String processInstanceBusinessKey, @Nullable String processDefinitionKey);
 
   /**
    * Select process instances with a business key like the given value.
@@ -64,7 +67,7 @@ public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, Proces
    * @param processInstanceBusinessKeyLike The string can include the wildcard character '%' to express
    *                                       like-strategy: starts with (string%), ends with (%string) or contains (%string%).
    */
-  ProcessInstanceQuery processInstanceBusinessKeyLike(String processInstanceBusinessKeyLike);
+  ProcessInstanceQuery processInstanceBusinessKeyLike(@Nullable String processInstanceBusinessKeyLike);
 
   /**
    * Select the process instances which are defined by a process definition with
@@ -98,14 +101,14 @@ public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, Proces
    * Select the process instances which are a sub process instance of the given
    * super process instance.
    */
-  ProcessInstanceQuery superProcessInstanceId(String superProcessInstanceId);
+  ProcessInstanceQuery superProcessInstanceId(@Nullable String superProcessInstanceId);
 
   /**
    * Select the process instance that have as sub process instance the given
    * process instance. Note that there will always be maximum only <b>one</b>
    * such process instance that can be the result of this query.
    */
-  ProcessInstanceQuery subProcessInstanceId(String subProcessInstanceId);
+  ProcessInstanceQuery subProcessInstanceId(@Nullable String subProcessInstanceId);
 
   /**
    * Selects the process instances which are associated with the given case instance id.
@@ -146,7 +149,7 @@ public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, Proces
    *
    * @param name name of the variable, cannot be {@code null}.
    */
-  ProcessInstanceQuery variableValueEquals(String name, Object value);
+  ProcessInstanceQuery variableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select process instances which have a global variable with the given name, but
@@ -156,7 +159,7 @@ public interface ProcessInstanceQuery extends Query<ProcessInstanceQuery, Proces
    *
    * @param name name of the variable, cannot be {@code null}.
    */
-  ProcessInstanceQuery variableValueNotEquals(String name, Object value);
+  ProcessInstanceQuery variableValueNotEquals(String name, @Nullable Object value);
 
   /**
    * Only select process instances which have a variable value greater than the passed value.

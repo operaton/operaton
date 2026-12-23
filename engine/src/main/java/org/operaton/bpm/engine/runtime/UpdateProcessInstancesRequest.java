@@ -18,9 +18,11 @@ package org.operaton.bpm.engine.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 
-public interface UpdateProcessInstancesRequest {
+public @NullMarked interface UpdateProcessInstancesRequest {
 
   /**
    * Selects a list of process instances with the given list of ids.

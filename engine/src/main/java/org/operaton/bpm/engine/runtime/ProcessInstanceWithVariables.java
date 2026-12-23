@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.VariableMap;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface ProcessInstanceWithVariables extends ProcessInstance {
+public @NullMarked interface ProcessInstanceWithVariables extends ProcessInstance {
 
   /**
    * Returns the latest variables of the process instance.

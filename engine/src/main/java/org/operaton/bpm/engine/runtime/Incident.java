@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.runtime;
 
 import java.util.Date;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -40,7 +42,7 @@ import org.jspecify.annotations.Nullable;
  * @author roman.smirnov
  *
  */
-public interface Incident {
+public @NullMarked interface Incident {
 
   /**
    * Handler type for incidents created on job execution failure
@@ -80,36 +82,36 @@ public interface Incident {
   /**
    * Returns the incident message.
    */
-  String getIncidentMessage();
+  @Nullable String getIncidentMessage();
 
   /**
    * Returns the specific execution on which this
    * incident has happened.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * Returns the id of the activity of the process instance
    * on which this incident has happened.
    */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /**
    * Returns the id of the activity on which the last exception occurred.
    */
-  String getFailedActivityId();
+  @Nullable String getFailedActivityId();
 
   /**
    * Returns the specific process instance on which this
    * incident has happened.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * Returns the id of the process definition of this
    * process instance on which the incident has happened.
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Returns the id of the incident on which this incident
@@ -126,7 +128,7 @@ public interface Incident {
   /**
    * Returns the payload of this incident.
    */
-  String getConfiguration();
+  @Nullable String getConfiguration();
 
   /**
    * Returns the id of the tenant this incident belongs to. Can be <code>null</code>
@@ -138,16 +140,16 @@ public interface Incident {
    * Returns the id of the job definition the incident belongs to. Can be <code>null</code>
    * if the incident belongs to no job definition.
    */
-  String getJobDefinitionId();
+  @Nullable String getJobDefinitionId();
 
   /**
    * Returns the history payload of this incident.
    */
-  String getHistoryConfiguration();
+  @Nullable String getHistoryConfiguration();
 
   /**
    * Returns the annotation of this incident
    */
-  String getAnnotation();
+  @Nullable String getAnnotation();
 
 }

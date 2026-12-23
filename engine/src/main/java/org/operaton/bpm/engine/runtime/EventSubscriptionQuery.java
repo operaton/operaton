@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.query.Query;
  *
  * @author Thorben Lindhauer
  */
-public interface EventSubscriptionQuery extends Query<EventSubscriptionQuery, EventSubscription>{
+public @NullMarked interface EventSubscriptionQuery extends Query<EventSubscriptionQuery, EventSubscription>{
 
   /** Only select subscriptions with the given id. **/
   EventSubscriptionQuery eventSubscriptionId(String id);

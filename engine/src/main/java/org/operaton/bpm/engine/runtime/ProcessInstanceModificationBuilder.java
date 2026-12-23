@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -31,7 +33,7 @@ import org.operaton.bpm.engine.batch.Batch;
  *
  * @author Thorben Lindhauer
  */
-public interface ProcessInstanceModificationBuilder extends
+public @NullMarked interface ProcessInstanceModificationBuilder extends
   InstantiationBuilder<ProcessInstanceModificationInstantiationBuilder> {
 
   /**

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.RuntimeService;
 
 /**
@@ -26,19 +29,19 @@ import org.operaton.bpm.engine.RuntimeService;
  * @author Daniel Meyer
  *
  */
-public interface ActivityInstance extends ProcessElementInstance {
+public @NullMarked interface ActivityInstance extends ProcessElementInstance {
 
   /** the id of the activity */
   String getActivityId();
 
   /** the name of the activity */
-  String getActivityName();
+  @Nullable String getActivityName();
 
   /**
    * Type of the activity, corresponds to BPMN element name in XML (e.g. 'userTask').
    * The type of the Root activity instance (the one corresponding to the process instance will be 'processDefinition'.
    */
-  String getActivityType();
+  @Nullable String getActivityType();
 
   /** Returns the child activity instances.
    * Returns an empty list if there are no child instances */

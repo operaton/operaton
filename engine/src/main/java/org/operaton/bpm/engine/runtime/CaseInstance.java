@@ -16,16 +16,19 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Roman Smirnov
  *
  */
-public interface CaseInstance extends CaseExecution {
+public @NullMarked interface CaseInstance extends CaseExecution {
 
   /**
    * The business key of this process instance.
    */
-  String getBusinessKey();
+  @Nullable String getBusinessKey();
 
   /**
    * <p>Returns <code>true</code> if the case instance is completed.</p>

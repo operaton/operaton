@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.exception.NotFoundException;
 import org.operaton.bpm.engine.exception.NotValidException;
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.exception.NotValidException;
  * @author Roman Smirnov
  *
  */
-public interface CaseInstanceBuilder {
+public @NullMarked interface CaseInstanceBuilder {
 
   /**
    * <p>A business key can be provided to associate the case instance with a
@@ -49,13 +52,13 @@ public interface CaseInstanceBuilder {
    * @return the builder
    *
    */
-  CaseInstanceBuilder businessKey(String businessKey);
+  CaseInstanceBuilder businessKey(@Nullable String businessKey);
 
   /**
    * Specify the id of the tenant the case definition belongs to. Can only be
    * used when the definition is referenced by <code>key</code> and not by <code>id</code>.
    */
-  CaseInstanceBuilder caseDefinitionTenantId(String tenantId);
+  CaseInstanceBuilder caseDefinitionTenantId(@Nullable String tenantId);
 
   /**
    * Specify that the case definition belongs to no tenant. Can only be
@@ -75,7 +78,7 @@ public interface CaseInstanceBuilder {
    *
    * @throws NotValidException when the given variable name is {@code null}
    */
-  CaseInstanceBuilder setVariable(String variableName, Object variableValue);
+  CaseInstanceBuilder setVariable(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a map of variables to the case instance.</p>
@@ -85,7 +88,7 @@ public interface CaseInstanceBuilder {
    * @param variables the map of variables
    * @return the builder
    */
-  CaseInstanceBuilder setVariables(Map<String, Object> variables);
+  CaseInstanceBuilder setVariables(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * <p>Creates a new {@link CaseInstance}, which will be in the <code>ACTIVE</code> state.</p>

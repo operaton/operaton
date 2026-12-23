@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.runtime;
 import java.util.Collection;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.CaseService;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.exception.NotAllowedException;
@@ -86,7 +89,7 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * @author Roman Smirnov
  *
  */
-public interface CaseExecutionCommandBuilder {
+public @NullMarked interface CaseExecutionCommandBuilder {
 
   /**
    * <p>Pass a variable to the case execution. If the variable is not already
@@ -103,7 +106,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when the given variable name is {@code null} or the same variable
    *   should be removed in the same command
    */
-  CaseExecutionCommandBuilder setVariable(String variableName, Object variableValue);
+  CaseExecutionCommandBuilder setVariable(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a map of variables to the case execution. If the variables are not already
@@ -119,7 +122,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when one of the passed variables should be removed
    *         in the same command
    */
-  CaseExecutionCommandBuilder setVariables(Map<String, Object> variables);
+  CaseExecutionCommandBuilder setVariables(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * <p>Pass a local variable to the case execution (not considering parent scopes).</p>
@@ -134,7 +137,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when the given variable name is {@code null} or the same variable
    *   should be removed in the same command
    */
-  CaseExecutionCommandBuilder setVariableLocal(String variableName, Object variableValue);
+  CaseExecutionCommandBuilder setVariableLocal(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a map of variables to the case execution (not considering parent scopes).</p>
@@ -148,7 +151,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when one of the passed variables should be removed
    *         in the same command
    */
-  CaseExecutionCommandBuilder setVariablesLocal(Map<String, Object> variables);
+  CaseExecutionCommandBuilder setVariablesLocal(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * <p>Pass a variable name of a variable to be removed for a case execution.</p>
@@ -177,7 +180,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when one of the passed variables should be set
    *         in the same command
    */
-  CaseExecutionCommandBuilder removeVariables(Collection<String> variableNames);
+  CaseExecutionCommandBuilder removeVariables(@Nullable Collection<String> variableNames);
 
   /**
    * <p>Pass a variable name of a local variable to be removed for a case execution
@@ -207,7 +210,7 @@ public interface CaseExecutionCommandBuilder {
    * @throws NotValidException when one of the passed variables should be set
    *         in the same command
    */
-  CaseExecutionCommandBuilder removeVariablesLocal(Collection<String> variableNames);
+  CaseExecutionCommandBuilder removeVariablesLocal(@Nullable Collection<String> variableNames);
 
   /**
    * <p>Invoking this method will remove and/or set the passed variables.</p>

@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.NativeQuery;
 
 /**
  * Allows querying of {@link ProcessInstance}s via native (SQL) queries
  * @author Bernd Ruecker (Camunda)
  */
-public interface NativeProcessInstanceQuery extends NativeQuery<NativeProcessInstanceQuery, ProcessInstance> {
+public @NullMarked interface NativeProcessInstanceQuery extends NativeQuery<NativeProcessInstanceQuery, ProcessInstance> {
 
 }

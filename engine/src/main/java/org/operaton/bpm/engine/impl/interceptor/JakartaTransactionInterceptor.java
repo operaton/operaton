@@ -26,6 +26,9 @@ import jakarta.transaction.SystemException;
 import jakarta.transaction.Transaction;
 import jakarta.transaction.TransactionManager;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
@@ -33,7 +36,7 @@ import org.operaton.bpm.engine.impl.cmd.CommandLogger;
 /**
  * Jakarta Transactions-based implementation of the {@link AbstractTransactionInterceptor}
  */
-public class JakartaTransactionInterceptor extends AbstractTransactionInterceptor {
+public @NullMarked class JakartaTransactionInterceptor extends AbstractTransactionInterceptor {
 
   protected static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
@@ -65,7 +68,7 @@ public class JakartaTransactionInterceptor extends AbstractTransactionIntercepto
   }
 
   @Override
-  protected Transaction doSuspend() {
+  protected @Nullable Transaction doSuspend() {
     try {
       return transactionManager.suspend();
     } catch (SystemException e) {
@@ -74,7 +77,7 @@ public class JakartaTransactionInterceptor extends AbstractTransactionIntercepto
   }
 
   @Override
-  protected void doResume(Object tx) {
+  protected void doResume(@Nullable Object tx) {
     if (tx != null) {
       try {
         transactionManager.resume((Transaction) tx);

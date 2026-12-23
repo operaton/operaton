@@ -16,16 +16,19 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 
 
 /**
  * @author Tom Baeyens
  */
-public class CommandExecutorImpl extends CommandInterceptor {
+public @NullMarked class CommandExecutorImpl extends CommandInterceptor {
 
   @Override
-  public <T> T execute(Command<T> command) {
+  public <T> @Nullable T execute(Command<T> command) {
     return command.execute(Context.getCommandContext());
   }
 }

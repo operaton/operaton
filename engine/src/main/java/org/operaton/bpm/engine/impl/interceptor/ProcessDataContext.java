@@ -24,9 +24,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.Supplier;
 
-import org.operaton.bpm.application.ProcessApplicationReference;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
@@ -58,20 +59,20 @@ import org.operaton.commons.logging.MdcAccess;
  * <li>loggingContextTenantId - the context property for the tenant id</li>
  * </ul>
  */
-public class ProcessDataContext {
+public @NullMarked class ProcessDataContext {
 
   protected static final String NULL_VALUE = "~NULL_VALUE~";
 
-  protected String mdcPropertyActivityId;
-  protected String mdcPropertyActivityName;
-  protected String mdcPropertyApplicationName;
-  protected String mdcPropertyBusinessKey;
-  protected String mdcPropertyDefinitionId;
-  protected String mdcPropertyDefinitionKey;
-  protected String mdcPropertyInstanceId;
-  protected String mdcPropertyRootProcessInstanceId;
-  protected String mdcPropertyTenantId;
-  protected String mdcPropertyEngineName;
+  protected @Nullable String mdcPropertyActivityId;
+  protected @Nullable String mdcPropertyActivityName;
+  protected @Nullable String mdcPropertyApplicationName;
+  protected @Nullable String mdcPropertyBusinessKey;
+  protected @Nullable String mdcPropertyDefinitionId;
+  protected @Nullable String mdcPropertyDefinitionKey;
+  protected @Nullable String mdcPropertyInstanceId;
+  protected @Nullable String mdcPropertyRootProcessInstanceId;
+  protected @Nullable String mdcPropertyTenantId;
+  protected @Nullable String mdcPropertyEngineName;
 
   protected boolean handleMdc;
 
@@ -154,7 +155,7 @@ public class ProcessDataContext {
     parkExternalMDCProperty(configuration::getLoggingContextEngineName);
   }
 
-  protected String initProperty(final Supplier<String> configSupplier) {
+  protected @Nullable String initProperty(final Supplier<@Nullable String> configSupplier) {
     final String configValue = configSupplier.get();
     if (isNotBlank(configValue)) {
       mdcDataStacks.put(configValue, new ProcessDataStack(configValue));
@@ -162,7 +163,7 @@ public class ProcessDataContext {
     return configValue;
   }
 
-  protected String parkExternalMDCProperty(final Supplier<String> configSupplier) {
+  protected @Nullable String parkExternalMDCProperty(final Supplier<@Nullable String> configSupplier) {
     final String configValue = configSupplier.get();
 
     if (isNotBlank(configValue) && isNotBlank(MdcAccess.get(configValue))) {
@@ -268,7 +269,7 @@ public class ProcessDataContext {
     return activityIdStack.getCurrentValue();
   }
 
-  protected void addToStack(String value, String property) {
+  protected void addToStack(@Nullable String value, @Nullable String property) {
     if (!isNotBlank(property)) {
       return;
     }
@@ -277,7 +278,7 @@ public class ProcessDataContext {
     addToStack(stack, value);
   }
 
-  protected void addToStack(ProcessDataStack stack, String value) {
+  protected void addToStack(ProcessDataStack stack, @Nullable String value) {
     String current = stack.getCurrentValue();
     if (valuesEqual(current, value)) {
       return;
@@ -287,30 +288,30 @@ public class ProcessDataContext {
     sections.addToCurrentSection(stack);
   }
 
-  protected static boolean isNotBlank(String property) {
+  protected static boolean isNotBlank(@Nullable String property) {
     return property != null && !property.trim().isEmpty();
   }
 
-  protected static boolean valuesEqual(String val1, String val2) {
+  protected static boolean valuesEqual(@Nullable String val1, @Nullable String val2) {
     if (isNull(val1)) {
       return val2 == null;
     }
     return val1.equals(val2);
   }
 
-  protected static boolean isNull(String value) {
+  protected static boolean isNull(@Nullable String value) {
     return value == null || NULL_VALUE.equals(value);
   }
 
   protected static class ProcessDataStack {
 
-    protected String mdcName;
+    protected @Nullable String mdcName;
     protected Deque<String> deque = new ArrayDeque<>();
 
     /**
      * @param mdcName is optional. If present, any additions to a stack will also be reflected in the MDC context
      */
-    public ProcessDataStack(String mdcName) {
+    public ProcessDataStack(@Nullable String mdcName) {
       this.mdcName = mdcName;
     }
 
@@ -322,7 +323,7 @@ public class ProcessDataContext {
       return deque.peekFirst();
     }
 
-    public void pushCurrentValue(String value) {
+    public void pushCurrentValue(@Nullable String value) {
       deque.addFirst(value != null ? value : NULL_VALUE);
 
       updateMdcWithCurrentValue();

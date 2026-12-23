@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.interceptor;
 import java.sql.SQLException;
 import java.util.function.Supplier;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
@@ -26,6 +29,8 @@ import org.operaton.bpm.engine.impl.cmd.CommandLogger;
 import org.operaton.bpm.engine.impl.errorcode.BuiltinExceptionCode;
 import org.operaton.bpm.engine.impl.errorcode.ExceptionCodeProvider;
 import org.operaton.bpm.engine.impl.util.ExceptionUtil;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * A command interceptor to catch {@link ProcessEngineException} errors and assign error codes.
@@ -35,26 +40,26 @@ import org.operaton.bpm.engine.impl.util.ExceptionUtil;
  * based on the built-in or custom {@link ExceptionCodeProvider}.
  * </p>
  */
-public class ExceptionCodeInterceptor extends CommandInterceptor {
+public @NullMarked class ExceptionCodeInterceptor extends CommandInterceptor {
 
   protected static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
   public static final int MIN_CUSTOM_CODE = 20_000;
   public static final int MAX_CUSTOM_CODE = 39_999;
 
-  protected ExceptionCodeProvider builtinExceptionCodeProvider;
-  protected ExceptionCodeProvider customExceptionCodeProvider;
+  protected @Nullable ExceptionCodeProvider builtinExceptionCodeProvider;
+  protected @Nullable ExceptionCodeProvider customExceptionCodeProvider;
 
-  public ExceptionCodeInterceptor(ExceptionCodeProvider builtinExceptionCodeProvider,
-                                  ExceptionCodeProvider customExceptionCodeProvider) {
+  public ExceptionCodeInterceptor(@Nullable ExceptionCodeProvider builtinExceptionCodeProvider,
+                                  @Nullable ExceptionCodeProvider customExceptionCodeProvider) {
     this.builtinExceptionCodeProvider = builtinExceptionCodeProvider;
     this.customExceptionCodeProvider = customExceptionCodeProvider;
   }
 
   @Override
-  public <T> T execute(Command<T> command) {
+  public <T> @Nullable T execute(Command<T> command) {
     try {
-      return next.execute(command);
+      return requireNonNull(next).execute(command);
 
     } catch (ProcessEngineException pex) {
       assignCodeToException(pex);
@@ -73,8 +78,8 @@ public class ExceptionCodeInterceptor extends CommandInterceptor {
    * custom provider can override reserved codes.
    * </p>
    */
-  protected Integer provideCodeBySupplier(Supplier<Integer> builtinSupplier,
-                                          Supplier<Integer> customSupplier,
+  protected @Nullable Integer provideCodeBySupplier(Supplier<@Nullable Integer> builtinSupplier,
+                                          Supplier<@Nullable Integer> customSupplier,
                                           int initialCode) {
     boolean assignedByDelegationCode = initialCode != BuiltinExceptionCode.FALLBACK.getCode();
     boolean builtinProviderConfigured = builtinExceptionCodeProvider != null;
@@ -109,11 +114,11 @@ public class ExceptionCodeInterceptor extends CommandInterceptor {
     return null;
   }
 
-  protected Integer provideCode(ProcessEngineException pex, int initialCode) {
+  protected @Nullable Integer provideCode(ProcessEngineException pex, int initialCode) {
     SQLException sqlException = ExceptionUtil.unwrapException(pex);
 
-    Supplier<Integer> builtinSupplier;
-    Supplier<Integer> customSupplier;
+    Supplier<@Nullable Integer> builtinSupplier;
+    Supplier<@Nullable Integer> customSupplier;
     if (sqlException != null) {
       builtinSupplier = () -> builtinExceptionCodeProvider.provideCode(sqlException);
       customSupplier = () -> customExceptionCodeProvider.provideCode(sqlException);
@@ -143,7 +148,7 @@ public class ExceptionCodeInterceptor extends CommandInterceptor {
     }
   }
 
-  protected boolean codeReserved(Integer code) {
+  protected boolean codeReserved(@Nullable Integer code) {
     return code != null && code != BuiltinExceptionCode.FALLBACK.getCode() &&
         (code < MIN_CUSTOM_CODE || code > MAX_CUSTOM_CODE);
   }

@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Command context lifecycle events
  *
  * @author Daniel Meyer
  *
  */
-public interface CommandContextListener {
+public @NullMarked interface CommandContextListener {
 
   void onCommandContextClose(CommandContext commandContext);
 

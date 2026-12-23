@@ -20,10 +20,15 @@ import java.io.Serial;
 import java.util.ArrayList;
 import java.util.Objects;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+import static java.util.Objects.requireNonNull;
+
 /**
  * List of aggregated information on deployment ids and the number of related resources.
  */
-public class DeploymentMappings extends ArrayList<DeploymentMapping> {
+public @NullMarked class DeploymentMappings extends ArrayList<DeploymentMapping> {
 
   @Serial
   private static final long serialVersionUID = -868922966819588407L;
@@ -49,9 +54,9 @@ public class DeploymentMappings extends ArrayList<DeploymentMapping> {
   }
 
   @Override
-  public boolean remove(Object mapping) {
+  public boolean remove(@Nullable Object mapping) {
     if (super.remove(mapping)) {
-      overallIdCount -= ((DeploymentMapping) mapping).getCount();
+      overallIdCount -= requireNonNull((DeploymentMapping) mapping).getCount();
       return true;
     }
     return false;
@@ -69,9 +74,12 @@ public class DeploymentMappings extends ArrayList<DeploymentMapping> {
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (this == obj) {
       return true;
+    }
+    if (obj == null) {
+      return false;
     }
     if (!super.equals(obj)) {
       return false;

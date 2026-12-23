@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.batch;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.BatchStatistics;
 import org.operaton.bpm.engine.batch.BatchStatisticsQuery;
 import org.operaton.bpm.engine.impl.AbstractQuery;
@@ -30,19 +33,19 @@ import org.operaton.bpm.engine.impl.persistence.entity.SuspensionState;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery, BatchStatistics> implements BatchStatisticsQuery {
+public @NullMarked class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery, BatchStatistics> implements BatchStatisticsQuery {
 
   protected static final long serialVersionUID = 1L;
 
-  protected String batchId;
-  protected String type;
+  protected @Nullable String batchId;
+  protected @Nullable String type;
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
-  protected SuspensionState suspensionState;
-  protected String userId;
-  protected Date startedBefore;
-  protected Date startedAfter;
-  protected Boolean hasFailure;
+  protected String @Nullable[] tenantIds;
+  protected @Nullable SuspensionState suspensionState;
+  protected @Nullable String userId;
+  protected @Nullable Date startedBefore;
+  protected @Nullable Date startedAfter;
+  protected @Nullable Boolean hasFailure;
 
   public BatchStatisticsQueryImpl(CommandExecutor commandExecutor) {
     super(commandExecutor);
@@ -55,7 +58,7 @@ public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery
     return this;
   }
 
-  public String getBatchId() {
+  public @Nullable String getBatchId() {
     return batchId;
   }
 
@@ -66,7 +69,7 @@ public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery
     return this;
   }
 
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
 
@@ -78,7 +81,7 @@ public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery
     return this;
   }
 
-  public String[] getTenantIds() {
+  public String @Nullable[] getTenantIds() {
     return tenantIds;
   }
 
@@ -106,19 +109,19 @@ public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery
   }
 
   @Override
-  public BatchStatisticsQuery createdBy(final String userId) {
+  public BatchStatisticsQuery createdBy(final @Nullable String userId) {
     this.userId = userId;
     return this;
   }
 
   @Override
-  public BatchStatisticsQuery startedBefore(final Date date) {
+  public BatchStatisticsQuery startedBefore(final @Nullable Date date) {
     this.startedBefore = date;
     return this;
   }
 
   @Override
-  public BatchStatisticsQuery startedAfter(final Date date) {
+  public BatchStatisticsQuery startedAfter(final @Nullable Date date) {
     this.startedAfter = date;
     return this;
   }
@@ -135,7 +138,7 @@ public class BatchStatisticsQueryImpl extends AbstractQuery<BatchStatisticsQuery
     return this;
   }
 
-  public SuspensionState getSuspensionState() {
+  public @Nullable SuspensionState getSuspensionState() {
     return suspensionState;
   }
 

@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.batch.BatchMonitorJobHandler.BatchMonitorJobConfiguration;
@@ -30,7 +31,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * Job handler for batch monitor jobs. The batch monitor job
  * polls for the completion of the batch.
  */
-public class BatchMonitorJobHandler implements JobHandler<BatchMonitorJobConfiguration> {
+public @NullMarked class BatchMonitorJobHandler implements JobHandler<BatchMonitorJobConfiguration> {
 
   public static final String TYPE = "batch-monitor-job";
 
@@ -40,7 +41,7 @@ public class BatchMonitorJobHandler implements JobHandler<BatchMonitorJobConfigu
   }
 
   @Override
-  public void execute(BatchMonitorJobConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(BatchMonitorJobConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
 
     String batchId = configuration.getBatchId();
     BatchEntity batch = commandContext.getBatchManager().findBatchById(configuration.getBatchId());
@@ -57,23 +58,23 @@ public class BatchMonitorJobHandler implements JobHandler<BatchMonitorJobConfigu
   }
 
   @Override
-  public BatchMonitorJobConfiguration newConfiguration(String canonicalString) {
+  public BatchMonitorJobConfiguration newConfiguration(@Nullable String canonicalString) {
     return new BatchMonitorJobConfiguration(canonicalString);
   }
 
   public static class BatchMonitorJobConfiguration implements JobHandlerConfiguration {
-    protected String batchId;
+    protected @Nullable String batchId;
 
-    public BatchMonitorJobConfiguration(String batchId) {
+    public BatchMonitorJobConfiguration(@Nullable String batchId) {
       this.batchId = batchId;
     }
 
-    public String getBatchId() {
+    public @Nullable String getBatchId() {
       return batchId;
     }
 
     @Override
-    public String toCanonicalString() {
+    public @Nullable String toCanonicalString() {
       return batchId;
     }
   }

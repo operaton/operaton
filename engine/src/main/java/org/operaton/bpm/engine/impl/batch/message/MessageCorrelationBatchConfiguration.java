@@ -18,23 +18,26 @@ package org.operaton.bpm.engine.impl.batch.message;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchConfiguration;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 
-public class MessageCorrelationBatchConfiguration extends BatchConfiguration {
+public @NullMarked class MessageCorrelationBatchConfiguration extends BatchConfiguration {
 
-  protected String messageName;
+  protected @Nullable String messageName;
 
   public MessageCorrelationBatchConfiguration(List<String> ids,
-                                     String messageName,
-                                     String batchId) {
+                                     @Nullable String messageName,
+                                     @Nullable String batchId) {
     this(ids, null, messageName, batchId);
   }
 
   public MessageCorrelationBatchConfiguration(List<String> ids,
-                                     DeploymentMappings mappings,
-                                     String messageName,
-                                     String batchId) {
+                                     @Nullable DeploymentMappings mappings,
+                                     @Nullable String messageName,
+                                     @Nullable String batchId) {
     super(ids, mappings);
     this.messageName = messageName;
     this.batchId = batchId;
@@ -42,11 +45,11 @@ public class MessageCorrelationBatchConfiguration extends BatchConfiguration {
 
   public MessageCorrelationBatchConfiguration(List<String> ids,
                                      DeploymentMappings mappings,
-                                     String messageName) {
+                                     @Nullable String messageName) {
     this(ids, mappings, messageName, null);
   }
 
-  public String getMessageName() {
+  public @Nullable String getMessageName() {
     return messageName;
   }
 

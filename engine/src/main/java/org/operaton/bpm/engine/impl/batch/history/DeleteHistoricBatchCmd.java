@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.batch.history;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.BadUserRequestException;
@@ -26,11 +27,11 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 import org.operaton.bpm.engine.impl.util.EnsureUtil;
 
-public class DeleteHistoricBatchCmd implements Command<Object> {
+public @NullMarked class DeleteHistoricBatchCmd implements Command<Object> {
 
-  protected String batchId;
+  protected @Nullable String batchId;
 
-  public DeleteHistoricBatchCmd(String batchId) {
+  public DeleteHistoricBatchCmd(@Nullable String batchId) {
     this.batchId = batchId;
   }
 

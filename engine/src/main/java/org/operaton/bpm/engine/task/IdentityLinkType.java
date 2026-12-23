@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.task;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.TaskService;
 
 
@@ -28,7 +30,7 @@ import org.operaton.bpm.engine.TaskService;
  *
  * @author Joram Barrez
  */
-public final class IdentityLinkType {
+public final @NullMarked class IdentityLinkType {
 
   /* Activiti native roles */
 

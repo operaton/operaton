@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.task;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.NativeQuery;
 
 /**
  * Allows querying of {@link Task}s via native (SQL) queries
  * @author Bernd Ruecker (Camunda)
  */
-public interface NativeTaskQuery extends NativeQuery<NativeTaskQuery, Task> {
+public @NullMarked interface NativeTaskQuery extends NativeQuery<NativeTaskQuery, Task> {
 
 }

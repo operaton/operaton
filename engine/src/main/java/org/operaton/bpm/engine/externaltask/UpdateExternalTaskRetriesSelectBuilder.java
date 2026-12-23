@@ -18,44 +18,47 @@ package org.operaton.bpm.engine.externaltask;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 import org.operaton.bpm.engine.runtime.ProcessInstanceQuery;
 
-public interface UpdateExternalTaskRetriesSelectBuilder {
+public @NullMarked interface UpdateExternalTaskRetriesSelectBuilder {
 
   /**
    * Selects a list of external tasks with the given list of ids.
    */
-  UpdateExternalTaskRetriesBuilder externalTaskIds(List<String> externalTaskIds);
+  UpdateExternalTaskRetriesBuilder externalTaskIds(@Nullable List<@Nullable String> externalTaskIds);
 
   /**
    * Selects a list of external tasks with the given list of ids.
    */
-  UpdateExternalTaskRetriesBuilder externalTaskIds(String... externalTaskIds);
+  UpdateExternalTaskRetriesBuilder externalTaskIds(@Nullable String @Nullable... externalTaskIds);
 
   /**
    * Selects a list of external tasks with the given list of process instances ids.
    */
-  UpdateExternalTaskRetriesBuilder processInstanceIds(List<String> processInstanceIds);
+  UpdateExternalTaskRetriesBuilder processInstanceIds(@Nullable List<@Nullable String> processInstanceIds);
 
   /**
    * Selects a list of external tasks with the given list of process instances ids.
    */
-  UpdateExternalTaskRetriesBuilder processInstanceIds(String... processInstanceIds);
+  UpdateExternalTaskRetriesBuilder processInstanceIds(@Nullable String @Nullable... processInstanceIds);
 
   /**
    * Selects a list of external tasks with the given external task query.
    */
-  UpdateExternalTaskRetriesBuilder externalTaskQuery(ExternalTaskQuery externalTaskQuery);
+  UpdateExternalTaskRetriesBuilder externalTaskQuery(@Nullable ExternalTaskQuery externalTaskQuery);
 
   /**
    * Selects a list of external tasks with the given process instance query.
    */
-  UpdateExternalTaskRetriesBuilder processInstanceQuery(ProcessInstanceQuery processInstanceQuery);
+  UpdateExternalTaskRetriesBuilder processInstanceQuery(@Nullable ProcessInstanceQuery processInstanceQuery);
 
   /**
    * Selects a list of external tasks with the given historic process instance query.
    */
-  UpdateExternalTaskRetriesBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery historicProcessInstanceQuery);
+  UpdateExternalTaskRetriesBuilder historicProcessInstanceQuery(@Nullable HistoricProcessInstanceQuery historicProcessInstanceQuery);
 
 }

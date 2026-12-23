@@ -18,12 +18,13 @@ package org.operaton.bpm.engine.batch.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Historic representation of a {@link org.operaton.bpm.engine.batch.Batch}.
  */
-public interface HistoricBatch {
+public @NullMarked interface HistoricBatch {
 
   /**
    * @return the id of the batch
@@ -73,7 +74,7 @@ public interface HistoricBatch {
   /**
    * @return the batch creator's user id
    */
-  String getCreateUserId();
+  @Nullable String getCreateUserId();
 
   /**
    * @return the date the batch was started
@@ -83,14 +84,14 @@ public interface HistoricBatch {
   /**
    * @return the date the batch was completed
    */
-  Date getEndTime();
+  @Nullable Date getEndTime();
 
   /** The time the historic batch will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /**
    * @return the date the batch execution started
    */
-  Date getExecutionStartTime();
+  @Nullable Date getExecutionStartTime();
 
 }

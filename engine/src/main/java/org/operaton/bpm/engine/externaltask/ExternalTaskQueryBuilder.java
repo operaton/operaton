@@ -18,11 +18,13 @@ package org.operaton.bpm.engine.externaltask;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface ExternalTaskQueryBuilder {
+public @NullMarked interface ExternalTaskQueryBuilder {
 
   /**
    * Specifies that tasks of a topic should be fetched and locked for

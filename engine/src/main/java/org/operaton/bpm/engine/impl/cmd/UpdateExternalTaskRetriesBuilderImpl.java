@@ -21,6 +21,7 @@ import java.util.stream.Stream;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.externaltask.ExternalTaskQuery;
 import org.operaton.bpm.engine.externaltask.UpdateExternalTaskRetriesBuilder;
@@ -99,19 +100,19 @@ public @NullMarked class UpdateExternalTaskRetriesBuilderImpl implements UpdateE
   }
 
   @Override
-  public UpdateExternalTaskRetriesBuilder externalTaskQuery(ExternalTaskQuery externalTaskQuery) {
+  public UpdateExternalTaskRetriesBuilder externalTaskQuery(@Nullable ExternalTaskQuery externalTaskQuery) {
     this.externalTaskQuery = externalTaskQuery;
     return this;
   }
 
   @Override
-  public UpdateExternalTaskRetriesBuilder processInstanceQuery(ProcessInstanceQuery processInstanceQuery) {
+  public UpdateExternalTaskRetriesBuilder processInstanceQuery(@Nullable ProcessInstanceQuery processInstanceQuery) {
     this.processInstanceQuery = processInstanceQuery;
     return this;
   }
 
   @Override
-  public UpdateExternalTaskRetriesBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery historicProcessInstanceQuery) {
+  public UpdateExternalTaskRetriesBuilder historicProcessInstanceQuery(@Nullable HistoricProcessInstanceQuery historicProcessInstanceQuery) {
     this.historicProcessInstanceQuery = historicProcessInstanceQuery;
     return this;
   }

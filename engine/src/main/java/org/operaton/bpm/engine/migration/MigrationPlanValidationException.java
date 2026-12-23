@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.migration;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 
 /**
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.BadUserRequestException;
  *
  * @author Thorben Lindhauer
  */
-public class MigrationPlanValidationException extends BadUserRequestException {
+public @NullMarked class MigrationPlanValidationException extends BadUserRequestException {
 
   protected final transient MigrationPlanValidationReport validationReport;
 

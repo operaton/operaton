@@ -20,9 +20,10 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 import javax.script.ScriptEngineManager;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-public interface ScriptEngineResolver {
+public @NullMarked interface ScriptEngineResolver {
 
   void addScriptEngineFactory(ScriptEngineFactory scriptEngineFactory);
 

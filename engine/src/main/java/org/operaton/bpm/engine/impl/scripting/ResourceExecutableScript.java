@@ -20,6 +20,7 @@ import javax.script.Bindings;
 import javax.script.ScriptEngine;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
@@ -42,7 +43,7 @@ public @NullMarked class ResourceExecutableScript extends SourceExecutableScript
   }
 
   @Override
-  public Object evaluate(ScriptEngine engine, VariableScope variableScope, Bindings bindings) {
+  public @Nullable Object evaluate(ScriptEngine engine, @Nullable VariableScope variableScope, Bindings bindings) {
     if (scriptSource == null) {
       loadScriptSource();
     }

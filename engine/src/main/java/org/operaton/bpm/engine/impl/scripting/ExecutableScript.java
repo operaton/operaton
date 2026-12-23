@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.scripting;
 import javax.script.Bindings;
 import javax.script.ScriptEngine;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.DelegateCaseExecution;
 import org.operaton.bpm.engine.delegate.DelegateExecution;
@@ -32,7 +35,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
  * @author Daniel Meyer
  *
  */
-public abstract class ExecutableScript {
+public abstract @NullMarked class ExecutableScript {
 
   /** The language of the script. Used to resolve the
    * {@link ScriptEngine}. */
@@ -59,11 +62,11 @@ public abstract class ExecutableScript {
    * @throws ProcessEngineException in case the script cannot be evaluated.
    * @return the result of the script evaluation
    */
-  public Object execute(ScriptEngine scriptEngine, VariableScope variableScope, Bindings bindings) {
+  public @Nullable Object execute(ScriptEngine scriptEngine, @Nullable VariableScope variableScope, Bindings bindings) {
     return evaluate(scriptEngine, variableScope, bindings);
   }
 
-  protected String getActivityIdExceptionMessage(VariableScope variableScope) {
+  protected String getActivityIdExceptionMessage(@Nullable VariableScope variableScope) {
     String activityId = null;
     String definitionIdMessage = "";
 
@@ -91,6 +94,6 @@ public abstract class ExecutableScript {
     }
   }
 
-  protected abstract Object evaluate(ScriptEngine scriptEngine, VariableScope variableScope, Bindings bindings);
+  protected abstract @Nullable Object evaluate(ScriptEngine scriptEngine, @Nullable VariableScope variableScope, Bindings bindings);
 
 }

@@ -25,12 +25,14 @@ import java.util.Set;
 import javax.script.Bindings;
 import javax.script.ScriptEngine;
 
-import org.jspecify.annotations.NonNull;
-import org.operaton.bpm.engine.delegate.VariableScope;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
+
+import static java.util.Objects.requireNonNull;
 
 
 /**
@@ -50,7 +52,7 @@ import org.operaton.bpm.engine.impl.context.Context;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class ScriptBindings implements Bindings {
+public @NullMarked class ScriptBindings implements Bindings {
 
   /**
    * The script engine implementations put some key/value pairs into the binding.
@@ -79,14 +81,14 @@ public class ScriptBindings implements Bindings {
       );
 
   protected List<Resolver> scriptResolvers;
-  protected VariableScope variableScope;
+  protected @Nullable VariableScope variableScope;
 
   protected Bindings wrappedBindings;
 
   /** if true, all script variables will be set in the variable scope. */
   protected boolean autoStoreScriptVariables;
 
-  public ScriptBindings(List<Resolver> scriptResolvers, VariableScope variableScope, Bindings wrappedBindings) {
+  public ScriptBindings(List<Resolver> scriptResolvers, @Nullable VariableScope variableScope, Bindings wrappedBindings) {
     this.scriptResolvers = scriptResolvers;
     this.variableScope = variableScope;
     this.wrappedBindings = wrappedBindings;
@@ -110,7 +112,7 @@ public class ScriptBindings implements Bindings {
   }
 
   @Override
-  public Object get(Object key) {
+  public @Nullable Object get(Object key) {
     Object result = null;
 
     if(wrappedBindings.containsKey(key)) {
@@ -128,10 +130,10 @@ public class ScriptBindings implements Bindings {
   }
 
   @Override
-  public Object put(String name, Object value) {
+  public @Nullable Object put(String name, @Nullable Object value) {
 
     if(autoStoreScriptVariables && !UNSTORED_KEYS.contains(name)) {
-      Object oldValue = variableScope.getVariable(name);
+      Object oldValue = requireNonNull(variableScope).getVariable(name);
       variableScope.setVariable(name, value);
       return oldValue;
     }
@@ -140,12 +142,12 @@ public class ScriptBindings implements Bindings {
   }
 
   @Override
-  public @NonNull Set<java.util.Map.Entry<String, Object>> entrySet() {
+  public Set<java.util.Map.Entry<String, @Nullable Object>> entrySet() {
     return calculateBindingMap().entrySet();
   }
 
   @Override
-  public @NonNull Set<String> keySet() {
+  public Set<String> keySet() {
     return calculateBindingMap().keySet();
   }
 
@@ -155,12 +157,12 @@ public class ScriptBindings implements Bindings {
   }
 
   @Override
-  public @NonNull Collection<Object> values() {
+  public Collection<@Nullable Object> values() {
     return calculateBindingMap().values();
   }
 
   @Override
-  public void putAll(Map< ? extends String, ? extends Object> toMerge) {
+  public void putAll(Map< ? extends String, ? extends @Nullable Object> toMerge) {
     for (var entry : toMerge.entrySet()) {
       put(entry.getKey(), entry.getValue());
     }
@@ -189,9 +191,9 @@ public class ScriptBindings implements Bindings {
     return calculateBindingMap().isEmpty();
   }
 
-  protected Map<String, Object> calculateBindingMap() {
+  protected Map<String, @Nullable Object> calculateBindingMap() {
 
-    Map<String, Object> bindingMap = new HashMap<>();
+    Map<String, @Nullable Object> bindingMap = new HashMap<>();
 
     for (Resolver resolver : scriptResolvers) {
       for (String key : resolver.keySet()) {

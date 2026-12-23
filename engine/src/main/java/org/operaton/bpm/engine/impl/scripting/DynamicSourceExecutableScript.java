@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.scripting;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.delegate.VariableScope;
 
@@ -25,14 +28,14 @@ import org.operaton.bpm.engine.delegate.VariableScope;
  *
  * @author Sebastian Menski
  */
-public class DynamicSourceExecutableScript extends DynamicExecutableScript {
+public @NullMarked class DynamicSourceExecutableScript extends DynamicExecutableScript {
 
   public DynamicSourceExecutableScript(String language, Expression scriptSourceExpression) {
     super(scriptSourceExpression, language);
   }
 
   @Override
-  public String getScriptSource(VariableScope variableScope) {
+  public @Nullable String getScriptSource(@Nullable VariableScope variableScope) {
     return evaluateExpression(variableScope);
   }
 

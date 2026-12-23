@@ -21,6 +21,7 @@ import java.io.Reader;
 import java.lang.reflect.Method;
 import java.lang.reflect.Modifier;
 import jakarta.el.*;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import jakarta.el.ELContext;
 
@@ -42,12 +43,12 @@ import org.operaton.bpm.impl.juel.SimpleResolver;
  *
  * @author Frederik Heremans
  */
-public class JuelScriptEngine extends AbstractScriptEngine {
+public @NullMarked class JuelScriptEngine extends AbstractScriptEngine {
 
-  private ScriptEngineFactory scriptEngineFactory;
+  private @Nullable ScriptEngineFactory scriptEngineFactory;
   private final ExpressionFactory expressionFactory;
 
-  public JuelScriptEngine(ScriptEngineFactory scriptEngineFactory) {
+  public JuelScriptEngine(@Nullable ScriptEngineFactory scriptEngineFactory) {
     this.scriptEngineFactory = scriptEngineFactory;
     // Resolve the ExpressionFactory
     expressionFactory = ExpressionFactoryResolver.resolveExpressionFactory();
@@ -58,13 +59,13 @@ public class JuelScriptEngine extends AbstractScriptEngine {
   }
 
   @Override
-  public Object eval(String script, ScriptContext scriptContext) throws ScriptException {
+  public @Nullable Object eval(String script, ScriptContext scriptContext) throws ScriptException {
     ValueExpression expr = parse(script, scriptContext);
     return evaluateExpression(expr, scriptContext);
   }
 
   @Override
-  public Object eval(Reader reader, ScriptContext scriptContext) throws ScriptException {
+  public @Nullable Object eval(Reader reader, ScriptContext scriptContext) throws ScriptException {
     return eval(readFully(reader), scriptContext);
   }
 
@@ -83,7 +84,7 @@ public class JuelScriptEngine extends AbstractScriptEngine {
     return new SimpleBindings();
   }
 
-  private Object evaluateExpression(ValueExpression expr, ScriptContext ctx) throws ScriptException {
+  private @Nullable Object evaluateExpression(ValueExpression expr, ScriptContext ctx) throws ScriptException {
     try {
       return expr.getValue(createElContext(ctx));
     } catch (ELException elexp) {
@@ -162,7 +163,7 @@ public class JuelScriptEngine extends AbstractScriptEngine {
     return elContext;
   }
 
-  private static Method getPrintMethod() {
+  private static @Nullable Method getPrintMethod() {
     try {
       return JuelScriptEngine.class.getMethod("print", Object.class);
     } catch (Exception exp) {
@@ -171,7 +172,7 @@ public class JuelScriptEngine extends AbstractScriptEngine {
     }
   }
 
-  private static Method getImportMethod() {
+  private static @Nullable Method getImportMethod() {
     try {
       return JuelScriptEngine.class.getMethod("importFunctions", ScriptContext.class, String.class, Object.class);
     } catch (Exception exp) {
@@ -180,7 +181,7 @@ public class JuelScriptEngine extends AbstractScriptEngine {
     }
   }
 
-  public static void importFunctions(ScriptContext ctx, String namespace, Object obj) {
+  public static void importFunctions(ScriptContext ctx, @Nullable String namespace, @Nullable Object obj) {
     Class< ? > clazz = null;
     if (obj instanceof Class<?> classObj) {
       clazz = classObj;
@@ -234,7 +235,7 @@ public class JuelScriptEngine extends AbstractScriptEngine {
     }
 
     @Override
-    public ValueExpression setVariable(String name, ValueExpression value) {
+    public @Nullable ValueExpression setVariable(String name, @Nullable ValueExpression value) {
       ValueExpression previousValue = resolveVariable(name);
       scriptContext.setAttribute(name, value, ScriptContext.ENGINE_SCOPE);
       return previousValue;

@@ -16,13 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.scripting.env;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Resolver for environment scripts.
  *
  * @author Daniel Meyer
  *
  */
-public interface ScriptEnvResolver {
+public @NullMarked interface ScriptEnvResolver {
 
   /**
    * Resolves a set of environment scripts for a given script language.
@@ -31,6 +34,6 @@ public interface ScriptEnvResolver {
    * @return an array of environment script sources or empty array if this
    * resolver does not provide any scripts for the given language
    */
-  String[] resolve(String language);
+  String @Nullable[] resolve(String language);
 
 }

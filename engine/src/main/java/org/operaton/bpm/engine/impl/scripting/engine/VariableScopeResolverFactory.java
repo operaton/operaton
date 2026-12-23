@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.scripting.engine;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -24,7 +25,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
 /**
  * @author Tom Baeyens
  */
-public class VariableScopeResolverFactory implements ResolverFactory {
+public @NullMarked class VariableScopeResolverFactory implements ResolverFactory {
 
   @Override
   public @Nullable Resolver createResolver(@Nullable VariableScope variableScope) {

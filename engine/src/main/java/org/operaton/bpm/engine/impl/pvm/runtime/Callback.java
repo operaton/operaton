@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.pvm.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Represents a callback which should be called after work was done. This interface is similar to the
  * {@link java.util.concurrent.Callable} interface, with the exception that the callback method does not throw any
@@ -25,7 +28,7 @@ package org.operaton.bpm.engine.impl.pvm.runtime;
  * @param <R> the type of the callback result
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface Callback<P, R> {
+public @NullMarked interface Callback<P, R> {
 
   /**
    * The callback which should be called/executed after work was done.
@@ -33,5 +36,5 @@ public interface Callback<P, R> {
    * @param param the parameter for the callback
    * @return the result of the callback
    */
-  R callback(P param);
+  @Nullable R callback(P param);
 }

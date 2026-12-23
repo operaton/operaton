@@ -38,7 +38,7 @@ public abstract @NullMarked class CoreActivity extends CoreModelElement {
 
   protected @Nullable IoMapping ioMapping;
 
-  protected CoreActivity(String id) {
+  protected CoreActivity(@Nullable String id) {
     super(id);
   }
 

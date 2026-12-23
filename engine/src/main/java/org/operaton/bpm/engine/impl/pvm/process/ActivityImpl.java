@@ -24,6 +24,7 @@ import java.util.Map;
 
 import org.operaton.bpm.engine.impl.bpmn.helper.BpmnProperties;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParse;
 import org.operaton.bpm.engine.impl.pvm.PvmActivity;
@@ -38,7 +39,7 @@ import org.operaton.bpm.engine.impl.pvm.delegate.ActivityBehavior;
  * @author Daniel Meyer
  * @author Christopher Zell
  */
-public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds {
+public @NullMarked class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -48,12 +49,12 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
 
   /** the inner behavior of an activity. For activities which are flow scopes,
    * this must be a CompositeActivityBehavior. */
-  private transient ActivityBehavior activityBehavior;
+  private transient @Nullable ActivityBehavior activityBehavior;
 
   /** The start behavior for this activity. */
   protected ActivityStartBehavior activityStartBehavior = ActivityStartBehavior.DEFAULT;
 
-  protected ScopeImpl eventScope;
+  protected @Nullable ScopeImpl eventScope;
   protected ScopeImpl flowScope;
 
   protected boolean isScope;
@@ -61,7 +62,7 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
   protected boolean isAsyncBefore;
   protected boolean isAsyncAfter;
 
-  public ActivityImpl(String id, ProcessDefinitionImpl processDefinition) {
+  public ActivityImpl(@Nullable String id, ProcessDefinitionImpl processDefinition) {
     super(id, processDefinition);
   }
 
@@ -86,7 +87,7 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
   }
 
   @Override
-  public @Nullable TransitionImpl findOutgoingTransition(String transitionId) {
+  public @Nullable TransitionImpl findOutgoingTransition(@Nullable String transitionId) {
     return namedOutgoingTransitions.get(transitionId);
   }
 
@@ -111,11 +112,11 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
   }
 
   @Override
-  public ActivityBehavior getActivityBehavior() {
+  public @Nullable ActivityBehavior getActivityBehavior() {
     return activityBehavior;
   }
 
-  public void setActivityBehavior(ActivityBehavior activityBehavior) {
+  public void setActivityBehavior(@Nullable ActivityBehavior activityBehavior) {
     this.activityBehavior = activityBehavior;
   }
 
@@ -175,7 +176,7 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
     this.isAsyncAfter = isAsyncAfter;
   }
 
-  public String getActivityId() {
+  public @Nullable String getActivityId() {
     return super.getId();
   }
 
@@ -185,7 +186,7 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
   }
 
   @Override
-  public ScopeImpl getEventScope() {
+  public @Nullable ScopeImpl getEventScope() {
     return eventScope;
   }
 
@@ -313,27 +314,27 @@ public class ActivityImpl extends ScopeImpl implements PvmActivity, HasDIBounds 
   /**
    * The delegate for the async before attribute update.
    */
-  protected transient AsyncBeforeUpdate delegateAsyncBeforeUpdate;
+  protected transient @Nullable AsyncBeforeUpdate delegateAsyncBeforeUpdate;
   /**
    * The delegate for the async after attribute update.
    */
-  protected transient AsyncAfterUpdate delegateAsyncAfterUpdate;
+  protected transient @Nullable AsyncAfterUpdate delegateAsyncAfterUpdate;
 
   @SuppressWarnings("unused")
-  public AsyncBeforeUpdate getDelegateAsyncBeforeUpdate() {
+  public @Nullable AsyncBeforeUpdate getDelegateAsyncBeforeUpdate() {
     return delegateAsyncBeforeUpdate;
   }
 
-  public void setDelegateAsyncBeforeUpdate(AsyncBeforeUpdate delegateAsyncBeforeUpdate) {
+  public void setDelegateAsyncBeforeUpdate(@Nullable AsyncBeforeUpdate delegateAsyncBeforeUpdate) {
     this.delegateAsyncBeforeUpdate = delegateAsyncBeforeUpdate;
   }
 
   @SuppressWarnings("unused")
-  public AsyncAfterUpdate getDelegateAsyncAfterUpdate() {
+  public @Nullable AsyncAfterUpdate getDelegateAsyncAfterUpdate() {
     return delegateAsyncAfterUpdate;
   }
 
-  public void setDelegateAsyncAfterUpdate(AsyncAfterUpdate delegateAsyncAfterUpdate) {
+  public void setDelegateAsyncAfterUpdate(@Nullable AsyncAfterUpdate delegateAsyncAfterUpdate) {
     this.delegateAsyncAfterUpdate = delegateAsyncAfterUpdate;
   }
 

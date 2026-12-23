@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.pvm;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.delegate.ExecutionListener;
@@ -34,7 +35,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ActivityStartBehavior;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public interface PvmActivity extends PvmScope {
+public @NullMarked interface PvmActivity extends PvmScope {
 
   /**
    * The inner behavior of an activity. The inner behavior is the logic which is executed after
@@ -46,7 +47,7 @@ public interface PvmActivity extends PvmScope {
    *
    * @return the inner behavior of the activity
    */
-  ActivityBehavior getActivityBehavior();
+  @Nullable ActivityBehavior getActivityBehavior();
 
   /**
    * The start behavior of an activity. The start behavior is executed before the
@@ -61,7 +62,7 @@ public interface PvmActivity extends PvmScope {
    * @param transitionId the id of the transition to find
    * @return the transition or {@code null} in case it cannot be found
    */
-  @Nullable PvmTransition findOutgoingTransition(String transitionId);
+  @Nullable PvmTransition findOutgoingTransition(@Nullable String transitionId);
 
   /**
    * @return the list of outgoing sequence flows (transitions)

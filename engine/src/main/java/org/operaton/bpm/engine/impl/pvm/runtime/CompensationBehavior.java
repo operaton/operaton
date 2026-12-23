@@ -18,9 +18,14 @@ package org.operaton.bpm.engine.impl.pvm.runtime;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParse;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * Contains the oddities required by compensation due to the execution structures it creates.
@@ -28,7 +33,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
  *
  * @author Thorben Lindhauer
  */
-public final class CompensationBehavior {
+public final @NullMarked class CompensationBehavior {
 
   private CompensationBehavior() {
   }
@@ -83,10 +88,10 @@ public final class CompensationBehavior {
     }
   }
 
-  public static String getParentActivityInstanceId(PvmExecutionImpl execution) {
+  public static @Nullable String getParentActivityInstanceId(PvmExecutionImpl execution) {
     Map<ScopeImpl, PvmExecutionImpl> activityExecutionMapping = execution.createActivityExecutionMapping();
-    PvmExecutionImpl parentScopeExecution = activityExecutionMapping.get(execution.getActivity().getFlowScope());
+    PvmExecutionImpl parentScopeExecution = activityExecutionMapping.get(requireNonNull(execution.getActivity()).getFlowScope());
 
-    return parentScopeExecution.getParentActivityInstanceId();
+    return requireNonNull(parentScopeExecution).getParentActivityInstanceId();
   }
 }

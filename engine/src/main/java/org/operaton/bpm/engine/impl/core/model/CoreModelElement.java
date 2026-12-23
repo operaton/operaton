@@ -53,7 +53,7 @@ public abstract @NullMarked class CoreModelElement implements Serializable {
 
   protected Map<String, List<VariableListener<?>>> variableListeners = new HashMap<>();
 
-  protected CoreModelElement(String id) {
+  protected CoreModelElement(@Nullable String id) {
     this.id = id;
   }
 

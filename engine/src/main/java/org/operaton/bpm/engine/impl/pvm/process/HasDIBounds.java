@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.process;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * Marks implementing class as having DI-information bounded by a rectangle
@@ -23,7 +25,7 @@ package org.operaton.bpm.engine.impl.pvm.process;
  *
  * @author Frederik Heremans
  */
-public interface HasDIBounds {
+public @NullMarked interface HasDIBounds {
 
   int getWidth();
   int getHeight();

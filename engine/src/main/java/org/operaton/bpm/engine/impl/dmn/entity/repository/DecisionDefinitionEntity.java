@@ -21,6 +21,7 @@ import java.io.Serializable;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.dmn.engine.impl.DmnDecisionImpl;
@@ -35,33 +36,33 @@ import org.operaton.bpm.engine.impl.persistence.deploy.cache.DeploymentCache;
 import org.operaton.bpm.engine.impl.repository.ResourceDefinitionEntity;
 import org.operaton.bpm.engine.repository.DecisionDefinition;
 
-public class DecisionDefinitionEntity extends DmnDecisionImpl implements DecisionDefinition, ResourceDefinitionEntity<DecisionDefinitionEntity>, DbEntity, HasDbRevision, Serializable {
+public @NullMarked class DecisionDefinitionEntity extends DmnDecisionImpl implements DecisionDefinition, ResourceDefinitionEntity<DecisionDefinitionEntity>, DbEntity, HasDbRevision, Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
   protected static final EnginePersistenceLogger LOG = ProcessEngineLogger.PERSISTENCE_LOGGER;
 
-  protected String id;
+  protected @Nullable String id;
   protected int revision = 1;
-  protected String category;
+  protected @Nullable String category;
   protected int version;
-  protected String deploymentId;
-  protected String resourceName;
-  protected String diagramResourceName;
+  protected @Nullable String deploymentId;
+  protected @Nullable String resourceName;
+  protected @Nullable String diagramResourceName;
   protected @Nullable String tenantId;
-  protected String decisionRequirementsDefinitionId;
-  protected String decisionRequirementsDefinitionKey;
+  protected @Nullable String decisionRequirementsDefinitionId;
+  protected @Nullable String decisionRequirementsDefinitionKey;
 
   // firstVersion is true, when version == 1 or when
   // this definition does not have any previous definitions
   protected boolean firstVersion;
-  protected String previousDecisionDefinitionId;
+  protected @Nullable String previousDecisionDefinitionId;
 
-  protected Integer historyTimeToLive;
-  protected String versionTag;
+  protected @Nullable Integer historyTimeToLive;
+  protected @Nullable String versionTag;
 
   @Override
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
@@ -86,32 +87,32 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
   @Override
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
   @Override
-  public String getCategory() {
+  public @Nullable String getCategory() {
     return category;
   }
 
   @Override
-  public void setCategory(String category) {
+  public void setCategory(@Nullable String category) {
     this.category = category;
   }
 
   @Override
-  public String getKey() {
+  public @Nullable String getKey() {
     return key;
   }
 
   @Override
-  public void setKey(String key) {
+  public void setKey(@Nullable String key) {
     this.key = key;
   }
 
@@ -127,32 +128,32 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   }
 
   @Override
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
   @Override
-  public void setDeploymentId(String deploymentId) {
+  public void setDeploymentId(@Nullable String deploymentId) {
     this.deploymentId = deploymentId;
   }
 
   @Override
-  public String getResourceName() {
+  public @Nullable String getResourceName() {
     return resourceName;
   }
 
   @Override
-  public void setResourceName(String resourceName) {
+  public void setResourceName(@Nullable String resourceName) {
     this.resourceName = resourceName;
   }
 
   @Override
-  public String getDiagramResourceName() {
+  public @Nullable String getDiagramResourceName() {
     return diagramResourceName;
   }
 
   @Override
-  public void setDiagramResourceName(String diagramResourceName) {
+  public void setDiagramResourceName(@Nullable String diagramResourceName) {
     this.diagramResourceName = diagramResourceName;
   }
 
@@ -167,20 +168,20 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   }
 
   @Override
-  public String getDecisionRequirementsDefinitionId() {
+  public @Nullable String getDecisionRequirementsDefinitionId() {
     return decisionRequirementsDefinitionId;
   }
 
-  public void setDecisionRequirementsDefinitionId(String decisionRequirementsDefinitionId) {
+  public void setDecisionRequirementsDefinitionId(@Nullable String decisionRequirementsDefinitionId) {
     this.decisionRequirementsDefinitionId = decisionRequirementsDefinitionId;
   }
 
   @Override
-  public String getDecisionRequirementsDefinitionKey() {
+  public @Nullable String getDecisionRequirementsDefinitionKey() {
     return decisionRequirementsDefinitionKey;
   }
 
-  public void setDecisionRequirementsDefinitionKey(String decisionRequirementsDefinitionKey) {
+  public void setDecisionRequirementsDefinitionKey(@Nullable String decisionRequirementsDefinitionKey) {
     this.decisionRequirementsDefinitionKey = decisionRequirementsDefinitionKey;
   }
 
@@ -209,7 +210,7 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   // previous decision definition //////////////////////////////////////////////
 
   @Override
-  public DecisionDefinitionEntity getPreviousDefinition() {
+  public @Nullable DecisionDefinitionEntity getPreviousDefinition() {
     DecisionDefinitionEntity previousDecisionDefinition = null;
 
     String previousDecisionDefId = getPreviousDecisionDefinitionId();
@@ -233,7 +234,7 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   /**
    * Returns the cached version if exists; does not update the entity from the database in that case
    */
-  protected DecisionDefinitionEntity loadDecisionDefinition(String decisionDefinitionId) {
+  protected @Nullable DecisionDefinitionEntity loadDecisionDefinition(String decisionDefinitionId) {
     ProcessEngineConfigurationImpl configuration = Context.getProcessEngineConfiguration();
     DeploymentCache deploymentCache = configuration.getDeploymentCache();
 
@@ -253,12 +254,12 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
 
   }
 
-  public String getPreviousDecisionDefinitionId() {
+  public @Nullable String getPreviousDecisionDefinitionId() {
     ensurePreviousDecisionDefinitionIdInitialized();
     return previousDecisionDefinitionId;
   }
 
-  public void setPreviousDecisionDefinitionId(String previousDecisionDefinitionId) {
+  public void setPreviousDecisionDefinitionId(@Nullable String previousDecisionDefinitionId) {
     this.previousDecisionDefinitionId = previousDecisionDefinitionId;
   }
 
@@ -281,21 +282,21 @@ public class DecisionDefinitionEntity extends DmnDecisionImpl implements Decisio
   }
 
   @Override
-  public Integer getHistoryTimeToLive() {
+  public @Nullable Integer getHistoryTimeToLive() {
     return historyTimeToLive;
   }
 
   @Override
-  public void setHistoryTimeToLive(Integer historyTimeToLive) {
+  public void setHistoryTimeToLive(@Nullable Integer historyTimeToLive) {
     this.historyTimeToLive = historyTimeToLive;
   }
 
   @Override
-  public String getVersionTag() {
+  public @Nullable String getVersionTag() {
     return versionTag;
   }
 
-  public void setVersionTag(String versionTag) {
+  public void setVersionTag(@Nullable String versionTag) {
     this.versionTag = versionTag;
   }
 

@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.dmn.el;
 import jakarta.el.ELContext;
 import jakarta.el.ValueExpression;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.impl.spi.el.ElExpression;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.el.JuelExpressionManager;
@@ -30,7 +33,7 @@ import static org.operaton.bpm.engine.impl.context.Context.hasActiveCommandConte
  * @author Daniel Meyer
  *
  */
-public class ProcessEngineJuelElExpression implements ElExpression {
+public @NullMarked class ProcessEngineJuelElExpression implements ElExpression {
 
   protected final JuelExpressionManager expressionManager;
   protected final ValueExpression valueExpression;
@@ -41,7 +44,7 @@ public class ProcessEngineJuelElExpression implements ElExpression {
   }
 
   @Override
-  public Object getValue(VariableContext variableContext) {
+  public @Nullable Object getValue(VariableContext variableContext) {
     if(!hasActiveCommandContext()) {
       throw new ProcessEngineException("Expression can only be evaluated inside the context of the process engine");
     }

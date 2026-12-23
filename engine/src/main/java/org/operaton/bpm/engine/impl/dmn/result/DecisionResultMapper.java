@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.dmn.result;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionResult;
 import org.operaton.bpm.engine.ProcessEngineException;
 
@@ -24,7 +27,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  *
  * @author Philipp Ossler
  */
-public interface DecisionResultMapper {
+public @NullMarked interface DecisionResultMapper {
 
   /**
    * Maps the decision result into a value that can set as process variable.
@@ -35,6 +38,6 @@ public interface DecisionResultMapper {
    * @throws ProcessEngineException
    *           if the decision result can not be mapped
    */
-  Object mapDecisionResult(DmnDecisionResult decisionResult);
+  @Nullable Object mapDecisionResult(DmnDecisionResult decisionResult);
 
 }

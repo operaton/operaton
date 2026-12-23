@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.dmn.configuration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.delegate.DmnDecisionEvaluationListener;
 import org.operaton.bpm.dmn.engine.impl.DefaultDmnEngineConfiguration;
 import org.operaton.bpm.dmn.engine.impl.spi.el.DmnScriptEngineResolver;
@@ -41,14 +44,14 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  *
  * @author Philipp Ossler
  */
-public class DmnEngineConfigurationBuilder {
+public @NullMarked class DmnEngineConfigurationBuilder {
 
   protected final DefaultDmnEngineConfiguration dmnEngineConfiguration;
 
-  protected DmnHistoryEventProducer dmnHistoryEventProducer;
-  protected DmnScriptEngineResolver scriptEngineResolver;
-  protected ElProvider elProvider;
-  protected List<FeelCustomFunctionProvider> feelCustomFunctionProviders;
+  protected @Nullable DmnHistoryEventProducer dmnHistoryEventProducer;
+  protected @Nullable DmnScriptEngineResolver scriptEngineResolver;
+  protected @Nullable ElProvider elProvider;
+  protected @Nullable List<FeelCustomFunctionProvider> feelCustomFunctionProviders;
 
   /**
    * Creates a new builder to modify the given DMN engine configuration.
@@ -59,25 +62,25 @@ public class DmnEngineConfigurationBuilder {
     this.dmnEngineConfiguration = dmnEngineConfiguration;
   }
 
-  public DmnEngineConfigurationBuilder dmnHistoryEventProducer(DmnHistoryEventProducer dmnHistoryEventProducer) {
+  public DmnEngineConfigurationBuilder dmnHistoryEventProducer(@Nullable DmnHistoryEventProducer dmnHistoryEventProducer) {
     this.dmnHistoryEventProducer = dmnHistoryEventProducer;
 
     return this;
   }
 
-  public DmnEngineConfigurationBuilder scriptEngineResolver(DmnScriptEngineResolver scriptEngineResolver) {
+  public DmnEngineConfigurationBuilder scriptEngineResolver(@Nullable DmnScriptEngineResolver scriptEngineResolver) {
     this.scriptEngineResolver = scriptEngineResolver;
 
     return this;
   }
 
-  public DmnEngineConfigurationBuilder elProvider(ElProvider elProvider) {
+  public DmnEngineConfigurationBuilder elProvider(@Nullable ElProvider elProvider) {
     this.elProvider = elProvider;
 
     return this;
   }
 
-  public DmnEngineConfigurationBuilder feelCustomFunctionProviders(List<FeelCustomFunctionProvider> feelCustomFunctionProviders) {
+  public DmnEngineConfigurationBuilder feelCustomFunctionProviders(@Nullable List<FeelCustomFunctionProvider> feelCustomFunctionProviders) {
     this.feelCustomFunctionProviders = feelCustomFunctionProviders;
 
     return this;

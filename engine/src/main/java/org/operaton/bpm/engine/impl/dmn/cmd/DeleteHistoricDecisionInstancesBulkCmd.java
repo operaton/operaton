@@ -19,9 +19,10 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.operaton.bpm.engine.BadUserRequestException;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.history.UserOperationLogEntry;
@@ -37,7 +38,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotEmpty;
  * @author Svetlana Dorokhova
  *
  */
-public class DeleteHistoricDecisionInstancesBulkCmd implements Command<Object> {
+public @NullMarked class DeleteHistoricDecisionInstancesBulkCmd implements Command<Object> {
 
   protected final List<String> decisionInstanceIds;
 

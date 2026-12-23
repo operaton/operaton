@@ -21,6 +21,9 @@ import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractQuery;
 import org.operaton.bpm.engine.impl.Page;
@@ -33,36 +36,36 @@ import org.operaton.bpm.engine.repository.DecisionDefinitionQuery;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensurePositive;
 
-public class DecisionDefinitionQueryImpl extends AbstractQuery<DecisionDefinitionQuery, DecisionDefinition> implements DecisionDefinitionQuery {
+public @NullMarked class DecisionDefinitionQueryImpl extends AbstractQuery<DecisionDefinitionQuery, DecisionDefinition> implements DecisionDefinitionQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String id;
-  protected String[] ids;
-  protected String category;
-  protected String categoryLike;
-  protected String name;
-  protected String nameLike;
-  protected String deploymentId;
-  protected Date deployedAfter;
-  protected Date deployedAt;
-  protected String key;
-  protected String keyLike;
-  protected String resourceName;
-  protected String resourceNameLike;
-  protected Integer version;
+  protected @Nullable String id;
+  protected String @Nullable[] ids;
+  protected @Nullable String category;
+  protected @Nullable String categoryLike;
+  protected @Nullable String name;
+  protected @Nullable String nameLike;
+  protected @Nullable String deploymentId;
+  protected @Nullable Date deployedAfter;
+  protected @Nullable Date deployedAt;
+  protected @Nullable String key;
+  protected @Nullable String keyLike;
+  protected @Nullable String resourceName;
+  protected @Nullable String resourceNameLike;
+  protected @Nullable Integer version;
   protected boolean latest;
 
-  protected String decisionRequirementsDefinitionId;
-  protected String decisionRequirementsDefinitionKey;
+  protected @Nullable String decisionRequirementsDefinitionId;
+  protected @Nullable String decisionRequirementsDefinitionKey;
   protected boolean withoutDecisionRequirementsDefinition;
 
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
   protected boolean includeDefinitionsWithoutTenantId;
 
-  protected String versionTag;
-  protected String versionTagLike;
+  protected @Nullable String versionTag;
+  protected @Nullable String versionTagLike;
 
   // for internal use
   private boolean shouldJoinDeploymentTable;
@@ -309,7 +312,7 @@ public class DecisionDefinitionQueryImpl extends AbstractQuery<DecisionDefinitio
   }
 
   @Override
-  public List<DecisionDefinition> executeList(CommandContext commandContext, Page page) {
+  public List<DecisionDefinition> executeList(CommandContext commandContext, @Nullable Page page) {
     if (isDmnEnabled(commandContext)) {
       checkQueryOk();
       return commandContext
@@ -337,67 +340,67 @@ public class DecisionDefinitionQueryImpl extends AbstractQuery<DecisionDefinitio
 
   // getters ////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public String[] getIds() {
+  public String @Nullable[] getIds() {
     return ids;
   }
 
-  public String getCategory() {
+  public @Nullable String getCategory() {
     return category;
   }
 
-  public String getCategoryLike() {
+  public @Nullable String getCategoryLike() {
     return categoryLike;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public String getNameLike() {
+  public @Nullable String getNameLike() {
     return nameLike;
   }
 
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
-  public Date getDeployedAfter() {
+  public @Nullable Date getDeployedAfter() {
     return deployedAfter;
   }
 
-  public Date getDeployedAt() {
+  public @Nullable Date getDeployedAt() {
     return deployedAt;
   }
 
-  public String getKey() {
+  public @Nullable String getKey() {
     return key;
   }
 
-  public String getKeyLike() {
+  public @Nullable String getKeyLike() {
     return keyLike;
   }
 
-  public String getResourceName() {
+  public @Nullable String getResourceName() {
     return resourceName;
   }
 
-  public String getResourceNameLike() {
+  public @Nullable String getResourceNameLike() {
     return resourceNameLike;
   }
 
-  public Integer getVersion() {
+  public @Nullable Integer getVersion() {
     return version;
   }
 
-  public String getVersionTag() {
+  public @Nullable String getVersionTag() {
     return versionTag;
   }
 
-  public String getVersionTagLike() {
+  public @Nullable String getVersionTagLike() {
     return versionTagLike;
   }
 

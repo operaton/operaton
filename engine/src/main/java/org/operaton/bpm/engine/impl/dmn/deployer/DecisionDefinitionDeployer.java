@@ -20,6 +20,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.dmn.engine.DmnDecision;
@@ -44,11 +45,11 @@ import static org.operaton.bpm.engine.impl.ResourceSuffixes.DMN_RESOURCE_SUFFIXE
  * {@link DecisionRequirementsDefinitionDeployer} to avoid duplicated parsing, the DecisionRequirementsDefinitionDeployer must
  * process the deployment before this cacheDeployer.
  */
-public class DecisionDefinitionDeployer extends AbstractDefinitionDeployer<DecisionDefinitionEntity> {
+public @NullMarked class DecisionDefinitionDeployer extends AbstractDefinitionDeployer<DecisionDefinitionEntity> {
 
   protected static final DecisionLogger LOG = ProcessEngineLogger.DECISION_LOGGER;
 
-  protected DmnTransformer transformer;
+  protected @Nullable DmnTransformer transformer;
 
   @Override
   protected String[] getResourcesSuffixes() {
@@ -85,7 +86,7 @@ public class DecisionDefinitionDeployer extends AbstractDefinitionDeployer<Decis
     return decisions;
   }
 
-  protected DecisionRequirementsDefinitionEntity findDeployedDrdForResource(DeploymentEntity deployment, String resourceName) {
+  protected @Nullable DecisionRequirementsDefinitionEntity findDeployedDrdForResource(DeploymentEntity deployment, @Nullable String resourceName) {
     List<DecisionRequirementsDefinitionEntity> deployedDrds = deployment.getDeployedArtifacts(DecisionRequirementsDefinitionEntity.class);
     for (DecisionRequirementsDefinitionEntity deployedDrd : deployedDrds) {
       if (deployedDrd.getResourceName().equals(resourceName)) {
@@ -96,12 +97,12 @@ public class DecisionDefinitionDeployer extends AbstractDefinitionDeployer<Decis
   }
 
   @Override
-  protected DecisionDefinitionEntity findDefinitionByDeploymentAndKey(String deploymentId, String definitionKey) {
+  protected @Nullable DecisionDefinitionEntity findDefinitionByDeploymentAndKey(String deploymentId, String definitionKey) {
     return getDecisionDefinitionManager().findDecisionDefinitionByDeploymentAndKey(deploymentId, definitionKey);
   }
 
   @Override
-  protected DecisionDefinitionEntity findLatestDefinitionByKeyAndTenantId(String definitionKey, @Nullable String tenantId) {
+  protected @Nullable DecisionDefinitionEntity findLatestDefinitionByKeyAndTenantId(String definitionKey, @Nullable String tenantId) {
     return getDecisionDefinitionManager().findLatestDecisionDefinitionByKeyAndTenantId(definitionKey, tenantId);
   }
 
@@ -123,7 +124,7 @@ public class DecisionDefinitionDeployer extends AbstractDefinitionDeployer<Decis
 
   // getters/setters ///////////////////////////////////////////////////////////////////////////////////
 
-  public DmnTransformer getTransformer() {
+  public @Nullable DmnTransformer getTransformer() {
     return transformer;
   }
 

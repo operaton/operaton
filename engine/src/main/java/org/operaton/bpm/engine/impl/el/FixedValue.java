@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.el;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.BaseDelegateExecution;
 import org.operaton.bpm.engine.delegate.Expression;
@@ -27,7 +30,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
  *
  * @author Frederik Heremans
  */
-public class FixedValue implements Expression {
+public @NullMarked class FixedValue implements Expression {
 
   private final Object value;
 
@@ -36,17 +39,17 @@ public class FixedValue implements Expression {
   }
 
   @Override
-  public Object getValue(VariableScope variableScope) {
+  public Object getValue(@Nullable VariableScope variableScope) {
     return value;
   }
 
   @SuppressWarnings("unused")
-  public Object getValue(VariableScope variableScope, BaseDelegateExecution contextExecution) {
+  public Object getValue(@Nullable VariableScope variableScope, @Nullable BaseDelegateExecution contextExecution) {
     return getValue(variableScope);
   }
 
   @Override
-  public void setValue(Object value, VariableScope variableScope) {
+  public void setValue(@Nullable Object value, @Nullable VariableScope variableScope) {
     throw new ProcessEngineException("Cannot change fixed value");
   }
 

@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.el;
 import java.util.Map;
 import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  *
  * @author Frederik Heremans
  */
-public class ReadOnlyMapELResolver extends ELResolver {
+public @NullMarked class ReadOnlyMapELResolver extends ELResolver {
 
   protected Map<Object, Object> wrappedMap;
 
@@ -39,7 +41,7 @@ public class ReadOnlyMapELResolver extends ELResolver {
   }
 
   @Override
-  public @Nullable Object getValue(ELContext context, Object base, Object property) {
+  public @Nullable Object getValue(ELContext context, @Nullable Object base, @Nullable Object property) {
     if (base == null && wrappedMap.containsKey(property)) {
       context.setPropertyResolved(true);
       return wrappedMap.get(property);
@@ -48,24 +50,24 @@ public class ReadOnlyMapELResolver extends ELResolver {
   }
 
   @Override
-  public boolean isReadOnly(ELContext context, Object base, Object property) {
+  public boolean isReadOnly(ELContext context, @Nullable Object base, @Nullable Object property) {
     return true;
   }
 
   @Override
-  public void setValue(ELContext context, Object base, Object property, Object value) {
+  public void setValue(ELContext context, @Nullable Object base, @Nullable Object property, @Nullable Object value) {
     if(base == null && wrappedMap.containsKey(property)) {
       throw new ProcessEngineException("Cannot set value of '%s', it's read-only!".formatted(property));
     }
   }
 
   @Override
-  public Class<?> getCommonPropertyType(ELContext context, Object arg) {
+  public Class<?> getCommonPropertyType(ELContext context, @Nullable Object arg) {
     return Object.class;
   }
 
   @Override
-  public Class<?> getType(ELContext context, Object arg1, Object arg2) {
+  public Class<?> getType(ELContext context, @Nullable Object arg1, @Nullable Object arg2) {
     return Object.class;
   }
 }

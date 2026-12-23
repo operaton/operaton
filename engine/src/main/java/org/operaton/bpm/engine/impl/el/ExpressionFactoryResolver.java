@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.el;
 
 import jakarta.el.ExpressionFactory;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.impl.juel.ExpressionFactoryImpl;
 
 
@@ -26,7 +28,7 @@ import org.operaton.bpm.impl.juel.ExpressionFactoryImpl;
  *
  * @author Frederik Heremans
  */
-public final class ExpressionFactoryResolver {
+public final @NullMarked class ExpressionFactoryResolver {
   private ExpressionFactoryResolver() {
     // private constructor to prevent instantiation
   }

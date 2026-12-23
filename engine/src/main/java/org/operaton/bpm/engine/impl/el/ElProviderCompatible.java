@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.el;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.impl.spi.el.ElProvider;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.dmn.engine.impl.spi.el.ElProvider;
  * can provide one. A class that implements {@link ExpressionManager} may
  * implement this interface to be used as an {@link ElProvider} as well.
  */
-public interface ElProviderCompatible {
+public @NullMarked interface ElProviderCompatible {
 
   /**
    * @return an {@link ElProvider}

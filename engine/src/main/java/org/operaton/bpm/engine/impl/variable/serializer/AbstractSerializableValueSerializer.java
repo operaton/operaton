@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.variable.serializer;
 
 import java.util.Base64;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.util.StringUtil;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
@@ -32,7 +35,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @param <T> the type of the serializable value
  * @author Roman Smirnov
  */
-public abstract class AbstractSerializableValueSerializer<T extends SerializableValue> extends AbstractTypedValueSerializer<T> {
+public abstract @NullMarked class AbstractSerializableValueSerializer<T extends SerializableValue> extends AbstractTypedValueSerializer<T> {
 
   // the serialization data format used by this serializer
   protected String serializationDataFormat;
@@ -133,7 +136,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param asTransientValue whether the value is transient
    * @return the deserialized value
    */
-  protected abstract T createDeserializedValue(Object deserializedObject, String serializedStringValue, ValueFields valueFields, boolean asTransientValue);
+  protected abstract T createDeserializedValue(@Nullable Object deserializedObject, @Nullable String serializedStringValue, ValueFields valueFields, boolean asTransientValue);
 
   /**
    * Creates a serialized value from the given parameters.
@@ -143,7 +146,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param asTransientValue whether the value is transient
    * @return the serialized value
    */
-  protected abstract T createSerializedValue(String serializedStringValue, ValueFields valueFields, boolean asTransientValue);
+  protected abstract T createSerializedValue(@Nullable String serializedStringValue, ValueFields valueFields, boolean asTransientValue);
 
   /**
    * Writes the serialized value to the provided value fields.
@@ -152,7 +155,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param valueFields the fields to write to
    * @param serializedValue the serialized value as a byte array
    */
-  protected abstract void writeToValueFields(T value, ValueFields valueFields, byte[] serializedValue);
+  protected abstract void writeToValueFields(T value, ValueFields valueFields, byte @Nullable[] serializedValue);
 
   /**
    * Updates the typed value with the serialized string representation.
@@ -160,7 +163,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param value the typed value to update
    * @param serializedStringValue the serialized string representation
    */
-  protected abstract void updateTypedValue(T value, String serializedStringValue);
+  protected abstract void updateTypedValue(T value, @Nullable String serializedStringValue);
 
   /**
    * Reads the serialized value from the provided value fields as a byte array.
@@ -168,7 +171,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param valueFields the fields containing the serialized value
    * @return the serialized value as a byte array
    */
-  protected byte[] readSerializedValueFromFields(ValueFields valueFields) {
+  protected byte @Nullable[] readSerializedValueFromFields(ValueFields valueFields) {
     return valueFields.getByteArrayValue();
   }
 
@@ -178,7 +181,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param serializedByteValue the byte array to convert
    * @return the serialized string representation
    */
-  protected String getSerializedStringValue(byte[] serializedByteValue) {
+  protected @Nullable String getSerializedStringValue(byte @Nullable[] serializedByteValue) {
     if(serializedByteValue != null) {
       if(!isSerializationTextBased()) {
         serializedByteValue = Base64.getEncoder().encode(serializedByteValue);
@@ -196,7 +199,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param serializedStringValue the string to convert
    * @return the byte array representation
    */
-  protected byte[] getSerializedBytesValue(String serializedStringValue) {
+  protected byte @Nullable[] getSerializedBytesValue(@Nullable String serializedStringValue) {
     if(serializedStringValue != null) {
       byte[] serializedByteValue = StringUtil.toByteArray(serializedStringValue);
       if (!isSerializationTextBased()) {
@@ -266,7 +269,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @return the deserialized object
    * @throws Exception in case the object cannot be deserialized
    */
-  protected abstract Object deserializeFromByteArray(byte[] object, ValueFields valueFields) throws Exception;
+  protected abstract @Nullable Object deserializeFromByteArray(byte[] object, ValueFields valueFields) throws Exception;
 
   /**
    * Return true if the serialization is text based. Return false otherwise

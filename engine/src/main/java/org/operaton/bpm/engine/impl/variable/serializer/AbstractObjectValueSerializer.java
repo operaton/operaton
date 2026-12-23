@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.ObjectValueImpl;
@@ -29,7 +32,7 @@ import org.operaton.bpm.engine.variable.value.ObjectValue;
  * @author Daniel Meyer
  *
  */
-public abstract class AbstractObjectValueSerializer extends AbstractSerializableValueSerializer<ObjectValue> {
+public abstract @NullMarked class AbstractObjectValueSerializer extends AbstractSerializableValueSerializer<ObjectValue> {
 
   protected AbstractObjectValueSerializer(String serializationDataFormat) {
     super(ValueType.OBJECT, serializationDataFormat);
@@ -42,13 +45,13 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   }
 
   @Override
-  protected void writeToValueFields(ObjectValue value, ValueFields valueFields, byte[] serializedValue) {
+  protected void writeToValueFields(ObjectValue value, ValueFields valueFields, byte @Nullable[] serializedValue) {
     String objectTypeName = getObjectTypeName(value, valueFields);
     valueFields.setByteArrayValue(serializedValue);
     valueFields.setTextValue2(objectTypeName);
   }
 
-  protected String getObjectTypeName(ObjectValue value, ValueFields valueFields) {
+  protected @Nullable String getObjectTypeName(ObjectValue value, @Nullable ValueFields valueFields) {
     String objectTypeName = value.getObjectTypeName();
 
     if (objectTypeName == null && !value.isDeserialized() && value.getValueSerialized() != null) {
@@ -64,7 +67,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   }
 
   @Override
-  protected void updateTypedValue(ObjectValue value, String serializedStringValue) {
+  protected void updateTypedValue(ObjectValue value, @Nullable String serializedStringValue) {
     String objectTypeName = getObjectTypeName(value, null);
     ObjectValueImpl objectValue =(ObjectValueImpl) value;
     objectValue.setObjectTypeName(objectTypeName);
@@ -73,7 +76,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   }
 
   @Override
-  protected ObjectValue createDeserializedValue(Object deserializedObject, String serializedStringValue,
+  protected ObjectValue createDeserializedValue(@Nullable Object deserializedObject, @Nullable String serializedStringValue,
       ValueFields valueFields, boolean asTransientValue) {
     String objectTypeName = readObjectNameFromFields(valueFields);
     ObjectValueImpl objectValue = new ObjectValueImpl(deserializedObject, serializedStringValue, serializationDataFormat, objectTypeName, true);
@@ -83,7 +86,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
 
 
   @Override
-  protected ObjectValue createSerializedValue(String serializedStringValue, ValueFields valueFields,
+  protected ObjectValue createSerializedValue(@Nullable String serializedStringValue, ValueFields valueFields,
       boolean asTransientValue) {
     String objectTypeName = readObjectNameFromFields(valueFields);
     ObjectValueImpl objectValue = new ObjectValueImpl(null, serializedStringValue, serializationDataFormat, objectTypeName, false);
@@ -91,7 +94,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
     return objectValue;
   }
 
-  protected String readObjectNameFromFields(ValueFields valueFields) {
+  protected @Nullable String readObjectNameFromFields(ValueFields valueFields) {
     return valueFields.getTextValue2();
   }
 
@@ -108,7 +111,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
    * @param deserializedObject. Guaranteed not to be {@code null}
    * @return the type name fot the object.
    */
-  protected abstract String getTypeNameForDeserialized(Object deserializedObject);
+  protected abstract @Nullable String getTypeNameForDeserialized(Object deserializedObject);
 
   /**
    * Implementations must return a byte[] representation of the provided object.
@@ -122,7 +125,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   protected abstract byte[] serializeToByteArray(Object deserializedObject) throws Exception;
 
   @Override
-  protected Object deserializeFromByteArray(byte[] object, ValueFields valueFields) throws Exception {
+  protected @Nullable Object deserializeFromByteArray(byte[] object, ValueFields valueFields) throws Exception {
     String objectTypeName = readObjectNameFromFields(valueFields);
     return deserializeFromByteArray(object, objectTypeName);
   }
@@ -135,7 +138,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
    * @return the deserialized object
    * @throws Exception in case the object cannot be deserialized
    */
-  protected abstract Object deserializeFromByteArray(byte[] object, String objectTypeName) throws Exception;
+  protected abstract @Nullable Object deserializeFromByteArray(byte[] object, @Nullable String objectTypeName) throws Exception;
 
   /**
    * Return true if the serialization is text based. Return false otherwise

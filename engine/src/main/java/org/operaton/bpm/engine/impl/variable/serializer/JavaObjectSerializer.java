@@ -25,6 +25,9 @@ import java.io.ObjectOutputStream;
 import java.io.ObjectStreamClass;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.util.ReflectUtil;
 import org.operaton.bpm.engine.variable.Variables.SerializationDataFormats;
 
@@ -34,7 +37,7 @@ import org.operaton.bpm.engine.variable.Variables.SerializationDataFormats;
  * @author Daniel Meyer
  * @author Tom Baeyens
  */
-public class JavaObjectSerializer extends AbstractObjectValueSerializer {
+public @NullMarked class JavaObjectSerializer extends AbstractObjectValueSerializer {
 
   public static final String NAME = "serializable";
 
@@ -53,7 +56,7 @@ public class JavaObjectSerializer extends AbstractObjectValueSerializer {
   }
 
   @Override
-  protected Object deserializeFromByteArray(byte[] bytes, String objectTypeName) throws Exception {
+  protected @Nullable Object deserializeFromByteArray(byte[] bytes, @Nullable String objectTypeName) throws Exception {
     try (ByteArrayInputStream bais = new ByteArrayInputStream(bytes); ObjectInputStream ois = new ClassloaderAwareObjectInputStream(bais)) {
       return ois.readObject();
     }

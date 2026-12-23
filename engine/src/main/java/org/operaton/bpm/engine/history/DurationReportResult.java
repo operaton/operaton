@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * <p>Represents a report result about duration of completed instances for a given period.</p>
  *
@@ -24,7 +26,7 @@ package org.operaton.bpm.engine.history;
  * @author Roman Smirnov
  *
  */
-public interface DurationReportResult extends ReportResult {
+public @NullMarked interface DurationReportResult extends ReportResult {
 
   /**
    * <p>Returns the smallest duration of all completed instances,

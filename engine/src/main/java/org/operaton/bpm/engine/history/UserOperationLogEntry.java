@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.EntityTypes;
@@ -64,7 +65,7 @@ import org.operaton.bpm.engine.EntityTypes;
  * @author Daniel Meyer
  *
  */
-public interface UserOperationLogEntry {
+public @NullMarked interface UserOperationLogEntry {
 
   /** @deprecated Use {@link EntityTypes#TASK} instead. */
   @Deprecated(forRemoval = true, since = "1.0")
@@ -151,48 +152,48 @@ public interface UserOperationLogEntry {
   String getId();
 
   /** Deployment reference */
-  String getDeploymentId();
+  @Nullable String getDeploymentId();
 
   /** Process definition reference. */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Key of the process definition this log entry belongs to; <code>null</code> means any.
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** Root process instance reference. */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** Process instance reference. */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /** Execution reference. */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /** Case definition reference. */
-  String getCaseDefinitionId();
+  @Nullable String getCaseDefinitionId();
 
   /** Case instance reference. */
-  String getCaseInstanceId();
+  @Nullable String getCaseInstanceId();
 
   /** Case execution reference. */
-  String getCaseExecutionId();
+  @Nullable String getCaseExecutionId();
 
   /** Task instance reference. */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /** Job instance reference. */
-  String getJobId();
+  @Nullable String getJobId();
 
   /** Job definition reference. */
-  String getJobDefinitionId();
+  @Nullable String getJobDefinitionId();
 
   /** Batch reference. */
-  String getBatchId();
+  @Nullable String getBatchId();
 
   /** The User who performed the operation */
-  String getUserId();
+  @Nullable String getUserId();
 
   /** Timestamp of this change. */
   Date getTimestamp();
@@ -205,42 +206,42 @@ public interface UserOperationLogEntry {
    * created with a common operationId. This allows grouping multiple entries which are part of a composite operation.
    * </p>
    */
-  String getOperationId();
+  @Nullable String getOperationId();
 
   /** External task reference. */
-  String getExternalTaskId();
+  @Nullable String getExternalTaskId();
 
   /**
    * Type of this operation, like create, assign, claim and so on.
    *
    * @see #OPERATION_TYPE_ASSIGN and other fields beginning with OPERATION_TYPE
    */
-  String getOperationType();
+  @Nullable String getOperationType();
 
   /**
    * The type of the entity on which this operation was executed.
    *
    * @see #ENTITY_TYPE_TASK and other fields beginning with ENTITY_TYPE
    */
-  String getEntityType();
+  @Nullable String getEntityType();
 
   /** The property changed by this operation. */
-  String getProperty();
+  @Nullable String getProperty();
 
   /** The original value of the property. */
-  String getOrgValue();
+  @Nullable String getOrgValue();
 
   /** The new value of the property. */
-  String getNewValue();
+  @Nullable String getNewValue();
 
   /** The time the historic user operation log will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /** The category this entry is associated with */
-  String getCategory();
+  @Nullable String getCategory();
 
   /** An arbitrary annotation set by a user for auditing reasons */
-  String getAnnotation();
+  @Nullable String getAnnotation();
 
   /**
    * The id of the tenant this user operation log belongs to. Can be <code>null</code>

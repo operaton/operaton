@@ -16,11 +16,12 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 /**
  * @author Stefan Hentschel.
  */
-public interface HistoricTaskInstanceReportResult {
+public @NullMarked interface HistoricTaskInstanceReportResult {
 
   /**
    * <p>Returns the count of the grouped items.</p>
@@ -30,17 +31,17 @@ public interface HistoricTaskInstanceReportResult {
   /**
    * <p>Returns the process definition key for the selected definition key.</p>
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * <p>Returns the process definition id for the selected definition key</p>
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * <p></p>Returns the process definition name for the selected definition key</p>
    */
-  String getProcessDefinitionName();
+  @Nullable String getProcessDefinitionName();
 
   /**
    * <p>Returns the name of the task</p>
@@ -48,7 +49,7 @@ public interface HistoricTaskInstanceReportResult {
    * @return A task name when the query is triggered with a 'countByTaskName'. Else the return
    * value is {@code null}.
    */
-  String getTaskName();
+  @Nullable String getTaskName();
 
   /**
    * <p>Returns the id of the tenant task</p>

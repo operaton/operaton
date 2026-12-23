@@ -16,12 +16,13 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 /**
  * This interface defines the result of Cleanable historic process instance report.
  *
  */
-public interface CleanableHistoricProcessInstanceReportResult {
+public @NullMarked interface CleanableHistoricProcessInstanceReportResult {
 
   /**
    * Returns the process definition id for the selected definition.
@@ -36,7 +37,7 @@ public interface CleanableHistoricProcessInstanceReportResult {
   /**
    * Returns the process definition name for the selected definition.
    */
-  String getProcessDefinitionName();
+  @Nullable String getProcessDefinitionName();
 
   /**
    * Returns the process definition version for the selected definition.
@@ -46,7 +47,7 @@ public interface CleanableHistoricProcessInstanceReportResult {
   /**
    * Returns the history time to live for the selected definition.
    */
-  Integer getHistoryTimeToLive();
+  @Nullable Integer getHistoryTimeToLive();
 
   /**
    * Returns the amount of finished historic process instances.

@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Askar Akhmerov
  */
-public interface HistoricDecisionInstanceStatistics {
+public @NullMarked interface HistoricDecisionInstanceStatistics {
 
   /**
    * @return count of decision definition evaluations

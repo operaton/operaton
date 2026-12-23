@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.identity.GroupQuery;
@@ -42,7 +43,7 @@ import org.operaton.bpm.engine.task.IdentityLinkType;
  * based on the identity link operation
  * </p>
  */
-public interface HistoricIdentityLinkLog {
+public @NullMarked interface HistoricIdentityLinkLog {
 
   /**
    * Returns the id of historic identity link (Candidate or Assignee or Owner).
@@ -52,35 +53,35 @@ public interface HistoricIdentityLinkLog {
    * Returns the type of link (Candidate or Assignee or Owner).
    * See {@link IdentityLinkType} for the native supported types by the process engine.
    */
-  String getType();
+  @Nullable String getType();
 
   /**
    * If the identity link involves a user, then this will be a non-null id of a user.
    * That userId can be used to query for user information through the {@link UserQuery} API.
    */
-  String getUserId();
+  @Nullable String getUserId();
 
   /**
    * If the identity link involves a group, then this will be a non-null id of a group.
    * That groupId can be used to query for user information through the {@link GroupQuery} API.
    */
-  String getGroupId();
+  @Nullable String getGroupId();
 
   /**
    * The id of the task associated with this identity link.
    */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /**
    * Returns the userId of the user who assigns a task to the user
    *
    */
-  String getAssignerId();
+  @Nullable String getAssignerId();
 
   /**
    * Returns the type of identity link history (add or delete identity link)
    */
-  String getOperationType();
+  @Nullable String getOperationType();
 
   /**
    * Returns the time of identity link event (Creation/Deletion)
@@ -90,12 +91,12 @@ public interface HistoricIdentityLinkLog {
   /**
    * Returns the id of the related process definition
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Returns the key of the related process definition
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * Returns the id of the related tenant
@@ -106,9 +107,9 @@ public interface HistoricIdentityLinkLog {
    * Returns the root process instance id of
    * the related process instance
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** The time the historic identity link log will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
 }

@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.history;
 
 import java.util.Date;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,19 +25,19 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Christian Stettler
  */
-public interface HistoricActivityInstance {
+public @NullMarked interface HistoricActivityInstance {
 
   /** The unique identifier of this historic activity instance. */
   String getId();
 
   /** return the id of the parent activity instance */
-  String getParentActivityInstanceId();
+  @Nullable String getParentActivityInstanceId();
 
   /** The unique identifier of the activity in the process */
   String getActivityId();
 
   /** The display name for the activity */
-  String getActivityName();
+  @Nullable String getActivityName();
 
   /**
    * The activity type of the activity.
@@ -51,13 +52,13 @@ public interface HistoricActivityInstance {
   String getActivityType();
 
   /** Process definition key reference */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** Process definition reference */
   String getProcessDefinitionId();
 
   /** Root process instance reference */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** Process instance reference */
   String getProcessInstanceId();
@@ -66,25 +67,25 @@ public interface HistoricActivityInstance {
   String getExecutionId();
 
   /** The corresponding task in case of task activity */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /** The called process instance in case of call activity */
-  String getCalledProcessInstanceId();
+  @Nullable String getCalledProcessInstanceId();
 
   /** The called case instance in case of (case) call activity */
-  String getCalledCaseInstanceId();
+  @Nullable String getCalledCaseInstanceId();
 
   /** Assignee in case of user task activity */
-  String getAssignee();
+  @Nullable String getAssignee();
 
   /** Time when the activity instance started */
   Date getStartTime();
 
   /** Time when the activity instance ended */
-  Date getEndTime();
+  @Nullable Date getEndTime();
 
   /** Difference between {@link #getEndTime()} and {@link #getStartTime()}.  */
-  Long getDurationInMillis();
+  @Nullable Long getDurationInMillis();
 
   /** Did this activity instance complete a BPMN 2.0 scope */
   boolean isCompleteScope();
@@ -99,6 +100,6 @@ public interface HistoricActivityInstance {
   @Nullable String getTenantId();
 
   /** The time the historic activity instance will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
 }

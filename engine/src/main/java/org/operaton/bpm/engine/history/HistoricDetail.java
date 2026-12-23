@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.history;
 
 import java.util.Date;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 
@@ -26,43 +27,43 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Tom Baeyens
  */
-public interface HistoricDetail {
+public @NullMarked interface HistoricDetail {
 
   /** The unique DB id for this historic detail */
   String getId();
 
   /** The process definition key reference. */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** The process definition reference. */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /** The root process instance reference */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** The process instance reference. */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /** The activity reference in case this detail is related to an activity instance. */
-  String getActivityInstanceId();
+  @Nullable String getActivityInstanceId();
 
   /** The identifier for the path of execution. */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /** The case definition key reference. */
-  String getCaseDefinitionKey();
+  @Nullable String getCaseDefinitionKey();
 
   /** The case definition reference. */
-  String getCaseDefinitionId();
+  @Nullable String getCaseDefinitionId();
 
   /** The case instance reference. */
-  String getCaseInstanceId();
+  @Nullable String getCaseInstanceId();
 
   /** The case execution reference. */
-  String getCaseExecutionId();
+  @Nullable String getCaseExecutionId();
 
   /** The identifier for the task. */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /** The time when this detail occurred */
   Date getTime();
@@ -77,9 +78,9 @@ public interface HistoricDetail {
    * The id of operation. Helps to link records in different historic tables.
    * References operationId of user operation log entry.
    */
-  String getUserOperationId();
+  @Nullable String getUserOperationId();
 
   /** The time the historic detail will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
 }

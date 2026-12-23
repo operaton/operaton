@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.runtime.Incident;
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.runtime.Incident;
  * @author Roman Smirnov
  *
  */
-public interface HistoricIncident {
+public @NullMarked interface HistoricIncident {
 
   /**
    * Returns the unique identifier for this incident.
@@ -43,7 +44,7 @@ public interface HistoricIncident {
   /**
    * Time when the incident has been resolved or deleted.
    */
-  Date getEndTime();
+  @Nullable Date getEndTime();
 
   /**
    * Returns the type of this incident to identify the
@@ -60,65 +61,65 @@ public interface HistoricIncident {
   /**
    * Returns the incident message.
    */
-  String getIncidentMessage();
+  @Nullable String getIncidentMessage();
 
   /**
    * Returns the specific execution on which this
    * incident has happened.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * Returns the id of the activity of the process instance
    * on which this incident has happened.
    */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /**
    * Returns the specific root process instance id of the process instance
    * on which this incident has happened.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /**
    * Returns the specific process instance on which this
    * incident has happened.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * Returns the id of the process definition of this
    * process instance on which the incident has happened.
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Returns the key of the process definition of this
    * process instance on which the incident has happened.
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * Returns the id of the incident on which this incident
    * has been triggered.
    */
-  String getCauseIncidentId();
+  @Nullable String getCauseIncidentId();
 
   /**
    * Returns the id of the root incident on which
    * this transitive incident has been triggered.
    */
-  String getRootCauseIncidentId();
+  @Nullable String getRootCauseIncidentId();
 
   /**
    * Returns the payload of this incident.
    */
-  String getConfiguration();
+  @Nullable String getConfiguration();
 
   /**
    * Returns the history payload of this incident.
    */
-  String getHistoryConfiguration();
+  @Nullable String getHistoryConfiguration();
 
   /**
    * Returns <code>true</code>, iff the corresponding incident
@@ -148,18 +149,18 @@ public interface HistoricIncident {
    * Returns the id of the job definition the incident belongs to. Can be <code>null</code>
    * if the incident belongs to no job definition.
    */
-  String getJobDefinitionId();
+  @Nullable String getJobDefinitionId();
 
   /** The time the historic incident will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /**
    * Returns the id of the activity on which the last exception occurred.
    */
-  String getFailedActivityId();
+  @Nullable String getFailedActivityId();
 
   /**
    * Returns the annotation of this incident
    */
-  String getAnnotation();
+  @Nullable String getAnnotation();
 }

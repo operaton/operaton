@@ -16,23 +16,28 @@
  */
 package org.operaton.bpm.engine.impl.form.handler;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.TaskFormData;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Roman Smirnov
  *
  */
-public class DelegateTaskFormHandler extends DelegateFormHandler implements TaskFormHandler {
+public @NullMarked class DelegateTaskFormHandler extends DelegateFormHandler implements TaskFormHandler {
 
-  public DelegateTaskFormHandler(TaskFormHandler formHandler, DeploymentEntity deployment) {
-    super(formHandler, deployment.getId());
+  public DelegateTaskFormHandler(TaskFormHandler formHandler, @Nullable DeploymentEntity deployment) {
+    super(formHandler, requireNonNull(deployment).getId());
   }
 
   @Override
-  public TaskFormData createTaskForm(final TaskEntity task) {
+  public @Nullable TaskFormData createTaskForm(final TaskEntity task) {
     return performContextSwitch(() -> {
       CreateTaskFormInvocation invocation = new CreateTaskFormInvocation((TaskFormHandler) formHandler, task);
       Context.getProcessEngineConfiguration()

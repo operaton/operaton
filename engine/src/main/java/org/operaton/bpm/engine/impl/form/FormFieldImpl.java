@@ -21,85 +21,90 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.FormField;
 import org.operaton.bpm.engine.form.FormFieldValidationConstraint;
 import org.operaton.bpm.engine.form.FormType;
 import org.operaton.bpm.engine.variable.value.TypedValue;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  *
  * @author Daniel Meyer
  *
  */
-public class FormFieldImpl implements FormField {
+public @NullMarked class FormFieldImpl implements FormField {
 
   protected boolean businessKey;
-  protected String id;
-  protected String label;
-  protected FormType type;
-  protected Object defaultValue;
-  protected TypedValue value;
+  protected @Nullable String id;
+  protected @Nullable String label;
+  protected @Nullable FormType type;
+  protected @Nullable Object defaultValue;
+  protected @Nullable TypedValue value;
   protected List<FormFieldValidationConstraint> validationConstraints = new ArrayList<>();
-  protected Map<String, String> properties = new HashMap<>();
+  protected Map<@Nullable String, @Nullable String> properties = new HashMap<>();
 
   // getters / setters ///////////////////////////////////////////
 
   @Override
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
   @Override
-  public String getLabel() {
+  public @Nullable String getLabel() {
     return label;
   }
 
-  public void setLabel(String label) {
+  public void setLabel(@Nullable String label) {
     this.label = label;
   }
 
   @Override
-  public FormType getType() {
+  public @Nullable FormType getType() {
     return type;
   }
 
   @Override
   public String getTypeName() {
-    return type.getName();
+    return requireNonNull(type).getName();
   }
 
-  public void setType(FormType type) {
+  public void setType(@Nullable FormType type) {
     this.type = type;
   }
 
   @Override
-  public Object getDefaultValue() {
+  public @Nullable Object getDefaultValue() {
     return defaultValue;
   }
 
   @Override
-  public TypedValue getValue() {
+  public @Nullable TypedValue getValue() {
     return value;
   }
 
-  public void setDefaultValue(Object defaultValue) {
+  public void setDefaultValue(@Nullable Object defaultValue) {
     this.defaultValue = defaultValue;
   }
 
-  public void setValue(TypedValue value) {
+  public void setValue(@Nullable TypedValue value) {
     this.value = value;
   }
 
   @Override
-  public Map<String, String> getProperties() {
+  public Map<@Nullable String, @Nullable String> getProperties() {
     return properties;
   }
 
-  public void setProperties(Map<String, String> properties) {
+  public void setProperties(Map<@Nullable String, @Nullable String> properties) {
     this.properties = properties;
   }
 

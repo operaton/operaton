@@ -18,9 +18,10 @@ package org.operaton.bpm.engine.impl.form.handler;
 
 import java.util.Map;
 
-import org.operaton.bpm.engine.delegate.DelegateExecution;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorContext;
 import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
@@ -30,14 +31,14 @@ import org.operaton.bpm.engine.variable.VariableMap;
  * @author Daniel Meyer
  *
  */
-public class DefaultFormFieldValidatorContext implements FormFieldValidatorContext {
+public @NullMarked class DefaultFormFieldValidatorContext implements FormFieldValidatorContext {
 
   protected VariableScope variableScope;
-  protected String configuration;
+  protected @Nullable String configuration;
   protected VariableMap submittedValues;
   protected FormFieldHandler formFieldHandler;
 
-  public DefaultFormFieldValidatorContext(VariableScope variableScope, String configuration, VariableMap submittedValues,
+  public DefaultFormFieldValidatorContext(VariableScope variableScope, @Nullable String configuration, VariableMap submittedValues,
     FormFieldHandler formFieldHandler) {
     super();
     this.variableScope = variableScope;
@@ -70,11 +71,11 @@ public class DefaultFormFieldValidatorContext implements FormFieldValidatorConte
   }
 
   @Override
-  public String getConfiguration() {
+  public @Nullable String getConfiguration() {
     return configuration;
   }
 
-  public void setConfiguration(String configuration) {
+  public void setConfiguration(@Nullable String configuration) {
     this.configuration = configuration;
   }
 

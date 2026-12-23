@@ -21,6 +21,9 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.form.FormField;
@@ -35,22 +38,24 @@ import org.operaton.bpm.engine.variable.VariableMap;
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Daniel Meyer
  *
  */
-public class FormFieldHandler {
+public @NullMarked class FormFieldHandler {
   private static final StartProcessVariableScope START_PROCESS_VARIABLE_SCOPE = new StartProcessVariableScope();
 
-  protected String id;
-  protected Expression label;
-  protected AbstractFormFieldType type;
-  protected Expression defaultValueExpression;
-  protected Map<String, String> properties = new HashMap<>();
+  protected @Nullable String id;
+  protected @Nullable Expression label;
+  protected @Nullable AbstractFormFieldType type;
+  protected @Nullable Expression defaultValueExpression;
+  protected Map<@Nullable String, @Nullable String> properties = new HashMap<>();
   protected List<FormFieldValidationConstraintHandler> validationHandlers = new ArrayList<>();
   protected boolean businessKey;
 
-  public FormField createFormField(ExecutionEntity executionEntity) {
+  public FormField createFormField(@Nullable ExecutionEntity executionEntity) {
     FormFieldImpl formField = new FormFieldImpl();
 
     // set id
@@ -76,7 +81,7 @@ public class FormFieldHandler {
       defaultValue = defaultValueExpression.getValue(variableScope);
 
       if (defaultValue != null) {
-        formField.setDefaultValue(type.convertToModelValue(Variables.untypedValue(defaultValue)).getValue());
+        formField.setDefaultValue(requireNonNull(type).convertToModelValue(Variables.untypedValue(defaultValue)).getValue());
       } else {
         formField.setDefaultValue(null);
       }
@@ -87,16 +92,16 @@ public class FormFieldHandler {
     if (value != null) {
       final TypedValue formValue;
       try {
-        formValue = type.convertToFormValue(value);
+        formValue = requireNonNull(type).convertToFormValue(value);
       } catch (Exception exception) {
         throw new FormFieldValidationException(id, "failed to convert '%s'".formatted(id), exception);
       }
       formField.setValue(formValue);
     } else {
       // first, need to convert to model value since the default value may be a String Constant specified in the model xml.
-      TypedValue typedDefaultValue = type.convertToModelValue(Variables.untypedValue(defaultValue));
+      TypedValue typedDefaultValue = requireNonNull(type).convertToModelValue(Variables.untypedValue(defaultValue));
       // now convert to form value
-      formField.setValue(type.convertToFormValue(typedDefaultValue));
+      formField.setValue(requireNonNull(type).convertToFormValue(typedDefaultValue));
     }
 
     // properties
@@ -154,43 +159,43 @@ public class FormFieldHandler {
 
   // getters / setters //////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public Expression getLabel() {
+  public @Nullable Expression getLabel() {
     return label;
   }
 
-  public void setLabel(Expression name) {
+  public void setLabel(@Nullable Expression name) {
     this.label = name;
   }
 
-  public void setType(AbstractFormFieldType formType) {
+  public void setType(@Nullable AbstractFormFieldType formType) {
     this.type = formType;
   }
 
-  public void setProperties(Map<String, String> properties) {
+  public void setProperties(Map<@Nullable String, @Nullable String> properties) {
     this.properties = properties;
   }
 
-  public Map<String, String> getProperties() {
+  public Map<@Nullable String, @Nullable String> getProperties() {
     return properties;
   }
 
-  public FormType getType() {
+  public @Nullable FormType getType() {
     return type;
   }
 
-  public Expression getDefaultValueExpression() {
+  public @Nullable Expression getDefaultValueExpression() {
     return defaultValueExpression;
   }
 
-  public void setDefaultValueExpression(Expression defaultValue) {
+  public void setDefaultValueExpression(@Nullable Expression defaultValue) {
     this.defaultValueExpression = defaultValue;
   }
 

@@ -58,7 +58,7 @@ public abstract @NullMarked class AbstractNumericValidator implements FormFieldV
         .formatted(getClass().getSimpleName())+submittedValue);
   }
 
-  private boolean validateDoubleValue(Object submittedValue, Double doubleValue, String configurationString) {
+  private boolean validateDoubleValue(Object submittedValue, Double doubleValue, @Nullable String configurationString) {
     Double configuration;
     try {
       configuration = Double.parseDouble(configurationString);
@@ -69,7 +69,7 @@ public abstract @NullMarked class AbstractNumericValidator implements FormFieldV
     return validate(doubleValue, configuration);
   }
 
-  private boolean validateFloatValue(Object submittedValue, Float floatValue, String configurationString) {
+  private boolean validateFloatValue(Object submittedValue, Float floatValue, @Nullable String configurationString) {
     Float configuration;
     try {
       configuration = Float.parseFloat(configurationString);
@@ -80,7 +80,7 @@ public abstract @NullMarked class AbstractNumericValidator implements FormFieldV
     return validate(floatValue, configuration);
   }
 
-  private boolean validateLongValue(Object submittedValue, Long longValue, String configurationString) {
+  private boolean validateLongValue(Object submittedValue, Long longValue, @Nullable String configurationString) {
     Long configuration;
     try {
       configuration = Long.parseLong(configurationString);
@@ -91,7 +91,7 @@ public abstract @NullMarked class AbstractNumericValidator implements FormFieldV
     return validate(longValue, configuration);
   }
 
-  private boolean validateIntegerValue(Object submittedValue, Integer integerValue, String configurationString) {
+  private boolean validateIntegerValue(Object submittedValue, Integer integerValue, @Nullable String configurationString) {
     Integer configuration;
     try {
       configuration = Integer.parseInt(configurationString);
@@ -102,7 +102,7 @@ public abstract @NullMarked class AbstractNumericValidator implements FormFieldV
     return validate(integerValue, configuration);
   }
 
-  private boolean validateShortValue(Object submittedValue, Short shortValue, String configurationString) {
+  private boolean validateShortValue(Object submittedValue, Short shortValue, @Nullable String configurationString) {
     Short configuration;
     try {
       configuration = Short.parseShort(configurationString);

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.form.handler;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -31,20 +34,20 @@ import org.operaton.bpm.engine.variable.Variables;
 /**
  * @author Tom Baeyens
  */
-public class FormPropertyHandler {
+public @NullMarked class FormPropertyHandler {
   private static final StartProcessVariableScope START_PROCESS_VARIABLE_SCOPE = new StartProcessVariableScope();
 
-  protected String id;
-  protected String name;
-  protected AbstractFormFieldType type;
+  protected @Nullable String id;
+  protected @Nullable String name;
+  protected @Nullable AbstractFormFieldType type;
   protected boolean isReadable;
   protected boolean isWritable;
   protected boolean isRequired;
-  protected String variableName;
-  protected Expression variableExpression;
-  protected Expression defaultExpression;
+  protected @Nullable String variableName;
+  protected @Nullable Expression variableExpression;
+  protected @Nullable Expression defaultExpression;
 
-  public FormProperty createFormProperty(ExecutionEntity execution) {
+  public FormProperty createFormProperty(@Nullable ExecutionEntity execution) {
     FormPropertyImpl formProperty = new FormPropertyImpl(this);
     Object modelValue = null;
 
@@ -62,7 +65,7 @@ public class FormPropertyHandler {
     return formProperty;
   }
 
-  private Object getModelValue(ExecutionEntity execution, Object modelValue) {
+  private @Nullable Object getModelValue(@Nullable ExecutionEntity execution, @Nullable Object modelValue) {
     if (execution != null) {
       if (variableName != null || variableExpression == null) {
         final String varName = variableName != null ? variableName : id;
@@ -102,7 +105,7 @@ public class FormPropertyHandler {
     }
   }
 
-  private Object getSubmittedValue(VariableScope variableScope, VariableMap variables) {
+  private @Nullable Object getSubmittedValue(VariableScope variableScope, VariableMap variables) {
     if (variables.containsKey(id)) {
       if (type != null) {
         Object result = type.convertToModelValue(variables.getValueTyped(id));
@@ -138,27 +141,27 @@ public class FormPropertyHandler {
 
   // getters and setters //////////////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
-  public FormType getType() {
+  public @Nullable FormType getType() {
     return type;
   }
 
-  public void setType(AbstractFormFieldType type) {
+  public void setType(@Nullable AbstractFormFieldType type) {
     this.type = type;
   }
 
@@ -178,27 +181,27 @@ public class FormPropertyHandler {
     this.isRequired = isRequired;
   }
 
-  public String getVariableName() {
+  public @Nullable String getVariableName() {
     return variableName;
   }
 
-  public void setVariableName(String variableName) {
+  public void setVariableName(@Nullable String variableName) {
     this.variableName = variableName;
   }
 
-  public Expression getVariableExpression() {
+  public @Nullable Expression getVariableExpression() {
     return variableExpression;
   }
 
-  public void setVariableExpression(Expression variableExpression) {
+  public void setVariableExpression(@Nullable Expression variableExpression) {
     this.variableExpression = variableExpression;
   }
 
-  public Expression getDefaultExpression() {
+  public @Nullable Expression getDefaultExpression() {
     return defaultExpression;
   }
 
-  public void setDefaultExpression(Expression defaultExpression) {
+  public void setDefaultExpression(@Nullable Expression defaultExpression) {
     this.defaultExpression = defaultExpression;
   }
 

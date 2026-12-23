@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.core.variable.scope;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.execution.CmmnExecution;
 import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
 import org.operaton.bpm.model.cmmn.VariableTransition;

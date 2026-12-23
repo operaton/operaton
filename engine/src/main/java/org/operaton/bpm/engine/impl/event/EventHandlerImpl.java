@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.event;
 import java.util.Map;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ActivityTypes;
 import org.operaton.bpm.engine.impl.bpmn.behavior.EventSubProcessStartEventActivityBehavior;
 import org.operaton.bpm.engine.impl.bpmn.helper.BpmnProperties;

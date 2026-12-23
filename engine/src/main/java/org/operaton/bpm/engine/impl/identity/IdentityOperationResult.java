@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.identity;
 import java.io.Serializable;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.IdentityService;
 
 /**

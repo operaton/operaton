@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.diagnostics;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.telemetry.dto.ApplicationServerImpl;
 
 public final class PlatformDiagnosticsRegistry {

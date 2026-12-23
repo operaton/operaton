@@ -26,7 +26,7 @@ import org.operaton.bpm.engine.RepositoryService;
 public interface ResourceDefinition {
 
   /** unique identifier */
-  @Nullable String getId();
+  String getId();
 
   /** category name which is derived from the targetNamespace attribute in the definitions element */
   @Nullable String getCategory();
@@ -35,7 +35,7 @@ public interface ResourceDefinition {
   @Nullable String getName();
 
   /** unique name for all versions this definition */
-  @Nullable String getKey();
+  String getKey();
 
   /** version of this definition */
   int getVersion();

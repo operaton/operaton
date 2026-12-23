@@ -17,9 +17,9 @@
 package org.operaton.bpm.engine.impl.cfg;
 
 import javax.naming.NamingException;
-
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;

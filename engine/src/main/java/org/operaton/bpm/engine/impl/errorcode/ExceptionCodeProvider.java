@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.errorcode;
 import java.sql.SQLException;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.OptimisticLockingException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;

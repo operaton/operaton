@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.event;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.bpmn.behavior.ConditionalEventBehavior;
 import org.operaton.bpm.engine.impl.core.variable.event.VariableEvent;

@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.runtime;
 import java.util.List;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -71,12 +73,12 @@ public @NullMarked interface ModificationBuilder extends InstantiationBuilder<Mo
   /**
    * @param processInstanceIds the process instance ids to modify.
    */
-  ModificationBuilder processInstanceIds(List<String> processInstanceIds);
+  ModificationBuilder processInstanceIds(@Nullable List<String> processInstanceIds);
 
   /**
    * @param processInstanceIds the process instance ids to modify.
    */
-  ModificationBuilder processInstanceIds(String... processInstanceIds);
+  ModificationBuilder processInstanceIds(@Nullable String @Nullable... processInstanceIds);
 
   /**
    * @param processInstanceQuery a query which selects the process instances to modify.
@@ -95,7 +97,7 @@ public @NullMarked interface ModificationBuilder extends InstantiationBuilder<Mo
   ModificationBuilder skipIoMappings();
 
   /** Provides annotation for the current modification. */
-  ModificationBuilder setAnnotation(String annotation);
+  ModificationBuilder setAnnotation(@Nullable String annotation);
 
   /**
    * Execute the modification synchronously.
@@ -139,4 +141,3 @@ public @NullMarked interface ModificationBuilder extends InstantiationBuilder<Mo
    */
   ModificationBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery historicProcessInstanceQuery);
 }
-

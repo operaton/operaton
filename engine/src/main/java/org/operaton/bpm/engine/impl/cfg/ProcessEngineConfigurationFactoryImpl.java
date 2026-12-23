@@ -15,11 +15,12 @@
  */
 package org.operaton.bpm.engine.impl.cfg;
 
+import java.io.InputStream;
+
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.spi.ProcessEngineConfigurationFactory;
-
-import java.io.InputStream;
 
 /**
  * @since 1.1

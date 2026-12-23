@@ -21,9 +21,9 @@ import java.util.Date;
 import java.util.Objects;
 
 import org.jspecify.annotations.NullMarked;
-import org.operaton.bpm.engine.impl.ProcessEngineLogger;
-
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.jobexecutor.historycleanup.HistoryCleanupHelper;
 
 /**

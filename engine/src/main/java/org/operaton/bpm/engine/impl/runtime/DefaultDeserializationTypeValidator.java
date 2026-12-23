@@ -23,6 +23,7 @@ import java.util.Set;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.runtime.WhitelistingDeserializationTypeValidator;
 
 /**
@@ -43,12 +44,12 @@ public @NullMarked class DefaultDeserializationTypeValidator implements Whitelis
   protected Set<String> allowedPackages = new HashSet<>(ALLOWED_PACKAGES);
 
   @Override
-  public void setAllowedClasses(String deserializationAllowedClasses) {
+  public void setAllowedClasses(@Nullable String deserializationAllowedClasses) {
     extractElements(deserializationAllowedClasses, allowedClasses);
   }
 
   @Override
-  public void setAllowedPackages(String deserializationAllowedPackages) {
+  public void setAllowedPackages(@Nullable String deserializationAllowedPackages) {
     extractElements(deserializationAllowedPackages, allowedPackages);
   }
 

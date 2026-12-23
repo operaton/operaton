@@ -16,9 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.identity;
 
-import org.operaton.bpm.engine.impl.ProcessEngineLogger;
-
 import java.util.Date;
+
+import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
 /**
  * @since 2.3

@@ -20,6 +20,7 @@ import java.io.Serial;
 import java.util.List;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.filter.Filter;
 import org.operaton.bpm.engine.filter.FilterQuery;
 import org.operaton.bpm.engine.impl.AbstractQuery;

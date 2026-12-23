@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.runtime;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Validate a type before deserialization against a whitelist of allowed types
@@ -24,9 +25,9 @@ import org.jspecify.annotations.NullMarked;
 public @NullMarked interface WhitelistingDeserializationTypeValidator extends DeserializationTypeValidator {
 
   /** Set the allowed class names */
-  void setAllowedClasses(String deserializationAllowedClasses);
+  void setAllowedClasses(@Nullable String deserializationAllowedClasses);
 
   /** Set the allowed package names */
-  void setAllowedPackages(String deserializationAllowedPackages);
+  void setAllowedPackages(@Nullable String deserializationAllowedPackages);
 
 }

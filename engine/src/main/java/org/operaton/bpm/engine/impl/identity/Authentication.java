@@ -53,11 +53,11 @@ public class Authentication {
   public Authentication() {
   }
 
-  public Authentication(String authenticatedUserId, @Nullable List<String> groupIds) {
+  public Authentication(@Nullable String authenticatedUserId, @Nullable List<String> groupIds) {
     this(authenticatedUserId, groupIds, null);
   }
 
-  public Authentication(String authenticatedUserId, @Nullable List<String> authenticatedGroupIds, @Nullable List<String> authenticatedTenantIds) {
+  public Authentication(@Nullable String authenticatedUserId, @Nullable List<String> authenticatedGroupIds, @Nullable List<String> authenticatedTenantIds) {
     this.authenticatedUserId = authenticatedUserId;
 
     if (authenticatedGroupIds != null) {

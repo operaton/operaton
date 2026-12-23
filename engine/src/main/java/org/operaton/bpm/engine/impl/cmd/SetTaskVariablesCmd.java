@@ -20,6 +20,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.core.variable.scope.AbstractVariableScope;
 import org.operaton.bpm.engine.impl.core.variable.scope.VariableInstanceLifecycleListener;
@@ -28,8 +29,8 @@ import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Tom Baeyens
@@ -74,8 +75,8 @@ public @NullMarked class SetTaskVariablesCmd extends AbstractSetVariableCmd impl
   }
 
   @Override
-  protected ExecutionEntity getContextExecution() {
-    return requireNonNull(getEntity().getExecution());
+  protected @Nullable ExecutionEntity getContextExecution() {
+    return getEntity().getExecution();
   }
 
   @Override

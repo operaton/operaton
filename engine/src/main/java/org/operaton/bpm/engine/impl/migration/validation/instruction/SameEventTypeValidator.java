@@ -16,13 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.migration.validation.instruction;
 
+import java.util.Objects;
+
 import org.operaton.bpm.engine.impl.bpmn.behavior.BoundaryEventActivityBehavior;
 import org.operaton.bpm.engine.impl.bpmn.behavior.EventSubProcessStartEventActivityBehavior;
 import org.operaton.bpm.engine.impl.bpmn.helper.BpmnProperties;
 import org.operaton.bpm.engine.impl.pvm.delegate.ActivityBehavior;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
-
-import java.util.Objects;
 
 /**
  * @author Thorben Lindhauer

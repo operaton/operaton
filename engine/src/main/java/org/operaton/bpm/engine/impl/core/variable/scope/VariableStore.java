@@ -26,9 +26,9 @@ import java.util.Map;
 import java.util.Set;
 
 import org.jspecify.annotations.NullMarked;
-import org.operaton.bpm.engine.impl.ProcessEngineLogger;
-
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.core.variable.CoreVariableInstance;
 
 /**
@@ -108,7 +108,7 @@ public @NullMarked class VariableStore<T extends CoreVariableInstance> {
     return new ArrayList<>(getVariablesMap().values());
   }
 
-  public List<T> getVariables(Collection<String> variableNames) {
+  public List<T> getVariables(@Nullable Collection<String> variableNames) {
     return new ArrayList<>(getVariablesMap(variableNames).values());
   }
 

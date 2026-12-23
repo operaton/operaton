@@ -25,6 +25,7 @@ import java.util.Map;
 import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.QueryOperator;
 import org.operaton.bpm.engine.impl.QueryVariableValue;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;

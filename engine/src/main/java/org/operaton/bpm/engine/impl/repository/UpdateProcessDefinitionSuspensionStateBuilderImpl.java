@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.repository;
 import java.util.Date;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.ActivateProcessDefinitionCmd;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
@@ -28,9 +29,9 @@ import org.operaton.bpm.engine.repository.UpdateProcessDefinitionSuspensionState
 import org.operaton.bpm.engine.repository.UpdateProcessDefinitionSuspensionStateSelectBuilder;
 import org.operaton.bpm.engine.repository.UpdateProcessDefinitionSuspensionStateTenantBuilder;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureOnlyOneNotNull;
+import static java.util.Objects.requireNonNull;
 
 public class UpdateProcessDefinitionSuspensionStateBuilderImpl implements UpdateProcessDefinitionSuspensionStateBuilder,
     UpdateProcessDefinitionSuspensionStateSelectBuilder, UpdateProcessDefinitionSuspensionStateTenantBuilder {

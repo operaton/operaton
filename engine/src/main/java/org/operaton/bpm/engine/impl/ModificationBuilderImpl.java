@@ -17,12 +17,13 @@
 package org.operaton.bpm.engine.impl;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
+import java.util.stream.Stream;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
@@ -107,7 +108,7 @@ public @NullMarked class ModificationBuilderImpl implements ModificationBuilder 
       this.processInstanceIds = Collections.emptyList();
     }
     else {
-      this.processInstanceIds = Arrays.asList(processInstanceIds);
+      this.processInstanceIds = Stream.of(processInstanceIds).toList();
     }
     return this;
   }
@@ -137,7 +138,7 @@ public @NullMarked class ModificationBuilderImpl implements ModificationBuilder 
   }
 
   @Override
-  public ModificationBuilder setAnnotation(String annotation) {
+  public ModificationBuilder setAnnotation(@Nullable String annotation) {
     this.annotation = annotation;
     return this;
   }

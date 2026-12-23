@@ -22,6 +22,7 @@ import java.util.Map;
 import java.util.Set;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.telemetry.dto.ApplicationServerImpl;
 
 public class DiagnosticsRegistry {

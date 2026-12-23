@@ -177,7 +177,8 @@ public @NullUnmarked class LockedExternalTaskImpl implements LockedExternalTask 
    * @return object with all fields copied from the ExternalTaskEntity, error details fetched from the
    * database and variables attached
    */
-  @SuppressWarnings("unchecked")  public static LockedExternalTaskImpl fromEntity(ExternalTaskEntity externalTaskEntity, List<String> variablesToFetch, boolean isLocal, boolean deserializeVariables, boolean includeExtensionProperties) {
+  @SuppressWarnings("unchecked")
+  public static LockedExternalTaskImpl fromEntity(ExternalTaskEntity externalTaskEntity, List<String> variablesToFetch, boolean isLocal, boolean deserializeVariables, boolean includeExtensionProperties) {
     LockedExternalTaskImpl result = new LockedExternalTaskImpl();
     result.id = externalTaskEntity.getId();
     result.topicName = externalTaskEntity.getTopicName();

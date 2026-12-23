@@ -17,12 +17,11 @@
 package org.operaton.bpm.identity.impl.ldap;
 
 
-import org.jspecify.annotations.Nullable;
-
 import java.util.HashMap;
 import java.util.Map;
 
 import javax.naming.directory.SearchControls;
+import org.jspecify.annotations.Nullable;
 
 
 /**

@@ -17,6 +17,7 @@
 package org.operaton.bpm.spring.boot.starter.security.oauth2.impl;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.spring.boot.starter.util.SpringBootProcessEnginePlugin;
 

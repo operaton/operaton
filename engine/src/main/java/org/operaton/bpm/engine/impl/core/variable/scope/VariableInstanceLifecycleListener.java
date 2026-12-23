@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.core.variable.scope;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.core.variable.CoreVariableInstance;
 
 /**

@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.event;
 
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
 

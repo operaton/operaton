@@ -127,7 +127,7 @@ public @NullMarked class SpringTransactionContext implements TransactionContext 
            !TransactionState.ROLLINGBACK.equals(lastTransactionState);
   }
 
-  protected abstract static @NullMarked class TransactionSynchronizationAdapter implements TransactionSynchronization {
+  protected abstract @NullMarked class TransactionSynchronizationAdapter implements TransactionSynchronization {
   }
 
 }

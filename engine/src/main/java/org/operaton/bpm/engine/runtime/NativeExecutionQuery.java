@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.runtime;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.NativeQuery;
 
 /**

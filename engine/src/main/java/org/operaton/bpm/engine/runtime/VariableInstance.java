@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.runtime;
 
-import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -28,24 +27,24 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author roman.smirnov
  *
  */
-public @NullMarked interface VariableInstance {
+public interface VariableInstance {
 
   /**
    * @return the Id of this variable instance
    */
-  @Nullable String getId();
+  String getId();
 
   /**
    * Returns the name of this variable instance.
    */
-  @Nullable String getName();
+  String getName();
 
   /**
    * Returns the name of the type of this variable instance
    *
    * @return the type name of the variable
    */
-  @Nullable String getTypeName();
+  String getTypeName();
 
   /**
    * Returns the value of this variable instance.

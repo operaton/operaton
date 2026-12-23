@@ -20,6 +20,7 @@ import java.io.Serial;
 import java.io.Serializable;
 import java.util.*;
 import jakarta.el.ELContext;
+
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -210,7 +211,7 @@ public abstract @NullMarked class AbstractVariableScope implements Serializable,
   }
 
   public List<CoreVariableInstance> getVariableInstancesLocal(@Nullable Collection<String> variableNames) {
-    return variableNames != null ? getVariableStore().getVariables(variableNames) : List.of();
+    return getVariableStore().getVariables(variableNames);
   }
 
   @Override

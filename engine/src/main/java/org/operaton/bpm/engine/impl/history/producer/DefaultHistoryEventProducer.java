@@ -23,6 +23,7 @@ import java.util.Objects;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.delegate.DelegateExecution;
@@ -82,7 +83,6 @@ import org.operaton.bpm.engine.runtime.Incident;
 import org.operaton.bpm.engine.runtime.Job;
 import org.operaton.bpm.engine.task.IdentityLink;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.ProcessEngineConfiguration.HISTORY_REMOVAL_TIME_STRATEGY_END;
 import static org.operaton.bpm.engine.ProcessEngineConfiguration.HISTORY_REMOVAL_TIME_STRATEGY_START;
 import static org.operaton.bpm.engine.impl.history.event.HistoryEventTypes.JOB_CREATE;
@@ -92,6 +92,7 @@ import static org.operaton.bpm.engine.impl.history.event.HistoryEventTypes.JOB_S
 import static org.operaton.bpm.engine.impl.util.ExceptionUtil.createJobExceptionByteArray;
 import static org.operaton.bpm.engine.impl.util.ExceptionUtil.getExceptionStacktrace;
 import static org.operaton.bpm.engine.impl.util.StringUtil.toByteArray;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Daniel Meyer

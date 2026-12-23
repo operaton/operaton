@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.test.api.identity.util;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.digest.PasswordEncryptor;
 
 public @NullMarked class MyCustomPasswordEncryptorCreatingPrefixThatCannotBeResolved implements PasswordEncryptor {

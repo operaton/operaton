@@ -22,6 +22,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.Predicate;
+
 import javax.naming.NamingEnumeration;
 import javax.naming.directory.Attributes;
 import javax.naming.directory.SearchResult;
@@ -29,7 +30,6 @@ import javax.naming.ldap.Control;
 import javax.naming.ldap.LdapContext;
 import javax.naming.ldap.PagedResultsResponseControl;
 import javax.naming.ldap.SortKey;
-
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -46,7 +46,6 @@ import org.operaton.bpm.engine.impl.persistence.entity.UserEntity;
 import org.operaton.bpm.engine.query.QueryProperty;
 import org.operaton.bpm.identity.impl.ldap.util.LdapPluginLogger;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.authorization.Permissions.READ;
 import static org.operaton.bpm.engine.authorization.Resources.GROUP;
 import static org.operaton.bpm.engine.authorization.Resources.USER;
@@ -54,6 +53,7 @@ import static org.operaton.bpm.engine.impl.context.Context.getCommandContext;
 import static org.operaton.bpm.engine.impl.context.Context.getProcessEngineConfiguration;
 import static org.operaton.bpm.identity.impl.ldap.LdapConfiguration.DB_QUERY_WILDCARD;
 import static org.operaton.bpm.identity.impl.ldap.LdapConfiguration.LDAP_QUERY_WILDCARD;
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>LDAP {@link ReadOnlyIdentityProvider}.</p>

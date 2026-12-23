@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.batch.BatchStatistics;
 
-public class BatchStatisticsEntity extends BatchEntity implements BatchStatistics {
+public @NullMarked class BatchStatisticsEntity extends BatchEntity implements BatchStatistics {
 
   protected int remainingJobs;
   protected int failedJobs;

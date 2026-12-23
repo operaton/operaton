@@ -20,34 +20,37 @@ import java.util.Date;
 import java.util.List;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchConfiguration;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 
 /**
  * @author Tassilo Weidner
  */
-public class SetRemovalTimeBatchConfiguration extends BatchConfiguration {
+public @NullMarked class SetRemovalTimeBatchConfiguration extends BatchConfiguration {
 
-  protected Date removalTime;
+  protected @Nullable Date removalTime;
   protected boolean hasRemovalTime;
   protected boolean isHierarchical;
   protected boolean updateInChunks;
-  protected Integer chunkSize;
-  protected Set<String> entities;
+  protected @Nullable Integer chunkSize;
+  protected @Nullable Set<String> entities;
 
   public SetRemovalTimeBatchConfiguration(List<String> ids) {
     this(ids, null);
   }
 
-  public SetRemovalTimeBatchConfiguration(List<String> ids, DeploymentMappings mappings) {
+  public SetRemovalTimeBatchConfiguration(List<String> ids, @Nullable DeploymentMappings mappings) {
     super(ids, mappings);
   }
 
-  public Date getRemovalTime() {
+  public @Nullable Date getRemovalTime() {
     return removalTime;
   }
 
-  public SetRemovalTimeBatchConfiguration setRemovalTime(Date removalTime) {
+  public SetRemovalTimeBatchConfiguration setRemovalTime(@Nullable Date removalTime) {
     this.removalTime = removalTime;
     return this;
   }
@@ -79,20 +82,20 @@ public class SetRemovalTimeBatchConfiguration extends BatchConfiguration {
     return this;
   }
 
-  public Integer getChunkSize() {
+  public @Nullable Integer getChunkSize() {
     return chunkSize;
   }
 
-  public SetRemovalTimeBatchConfiguration setChunkSize(Integer chunkSize) {
+  public SetRemovalTimeBatchConfiguration setChunkSize(@Nullable Integer chunkSize) {
     this.chunkSize = chunkSize;
     return this;
   }
 
-  public Set<String> getEntities() {
+  public @Nullable Set<String> getEntities() {
     return entities;
   }
 
-  public SetRemovalTimeBatchConfiguration setEntities(Set<String> entities) {
+  public SetRemovalTimeBatchConfiguration setEntities(@Nullable Set<String> entities) {
     this.entities = entities;
     return this;
   }

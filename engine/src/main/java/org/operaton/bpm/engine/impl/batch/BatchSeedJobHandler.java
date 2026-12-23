@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.batch.BatchSeedJobHandler.BatchSeedJobConfiguration;
@@ -35,7 +36,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * (see {@link BatchMonitorJobHandler}).
  * </p>
  */
-public class BatchSeedJobHandler implements JobHandler<BatchSeedJobConfiguration> {
+public @NullMarked class BatchSeedJobHandler implements JobHandler<BatchSeedJobConfiguration> {
 
   public static final String TYPE = "batch-seed-job";
 
@@ -45,7 +46,7 @@ public class BatchSeedJobHandler implements JobHandler<BatchSeedJobConfiguration
   }
 
   @Override
-  public void execute(BatchSeedJobConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(BatchSeedJobConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
 
     String batchId = configuration.getBatchId();
     BatchEntity batch = commandContext.getBatchManager().findBatchById(batchId);
@@ -69,23 +70,23 @@ public class BatchSeedJobHandler implements JobHandler<BatchSeedJobConfiguration
   }
 
   @Override
-  public BatchSeedJobConfiguration newConfiguration(String canonicalString) {
+  public BatchSeedJobConfiguration newConfiguration(@Nullable String canonicalString) {
     return new BatchSeedJobConfiguration(canonicalString);
   }
 
   public static class BatchSeedJobConfiguration implements JobHandlerConfiguration {
-    protected String batchId;
+    protected @Nullable String batchId;
 
-    public BatchSeedJobConfiguration(String batchId) {
+    public BatchSeedJobConfiguration(@Nullable String batchId) {
       this.batchId = batchId;
     }
 
-    public String getBatchId() {
+    public @Nullable String getBatchId() {
       return batchId;
     }
 
     @Override
-    public String toCanonicalString() {
+    public @Nullable String toCanonicalString() {
       return batchId;
     }
   }

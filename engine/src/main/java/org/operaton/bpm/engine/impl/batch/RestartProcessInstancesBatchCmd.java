@@ -20,6 +20,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
 import org.operaton.bpm.engine.batch.Batch;
@@ -43,7 +46,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Anna Pazola
  *
  */
-public class RestartProcessInstancesBatchCmd extends AbstractRestartProcessInstanceCmd<Batch> {
+public @NullMarked class RestartProcessInstancesBatchCmd extends AbstractRestartProcessInstanceCmd<Batch> {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
@@ -89,7 +92,7 @@ public class RestartProcessInstancesBatchCmd extends AbstractRestartProcessInsta
     }
   }
 
-  public BatchConfiguration getConfiguration(Collection<String> instanceIds, String deploymentId) {
+  public BatchConfiguration getConfiguration(Collection<String> instanceIds, @Nullable String deploymentId) {
     return new RestartProcessInstancesBatchConfiguration(
         new ArrayList<>(instanceIds),
         DeploymentMappings.of(new DeploymentMapping(deploymentId, instanceIds.size())),

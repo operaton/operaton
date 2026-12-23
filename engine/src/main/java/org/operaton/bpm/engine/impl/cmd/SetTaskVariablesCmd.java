@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.cmd;
 import java.util.Map;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.core.variable.scope.AbstractVariableScope;
 import org.operaton.bpm.engine.impl.core.variable.scope.VariableInstanceLifecycleListener;
@@ -27,8 +29,8 @@ import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Tom Baeyens
@@ -73,7 +75,7 @@ public @NullMarked class SetTaskVariablesCmd extends AbstractSetVariableCmd impl
   }
 
   @Override
-  protected ExecutionEntity getContextExecution() {
+  protected @Nullable ExecutionEntity getContextExecution() {
     return getEntity().getExecution();
   }
 
@@ -95,17 +97,17 @@ public @NullMarked class SetTaskVariablesCmd extends AbstractSetVariableCmd impl
   }
 
   @Override
-  public void onCreate(VariableInstanceEntity variableInstance, AbstractVariableScope sourceScope) {
+  public void onCreate(VariableInstanceEntity variableInstance, @Nullable AbstractVariableScope sourceScope) {
     onLocalVariableChanged();
   }
 
   @Override
-  public void onDelete(VariableInstanceEntity variableInstance, AbstractVariableScope sourceScope) {
+  public void onDelete(VariableInstanceEntity variableInstance, @Nullable AbstractVariableScope sourceScope) {
     onLocalVariableChanged();
   }
 
   @Override
-  public void onUpdate(VariableInstanceEntity variableInstance, AbstractVariableScope sourceScope) {
+  public void onUpdate(VariableInstanceEntity variableInstance, @Nullable AbstractVariableScope sourceScope) {
     onLocalVariableChanged();
   }
 }

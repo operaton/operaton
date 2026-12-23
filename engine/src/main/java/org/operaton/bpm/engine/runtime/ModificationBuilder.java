@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -26,7 +29,7 @@ import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 
-public interface ModificationBuilder extends InstantiationBuilder<ModificationBuilder>{
+public @NullMarked interface ModificationBuilder extends InstantiationBuilder<ModificationBuilder>{
 
   /**
    * <i>Submits the instruction:</i>
@@ -70,12 +73,12 @@ public interface ModificationBuilder extends InstantiationBuilder<ModificationBu
   /**
    * @param processInstanceIds the process instance ids to modify.
    */
-  ModificationBuilder processInstanceIds(List<String> processInstanceIds);
+  ModificationBuilder processInstanceIds(@Nullable List<String> processInstanceIds);
 
   /**
    * @param processInstanceIds the process instance ids to modify.
    */
-  ModificationBuilder processInstanceIds(String... processInstanceIds);
+  ModificationBuilder processInstanceIds(@Nullable String @Nullable... processInstanceIds);
 
   /**
    * @param processInstanceQuery a query which selects the process instances to modify.
@@ -94,7 +97,7 @@ public interface ModificationBuilder extends InstantiationBuilder<ModificationBu
   ModificationBuilder skipIoMappings();
 
   /** Provides annotation for the current modification. */
-  ModificationBuilder setAnnotation(String annotation);
+  ModificationBuilder setAnnotation(@Nullable String annotation);
 
   /**
    * Execute the modification synchronously.
@@ -138,4 +141,3 @@ public interface ModificationBuilder extends InstantiationBuilder<ModificationBu
    */
   ModificationBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery historicProcessInstanceQuery);
 }
-

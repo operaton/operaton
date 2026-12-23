@@ -24,6 +24,7 @@ import java.util.Set;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.impl.batch.AbstractBatchJobHandler;
 import org.operaton.bpm.engine.impl.batch.BatchJobContext;
@@ -41,9 +42,9 @@ import org.operaton.bpm.engine.impl.persistence.entity.HistoricProcessInstanceEn
 import org.operaton.bpm.engine.impl.persistence.entity.MessageEntity;
 import org.operaton.bpm.engine.repository.ProcessDefinition;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.ProcessEngineConfiguration.HISTORY_REMOVAL_TIME_STRATEGY_END;
 import static org.operaton.bpm.engine.ProcessEngineConfiguration.HISTORY_REMOVAL_TIME_STRATEGY_START;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Tassilo Weidner
@@ -212,8 +213,9 @@ public @NullMarked class ProcessSetRemovalTimeJobHandler extends AbstractBatchJo
       Integer chunkSize,
       MessageEntity currentJob,
       CommandExecutor newCommandExecutor) {
+    String jobId = requireNonNull(currentJob.getId());
     return new ProcessSetRemovalTimeResultHandler(configuration, chunkSize, newCommandExecutor, this,
-        currentJob.getId(), operations);
+            jobId, operations);
   }
 
   @Override

@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.core.variable.mapping.value;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 
 /**
@@ -31,7 +32,7 @@ public @NullMarked interface ParameterValueProvider {
    * @param variableScope the scope in which the value is to be resolved.
    * @return the value
    */
-  @Nullable Object getValue(VariableScope variableScope);
+  @Nullable Object getValue(@Nullable VariableScope variableScope);
 
   /**
   * @return true if the value provider:

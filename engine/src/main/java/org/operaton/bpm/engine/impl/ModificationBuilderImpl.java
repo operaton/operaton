@@ -23,6 +23,7 @@ import java.util.stream.Stream;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
@@ -137,7 +138,7 @@ public @NullMarked class ModificationBuilderImpl implements ModificationBuilder 
   }
 
   @Override
-  public ModificationBuilder setAnnotation(String annotation) {
+  public ModificationBuilder setAnnotation(@Nullable String annotation) {
     this.annotation = annotation;
     return this;
   }
@@ -199,6 +200,9 @@ public @NullMarked class ModificationBuilderImpl implements ModificationBuilder 
     return annotation;
   }
 
+  /** @deprecated Unused internal API */
+  @Deprecated(forRemoval = true, since = "2.3")
+  @SuppressWarnings("java:S1133")
   public void setAnnotationInternal(String annotation) {
     this.annotation = annotation;
   }

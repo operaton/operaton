@@ -19,11 +19,13 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public class CompositePermissionCheck {
+public @NullMarked class CompositePermissionCheck {
 
   protected boolean disjunctive;
 

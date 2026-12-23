@@ -85,7 +85,7 @@ public @NullMarked class DbEntityCache {
    * @throws ProcessEngineException if an object for the given id can be found but is of the wrong type.
    */
   @SuppressWarnings("unchecked")
-  public <T extends DbEntity> @Nullable T get(Class<T> type, String id) {
+  public <T extends DbEntity> @Nullable T get(Class<T> type, @Nullable String id) {
     Class<?> cacheKey = cacheKeyMapping.getEntityCacheKey(type);
     CachedDbEntity cachedDbEntity = getCachedEntity(cacheKey, id);
     if(cachedDbEntity != null) {
@@ -135,7 +135,7 @@ public @NullMarked class DbEntityCache {
    * @param id the id of the CachedEntity to lookup
    * @return the cached entity or {@code null} if the entity does not exist.
    */
-  public @Nullable CachedDbEntity getCachedEntity(Class<?> type, String id) {
+  public @Nullable CachedDbEntity getCachedEntity(Class<?> type, @Nullable String id) {
     Class<?> cacheKey = cacheKeyMapping.getEntityCacheKey(type);
     Map<String, CachedDbEntity> entitiesByType = cachedEntites.get(cacheKey);
     if(entitiesByType != null) {

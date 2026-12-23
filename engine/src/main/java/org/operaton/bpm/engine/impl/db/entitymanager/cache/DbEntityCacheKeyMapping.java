@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.db.entitymanager.cache;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.history.event.HistoricDetailEventEntity;
 import org.operaton.bpm.engine.impl.history.event.HistoricFormPropertyEventEntity;
@@ -38,7 +40,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.TimerEntity;
  *
  * @author Thorben Lindhauer
  */
-public class DbEntityCacheKeyMapping {
+public @NullMarked class DbEntityCacheKeyMapping {
 
   protected Map<Class<?>, Class<?>> entityCacheKeys;
 

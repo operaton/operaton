@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.authorization.Permissions;
 
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.authorization.Permissions;
  * @author Daniel Meyer
  *
  */
-public class AuthorizationCheck {
+public @NullMarked class AuthorizationCheck {
 
   /**
    * If true authorization check is enabled. for This switch is
@@ -52,7 +53,7 @@ public class AuthorizationCheck {
   protected @Nullable String authUserId;
 
   /** the ids of the groups to check permissions for */
-  protected List<String> authGroupIds = new ArrayList<>();
+  protected @Nullable List<String> authGroupIds = new ArrayList<>();
 
   /** the default permissions to use if no matching authorization
    * can be found.*/
@@ -67,7 +68,7 @@ public class AuthorizationCheck {
   public AuthorizationCheck() {
   }
 
-  public AuthorizationCheck(String authUserId, List<String> authGroupIds, CompositePermissionCheck permissionCheck, boolean isRevokeAuthorizationCheckEnabled) {
+  public AuthorizationCheck(@Nullable String authUserId, List<String> authGroupIds, CompositePermissionCheck permissionCheck, boolean isRevokeAuthorizationCheckEnabled) {
     this.authUserId = authUserId;
     this.authGroupIds = authGroupIds;
     this.permissionChecks = permissionCheck;
@@ -113,11 +114,11 @@ public class AuthorizationCheck {
     this.authUserId = authUserId;
   }
 
-  public List<String> getAuthGroupIds() {
+  public @Nullable List<String> getAuthGroupIds() {
     return authGroupIds;
   }
 
-  public void setAuthGroupIds(List<String> authGroupIds) {
+  public void setAuthGroupIds(@Nullable List<String> authGroupIds) {
     this.authGroupIds = authGroupIds;
   }
 

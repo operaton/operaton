@@ -16,12 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.db.sql;
 
+import org.jspecify.annotations.NullMarked;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public class ProcessDefinitionTableMapping implements MyBatisTableMapping {
+public @NullMarked class ProcessDefinitionTableMapping implements MyBatisTableMapping {
 
   @Override
   public String getTableName() {

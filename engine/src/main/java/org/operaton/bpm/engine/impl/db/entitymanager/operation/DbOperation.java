@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.impl.db.entitymanager.operation;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.db.entitymanager.Recyclable;
 
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.impl.db.entitymanager.Recyclable;
  * @author Daniel Meyer
  *
  */
-public abstract class DbOperation implements Recyclable {
+public abstract @NullUnmarked class DbOperation implements Recyclable {
 
   /**
    * The type of the operation.
@@ -34,8 +36,8 @@ public abstract class DbOperation implements Recyclable {
   protected DbOperationType operationType;
 
   protected int rowsAffected;
-  protected Exception failure;
-  protected State state;
+  protected @Nullable Exception failure;
+  protected @Nullable State state;
 
   /**
    * The type of the DbEntity this operation is executed on.
@@ -81,19 +83,19 @@ public abstract class DbOperation implements Recyclable {
         || state == State.FAILED_ERROR;
   }
 
-  public State getState() {
+  public @Nullable State getState() {
     return state;
   }
 
-  public void setState(State state) {
+  public void setState(@Nullable State state) {
     this.state = state;
   }
 
-  public Exception getFailure() {
+  public @Nullable Exception getFailure() {
     return failure;
   }
 
-  public void setFailure(Exception failure) {
+  public void setFailure(@Nullable Exception failure) {
     this.failure = failure;
   }
 

@@ -19,23 +19,28 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.Permission;
 import org.operaton.bpm.engine.authorization.Resource;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.AuthorizationManager;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public class PermissionCheckBuilder {
+public @NullMarked class PermissionCheckBuilder {
 
   protected List<PermissionCheck> atomicChecks = new ArrayList<>();
   protected List<CompositePermissionCheck> compositeChecks = new ArrayList<>();
   protected boolean disjunctive = true;
 
-  protected PermissionCheckBuilder parent;
+  protected @Nullable PermissionCheckBuilder parent;
 
   public PermissionCheckBuilder() {
   }
@@ -66,7 +71,7 @@ public class PermissionCheckBuilder {
     return this;
   }
 
-  public PermissionCheckBuilder atomicCheckForResourceId(Resource resource, String resourceId, Permission permission) {
+  public PermissionCheckBuilder atomicCheckForResourceId(Resource resource, @Nullable String resourceId, Permission permission) {
     if (!isPermissionDisabled(permission)) {
       PermissionCheck permCheck = new PermissionCheck();
       permCheck.setResource(resource);
@@ -83,7 +88,7 @@ public class PermissionCheckBuilder {
   }
 
   public PermissionCheckBuilder done() {
-    parent.compositeChecks.add(this.build());
+    requireNonNull(parent).compositeChecks.add(this.build());
     return parent;
   }
 

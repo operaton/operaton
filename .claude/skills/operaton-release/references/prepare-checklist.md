@@ -42,6 +42,29 @@ Stale images (older than the latest green build) → 🟡, note it.
 ## 4. Dependency / security
 - [ ] No open HIGH/CRITICAL Dependabot alerts (legacy webapp deps excepted):
   `gh api repos/operaton/operaton/dependabot/alerts -X GET -f state=open -q '[.[]|select(.security_advisory.severity=="high" or .security_advisory.severity=="critical")]|length'`
+  Alerts for test-scoped dependencies are not blocking (not shipped). Check scope on `BRANCH` with all distro profiles:
+  `./mvnw -Pdistro,distro-run,distro-tomcat,distro-wildfly,distro-webjar,distro-webjar-neo,distro-starter,h2-in-memory,check-api-compatibility,quarkus-tests,integration-test-operaton-run dependency:list | grep <artifactId>`
+  — only `:test` hits → non-blocking, list them.
+- [ ] Security advisories handled per `references/security-advisories.md` (steps 1–6):
+  - [ ] open (triage/draft) advisories inventoried; affecting ones classified
+  - [ ] you must not update the advisory data
+  - [ ] approved private-fork PRs merged into `main` via the advisory page (user confirmed); fix SHAs recorded
+  - [ ] fixes cherry-picked to `BRANCH` via PR (skip when `BRANCH == main`); PRs merged
+  - [ ] `patched_versions` = `VER` on every addressed advisory
+  - [ ] no HIGH/CRITICAL advisory with open PRs affecting the line remains unfixed in `BRANCH` (else 🔴)
+- [ ] **Latest Spring Boot / Spring Framework patch integrated** (every release type). Operaton usually releases
+  the day after Spring's monthly patch releases, so `BRANCH` must carry the newest patch of its Spring Boot and Spring
+  Framework lines:
+  ```bash
+  .devenv/scripts/release/check-spring-versions.py --branch BRANCH
+  ```
+  It compares `version.spring-boot` / `version.spring` in `pom.xml` with the newest GA patch of the same
+  `MAJOR.MINOR` line on Maven Central, lists open PRs against `BRANCH` mentioning Spring, and notes newer minor lines
+  (informational; patch releases never take a new Spring minor). Exit code `2` = a newer patch is missing → 🔴
+  blocker unless the user explicitly waives it. Fix: merge the Dependabot bump PR on `BRANCH`, or raise one. Spring
+  often ships on the day before the release, so the bump may land only on release day — run the check again
+  right before PERFORM (see `perform-release.md` → Preconditions).
+  A Spring bump is user-facing: list it under *Dependency Upgrades* in the patch section of the release notes.
 - [ ] (Milestone/minor only) dependency-updates report sane — flag if Spring/Quarkus/Tomcat/Wildfly need bumping. Heavy; for patches, skip unless asked.
 
 ## 5. Label & milestone hygiene
@@ -60,6 +83,26 @@ See `references/release-notes.md`. Type-dependent:
 - [ ] For milestone releases, add suffix `(DRAFT)` to the title and description until the release is ready.
 - [ ] When the upcoming release is a final minor/major, remove the `(DRAFT)` suffix from the title.
 - [ ] Add a _Security Vulnerabilities_ section if any CVEs are fixed in this release, with links to advisories and list dependency upgrades that fixed CVEs.
+
+### Database schema
+Run the schema check for every release (read-only, GitHub API only):
+```bash
+.devenv/scripts/release/check-db-schema.py --branch BRANCH --version VER
+```
+It compares `BRANCH` with the previous final release (highest `vX.Y.Z` tag below `VER`; milestone/RC tags are
+ignored, the same rule as `.github/scripts/prepare-deploy.sh`) and prints the schema version
+(`operaton.dbscheme.current.version` in `database/pom.xml`) before and after, the changed files in the engine `db`
+directory, whether the change is **version-only** (upgrade scripts only insert an `ACT_GE_SCHEMA_LOG` row) or
+**structural**, and the commits with their PRs and closed issues. Exit code `2` = schema changed.
+
+- [ ] **Patch (`PATCH>0`)**: no schema change. Release branches take no schema updates — any change is a 🔴 blocker.
+- [ ] **Minor/Milestone (`.0` / `-Mx` / `-RCx`)**: if the version changed, the release notes' *Database Schema*
+  section states old → new version, version-only vs structural, the upgrade script names, and links the PRs/issues
+  from the report (see `references/release-notes.md` → "Database Schema"). A section still saying "no changes" while
+  the version moved is a 🔴 blocker for a `.0`; for a milestone, raise the PR and note it 🟡.
+- [ ] **Final `.0` with a new schema version**: `operaton-sql-scripts:<schema>` must not be on Maven Central yet
+  (`curl -s -o /dev/null -w '%{http_code}' https://repo1.maven.org/maven2/org/operaton/bpm/distro/operaton-sql-scripts/<schema>/`
+  → `404`). A `200` means the deploy will fail — 🔴, ask the user.
 
 ## 7. Smoke tests
 See `references/smoke-tests.md` (hybrid: browser-drive Docker images, guided manual for OS distros).

@@ -17,6 +17,25 @@ The script has the following options:
 - `--extra-maven-profiles=<PROFILES>` - Comma-separated list of additional Maven profiles to activate on top of those selected by `--profile`.
 - `--reports` - Execute Reporting plugins to generate update reports, code statistics.
 - `--skip-tests` - Skip the test execution.
+- `--skip-engine-tests` - Skip engine tests (appends `-Dtest.excludes=org/operaton/bpm/engine`). Useful when no engine-related files changed. Note: this also excludes tests in `org.operaton.bpm.engine.*` packages of other modules (engine-cdi, engine-rest, …).
+- `--webapps-only` - Shortcut for `--changed-modules=webapps/assembly`. Useful when only the legacy webapps frontend/backend changed.
+- `--webapps-neo-only` - Shortcut for `--changed-modules=webapps-neo`. Useful when only the new webapps (`webapps-neo/frontend`, `webapps-neo/assembly`) changed. `webapps-neo` itself is the module that builds the neo frontend, so `-amd` covers `webapps-neo/assembly`, `distro/webjar-neo` and the neo starters.
+- `--changed-modules=<dir,dir,...>` - Affected-modules build. Runs up to three Maven passes:
+  1. `install -pl <relevant test-jar producers> -am -DskipTests [-Dskip.frontend.build=true]` — only if any are relevant to this change. A few modules (`spin/core`, `engine-cdi`, …) attach a test-jar that is a real compile-time dependency elsewhere; `maven.test.skip` (step 2) makes the jar plugin skip packaging it entirely (not even an empty jar), so these are built for real first (tests compiled and packaged, only *execution* skipped, hence `-DskipTests` here and not `maven.test.skip`) and installed before anything can rely on a missing artifact. Narrowed via `prepare_build.py --list-test-jar-producers=<dirs>` to producers whose test-jar is actually reachable from the affected closure — e.g. a `clients/java/client`-only change needs none of them, so this step is skipped entirely.
+  2. `clean install -Dmaven.test.skip=true [-Dskip.frontend.build=true]` (whole reactor) — compiles and installs every module without running or even compiling/packaging tests. Builds every module on purpose: CI runs on fresh checkouts, and a `-pl … -am -amd` reactor is not self-contained (the dependents pulled in by `-amd` need dependencies that are not in the reactor).
+  3. `verify -pl <dirs> -amd` — run tests only in the changed modules and their dependents.
+
+  Steps 1–2 also drop the `check-api-compatibility` Maven profile (which binds the `clirr-maven-plugin` API-compatibility check in ~17 public-API modules) — neither step runs any tests or represents a real verification of the change, so the check is pure overhead there. Step 3 keeps it, since that's the pass that actually verifies the changed modules.
+
+  `-Dskip.frontend.build=true` (skip the webapps npm build) is added to steps 1–2 only when `prepare_build.py --needs-real-frontend=<dirs>` says the affected closure cannot observe the built frontend — computed from the same pom dependency graph, checking whether `webapps/assembly`, `distro/webjar`, `webapps-neo` or `distro/webjar-neo` (or anything depending on them, e.g. `spring-boot-starter/starter-webapp`, which boots a real server and asserts a served page) is reachable. When it is reachable, the flag is omitted and the real frontend is built.
+
+  The build-time saving comes from skipping compilation, packaging, and execution of unaffected test suites, not from compiling fewer modules. Use `--profile=normal` (the default) or `max` with affected builds; `fast` omits modules that other modules depend on (e.g. `distro-webjar`), so it cannot build the whole reactor.
+- `--affected-by=<git-ref>` - Like `--changed-modules`, but derives the changed modules from `git diff` against the merge-base with `<git-ref>` (e.g. `--affected-by=origin/main`), using the same classification as the CI prepare job (`.github/actions/prepare-build/prepare_build.py`). Classification rules:
+  - Files that cannot change the build (`*.md` outside `src/`, `.claude/`, `docs/`, `.gitignore`, `jreleaser.yml`, workflows other than `pr-build.yml`, `.devenv/scripts/{maintenance,release,smoketest,tools}/`, …) are ignored. If nothing else changed, tests are skipped entirely.
+  - A `pom.xml` whose diff only changes property values (e.g. `<version.nodejs>`) narrows to the modules referencing those properties: a reference inside a `pluginManagement` plugin configuration counts for the modules binding that plugin, any other reference (pom or filtered resource) for the module containing it. A Node.js bump therefore only rebuilds and tests the frontend modules.
+  - Any other `pom.xml` change of a leaf module (one without `<modules>`) narrows to that module.
+  - A renamed or moved file counts under both its old and its new path, so the module it left is tested too.
+  - Falls back to a full build whenever a change cannot be safely mapped to modules: other pom changes, `parent/`, `bom/`, `database/`, `qa/`, `.github/`, `.devenv/`, root-level files, or a property referenced in one of them (e.g. `version.jackson` in `bom/internal-dependencies`).
 
 Any further arguments will be passed to the Maven build. 
 
@@ -173,8 +192,12 @@ Screenshots are saved to `.devenv/scripts/smoketest/screenshots/<image>/` during
 
 ## `code-cleanup.sh`
 
-Use this script to perform code cleanup tasks. 
-The cleanups are performed using OpenRewrite.
+Use this script to perform code cleanup tasks:
+
+- `imports`: orders imports and removes unused imports with [Spotless](https://github.com/diffplug/spotless)
+  (configured in the root `pom.xml`). By default only files changed since `origin/main` are processed.
+- `code`, `tests`: apply the OpenRewrite recipes `org.operaton.recipe.CodeCleanup` and
+  `org.operaton.recipe.TestsCleanup` defined in `rewrite.yml`.
 
 Execute this script from the root of the repository:
 
@@ -187,6 +210,9 @@ Execute this script from the root of the repository:
 - `--cleanups=LIST`  
   Comma-separated list of cleanups to run. Valid values: `imports`, `code`, `tests`.  
   If not specified, all cleanups are run.
+- `--ratchet-from=REF`  
+  Git ref for the `imports` cleanup. Only files changed since `REF` are processed (default: `origin/main`).
+  Use `NONE` to process all files.
 - `--help`  
   Show usage and exit.
 
@@ -202,6 +228,12 @@ Run only imports and code cleanups:
 
 ```bash
 .devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports,code
+```
+
+Order the imports of the files changed in the working tree only:
+
+```bash
+.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports --ratchet-from=HEAD
 ```
 
 Show help:
@@ -250,6 +282,7 @@ This script automates the process of initializing and updating the database vers
 
 - `--new-version <version>`: Specify the new database version (semantic versioning: `major.minor.patch`). If omitted, the script proposes the next minor version.
 - `--database <db1,db2,...>`: Comma-separated list of databases to update. If omitted, all supported databases are selected.
+- `--previous-artifact-version <version>`: Operaton release delivering the previous database schema version (`operaton.dbscheme.previous.artifactVersion`). If omitted, the latest final release of `operaton-engine` on Maven Central is used.
 - `-y, --assume-yes`: Run non-interactively, accepting all default answers.
 
 **Example: Perform interactive update**
@@ -273,8 +306,9 @@ python3 .devenv/scripts/maintenance/init-database-version.py --new-version 7.25.
 ### What it does:
 
 - Reads and updates the current and previous database version in database/pom.xml.
+- Sets the previous artifact version in database/pom.xml to the latest Operaton release, which still uses the outgoing schema version. If the release tag exists locally, the script warns when its schema version differs.
 - Updates SQL and Liquibase changelog files for the selected databases.
-- Creates new upgrade scripts and test fixtures for the new version.
+- Creates new upgrade scripts and test fixtures for the new version. The new test fixture uses the project version from the root pom.xml as engine version; the release replaces it with the released version.
 - Updates references in QA and test modules.
 
 ### Notes

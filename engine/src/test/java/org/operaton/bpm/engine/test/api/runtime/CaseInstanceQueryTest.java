@@ -461,10 +461,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableValueEquals() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)
@@ -596,10 +596,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableValueNotEquals() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)
@@ -753,10 +753,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableGreaterThan() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)
@@ -946,10 +946,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableGreaterThanOrEqual() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)
@@ -1099,10 +1099,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableLessThan() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)
@@ -1290,10 +1290,10 @@ class CaseInstanceQueryTest {
 
   @Test
   void testQueryBySerializableVariableLessThanOrEqual() {
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinitionByKey(CASE_DEFINITION_KEY)

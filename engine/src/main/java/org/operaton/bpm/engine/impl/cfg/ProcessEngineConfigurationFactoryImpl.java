@@ -27,6 +27,7 @@ import java.io.InputStream;
 public @NullMarked class ProcessEngineConfigurationFactoryImpl implements ProcessEngineConfigurationFactory {
   private static final String BEAN_PROCESS_ENGINE_CONFIGURATION = "processEngineConfiguration";
 
+  @Override
   public ProcessEngineConfiguration createProcessEngineConfigurationFromResourceDefault() {
     ProcessEngineConfiguration processEngineConfiguration;
     try {
@@ -38,28 +39,34 @@ public @NullMarked class ProcessEngineConfigurationFactoryImpl implements Proces
     }
     return processEngineConfiguration;
   }
-  
+
+  @Override
   public ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource) {
     return createProcessEngineConfigurationFromResource(resource, BEAN_PROCESS_ENGINE_CONFIGURATION);
   }
 
-  public  ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource, String beanName) {
+  @Override
+  public ProcessEngineConfiguration createProcessEngineConfigurationFromResource(String resource, String beanName) {
     return BeansConfigurationHelper.parseProcessEngineConfigurationFromResource(resource, beanName);
   }
 
-  public  ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream) {
+  @Override
+  public ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream) {
     return createProcessEngineConfigurationFromInputStream(inputStream, BEAN_PROCESS_ENGINE_CONFIGURATION);
   }
 
-  public  ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
+  @Override
+  public ProcessEngineConfiguration createProcessEngineConfigurationFromInputStream(InputStream inputStream, String beanName) {
     return BeansConfigurationHelper.parseProcessEngineConfigurationFromInputStream(inputStream, beanName);
   }
 
-  public  ProcessEngineConfiguration createStandaloneProcessEngineConfiguration() {
+  @Override
+  public ProcessEngineConfiguration createStandaloneProcessEngineConfiguration() {
     return new StandaloneProcessEngineConfiguration();
   }
 
-  public  ProcessEngineConfiguration createStandaloneInMemProcessEngineConfiguration() {
+  @Override
+  public ProcessEngineConfiguration createStandaloneInMemProcessEngineConfiguration() {
     return new StandaloneInMemProcessEngineConfiguration();
   }
 }

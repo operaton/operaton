@@ -3034,10 +3034,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableValueEquals() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)
@@ -3272,10 +3272,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableValueNotEquals() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)
@@ -3473,10 +3473,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableGreaterThan() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)
@@ -3708,10 +3708,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableGreaterThanOrEqual() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)
@@ -3906,10 +3906,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableLessThan() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)
@@ -4140,10 +4140,10 @@ class TaskQueryTest {
   void testQueryBySerializableCaseInstanceVariableLessThanOrEqual() {
     String caseDefinitionId = getCaseDefinitionId();
 
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
 
     caseService
       .withCaseDefinition(caseDefinitionId)

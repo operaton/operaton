@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.model.bpmn;
 
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -63,11 +62,11 @@ class ModelTest {
   void testExtendingTypeCalculation() {
     BpmnModelInstance bpmnModelInstance = Bpmn.createEmptyModel();
     Model model = bpmnModelInstance.getModel();
-    List<ModelElementType> baseInstanceTypes = new ArrayList<>();
-    baseInstanceTypes.add(model.getType(Event.class));
-    baseInstanceTypes.add(model.getType(CatchEvent.class));
-    baseInstanceTypes.add(model.getType(ExtensionElements.class));
-    baseInstanceTypes.add(model.getType(EventDefinition.class));
+    List<ModelElementType> baseInstanceTypes = List.of(
+      model.getType(Event.class),
+      model.getType(CatchEvent.class),
+      model.getType(ExtensionElements.class),
+      model.getType(EventDefinition.class));
     Collection<ModelElementType> allExtendingTypes = ModelUtil.calculateAllExtendingTypes(bpmnModelInstance.getModel(), baseInstanceTypes);
     assertThat(allExtendingTypes).hasSize(17);
   }

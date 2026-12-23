@@ -19,7 +19,7 @@
 
 We would love you to contribute to this project. You can do so in various ways.
 
-If you are unsure about anything, have a question, or just want to talk about the project, please join our [forum](https://forum.operaton.org/) or [Slack channel](https://join.slack.com/t/operaton/shared_invite/zt-4aazesdxe-VV1qa6MqmpWhg3l5RToqJg).
+If you are unsure about anything, have a question, or just want to talk about the project, please join our [forum](https://forum.operaton.org/) or [Slack channel](https://join.slack.com/t/operaton/shared_invite/zt-4dkhr4vyr-xE2hR4XotI32sdXDHyLO9g).
 
 ## File bugs or feature requests
 
@@ -125,7 +125,7 @@ Operaton follows consistent Java formatting standards to ensure code readability
 * **Indentation**: Use 2 spaces for indentation (no tabs)
 * **Line Length**: Maximum 120 characters per line
 * **Braces**: Use K&R style (opening brace on same line)
-* **Import Organization**: Follow the import order defined in `rewrite.yml`:
+* **Import Organization**: Follow the import order defined in the Spotless configuration of the root `pom.xml`:
   - `java.*` imports
   - `jakarta.*` imports
   - blank line
@@ -136,7 +136,15 @@ Operaton follows consistent Java formatting standards to ensure code readability
   - Static imports from `org.operaton.*`
   - Static imports from all other packages
 
-**Automated Formatting**: The project uses OpenRewrite for automated code formatting and cleanup. Before submitting your PR, run:
+  - Wildcard imports are left as they are
+
+To order the imports and remove unused imports of the files you changed (compared to `origin/main`), run:
+```bash
+.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports
+```
+
+**Automated Cleanup**: The project uses OpenRewrite recipes defined in `rewrite.yml` for automated code cleanup.
+They are applied weekly by the *Code Cleanup* workflow. To run all cleanups locally, run:
 ```bash
 .devenv/scripts/maintenance/code-cleanup.sh
 ```

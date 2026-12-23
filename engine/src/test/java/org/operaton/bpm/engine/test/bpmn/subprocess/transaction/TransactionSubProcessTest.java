@@ -625,10 +625,10 @@ class TransactionSubProcessTest {
   @Deployment
   public void FAILURE_testMultipleCompensationOfCancellationOfMultipleTx() {
     // when
-    List<String> devices = new ArrayList<>();
-	  devices.add("device1");
-    devices.add("device2");
-    devices.add("fail");
+    List<String> devices = List.of(
+      "device1",
+      "device2",
+      "fail");
     runtimeService.startProcessInstanceByKey(
 	      "order", //
 	      Variables.putValue("devices", devices));

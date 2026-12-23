@@ -36,7 +36,6 @@ import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.ProcessEngineException;
-import org.operaton.bpm.engine.ProcessEngines;
 import org.operaton.bpm.engine.RepositoryService;
 import org.operaton.bpm.engine.RuntimeService;
 import org.operaton.bpm.engine.TaskService;
@@ -1266,10 +1265,10 @@ public class RuntimeServiceTest {
     modifications.put("variable1", "anotherValue1");
     modifications.put("variable2", "anotherValue2");
 
-    List<String> deletions = new ArrayList<>();
-    deletions.add("variable2");
-    deletions.add("variable3");
-    deletions.add("variable4");
+    List<String> deletions = List.of(
+      "variable2",
+      "variable3",
+      "variable4");
 
     ((RuntimeServiceImpl) runtimeService).updateVariablesLocal(currentTask.getExecutionId(), modifications, deletions);
 
@@ -2617,11 +2616,7 @@ public class RuntimeServiceTest {
   @Test
   void testStartProcessInstanceByIdAfterReboot() {
 
-    // In case this test is run in a test suite, previous engines might
-    // have been initialized and cached.  First we close the
-    // existing process engines to make sure that the db is clean
-    // and that there are no existing process engines involved.
-    ProcessEngines.destroy();
+    // Own engines and DB; never destroy shared engines.
 
     // Creating the DB schema (without building a process engine)
     ProcessEngineConfigurationImpl processEngineCfg = new StandaloneInMemProcessEngineConfiguration();
@@ -2755,10 +2750,10 @@ public class RuntimeServiceTest {
   void testBasicVariableOperations() {
 
     Date now = new Date();
-    List<String> serializable = new ArrayList<>();
-    serializable.add("one");
-    serializable.add("two");
-    serializable.add("three");
+    List<String> serializable = List.of(
+      "one",
+      "two",
+      "three");
     byte[] bytes = "somebytes".getBytes();
     byte[] streamBytes = "morebytes".getBytes();
 

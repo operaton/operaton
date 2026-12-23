@@ -17,7 +17,6 @@
 package org.operaton.spin.xml.dom;
 
 import java.io.StringWriter;
-import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
@@ -426,10 +425,10 @@ class XmlDomElementTest {
 
   @Test
   void canAppendChildElementCollection() {
-    Collection<SpinXmlElement> childElements = new ArrayList<>();
-    childElements.add(XML("<child/>"));
-    childElements.add(XML("<child/>"));
-    childElements.add(XML("<child/>"));
+    Collection<SpinXmlElement> childElements = List.of(
+      XML("<child/>"),
+      XML("<child/>"),
+      XML("<child/>"));
 
     element = element.append(childElements);
 

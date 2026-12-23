@@ -1616,14 +1616,14 @@ public class DeploymentRestServiceInteractionTest extends AbstractRestServiceTes
   void testRedeployDeployment() {
     Map<String, Object> json = new HashMap<>();
 
-    List<String> resourceIds = new ArrayList<>();
-    resourceIds.add("first-resource-id");
-    resourceIds.add("second-resource-id");
+    List<String> resourceIds = List.of(
+      "first-resource-id",
+      "second-resource-id");
     json.put("resourceIds", resourceIds);
 
-    List<String> resources = new ArrayList<>();
-    resources.add("first-resource-name");
-    resources.add("second-resource-name");
+    List<String> resources = List.of(
+      "first-resource-name",
+      "second-resource-name");
     json.put("resourceNames", resources);
 
     json.put("source", MockProvider.EXAMPLE_DEPLOYMENT_SOURCE);
@@ -1701,9 +1701,9 @@ public class DeploymentRestServiceInteractionTest extends AbstractRestServiceTes
   void testRedeployDeploymentResourceIds() {
     Map<String, Object> json = new HashMap<>();
 
-    List<String> resourceIds = new ArrayList<>();
-    resourceIds.add("first-resource-id");
-    resourceIds.add("second-resource-id");
+    List<String> resourceIds = List.of(
+      "first-resource-id",
+      "second-resource-id");
     json.put("resourceIds", resourceIds);
 
     Response response = given()
@@ -1732,9 +1732,9 @@ public class DeploymentRestServiceInteractionTest extends AbstractRestServiceTes
   void testRedeployDeploymentResourceNames() {
     Map<String, Object> json = new HashMap<>();
 
-    List<String> resources = new ArrayList<>();
-    resources.add("first-resource-name");
-    resources.add("second-resource-name");
+    List<String> resources = List.of(
+      "first-resource-name",
+      "second-resource-name");
     json.put("resourceNames", resources);
 
     Response response = given()

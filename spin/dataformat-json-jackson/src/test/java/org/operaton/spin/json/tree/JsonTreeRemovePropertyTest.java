@@ -16,7 +16,6 @@
  */
 package org.operaton.spin.json.tree;
 
-import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -57,9 +56,9 @@ class JsonTreeRemovePropertyTest {
 
   @Test
   void removePropertyByList() {
-    List<String> names = new ArrayList<>();
-    names.add(order);
-    names.add(active);
+    List<String> names = List.of(
+      order,
+      active);
 
     assertThat(jsonNode.hasProp(names.get(0))).isTrue();
     assertThat(jsonNode.hasProp(names.get(1))).isTrue();

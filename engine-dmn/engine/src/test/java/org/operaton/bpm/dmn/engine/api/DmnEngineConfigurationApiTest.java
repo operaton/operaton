@@ -18,6 +18,7 @@ package org.operaton.bpm.dmn.engine.api;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -77,9 +78,9 @@ class DmnEngineConfigurationApiTest {
     configuration.setCustomPreDecisionTableEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.setCustomPreDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -93,9 +94,9 @@ class DmnEngineConfigurationApiTest {
     configuration.customPreDecisionTableEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.customPreDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionTableEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -109,9 +110,9 @@ class DmnEngineConfigurationApiTest {
     configuration.setCustomPreDecisionEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPreDecisionEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.setCustomPreDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -125,9 +126,9 @@ class DmnEngineConfigurationApiTest {
     configuration.customPreDecisionEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPreDecisionEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.customPreDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPreDecisionEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -141,9 +142,9 @@ class DmnEngineConfigurationApiTest {
     configuration.setCustomPostDecisionTableEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.setCustomPostDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -157,9 +158,9 @@ class DmnEngineConfigurationApiTest {
     configuration.customPostDecisionTableEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionTableEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new DefaultEngineMetricCollector());
-    listeners.add(new DefaultEngineMetricCollector());
+    List<DmnDecisionTableEvaluationListener> listeners = List.of(
+      new DefaultEngineMetricCollector(),
+      new DefaultEngineMetricCollector());
 
     configuration.customPostDecisionTableEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionTableEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -173,9 +174,9 @@ class DmnEngineConfigurationApiTest {
     configuration.setCustomPostDecisionEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPostDecisionEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.setCustomPostDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionEvaluationListeners()).containsExactlyElementsOf(listeners);
@@ -189,9 +190,9 @@ class DmnEngineConfigurationApiTest {
     configuration.customPostDecisionEvaluationListeners(Collections.emptyList());
     assertThat(configuration.getCustomPostDecisionEvaluationListeners()).isEmpty();
 
-    ArrayList<DmnDecisionEvaluationListener> listeners = new ArrayList<>();
-    listeners.add(new TestDecisionEvaluationListener());
-    listeners.add(new TestDecisionEvaluationListener());
+    List<DmnDecisionEvaluationListener> listeners = List.of(
+      new TestDecisionEvaluationListener(),
+      new TestDecisionEvaluationListener());
 
     configuration.customPostDecisionEvaluationListeners(listeners);
     assertThat(configuration.getCustomPostDecisionEvaluationListeners()).containsExactlyElementsOf(listeners);

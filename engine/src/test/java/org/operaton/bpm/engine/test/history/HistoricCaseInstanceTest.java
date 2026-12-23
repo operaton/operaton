@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.test.history;
 
+import java.time.Instant;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.Date;
@@ -115,9 +116,9 @@ class HistoricCaseInstanceTest extends CmmnTest {
   @Deployment(resources = {"org/operaton/bpm/engine/test/api/cmmn/emptyStageWithManualActivationCase.cmmn"})
   @Test
   void testHistoricCaseInstanceDates() {
-    // create test dates
+    // Keep the query boundaries outside daylight-saving transitions.
     long duration = 72 * 3600 * 1000;
-    Date created = ClockUtil.getCurrentTime();
+    Date created = Date.from(Instant.parse("2026-01-15T12:00:00Z"));
     Date closed = new Date(created.getTime() + duration);
 
     // create instance
@@ -385,7 +386,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
     // sort by case instance ids
     @SuppressWarnings("rawtypes")
     List<? extends Comparable> sortedList = Arrays.asList(oneCaseInstance.getId(), twoCaseInstance.getId());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     List<HistoricCaseInstance> instances = historicQuery().orderByCaseInstanceId().asc().list();
     assertThat(instances).hasSize(2);
@@ -397,7 +398,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
 
     // sort by case definition ids
     sortedList = Arrays.asList(oneCaseInstance.getCaseDefinitionId(), twoCaseInstance.getCaseDefinitionId());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     instances = historicQuery().orderByCaseDefinitionId().asc().list();
     assertThat(instances).hasSize(2);
@@ -409,7 +410,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
 
     // sort by business keys
     sortedList = Arrays.asList(oneCaseInstance.getBusinessKey(), twoCaseInstance.getBusinessKey());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     instances = historicQuery().orderByCaseInstanceBusinessKey().asc().list();
     assertThat(instances).hasSize(2);
@@ -421,7 +422,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
 
     // sort by create time
     sortedList = Arrays.asList(oneCaseInstance.getCreateTime(), twoCaseInstance.getCreateTime());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     instances = historicQuery().orderByCaseInstanceCreateTime().asc().list();
     assertThat(instances).hasSize(2);
@@ -433,7 +434,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
 
     // sort by close time
     sortedList = Arrays.asList(oneCaseInstance.getCloseTime(), twoCaseInstance.getCloseTime());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     instances = historicQuery().orderByCaseInstanceCloseTime().asc().list();
     assertThat(instances).hasSize(2);
@@ -445,7 +446,7 @@ class HistoricCaseInstanceTest extends CmmnTest {
 
     // sort by duration
     sortedList = Arrays.asList(oneCaseInstance.getDurationInMillis(), twoCaseInstance.getDurationInMillis());
-    Collections.sort(sortedList);
+    sortedList.sort(null);
 
     instances = historicQuery().orderByCaseInstanceDuration().asc().list();
     assertThat(instances).hasSize(2);

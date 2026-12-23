@@ -701,9 +701,9 @@ public class TaskRestServiceQueryTest extends AbstractRestServiceTest {
 
   @Test
   void testCandidateGroupInList() {
-    List<String> candidateGroups = new ArrayList<>();
-    candidateGroups.add("boss");
-    candidateGroups.add("worker");
+    List<String> candidateGroups = List.of(
+      "boss",
+      "worker");
     String queryParam = candidateGroups.get(0) + "," + candidateGroups.get(1);
 
     given().queryParams("candidateGroups", queryParam)
@@ -1576,9 +1576,9 @@ public class TaskRestServiceQueryTest extends AbstractRestServiceTest {
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("taskVariables", variables);
@@ -1631,9 +1631,9 @@ public class TaskRestServiceQueryTest extends AbstractRestServiceTest {
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("processVariables", variables);
@@ -1690,9 +1690,9 @@ public class TaskRestServiceQueryTest extends AbstractRestServiceTest {
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("caseInstanceVariables", variables);
@@ -1725,9 +1725,9 @@ public class TaskRestServiceQueryTest extends AbstractRestServiceTest {
     queryParameters.putAll(booleanQueryParameters);
     queryParameters.putAll(stringArrayQueryParameters);
 
-    List<String> candidateGroups = new ArrayList<>();
-    candidateGroups.add("boss");
-    candidateGroups.add("worker");
+    List<String> candidateGroups = List.of(
+      "boss",
+      "worker");
 
     queryParameters.put("candidateGroups", candidateGroups);
 

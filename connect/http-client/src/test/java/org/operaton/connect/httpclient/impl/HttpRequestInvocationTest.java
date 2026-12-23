@@ -189,17 +189,21 @@ class HttpRequestInvocationTest {
           // ContentLengthInputStream in HttpClient 5
           InputStream entityStream = new InputStream() {
             private final ByteArrayInputStream delegate = new ByteArrayInputStream(bodyBytes);
-            private boolean closed = false;
+            private boolean closed;
 
             @Override
             public int read() throws IOException {
-              if (closed) throw new IOException("Stream already closed");
+              if (closed) {
+                throw new IOException("Stream already closed");
+              }
               return delegate.read();
             }
 
             @Override
             public int read(byte[] b, int off, int len) throws IOException {
-              if (closed) throw new IOException("Stream already closed");
+              if (closed) {
+                throw new IOException("Stream already closed");
+              }
               return delegate.read(b, off, len);
             }
 

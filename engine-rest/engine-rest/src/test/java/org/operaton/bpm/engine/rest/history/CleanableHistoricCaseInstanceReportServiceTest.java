@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.rest.history;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -102,9 +101,9 @@ public class CleanableHistoricCaseInstanceReportServiceTest extends AbstractRest
     when(anotherReportResult.getTenantId()).thenReturn(ANOTHER_EXAMPLE_TENANT_ID);
 
 
-    List<CleanableHistoricCaseInstanceReportResult> mocks = new ArrayList<>();
-    mocks.add(reportResult);
-    mocks.add(anotherReportResult);
+    List<CleanableHistoricCaseInstanceReportResult> mocks = List.of(
+      reportResult,
+      anotherReportResult);
 
     when(report.list()).thenReturn(mocks);
     when(report.count()).thenReturn((long) mocks.size());

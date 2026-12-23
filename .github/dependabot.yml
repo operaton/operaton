@@ -28,9 +28,12 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "io.quarkus:*"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      # MyBatis 3.6 changed default behavior (e.g. <bind> scoping inside <foreach>); observe how it evolves
+      - dependency-name: "org.mybatis:mybatis"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
     labels:
       - "dependencies:maven"
-    milestone: 23
+    milestone: 32
     groups:
       spring-boot:
         patterns:
@@ -55,6 +58,7 @@ updates:
           - "org.glassfish.jaxb:*"
       maven-plugins:
         patterns:
+          - "io.github.orhankupusoglu:sloc-maven-plugin"
           - "org.apache.maven.plugins:*"
           - "org.apache.maven.extensions:maven-build-cache-extension"
           - "org.apache.felix:maven-bundle-plugin"
@@ -82,7 +86,7 @@ updates:
         update-types: ["version-update:semver-major"]
     labels:
       - "dependencies:maven"
-    milestone: 23
+    milestone: 32
     groups:
       spring-boot:
         patterns:
@@ -99,7 +103,7 @@ updates:
     target-branch: "main"
     labels:
       - "dependencies:npm"
-    milestone: 23
+    milestone: 32
     groups:
       angular:
         patterns:
@@ -137,7 +141,7 @@ updates:
     target-branch: "main"
     labels:
       - "dependencies:npm"
-    milestone: 23
+    milestone: 32
     groups:
       react:
         patterns:
@@ -154,7 +158,7 @@ updates:
     target-branch: "main"
     labels:
       - "dependencies:github-action"
-    milestone: 23
+    milestone: 32
     groups:
       github-actions:
         patterns:
@@ -167,11 +171,13 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "main"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
-    milestone: 23
+    milestone: 32
 
-# Release 2.1.x branch - all updates
+# Release 2.2.x branch - all updates
   - package-ecosystem: "maven"
     directory: "/"
     schedule:
@@ -179,8 +185,8 @@ updates:
       time: "00:45"
     reviewers:
       - "kthoms"
-    target-branch: "release/2.1.x"
-    cooldown:
+    target-branch: "release/2.2.x"
+    cooldown:  # zizmor: ignore[dependabot-cooldown] Spring Boot patches wanted immediately; intentional zero cooldown
       exclude:
         - "org.springframework.boot:*"
     ignore:
@@ -188,7 +194,7 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
     labels:
       - "dependencies:maven"
-    milestone: 30
+    milestone: 35
     groups:
       all:
         patterns:
@@ -202,10 +208,10 @@ updates:
       default-days: 7
     reviewers:
       - "kthoms"
-    target-branch: "release/2.1.x"
+    target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 30
+    milestone: 35
     groups:
       all:
         patterns:
@@ -222,10 +228,10 @@ updates:
       default-days: 7
     reviewers:
       - "kthoms"
-    target-branch: "release/2.1.x"
+    target-branch: "release/2.2.x"
     labels:
       - "dependencies:npm"
-    milestone: 30
+    milestone: 35
     groups:
       all:
         patterns:
@@ -241,10 +247,10 @@ updates:
       default-days: 7
     reviewers:
       - "kthoms"
-    target-branch: "release/2.1.x"
+    target-branch: "release/2.2.x"
     labels:
       - "dependencies:github-action"
-    milestone: 30
+    milestone: 35
     groups:
       github-actions:
         patterns:
@@ -256,7 +262,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
-    target-branch: "release/2.1.x"
+    target-branch: "release/2.2.x"
+    cooldown:
+      default-days: 7
     labels:
       - "dependencies:devcontainers"
-    milestone: 30
+    milestone: 35

@@ -4,7 +4,7 @@
   <parent>
     <artifactId>operaton-bpm-quarkus-parent</artifactId>
     <groupId>org.operaton.bpm.quarkus</groupId>
-    <version>2.2.0-SNAPSHOT</version>
+    <version>2.3.0-SNAPSHOT</version>
   </parent>
   <artifactId>operaton-bpm-quarkus-engine-parent</artifactId>
   <packaging>pom</packaging>
@@ -12,6 +12,7 @@
   <description>${project.name}</description>
   <properties>
     <surefire.memArgs>-Xmx2048m</surefire.memArgs>
+    <version.netty>4.2.22.Final</version.netty>
   </properties>
   <modules>
     <module>deployment</module>

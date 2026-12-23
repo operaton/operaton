@@ -1204,9 +1204,9 @@ public class HistoricCaseInstanceRestServiceQueryTest extends AbstractRestServic
     anotherVariableJson.put("operator", "neq");
     anotherVariableJson.put("value", anotherVariableValue);
 
-    List<Map<String, Object>> variables = new ArrayList<>();
-    variables.add(variableJson);
-    variables.add(anotherVariableJson);
+    List<Map<String, Object>> variables = List.of(
+      variableJson,
+      anotherVariableJson);
 
     Map<String, Object> json = new HashMap<>();
     json.put("variables", variables);
@@ -1514,9 +1514,9 @@ public class HistoricCaseInstanceRestServiceQueryTest extends AbstractRestServic
   protected Map<String, List<String>> getCompleteCaseDefinitionKeyNotInListQueryParameters() {
     Map<String, List<String>> parameters = new HashMap<>();
 
-    List<String> caseInstanceIds = new ArrayList<>();
-    caseInstanceIds.add("firstCaseInstanceKey");
-    caseInstanceIds.add("secondCaseInstanceKey");
+    List<String> caseInstanceIds = List.of(
+      "firstCaseInstanceKey",
+      "secondCaseInstanceKey");
 
     parameters.put("caseDefinitionKeyNotIn", caseInstanceIds);
 

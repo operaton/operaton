@@ -10,7 +10,7 @@
  * Values are validated before they reach the DOM/CSS, so a config file cannot
  * inject arbitrary markup or stylesheet rules.
  */
-import { get_config } from "./config.js";
+import { app_path, get_config } from "./config.js";
 
 const DEFAULT_APP_NAME = "Operaton";
 const DEFAULT_LOGO = "/operaton-logo.svg";
@@ -38,10 +38,16 @@ export const app_name = () =>
   non_empty(branding().appName) ? branding().appName : DEFAULT_APP_NAME;
 
 export const logo_url = () =>
-  is_url(branding().logoUrl) ? branding().logoUrl : DEFAULT_LOGO;
+  is_url(branding().logoUrl) ? branding().logoUrl : app_path(DEFAULT_LOGO);
 
 export const logo_alt = () =>
   non_empty(branding().logoAlt) ? branding().logoAlt : app_name();
+
+// True when the installation has no valid custom logo, i.e. `logo_url()` falls
+// back to the bundled mark. That mark is a single-colour SVG whose own media
+// query an <img> cannot escape, so style.css inverts it when the explicit theme
+// and the system preference disagree (see `.logo-default`).
+export const is_default_logo = () => !is_url(branding().logoUrl);
 
 // `--token: value;` declarations for the valid hex colours in `colors`.
 const color_decls = (colors) =>
@@ -60,7 +66,7 @@ export const build_css = (b) => {
   if (light.length) blocks.push(`:root { ${light.join(" ")} }`);
   if (dark.length)
     blocks.push(
-      `@media (prefers-color-scheme: dark) { :root { ${dark.join(" ")} } }`,
+      `:root[data-theme="dark"] { ${dark.join(" ")} }`,
     );
   return blocks.join("\n");
 };

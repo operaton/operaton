@@ -46,7 +46,7 @@ public class NeoWebappProperty {
    * Enables the embedded webapps-neo auto configuration. Disabled by default;
    * the Operaton Run distribution turns it on.
    */
-  protected boolean enabled = false;
+  protected boolean enabled;
 
   /**
    * Context path the SPA is served from. Defaults to the root path ("").

@@ -4,7 +4,7 @@
   <parent>
     <groupId>org.operaton.bpm</groupId>
     <artifactId>operaton-external-task-client-root</artifactId>
-    <version>2.2.0-SNAPSHOT</version>
+    <version>2.3.0-SNAPSHOT</version>
   </parent>
   <artifactId>operaton-external-task-client</artifactId>
   <name>Operaton - Java External Task Client - Client</name>
@@ -119,7 +119,7 @@
     <dependency>
       <groupId>com.sun.istack</groupId>
       <artifactId>istack-commons-runtime</artifactId>
-      <version>4.2.0</version>
+      <version>4.2.1</version>
       <scope>provided</scope>
     </dependency>
     <dependency>

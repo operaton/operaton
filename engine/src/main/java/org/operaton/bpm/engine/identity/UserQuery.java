@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.identity;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
 
@@ -24,7 +27,7 @@ import org.operaton.bpm.engine.query.Query;
  *
  * @author Joram Barrez
  */
-public interface UserQuery extends Query<UserQuery, User> {
+public @NullMarked interface UserQuery extends Query<UserQuery, User> {
 
   /** Only select {@link User}s with the given id/ */
   UserQuery userId(String id);
@@ -33,7 +36,7 @@ public interface UserQuery extends Query<UserQuery, User> {
   UserQuery userIdIn(String... ids);
 
   /** Only select {@link User}s with the given firstName. */
-  UserQuery userFirstName(String firstName);
+  UserQuery userFirstName(@Nullable String firstName);
 
   /** Only select {@link User}s where the first name matches the given parameter.
    * The syntax is that of SQL, eg. %activivi%.
@@ -41,7 +44,7 @@ public interface UserQuery extends Query<UserQuery, User> {
   UserQuery userFirstNameLike(String firstNameLike);
 
   /** Only select {@link User}s with the given lastName. */
-  UserQuery userLastName(String lastName);
+  UserQuery userLastName(@Nullable String lastName);
 
   /** Only select {@link User}s where the last name matches the given parameter.
    * The syntax is that of SQL, eg. %activivi%.
@@ -49,7 +52,7 @@ public interface UserQuery extends Query<UserQuery, User> {
   UserQuery userLastNameLike(String lastNameLike);
 
   /** Only those {@link User}s with the given email addres. */
-  UserQuery userEmail(String email);
+  UserQuery userEmail(@Nullable String email);
 
   /** Only select {@link User}s where the email matches the given parameter.
    * The syntax is that of SQL, eg. %activivi%.

@@ -16,9 +16,12 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
-public interface ActivityStatisticsQuery extends Query<ActivityStatisticsQuery, ActivityStatistics> {
+public @NullMarked interface ActivityStatisticsQuery extends Query<ActivityStatisticsQuery, ActivityStatistics> {
 
   /**
    * Include an aggregation of failed jobs in the result.
@@ -33,5 +36,5 @@ public interface ActivityStatisticsQuery extends Query<ActivityStatisticsQuery, 
   /**
    * Include an aggregation of incidents of the assigned incidentType in the result.
    */
-  ActivityStatisticsQuery includeIncidentsForType(String incidentType);
+  ActivityStatisticsQuery includeIncidentsForType(@Nullable String incidentType);
 }

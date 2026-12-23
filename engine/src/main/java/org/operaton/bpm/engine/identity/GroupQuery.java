@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.identity;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.query.Query;
  *
  * @author Joram Barrez
  */
-public interface GroupQuery extends Query<GroupQuery, Group> {
+public @NullMarked interface GroupQuery extends Query<GroupQuery, Group> {
 
   /** Only select {@link Group}s with the given id. */
   GroupQuery groupId(String groupId);

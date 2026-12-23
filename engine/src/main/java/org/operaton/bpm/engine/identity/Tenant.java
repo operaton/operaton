@@ -18,25 +18,28 @@ package org.operaton.bpm.engine.identity;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.IdentityService;
 
 /**
  * Represents a tenant, used in {@link IdentityService}.
  */
-public interface Tenant extends Serializable {
+public @NullMarked interface Tenant extends Serializable {
 
   /**
    * @return the id of the tenant
    */
   String getId();
 
-  void setId(String id);
+  void setId(@Nullable String id);
 
   /**
    * @return the name of the tenant
    */
-  String getName();
+  @Nullable String getName();
 
-  void setName(String name);
+  void setName(@Nullable String name);
 
 }

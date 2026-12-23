@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.management;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -27,7 +30,7 @@ import org.operaton.bpm.engine.runtime.Job;
 /**
  * Fluent builder to update the number of retries for one or multiple jobs synchronously.
  */
-public interface SetJobRetriesBuilder {
+public @NullMarked interface SetJobRetriesBuilder {
 
   /**
    * Specifies a single {@link Job} by it's ID for the set retries action.
@@ -88,7 +91,7 @@ public interface SetJobRetriesBuilder {
    *
    * @return the builder instance
    */
-  SetJobRetriesBuilder dueDate(Date dueDate);
+  SetJobRetriesBuilder dueDate(@Nullable Date dueDate);
 
   /**
    * Closes the fluent builder and executes the instructions.

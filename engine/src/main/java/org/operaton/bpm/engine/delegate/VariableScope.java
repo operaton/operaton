@@ -21,6 +21,7 @@ import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.variable.VariableMap;
@@ -29,7 +30,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
 /**
  * @author Tom Baeyens
  */
-public interface VariableScope {
+public @NullMarked interface VariableScope {
 
   String getVariableScopeKey();
 
@@ -65,13 +66,13 @@ public interface VariableScope {
     return Collections.emptySet();
   }
 
-  void setVariable(String variableName, Object value);
+  void setVariable(String variableName, @Nullable Object value);
 
-  void setVariableLocal(String variableName, Object value);
+  void setVariableLocal(String variableName, @Nullable Object value);
 
-  void setVariables(Map<String, ?> variables);
+  void setVariables(@Nullable Map<String, ?> variables);
 
-  void setVariablesLocal(Map<String, ?> variables);
+  void setVariablesLocal(@Nullable Map<String, ?> variables);
 
   boolean hasVariables();
 
@@ -97,13 +98,13 @@ public interface VariableScope {
    * Removes the variables and creates a new
    * {@link HistoricVariableUpdateEntity} for each of them.
    */
-  void removeVariables(Collection<String> variableNames);
+  void removeVariables(@Nullable Collection<String> variableNames);
 
   /**
    * Removes the local variables and creates a new
    * {@link HistoricVariableUpdateEntity} for each of them.
    */
-  void removeVariablesLocal(Collection<String> variableNames);
+  void removeVariablesLocal(@Nullable Collection<String> variableNames);
 
   /**
    * Removes the (local) variables and creates a new

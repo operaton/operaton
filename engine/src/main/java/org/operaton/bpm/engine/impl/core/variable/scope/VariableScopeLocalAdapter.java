@@ -22,6 +22,7 @@ import java.util.Set;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.variable.VariableMap;
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -117,24 +118,24 @@ public @NullMarked class VariableScopeLocalAdapter implements VariableScope {
   }
 
   @Override
-  public void setVariable(String variableName, Object value) {
+  public void setVariable(String variableName, @Nullable Object value) {
     setVariableLocal(variableName, value);
   }
 
   @Override
-  public void setVariableLocal(String variableName, Object value) {
+  public void setVariableLocal(String variableName, @Nullable Object value) {
     wrappedScope.setVariableLocal(variableName, value);
 
   }
 
   @Override
-  public void setVariables(Map<String, ? extends Object> variables) {
+  public void setVariables(@Nullable Map<String, ? extends Object> variables) {
     setVariablesLocal(variables);
 
   }
 
   @Override
-  public void setVariablesLocal(Map<String, ? extends Object> variables) {
+  public void setVariablesLocal(@Nullable Map<String, ? extends Object> variables) {
     wrappedScope.setVariablesLocal(variables);
 
   }
@@ -170,12 +171,12 @@ public @NullMarked class VariableScopeLocalAdapter implements VariableScope {
   }
 
   @Override
-  public void removeVariables(Collection<String> variableNames) {
+  public void removeVariables(@Nullable Collection<String> variableNames) {
     removeVariablesLocal(variableNames);
   }
 
   @Override
-  public void removeVariablesLocal(Collection<String> variableNames) {
+  public void removeVariablesLocal(@Nullable Collection<String> variableNames) {
     wrappedScope.removeVariablesLocal(variableNames);
   }
 

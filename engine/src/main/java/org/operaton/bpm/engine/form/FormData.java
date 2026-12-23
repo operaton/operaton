@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.form;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /** Contains all metadata for displaying a form and serves as
  * base interface for {@link StartFormData} and {@link TaskFormData}
@@ -27,7 +30,7 @@ import java.util.List;
  * @author Daniel Meyer
  *
  */
-public interface FormData {
+public @NullMarked interface FormData {
 
   /** User-defined reference to a form. In the Operaton Tasklist application,
    * it is assumed that the form key specifies a resource in the deployment
@@ -39,7 +42,7 @@ public interface FormData {
    * </p>
    *
    */
-  String getFormKey();
+  @Nullable String getFormKey();
 
   /**
    * User-defined reference to a form. A {@link OperatonFormRef} can specify any
@@ -51,7 +54,7 @@ public interface FormData {
    * </p>
    *
    */
-  OperatonFormRef getOperatonFormRef();
+  @Nullable OperatonFormRef getOperatonFormRef();
 
   /** The deployment id of the process definition to which this form is related
    *  */

@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.form;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  *
  */
-public interface FormField {
+public @NullMarked interface FormField {
 
   /**
    * @return the id of a form property. Must be unique for a given form.
@@ -39,7 +42,7 @@ public interface FormField {
   /**
    * @return the human-readable display name of a form property.
    */
-  String getLabel();
+  @Nullable String getLabel();
 
   /**
    * @return the type of this form field.
@@ -57,7 +60,7 @@ public interface FormField {
    * @return the default value for this form field.
    */
   @Deprecated(since = "1.0")
-  Object getDefaultValue();
+  @Nullable Object getDefaultValue();
 
   /**
    * @return the value for this form field

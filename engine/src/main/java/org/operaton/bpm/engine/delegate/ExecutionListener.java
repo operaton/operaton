@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 
 
 
@@ -25,7 +27,7 @@ package org.operaton.bpm.engine.delegate;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public interface ExecutionListener extends DelegateListener<DelegateExecution> {
+public @NullMarked interface ExecutionListener extends DelegateListener<DelegateExecution> {
 
   String EVENTNAME_START = "start";
   String EVENTNAME_END = "end";

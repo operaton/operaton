@@ -18,15 +18,18 @@ package org.operaton.bpm.engine.query;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * Describes a property that can be used in a Query.
  *
  * @author Frederik Heremans
  */
-public interface QueryProperty extends Serializable {
+public @NullMarked interface QueryProperty extends Serializable {
 
   String getName();
 
-  String getFunction();
+  @Nullable String getFunction();
 }

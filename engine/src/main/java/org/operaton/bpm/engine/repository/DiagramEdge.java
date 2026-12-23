@@ -19,22 +19,25 @@ package org.operaton.bpm.engine.repository;
 import java.io.Serial;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * Stores waypoints of a diagram edge.
  *
  * @author Falko Menge
  */
-public class DiagramEdge extends DiagramElement {
+public @NullMarked class DiagramEdge extends DiagramElement {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  private List<DiagramEdgeWaypoint> waypoints;
+  private @Nullable List<DiagramEdgeWaypoint> waypoints;
 
   public DiagramEdge() {
   }
 
-  public DiagramEdge(String id, List<DiagramEdgeWaypoint> waypoints) {
+  public DiagramEdge(@Nullable String id, @Nullable List<DiagramEdgeWaypoint> waypoints) {
     super(id);
     this.waypoints = waypoints;
   }
@@ -49,11 +52,11 @@ public class DiagramEdge extends DiagramElement {
     return true;
   }
 
-  public List<DiagramEdgeWaypoint> getWaypoints() {
+  public @Nullable List<DiagramEdgeWaypoint> getWaypoints() {
     return waypoints;
   }
 
-  public void setWaypoints(List<DiagramEdgeWaypoint> waypoints) {
+  public void setWaypoints(@Nullable List<DiagramEdgeWaypoint> waypoints) {
     this.waypoints = waypoints;
   }
 

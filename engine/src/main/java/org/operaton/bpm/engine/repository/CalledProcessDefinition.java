@@ -18,7 +18,9 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.List;
 
-public interface CalledProcessDefinition extends ProcessDefinition {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked interface CalledProcessDefinition extends ProcessDefinition {
 
   String getCallingProcessDefinitionId();
 

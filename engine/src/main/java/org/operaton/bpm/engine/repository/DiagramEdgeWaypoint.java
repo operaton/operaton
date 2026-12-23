@@ -19,29 +19,32 @@ package org.operaton.bpm.engine.repository;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * Stores the position of a waypoint of a diagram edge.
  *
  * @author Falko Menge
  */
-public class DiagramEdgeWaypoint implements Serializable {
+public @NullMarked class DiagramEdgeWaypoint implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  private Double x;
-  private Double y;
+  private @Nullable Double x;
+  private @Nullable Double y;
 
-  public Double getX() {
+  public @Nullable Double getX() {
     return x;
   }
-  public void setX(Double x) {
+  public void setX(@Nullable Double x) {
     this.x = x;
   }
-  public Double getY() {
+  public @Nullable Double getY() {
     return y;
   }
-  public void setY(Double y) {
+  public void setY(@Nullable Double y) {
     this.y = y;
   }
 

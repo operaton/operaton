@@ -23,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 
@@ -31,7 +32,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Falko Menge
  */
-public class DiagramLayout implements Serializable {
+public @NullMarked class DiagramLayout implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -41,7 +42,7 @@ public class DiagramLayout implements Serializable {
     this.setElements(elements);
   }
 
-  public @Nullable DiagramNode getNode(String id) {
+  public @Nullable DiagramNode getNode(@Nullable String id) {
     DiagramElement element = getElements().get(id);
     if (element instanceof DiagramNode diagramNode) {
       return diagramNode;
@@ -50,7 +51,7 @@ public class DiagramLayout implements Serializable {
     }
   }
 
-  public @Nullable DiagramEdge getEdge(String id) {
+  public @Nullable DiagramEdge getEdge(@Nullable String id) {
     DiagramElement element = getElements().get(id);
     if (element instanceof DiagramEdge diagramEdge) {
       return diagramEdge;

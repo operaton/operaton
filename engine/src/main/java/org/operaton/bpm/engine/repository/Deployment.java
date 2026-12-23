@@ -16,10 +16,10 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import java.util.Date;
+
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
-
-import java.util.Date;
 
 /**
  * Represents a deployment that is already present in the process repository.

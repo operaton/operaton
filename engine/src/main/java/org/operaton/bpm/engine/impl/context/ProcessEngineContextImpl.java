@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
-public final class ProcessEngineContextImpl {
+import org.jspecify.annotations.NullMarked;
+
+public final @NullMarked class ProcessEngineContextImpl {
 
   private ProcessEngineContextImpl() {
   }

@@ -49,7 +49,7 @@ public @NullMarked class ProcessApplicationManager {
 
   protected Map<String, DefaultProcessApplicationRegistration> registrationsByDeploymentId = new HashMap<>();
 
-  public @Nullable ProcessApplicationReference getProcessApplicationForDeployment(String deploymentId) {
+  public @Nullable ProcessApplicationReference getProcessApplicationForDeployment(@Nullable String deploymentId) {
     DefaultProcessApplicationRegistration registration = registrationsByDeploymentId.get(deploymentId);
     if (registration != null) {
       return registration.getReference();

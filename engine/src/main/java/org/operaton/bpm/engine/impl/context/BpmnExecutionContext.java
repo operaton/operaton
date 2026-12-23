@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
  * @author Daniel Meyer
  *
  */
-public class BpmnExecutionContext extends ExecutionContext {
+public @NullMarked class BpmnExecutionContext extends ExecutionContext {
 
   public BpmnExecutionContext(ExecutionEntity execution) {
     super(execution);

@@ -18,19 +18,20 @@ package org.operaton.bpm.engine.impl.runtime;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.MessageCorrelationBuilderImpl;
 
 import static java.util.Collections.emptyMap;
 
-public class CorrelationSet {
+public @NullMarked class CorrelationSet {
 
-  protected final String businessKey;
-  protected final Map<String, Object> correlationKeys;
-  protected final Map<String, Object> localCorrelationKeys;
-  protected final String processInstanceId;
-  protected final String processDefinitionId;
+  protected final @Nullable String businessKey;
+  protected final @Nullable Map<String, Object> correlationKeys;
+  protected final @Nullable Map<String, Object> localCorrelationKeys;
+  protected final @Nullable String processInstanceId;
+  protected final @Nullable String processDefinitionId;
   protected final @Nullable String tenantId;
   protected final boolean isTenantIdSet;
   protected final boolean isExecutionsOnly;
@@ -46,7 +47,7 @@ public class CorrelationSet {
     this.isExecutionsOnly = builder.isExecutionsOnly();
   }
 
-  public String getBusinessKey() {
+  public @Nullable String getBusinessKey() {
     return businessKey;
   }
 
@@ -58,11 +59,11 @@ public class CorrelationSet {
     return localCorrelationKeys != null ? localCorrelationKeys : emptyMap();
   }
 
-  public String getProcessInstanceId() {
+  public @Nullable String getProcessInstanceId() {
     return processInstanceId;
   }
 
-  public String getProcessDefinitionId() {
+  public @Nullable String getProcessDefinitionId() {
     return processDefinitionId;
   }
 

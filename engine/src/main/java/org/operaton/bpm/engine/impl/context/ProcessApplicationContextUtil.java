@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.application.ProcessApplicationReference;
@@ -32,14 +33,16 @@ import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
 import org.operaton.bpm.engine.impl.repository.ResourceDefinitionEntity;
 import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
 
-public final class ProcessApplicationContextUtil {
+import static java.util.Objects.requireNonNull;
+
+public final @NullMarked class ProcessApplicationContextUtil {
 
   private static final ProcessApplicationLogger LOG = ProcessEngineLogger.PROCESS_APPLICATION_LOGGER;
 
   private ProcessApplicationContextUtil() {
   }
 
-  public static @Nullable ProcessApplicationReference getTargetProcessApplication(CoreExecution execution) {
+  public static @Nullable ProcessApplicationReference getTargetProcessApplication(@Nullable CoreExecution execution) {
     if (execution instanceof ExecutionEntity executionEntity) {
       return getTargetProcessApplication(executionEntity);
     } else {
@@ -52,7 +55,7 @@ public final class ProcessApplicationContextUtil {
       return null;
     }
 
-    ProcessApplicationReference processApplicationForDeployment = getTargetProcessApplication(execution.getProcessDefinition());
+    ProcessApplicationReference processApplicationForDeployment = getTargetProcessApplication(requireNonNull(execution.getProcessDefinition()));
 
     // logg application context switch details
     if(LOG.isContextSwitchLoggable() && processApplicationForDeployment == null) {
@@ -89,7 +92,7 @@ public final class ProcessApplicationContextUtil {
     }
   }
 
-  public static ProcessApplicationReference getTargetProcessApplication(ResourceDefinitionEntity<?> definition) {
+  public static @Nullable ProcessApplicationReference getTargetProcessApplication(ResourceDefinitionEntity<?> definition) {
     ProcessApplicationReference reference = getTargetProcessApplication(definition.getDeploymentId());
 
     if (reference == null && areProcessApplicationsRegistered()) {
@@ -113,7 +116,7 @@ public final class ProcessApplicationContextUtil {
     return reference;
   }
 
-  public static ProcessApplicationReference getTargetProcessApplication(String deploymentId) {
+  public static @Nullable ProcessApplicationReference getTargetProcessApplication(@Nullable String deploymentId) {
     ProcessEngineConfigurationImpl processEngineConfiguration = Context.getProcessEngineConfiguration();
     ProcessApplicationManager processApplicationManager = processEngineConfiguration.getProcessApplicationManager();
 
@@ -181,7 +184,7 @@ public final class ProcessApplicationContextUtil {
       Context.executeWithinProcessApplication(() -> {
         runnable.run();
         return null;
-      }, processApplication);
+      }, requireNonNull(processApplication));
     }
     else {
       runnable.run();

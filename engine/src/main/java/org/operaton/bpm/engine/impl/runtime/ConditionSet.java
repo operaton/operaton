@@ -16,15 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.runtime;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.ConditionEvaluationBuilderImpl;
 import org.operaton.bpm.engine.variable.VariableMap;
 
-public class ConditionSet {
+public @NullMarked class ConditionSet {
 
-  protected final String businessKey;
-  protected final String processDefinitionId;
+  protected final @Nullable String businessKey;
+  protected final @Nullable String processDefinitionId;
   protected final VariableMap variables;
   protected final @Nullable String tenantId;
   protected final boolean isTenantIdSet;
@@ -37,11 +38,11 @@ public class ConditionSet {
     this.isTenantIdSet = builder.isTenantIdSet();
   }
 
-  public String getBusinessKey() {
+  public @Nullable String getBusinessKey() {
     return businessKey;
   }
 
-  public String getProcessDefinitionId() {
+  public @Nullable String getProcessDefinitionId() {
     return processDefinitionId;
   }
 

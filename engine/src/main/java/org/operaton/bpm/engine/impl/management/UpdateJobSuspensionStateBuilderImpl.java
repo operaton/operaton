@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.management;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.ActivateJobCmd;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
@@ -27,26 +30,27 @@ import org.operaton.bpm.engine.management.UpdateJobSuspensionStateTenantBuilder;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureOnlyOneNotNull;
+import static java.util.Objects.requireNonNull;
 
-public class UpdateJobSuspensionStateBuilderImpl
+public @NullMarked class UpdateJobSuspensionStateBuilderImpl
   implements UpdateJobSuspensionStateBuilder, UpdateJobSuspensionStateSelectBuilder, UpdateJobSuspensionStateTenantBuilder {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
-  protected final CommandExecutor commandExecutor;
+  protected final @Nullable CommandExecutor commandExecutor;
 
-  protected String jobId;
-  protected String jobDefinitionId;
+  protected @Nullable String jobId;
+  protected @Nullable String jobDefinitionId;
 
-  protected String processInstanceId;
+  protected @Nullable String processInstanceId;
 
-  protected String processDefinitionKey;
-  protected String processDefinitionId;
+  protected @Nullable String processDefinitionKey;
+  protected @Nullable String processDefinitionId;
 
-  protected String processDefinitionTenantId;
+  protected @Nullable String processDefinitionTenantId;
   protected boolean isProcessDefinitionTenantIdSet;
 
-  public UpdateJobSuspensionStateBuilderImpl(CommandExecutor commandExecutor) {
+  public UpdateJobSuspensionStateBuilderImpl(@Nullable CommandExecutor commandExecutor) {
     this.commandExecutor = commandExecutor;
   }
 
@@ -115,7 +119,7 @@ public class UpdateJobSuspensionStateBuilderImpl
     validateParameters();
 
     ActivateJobCmd command = new ActivateJobCmd(this);
-    commandExecutor.execute(command);
+    requireNonNull(commandExecutor).execute(command);
   }
 
   @Override
@@ -123,7 +127,7 @@ public class UpdateJobSuspensionStateBuilderImpl
     validateParameters();
 
     SuspendJobCmd command = new SuspendJobCmd(this);
-    commandExecutor.execute(command);
+    requireNonNull(commandExecutor).execute(command);
   }
 
   protected void validateParameters() {
@@ -137,15 +141,15 @@ public class UpdateJobSuspensionStateBuilderImpl
     ensureNotNull("commandExecutor", commandExecutor);
   }
 
-  public String getProcessDefinitionKey() {
+  public @Nullable String getProcessDefinitionKey() {
     return processDefinitionKey;
   }
 
-  public String getProcessDefinitionId() {
+  public @Nullable String getProcessDefinitionId() {
     return processDefinitionId;
   }
 
-  public String getProcessDefinitionTenantId() {
+  public @Nullable String getProcessDefinitionTenantId() {
     return processDefinitionTenantId;
   }
 
@@ -153,15 +157,15 @@ public class UpdateJobSuspensionStateBuilderImpl
     return isProcessDefinitionTenantIdSet;
   }
 
-  public String getJobId() {
+  public @Nullable String getJobId() {
     return jobId;
   }
 
-  public String getJobDefinitionId() {
+  public @Nullable String getJobDefinitionId() {
     return jobDefinitionId;
   }
 
-  public String getProcessInstanceId() {
+  public @Nullable String getProcessInstanceId() {
     return processInstanceId;
   }
 

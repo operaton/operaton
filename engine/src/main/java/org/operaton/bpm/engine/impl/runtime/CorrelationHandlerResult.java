@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.repository.ProcessDefinition;
@@ -33,7 +36,7 @@ import org.operaton.bpm.engine.runtime.MessageCorrelationResultType;
  * @author Daniel Meyer
  *
  */
-public class CorrelationHandlerResult {
+public @NullMarked class CorrelationHandlerResult {
 
   /**
    * @see MessageCorrelationResultType#Execution
@@ -41,9 +44,9 @@ public class CorrelationHandlerResult {
    */
   protected MessageCorrelationResultType resultType;
 
-  protected ExecutionEntity executionEntity;
-  protected ProcessDefinitionEntity processDefinitionEntity;
-  protected String startEventActivityId;
+  protected @Nullable ExecutionEntity executionEntity;
+  protected @Nullable ProcessDefinitionEntity processDefinitionEntity;
+  protected @Nullable String startEventActivityId;
 
   public static CorrelationHandlerResult matchedExecution(ExecutionEntity executionEntity) {
     CorrelationHandlerResult messageCorrelationResult = new CorrelationHandlerResult();
@@ -52,7 +55,7 @@ public class CorrelationHandlerResult {
     return messageCorrelationResult;
   }
 
-  public static CorrelationHandlerResult matchedProcessDefinition(ProcessDefinitionEntity processDefinitionEntity, String startEventActivityId) {
+  public static CorrelationHandlerResult matchedProcessDefinition(ProcessDefinitionEntity processDefinitionEntity, @Nullable String startEventActivityId) {
     CorrelationHandlerResult messageCorrelationResult = new CorrelationHandlerResult();
     messageCorrelationResult.processDefinitionEntity = processDefinitionEntity;
     messageCorrelationResult.startEventActivityId = startEventActivityId;
@@ -62,15 +65,15 @@ public class CorrelationHandlerResult {
 
   // getters ////////////////////////////////////////////
 
-  public ExecutionEntity getExecutionEntity() {
+  public @Nullable ExecutionEntity getExecutionEntity() {
     return executionEntity;
   }
 
-  public ProcessDefinitionEntity getProcessDefinitionEntity() {
+  public @Nullable ProcessDefinitionEntity getProcessDefinitionEntity() {
     return processDefinitionEntity;
   }
 
-  public String getStartEventActivityId() {
+  public @Nullable String getStartEventActivityId() {
     return startEventActivityId;
   }
 
@@ -78,11 +81,11 @@ public class CorrelationHandlerResult {
     return resultType;
   }
 
-  public Execution getExecution() {
+  public @Nullable Execution getExecution() {
     return executionEntity;
   }
 
-  public ProcessDefinition getProcessDefinition() {
+  public @Nullable ProcessDefinition getProcessDefinition() {
     return processDefinitionEntity;
   }
 }

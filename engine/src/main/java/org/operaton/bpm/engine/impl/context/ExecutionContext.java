@@ -16,8 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
+
+import static java.util.Objects.requireNonNull;
 
 
 /**
@@ -30,7 +35,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
  * @author Daniel Meyer
  */
 @Deprecated(forRemoval = true, since = "1.0")
-public class ExecutionContext extends CoreExecutionContext<ExecutionEntity> {
+public @NullMarked class ExecutionContext extends CoreExecutionContext<ExecutionEntity> {
 
   public ExecutionContext(ExecutionEntity execution) {
     super(execution);
@@ -40,12 +45,12 @@ public class ExecutionContext extends CoreExecutionContext<ExecutionEntity> {
     return execution.getProcessInstance();
   }
 
-  public ProcessDefinitionEntity getProcessDefinition() {
+  public @Nullable ProcessDefinitionEntity getProcessDefinition() {
     return execution.getProcessDefinition();
   }
 
   @Override
-  protected String getDeploymentId() {
-    return getProcessDefinition().getDeploymentId();
+  protected @Nullable String getDeploymentId() {
+    return requireNonNull(getProcessDefinition()).getDeploymentId();
   }
 }

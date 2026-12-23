@@ -22,6 +22,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.IdentityService;
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -153,7 +154,7 @@ public @NullMarked class IdentityServiceImpl extends ServiceImpl implements Iden
   }
 
   @Override
-  public boolean checkPassword(String userId, String password) {
+  public boolean checkPassword(@Nullable String userId, @Nullable String password) {
     return getCommandExecutor().execute(new CheckPassword(userId, password));
   }
 
@@ -233,7 +234,7 @@ public @NullMarked class IdentityServiceImpl extends ServiceImpl implements Iden
   }
 
   @Override
-  public void setAuthenticatedUserId(String authenticatedUserId) {
+  public void setAuthenticatedUserId(@Nullable String authenticatedUserId) {
     setAuthentication(new Authentication(authenticatedUserId, null));
   }
 
@@ -257,12 +258,12 @@ public @NullMarked class IdentityServiceImpl extends ServiceImpl implements Iden
   }
 
   @Override
-  public void setAuthentication(String userId, List<String> groups) {
+  public void setAuthentication(@Nullable String userId, @Nullable List<String> groups) {
     setAuthentication(new Authentication(userId, groups));
   }
 
   @Override
-  public void setAuthentication(String userId, List<String> groups, List<String> tenantIds) {
+  public void setAuthentication(@Nullable String userId, @Nullable List<String> groups, @Nullable List<String> tenantIds) {
     setAuthentication(new Authentication(userId, groups, tenantIds));
   }
 
@@ -277,7 +278,7 @@ public @NullMarked class IdentityServiceImpl extends ServiceImpl implements Iden
   }
 
   @Override
-  public String getUserInfo(String userId, String key) {
+  public @Nullable String getUserInfo(String userId, String key) {
     return getCommandExecutor().execute(new GetUserInfoCmd(userId, key));
   }
 
@@ -307,12 +308,12 @@ public @NullMarked class IdentityServiceImpl extends ServiceImpl implements Iden
   }
 
   @Override
-  public Account getUserAccount(String userId, String userPassword, String accountName) {
+  public @Nullable Account getUserAccount(String userId, String userPassword, String accountName) {
     return getCommandExecutor().execute(new GetUserAccountCmd(userId, userPassword, accountName));
   }
 
   @Override
-  public void setUserAccount(String userId, String userPassword, String accountName, String accountUsername, String accountPassword, Map<String, String> accountDetails) {
+  public void setUserAccount(String userId, @Nullable String userPassword, String accountName, String accountUsername, @Nullable String accountPassword, Map<String, String> accountDetails) {
     getCommandExecutor().execute(new SetUserInfoCmd(userId, userPassword, accountName, accountUsername, accountPassword, accountDetails));
   }
 

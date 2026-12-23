@@ -16,10 +16,13 @@
  */
 package org.operaton.bpm.engine.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * A {@link OperatonFormRef} represents a reference to a deployed Operaton Form.
  */
-public interface OperatonFormRef {
+public @NullMarked interface OperatonFormRef {
 
   /**
    * The key of a {@link OperatonFormRef} corresponds to the {@code id} attribute
@@ -38,5 +41,5 @@ public interface OperatonFormRef {
    * If the {@link #getBinding() binding} of a {@link OperatonFormRef} is set to
    * {@code version}, the specific version is returned.
    */
-  Integer getVersion();
+  @Nullable Integer getVersion();
 }

@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.query;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -27,7 +28,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  *
  * @author Bernd Ruecker (Camunda)
  */
-public interface NativeQuery<T extends NativeQuery< ? , ? >, U extends Object> {
+public @NullMarked interface NativeQuery<T extends NativeQuery< ? , ? >, U extends Object> {
 
   /**
    * Hand in the SQL statement you want to execute. BEWARE: if you need a count you have to hand in a count() statement
@@ -43,7 +44,7 @@ public interface NativeQuery<T extends NativeQuery< ? , ? >, U extends Object> {
   /**
    * Add parameter to be replaced in query for index, e.g. :param1, :myParam, ...
    */
-  T parameter(String name, Object value);
+  T parameter(String name, @Nullable Object value);
 
   /** Executes the query and returns the number of results */
   long count();

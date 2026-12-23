@@ -19,7 +19,9 @@ package org.operaton.bpm.engine;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.identity.Group;
@@ -42,7 +44,7 @@ import org.operaton.bpm.engine.impl.identity.Authentication;
  * @author Daniel Meyer
  *
  */
-public interface IdentityService {
+public @NullMarked interface IdentityService {
 
   /**
    * Allows to inquire whether this identity service implementation provides
@@ -331,7 +333,7 @@ public interface IdentityService {
    * Checks if the password is valid for the given user. Arguments userId
    * and password are nullsafe.
    */
-  boolean checkPassword(String userId, String password);
+  boolean checkPassword(@Nullable String userId, @Nullable String password);
 
   /**
    * Check a given password against the configured {@link PasswordPolicy}. The result
@@ -359,7 +361,7 @@ public interface IdentityService {
    * @return a {@link PasswordPolicyResult} containing passed and
    *         failed rules
    */
-  PasswordPolicyResult checkPasswordAgainstPolicy(String candidatePassword, User user);
+  PasswordPolicyResult checkPasswordAgainstPolicy(String candidatePassword, @Nullable User user);
 
   /**
    * Check a given password against a given {@link PasswordPolicy}. The result
@@ -393,7 +395,7 @@ public interface IdentityService {
    */
   PasswordPolicyResult checkPasswordAgainstPolicy(PasswordPolicy policy,
                                                   String candidatePassword,
-                                                  User user);
+                                                  @Nullable User user);
 
   /**
    * Returns the {@link PasswordPolicy} that is currently configured in the
@@ -412,7 +414,7 @@ public interface IdentityService {
    *
    * @param authenticatedUserId the id of the current user.
    */
-  void setAuthenticatedUserId(String authenticatedUserId);
+  void setAuthenticatedUserId(@Nullable String authenticatedUserId);
 
   /**
    * Passes the authenticated user id and groupIds for this thread.
@@ -424,7 +426,7 @@ public interface IdentityService {
    *  @param groups the groups of the current user.
    * </p>
    */
-  void setAuthentication(String userId, List<String> groups);
+  void setAuthentication(@Nullable String userId, @Nullable List<String> groups);
 
   /**
    * Passes the authenticated user id, group ids and tenant ids for this thread.
@@ -436,7 +438,7 @@ public interface IdentityService {
    *  @param groups the groups of the current user.
    *  @param tenantIds the tenants of the current user.
    */
-  void setAuthentication(String userId, List<String> groups, List<String> tenantIds);
+  void setAuthentication(@Nullable String userId, @Nullable List<String> groups, @Nullable List<String> tenantIds);
 
   /**
    * @param currentAuthentication the authentication to set, or {@code null} to clear it
@@ -471,7 +473,7 @@ public interface IdentityService {
   void setUserInfo(String userId, String key, String value);
 
   /** Generic extensibility key-value pairs associated with a user */
-  String getUserInfo(String userId, String key);
+  @Nullable String getUserInfo(String userId, String key);
 
   /** Generic extensibility keys associated with a user */
   List<String> getUserInfoKeys(String userId);
@@ -486,7 +488,7 @@ public interface IdentityService {
    *             Use {@link #setUserInfo(String, String, String)} instead for storing user-related information.
    */
   @Deprecated(since = "1.0")
-  void setUserAccount(String userId, String userPassword, String accountName, String accountUsername, String accountPassword, Map<String, String> accountDetails);
+  void setUserAccount(String userId, @Nullable String userPassword, String accountName, String accountUsername, @Nullable String accountPassword, Map<String, String> accountDetails);
 
   /**
    * Get account names associated with the given user
@@ -504,7 +506,7 @@ public interface IdentityService {
    *             Use {@link #getUserInfo(String, String)} instead for retrieving user-related information.
    */
   @Deprecated(since = "1.0")
-  Account getUserAccount(String userId, String userPassword, String accountName);
+  @Nullable Account getUserAccount(String userId, String userPassword, String accountName);
 
   /**
    * Delete an entry of the generic extensibility key-value pairs associated with a user

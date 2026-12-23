@@ -16,16 +16,19 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Frederik Heremans
  */
-public interface Expression {
+public @NullMarked interface Expression {
 
   // public API for field injection
 
-  Object getValue(VariableScope variableScope);
+  @Nullable Object getValue(@Nullable VariableScope variableScope);
 
-  void setValue(Object value, VariableScope variableScope);
+  void setValue(@Nullable Object value, VariableScope variableScope);
 
   String getExpressionText();
 

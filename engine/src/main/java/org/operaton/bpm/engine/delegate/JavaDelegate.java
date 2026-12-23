@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * Convenience class that should be used when a Java delegation in a BPMN 2.0
@@ -35,7 +37,7 @@ package org.operaton.bpm.engine.delegate;
  *
  * @author Joram Barrez
  */
-public interface JavaDelegate {
+public @NullMarked interface JavaDelegate {
 
   void execute(DelegateExecution execution) throws Exception;
 

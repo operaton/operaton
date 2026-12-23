@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.VariableMap;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface DelegateVariableMapping {
+public @NullMarked interface DelegateVariableMapping {
 
   /**
    * Maps the input variables into the given variables map.

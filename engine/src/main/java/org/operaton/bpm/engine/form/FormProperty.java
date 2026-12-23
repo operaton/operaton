@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.FormService;
 
 
@@ -28,20 +31,20 @@ import org.operaton.bpm.engine.FormService;
  * @author Tom Baeyens
  */
 @Deprecated(since = "1.0")
-public interface FormProperty {
+public @NullMarked interface FormProperty {
 
   /** The key used to submit the property in {@link FormService#submitStartFormData(String, java.util.Map)}
    * or {@link FormService#submitTaskFormData(String, java.util.Map)} */
   String getId();
 
   /** The display label */
-  String getName();
+  @Nullable String getName();
 
   /** Type of the property. */
-  FormType getType();
+  @Nullable FormType getType();
 
   /** Optional value that should be used to display in this property */
-  String getValue();
+  @Nullable String getValue();
 
   /** Is this property read to be displayed in the form and made accessible with the methods
    * {@link FormService#getStartFormData(String)} and {@link FormService#getTaskFormData(String)}. */

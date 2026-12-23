@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.query;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.BadUserRequestException;
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  *
  * @author Frederik Heremans
  */
-public interface Query<T extends Query< ? , ? >, U extends Object> {
+public @NullMarked interface Query<T extends Query< ? , ? >, U extends Object> {
 
   /**
    * Order the results ascending on the given property as defined in this

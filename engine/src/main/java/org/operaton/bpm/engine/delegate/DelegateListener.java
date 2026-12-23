@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Daniel Meyer
  * @author Roman Smirnov
  * @author Sebastian Menski
  *
  */
-public interface DelegateListener<T extends BaseDelegateExecution> {
+public @NullMarked interface DelegateListener<T extends BaseDelegateExecution> {
 
   void notify(T instance) throws Exception;
 

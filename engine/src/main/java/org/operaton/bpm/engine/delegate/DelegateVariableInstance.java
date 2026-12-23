@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.runtime.VariableInstance;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface DelegateVariableInstance<T extends BaseDelegateExecution> extends VariableInstance, ProcessEngineServicesAware {
+public @NullMarked interface DelegateVariableInstance<T extends BaseDelegateExecution> extends VariableInstance, ProcessEngineServicesAware {
 
   String getEventName();
 

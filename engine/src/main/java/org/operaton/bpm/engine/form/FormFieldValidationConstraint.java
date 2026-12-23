@@ -16,17 +16,20 @@
  */
 package org.operaton.bpm.engine.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  *
  * @author Daniel Meyer
  *
  */
-public interface FormFieldValidationConstraint {
+public @NullMarked interface FormFieldValidationConstraint {
 
   /** @return the name of the validation constraint */
   String getName();
 
   /** @return the configuration of the validation constraint. */
-  Object getConfiguration();
+  @Nullable Object getConfiguration();
 
 }

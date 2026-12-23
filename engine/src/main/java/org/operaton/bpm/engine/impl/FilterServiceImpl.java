@@ -20,6 +20,7 @@ import java.util.List;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.EntityTypes;
 import org.operaton.bpm.engine.FilterService;
 import org.operaton.bpm.engine.filter.Filter;
@@ -67,7 +68,7 @@ public @NullMarked class FilterServiceImpl extends ServiceImpl implements Filter
   }
 
   @Override
-  public Filter getFilter(String filterId) {
+  public @Nullable Filter getFilter(String filterId) {
     return getCommandExecutor().execute(new GetFilterCmd(filterId));
   }
 
@@ -102,13 +103,13 @@ public @NullMarked class FilterServiceImpl extends ServiceImpl implements Filter
 
   @Override
   @SuppressWarnings("unchecked")
-  public <T> T singleResult(String filterId) {
+  public <T> @Nullable T singleResult(String filterId) {
     return (T) getCommandExecutor().execute(new ExecuteFilterSingleResultCmd(filterId));
   }
 
   @Override
   @SuppressWarnings("unchecked")
-  public <T, Q extends Query<?, T>> T singleResult(String filterId, @Nullable Q extendingQuery) {
+  public <T, Q extends Query<?, T>> @Nullable T singleResult(String filterId, @Nullable Q extendingQuery) {
     return (T) getCommandExecutor().execute(new ExecuteFilterSingleResultCmd(filterId, extendingQuery));
   }
 

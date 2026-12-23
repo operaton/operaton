@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.query;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.history.DurationReportResult;
  * @author Roman Smirnov
  *
  */
-public interface Report {
+public @NullMarked interface Report {
 
   /**
    * <p>Executes the duration report query and returns a list of

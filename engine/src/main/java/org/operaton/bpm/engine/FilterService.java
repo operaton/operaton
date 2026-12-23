@@ -18,7 +18,9 @@ package org.operaton.bpm.engine;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.filter.Filter;
@@ -29,7 +31,7 @@ import org.operaton.bpm.engine.query.Query;
 /**
  * @author Sebastian Menski
  */
-public interface FilterService {
+public @NullMarked interface FilterService {
 
   /**
    * Creates a new task filter.
@@ -84,7 +86,7 @@ public interface FilterService {
    * @return the filter
    * @throws AuthorizationException if the user has no {@link Permissions#READ} permissions on {@link Resources#FILTER}.
    */
-  Filter getFilter(String filterId);
+  @Nullable Filter getFilter(String filterId);
 
   /**
    * Deletes a filter by its id.
@@ -184,7 +186,7 @@ public interface FilterService {
    *  <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *  <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  <T> T singleResult(String filterId);
+  <T> @Nullable T singleResult(String filterId);
 
   /**
    * Executes the extended query of the filter and returns the a single result.
@@ -200,7 +202,7 @@ public interface FilterService {
    *  <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *  <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  <T, Q extends Query<?, T>> T singleResult(String filterId, @Nullable Q extendingQuery);
+  <T, Q extends Query<?, T>> @Nullable T singleResult(String filterId, @Nullable Q extendingQuery);
 
   /**
    * Executes the query of the filter and returns the result count.

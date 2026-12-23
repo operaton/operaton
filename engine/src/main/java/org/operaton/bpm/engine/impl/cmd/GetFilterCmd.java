@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.impl.cmd;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.filter.Filter;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -32,7 +34,7 @@ public @NullMarked class GetFilterCmd implements Command<Filter> {
   }
 
   @Override
-  public Filter execute(CommandContext commandContext) {
+  public @Nullable Filter execute(CommandContext commandContext) {
     return commandContext
       .getFilterManager()
       .findFilterById(filterId);

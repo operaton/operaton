@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
 import java.util.Comparator;
 
 import javax.script.ScriptException;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
 
@@ -26,29 +28,29 @@ import org.operaton.bpm.engine.ProcessEngineException;
  * @author Daniel Meyer
  * @author Ronny Bräunlich
  */
-public class ErrorEventDefinition {
+public @NullMarked class ErrorEventDefinition {
 
   public static final Comparator<ErrorEventDefinition> comparator = (o1, o2) -> o2.getPrecedence().compareTo(o1.getPrecedence());
 
-  protected final String handlerActivityId;
-  protected String errorCode;
+  protected final @Nullable String handlerActivityId;
+  protected @Nullable String errorCode;
   protected Integer precedence =0;
-  protected String errorCodeVariable;
-  protected String errorMessageVariable;
+  protected @Nullable String errorCodeVariable;
+  protected @Nullable String errorMessageVariable;
 
-  public ErrorEventDefinition(String handlerActivityId) {
+  public ErrorEventDefinition(@Nullable String handlerActivityId) {
     this.handlerActivityId=handlerActivityId;
   }
 
-  public String getErrorCode() {
+  public @Nullable String getErrorCode() {
     return errorCode;
   }
 
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@Nullable String errorCode) {
     this.errorCode = errorCode;
   }
 
-  public String getHandlerActivityId() {
+  public @Nullable String getHandlerActivityId() {
     return handlerActivityId;
   }
 
@@ -61,7 +63,7 @@ public class ErrorEventDefinition {
     this.precedence = precedence;
   }
 
-  public boolean catchesError(String errorCode) {
+  public boolean catchesError(@Nullable String errorCode) {
     return this.errorCode == null || this.errorCode.equals(errorCode);
   }
 
@@ -90,19 +92,19 @@ public class ErrorEventDefinition {
     }
   }
 
-  public void setErrorCodeVariable(String errorCodeVariable) {
+  public void setErrorCodeVariable(@Nullable String errorCodeVariable) {
     this.errorCodeVariable = errorCodeVariable;
   }
 
-  public String getErrorCodeVariable() {
+  public @Nullable String getErrorCodeVariable() {
     return errorCodeVariable;
   }
 
-  public void setErrorMessageVariable(String errorMessageVariable) {
+  public void setErrorMessageVariable(@Nullable String errorMessageVariable) {
     this.errorMessageVariable = errorMessageVariable;
   }
 
-  public String getErrorMessageVariable() {
+  public @Nullable String getErrorMessageVariable() {
     return errorMessageVariable;
   }
 }

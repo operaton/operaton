@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
 /**
  * Abstract base class for implementing a {@link BpmnParseListener} without being forced
  * to implement all methods provided, which makes the implementation more robust to
@@ -26,7 +27,7 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
  * @deprecated Will be removed in a future version. Implement BpmnParseListener directly.
  */
 @Deprecated(forRemoval = true, since = "1.0")
-public class AbstractBpmnParseListener implements BpmnParseListener {
+public @NullMarked class AbstractBpmnParseListener implements BpmnParseListener {
 
   // no-op implementation retained for backwards compatibility
 }

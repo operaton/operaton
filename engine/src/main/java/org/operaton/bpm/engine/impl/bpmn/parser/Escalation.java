@@ -16,35 +16,37 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 /**
  * Represents an 'escalation' element.
  *
  * @author Philipp Ossler
  *
  */
-public class Escalation {
+public @NullMarked class Escalation {
 
   protected final String id;
-  protected String name;
-  protected String escalationCode;
+  protected @Nullable String name;
+  protected @Nullable String escalationCode;
 
   public Escalation(String id) {
     this.id = id;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
-  public String getEscalationCode() {
+  public @Nullable String getEscalationCode() {
     return escalationCode;
   }
 
-  public void setEscalationCode(String escalationCode) {
+  public void setEscalationCode(@Nullable String escalationCode) {
     this.escalationCode = escalationCode;
   }
 

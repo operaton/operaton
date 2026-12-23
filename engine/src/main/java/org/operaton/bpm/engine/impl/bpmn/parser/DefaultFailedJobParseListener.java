@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.bpmn.behavior.MultiInstanceActivityBehavior;
 import org.operaton.bpm.engine.impl.bpmn.helper.BpmnProperties;
 import org.operaton.bpm.engine.impl.context.Context;
@@ -25,7 +27,9 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 import org.operaton.bpm.engine.impl.util.ParseUtil;
 import org.operaton.bpm.engine.impl.util.xml.Element;
 
-public class DefaultFailedJobParseListener implements BpmnParseListener {
+import static java.util.Objects.requireNonNull;
+
+public @NullMarked class DefaultFailedJobParseListener implements BpmnParseListener {
 
   protected static final String TYPE = "type";
   protected static final String START_TIMER_EVENT = "startTimerEvent";
@@ -156,13 +160,13 @@ public class DefaultFailedJobParseListener implements BpmnParseListener {
     if (isMultiInstance(activity)) {
       // in case of multi-instance, the extension elements is set according to the async attributes
       // the extension for multi-instance body is set on the element of the activity
-      ActivityImpl miBody = activity.getParentFlowScopeActivity();
+      ActivityImpl miBody = requireNonNull(activity.getParentFlowScopeActivity());
       if (isAsync(miBody)) {
         setFailedJobRetryTimeCycleValue(element, miBody);
       }
       // the extension for inner activity is set on the multiInstanceLoopCharacteristics element
       if (isAsync(activity)) {
-        Element multiInstanceLoopCharacteristics = element.element(MULTI_INSTANCE_LOOP_CHARACTERISTICS);
+        Element multiInstanceLoopCharacteristics = requireNonNull(element.element(MULTI_INSTANCE_LOOP_CHARACTERISTICS));
         setFailedJobRetryTimeCycleValue(multiInstanceLoopCharacteristics, activity);
       }
 

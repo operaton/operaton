@@ -43,7 +43,7 @@ public abstract class TimerChangeProcessDefinitionSuspensionStateJobHandler impl
   protected static final String JOB_HANDLER_CFG_INCLUDE_PROCESS_INSTANCES = "includeProcessInstances";
 
   @Override
-  public void execute(ProcessDefinitionSuspensionStateConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(ProcessDefinitionSuspensionStateConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
     AbstractSetProcessDefinitionStateCmd cmd = getCommand(configuration);
     cmd.disableLogUserOperation();
     cmd.execute(commandContext);
@@ -52,7 +52,7 @@ public abstract class TimerChangeProcessDefinitionSuspensionStateJobHandler impl
   protected abstract AbstractSetProcessDefinitionStateCmd getCommand(ProcessDefinitionSuspensionStateConfiguration configuration);
 
   @Override
-  public ProcessDefinitionSuspensionStateConfiguration newConfiguration(String canonicalString) {
+  public ProcessDefinitionSuspensionStateConfiguration newConfiguration(@Nullable String canonicalString) {
     JsonObject jsonObject = JsonUtil.asObject(canonicalString);
 
     return ProcessDefinitionSuspensionStateConfiguration.fromJson(jsonObject);

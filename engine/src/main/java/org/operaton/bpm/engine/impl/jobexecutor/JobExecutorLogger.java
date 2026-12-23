@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.OptimisticLockingException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.repository.ProcessDefinition;
  * @author Daniel Meyer
  *
  */
-public class JobExecutorLogger extends ProcessEngineLogger {
+public @NullMarked class JobExecutorLogger extends ProcessEngineLogger {
 
   public void debugAcquiredJobNotFound(String jobId) {
     logDebug(
@@ -47,12 +50,12 @@ public class JobExecutorLogger extends ProcessEngineLogger {
         "003", "Falling back to default retry strategy");
   }
 
-  public void debugDecrementingRetriesForJob(String id) {
+  public void debugDecrementingRetriesForJob(@Nullable String id) {
     logDebug(
         "004", "Decrementing retries of job {}", id);
   }
 
-  public void debugInitiallyAppyingRetryCycleForJob(String id, int times) {
+  public void debugInitiallyAppyingRetryCycleForJob(@Nullable String id, int times) {
     logDebug(
         "005", "Applying job retry time cycle for the first time for job {}, retires {}", id, times);
   }
@@ -69,7 +72,7 @@ public class JobExecutorLogger extends ProcessEngineLogger {
     }
   }
 
-  public void couldNotDeterminePriority(ExecutionEntity execution, Object value, ProcessEngineException e) {
+  public void couldNotDeterminePriority(@Nullable ExecutionEntity execution, Object value, ProcessEngineException e) {
     logWarn(
         "007",
         "Could not determine priority for job created in context of execution {}. Using default priority {}",
@@ -182,7 +185,7 @@ public class JobExecutorLogger extends ProcessEngineLogger {
         "026", "No job found with id '{}'", jobId));
   }
 
-  public void exceptionWhileParsingExpression(String jobId, String exceptionMessage) {
+  public void exceptionWhileParsingExpression(String jobId, @Nullable String exceptionMessage) {
     logWarn(
         "027", "Falling back to default retry strategy. Exception while executing job {}: {}", jobId, exceptionMessage);
   }

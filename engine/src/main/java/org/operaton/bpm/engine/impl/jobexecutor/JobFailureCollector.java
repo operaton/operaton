@@ -16,16 +16,19 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.interceptor.CommandContextListener;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 
-public class JobFailureCollector implements CommandContextListener {
+public @NullMarked class JobFailureCollector implements CommandContextListener {
 
-  protected Throwable failure;
-  protected JobEntity job;
+  protected @Nullable Throwable failure;
+  protected @Nullable JobEntity job;
   protected String jobId;
-  protected String failedActivityId;
+  protected @Nullable String failedActivityId;
 
   public JobFailureCollector(String jobId) {
     this.jobId = jobId;
@@ -38,7 +41,7 @@ public class JobFailureCollector implements CommandContextListener {
     }
   }
 
-  public Throwable getFailure() {
+  public @Nullable Throwable getFailure() {
     return failure;
   }
 
@@ -56,7 +59,7 @@ public class JobFailureCollector implements CommandContextListener {
     this.job = job;
   }
 
-  public JobEntity getJob() {
+  public @Nullable JobEntity getJob() {
     return job;
   }
 
@@ -64,11 +67,11 @@ public class JobFailureCollector implements CommandContextListener {
     return jobId;
   }
 
-  public String getFailedActivityId() {
+  public @Nullable String getFailedActivityId() {
     return failedActivityId;
   }
 
-  public void setFailedActivityId(String activityId) {
+  public void setFailedActivityId(@Nullable String activityId) {
     this.failedActivityId = activityId;
   }
 

@@ -18,7 +18,8 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 
 import java.util.List;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -35,7 +36,7 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class ExecuteJobsRunnable implements Runnable {
+public @NullMarked class ExecuteJobsRunnable implements Runnable {
 
   private static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 
@@ -43,7 +44,7 @@ public class ExecuteJobsRunnable implements Runnable {
   protected JobExecutor jobExecutor;
   protected ProcessEngineImpl processEngine;
 
-  public ExecuteJobsRunnable(List<String> jobIds, @NonNull ProcessEngineImpl processEngine) {
+  public ExecuteJobsRunnable(List<String> jobIds, ProcessEngineImpl processEngine) {
     this.jobIds = jobIds;
     this.processEngine = processEngine;
     this.jobExecutor = processEngine.getProcessEngineConfiguration().getJobExecutor();
@@ -130,7 +131,7 @@ public class ExecuteJobsRunnable implements Runnable {
    *
    * @return the classloader before the switch to return it back after the job execution
    */
-  protected ClassLoader switchClassLoader() {
+  protected @Nullable ClassLoader switchClassLoader() {
     return ClassLoaderUtil.switchToProcessEngineClassloader();
   }
 

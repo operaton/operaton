@@ -20,6 +20,7 @@ import java.util.Date;
 
 import org.operaton.bpm.engine.impl.cfg.TransactionListener;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -31,12 +32,12 @@ import org.operaton.bpm.engine.impl.persistence.entity.TimerEntity;
  * @author Roman Smirnov
  *
  */
-public class RepeatingFailedJobListener implements TransactionListener {
+public @NullMarked class RepeatingFailedJobListener implements TransactionListener {
 
   protected CommandExecutor commandExecutor;
-  protected String jobId;
+  protected @Nullable String jobId;
 
-  public RepeatingFailedJobListener(CommandExecutor commandExecutor, String jobId) {
+  public RepeatingFailedJobListener(CommandExecutor commandExecutor, @Nullable String jobId) {
     this.commandExecutor = commandExecutor;
     this.jobId = jobId;
   }
@@ -49,9 +50,9 @@ public class RepeatingFailedJobListener implements TransactionListener {
 
   protected class CreateNewTimerJobCommand implements Command<Void> {
 
-    protected String jobId;
+    protected @Nullable String jobId;
 
-    public CreateNewTimerJobCommand(String jobId) {
+    public CreateNewTimerJobCommand(@Nullable String jobId) {
       this.jobId = jobId;
     }
 

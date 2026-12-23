@@ -81,7 +81,7 @@ public @NullMarked class DefaultJobPriorityProvider extends DefaultPriorityProvi
   }
 
   @Override
-  protected void logNotDeterminingPriority(ExecutionEntity execution, Object value, ProcessEngineException e) {
+  protected void logNotDeterminingPriority(@Nullable ExecutionEntity execution, Object value, ProcessEngineException e) {
     LOG.couldNotDeterminePriority(execution, value, e);
   }
 

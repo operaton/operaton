@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 
 /**
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.impl.ProcessEngineImpl;
  *
  * @author Daniel Meyer
  */
-public interface RejectedJobsHandler {
+public @NullMarked interface RejectedJobsHandler {
 
   void jobsRejected(List<String> jobIds, ProcessEngineImpl processEngine, JobExecutor jobExecutor);
 

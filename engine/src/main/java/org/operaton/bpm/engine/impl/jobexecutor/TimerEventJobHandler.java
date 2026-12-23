@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.jobexecutor.TimerEventJobHandler.TimerJobConfiguration;
 
@@ -24,7 +27,7 @@ import org.operaton.bpm.engine.impl.jobexecutor.TimerEventJobHandler.TimerJobCon
  * @author Roman Smirnov
  *
  */
-public abstract class TimerEventJobHandler implements JobHandler<TimerJobConfiguration> {
+public abstract @NullMarked class TimerEventJobHandler implements JobHandler<TimerJobConfiguration> {
 
   public static final String JOB_HANDLER_CONFIG_PROPERTY_DELIMITER = "$";
   public static final String JOB_HANDLER_CONFIG_PROPERTY_FOLLOW_UP_JOB_CREATED = "followUpJobCreated";
@@ -58,7 +61,7 @@ public abstract class TimerEventJobHandler implements JobHandler<TimerJobConfigu
     }
   }
 
-  public static class TimerJobConfiguration implements JobHandlerConfiguration {
+  public static @NullUnmarked class TimerJobConfiguration implements JobHandlerConfiguration {
 
     protected String timerElementKey;
     protected String timerElementSecondaryKey;

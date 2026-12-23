@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 
 import java.util.List;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.container.ExecutorService;
 import org.operaton.bpm.container.RuntimeContainerDelegate;
 import org.operaton.bpm.container.impl.jmx.services.JmxManagedThreadPool;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>JobExecutor implementation that delegates the execution of jobs
@@ -33,7 +35,7 @@ import org.operaton.bpm.engine.impl.ProcessEngineImpl;
  * @author Daniel Meyer
  *
  */
-public class RuntimeContainerJobExecutor extends JobExecutor {
+public @NullMarked class RuntimeContainerJobExecutor extends JobExecutor {
 
   @Override
   protected void startExecutingJobs() {
@@ -64,7 +66,7 @@ public class RuntimeContainerJobExecutor extends JobExecutor {
     if(!executorService.schedule(executeJobsRunnable, false)) {
 
       logRejectedExecution(processEngine, jobIds.size());
-      rejectedJobsHandler.jobsRejected(jobIds, processEngine, this);
+      requireNonNull(rejectedJobsHandler).jobsRejected(jobIds, processEngine, this);
     }
 
     if (executorService instanceof JmxManagedThreadPool jmxManagedThreadPool) {
@@ -82,7 +84,7 @@ public class RuntimeContainerJobExecutor extends JobExecutor {
   }
 
   @Override
-  public Runnable getExecuteJobsRunnable(List<String> jobIds, @NonNull ProcessEngineImpl processEngine) {
+  public Runnable getExecuteJobsRunnable(List<String> jobIds, ProcessEngineImpl processEngine) {
     final RuntimeContainerDelegate runtimeContainerDelegate = getRuntimeContainerDelegate();
     final ExecutorService executorService = runtimeContainerDelegate.getExecutorService();
 

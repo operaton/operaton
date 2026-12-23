@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface JobAcquisitionStrategy {
+public @NullMarked interface JobAcquisitionStrategy {
 
   void reconfigure(JobAcquisitionContext context);
 

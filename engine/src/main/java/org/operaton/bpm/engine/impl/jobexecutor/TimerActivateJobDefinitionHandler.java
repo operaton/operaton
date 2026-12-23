@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmd.AbstractSetJobDefinitionStateCmd;
 import org.operaton.bpm.engine.impl.cmd.ActivateJobDefinitionCmd;
 
 /**
  * @author roman.smirnov
  */
-public class TimerActivateJobDefinitionHandler extends TimerChangeJobDefinitionSuspensionStateJobHandler {
+public @NullMarked class TimerActivateJobDefinitionHandler extends TimerChangeJobDefinitionSuspensionStateJobHandler {
 
   public static final String TYPE = "activate-job-definition";
 

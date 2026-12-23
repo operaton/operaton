@@ -45,7 +45,7 @@ public @NullMarked class ProcessApplicationDeploymentImpl implements ProcessAppl
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return deployment.getName();
   }
 
@@ -55,7 +55,7 @@ public @NullMarked class ProcessApplicationDeploymentImpl implements ProcessAppl
   }
 
   @Override
-  public String getSource() {
+  public @Nullable String getSource() {
     return deployment.getSource();
   }
 

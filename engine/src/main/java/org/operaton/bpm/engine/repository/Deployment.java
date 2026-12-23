@@ -47,11 +47,11 @@ public @NullMarked interface Deployment {
 
   String getId();
 
-  String getName();
+  @Nullable String getName();
 
   Date getDeploymentTime();
 
-  String getSource();
+  @Nullable String getSource();
 
   /**
    * Returns the id of the tenant this deployment belongs to. Can be <code>null</code>

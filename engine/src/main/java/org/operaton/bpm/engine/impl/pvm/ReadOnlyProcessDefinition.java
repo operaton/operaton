@@ -16,18 +16,21 @@
  */
 package org.operaton.bpm.engine.impl.pvm;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public interface ReadOnlyProcessDefinition extends PvmScope {
+public @NullMarked interface ReadOnlyProcessDefinition extends PvmScope {
 
-  String getName();
+  @Nullable String getName();
 
-  String getDescription();
+  @Nullable String getDescription();
 
-  PvmActivity getInitial();
+  @Nullable PvmActivity getInitial();
 
-  String getDiagramResourceName();
+  @Nullable String getDiagramResourceName();
 }

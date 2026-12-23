@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.io.Serial;
 import java.util.*;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -39,7 +40,7 @@ import org.operaton.bpm.engine.impl.pvm.PvmTransition;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public abstract class ScopeImpl extends CoreActivity implements PvmScope {
+public abstract @NullMarked class ScopeImpl extends CoreActivity implements PvmScope {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -54,13 +55,13 @@ public abstract class ScopeImpl extends CoreActivity implements PvmScope {
 
   protected ProcessDefinitionImpl processDefinition;
 
-  protected ScopeImpl(String id, ProcessDefinitionImpl processDefinition) {
+  protected ScopeImpl(@Nullable String id, @Nullable ProcessDefinitionImpl processDefinition) {
     super(id);
     this.processDefinition = processDefinition;
   }
 
   @Override
-  public @Nullable ActivityImpl findActivity(String activityId) {
+  public @Nullable ActivityImpl findActivity(@Nullable String activityId) {
     return (ActivityImpl) super.findActivity(activityId);
   }
 
@@ -85,7 +86,7 @@ public abstract class ScopeImpl extends CoreActivity implements PvmScope {
   }
 
   @Override
-  public @Nullable ActivityImpl findActivityAtLevelOfSubprocess(String activityId) {
+  public @Nullable ActivityImpl findActivityAtLevelOfSubprocess(@Nullable String activityId) {
     if(!isSubProcessScope()) {
       throw new ProcessEngineException("This is not a sub process scope.");
     }
@@ -100,7 +101,7 @@ public abstract class ScopeImpl extends CoreActivity implements PvmScope {
 
   /** searches for the activity locally */
   @Override
-  public @Nullable ActivityImpl getChildActivity(String activityId) {
+  public @Nullable ActivityImpl getChildActivity(@Nullable String activityId) {
     return namedFlowActivities.get(activityId);
   }
 
@@ -154,7 +155,7 @@ public abstract class ScopeImpl extends CoreActivity implements PvmScope {
   }
 
   @Override
-  public ActivityImpl createActivity(String activityId) {
+  public ActivityImpl createActivity(@Nullable String activityId) {
     ActivityImpl activity = new ActivityImpl(activityId, processDefinition);
     if (activityId!=null) {
       if (processDefinition.findActivity(activityId) != null) {

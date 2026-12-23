@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.impl.bpmn.behavior;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.bpmn.delegate.ActivityBehaviorInvocation;
 import org.operaton.bpm.engine.impl.bpmn.delegate.ActivityBehaviorSignalInvocation;
 import org.operaton.bpm.engine.impl.context.Context;
@@ -45,7 +47,7 @@ public @NullMarked class CustomActivityBehavior implements ActivityBehavior, Sig
   }
 
   @Override
-  public void signal(ActivityExecution execution, String signalEvent, Object signalData) throws Exception {
+  public void signal(ActivityExecution execution, @Nullable String signalEvent, @Nullable Object signalData) throws Exception {
     Context
       .getProcessEngineConfiguration()
       .getDelegateInterceptor()

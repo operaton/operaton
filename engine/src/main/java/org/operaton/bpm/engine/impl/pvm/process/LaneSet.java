@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 
@@ -28,26 +29,26 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Frederik Heremans
  */
-public class LaneSet {
+public @NullMarked class LaneSet {
 
-  protected String id;
-  protected List<Lane> lanes;
-  protected String name;
+  protected @Nullable String id;
+  protected @Nullable List<Lane> lanes;
+  protected @Nullable String name;
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 

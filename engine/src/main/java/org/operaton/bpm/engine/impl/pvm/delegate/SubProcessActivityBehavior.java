@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 
 
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
  *
  * @author Tom Baeyens
  */
-public interface SubProcessActivityBehavior extends ActivityBehavior {
+public @NullMarked interface SubProcessActivityBehavior extends ActivityBehavior {
 
   /**
    * Pass the output variables from the process instance of the subprocess to the given execution.

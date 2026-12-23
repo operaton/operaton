@@ -16,12 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * @author Tom Baeyens
  */
-public interface SignallableActivityBehavior extends ActivityBehavior {
+public @NullMarked interface SignallableActivityBehavior extends ActivityBehavior {
 
-  void signal(ActivityExecution execution, String signalEvent, Object signalData) throws Exception;
+  void signal(ActivityExecution execution, @Nullable String signalEvent, @Nullable Object signalData) throws Exception;
 
 }

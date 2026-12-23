@@ -19,37 +19,40 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
 * A single lane in a BPMN 2.0 LaneSet, currently only used internally for rendering the
 * diagram. The PVM doesn't actually use the laneSets/lanes.
 *
 * @author Frederik Heremans
 */
-public class Lane implements HasDIBounds {
+public @NullMarked class Lane implements HasDIBounds {
 
-  protected String id;
-  protected String name;
-  protected List<String> flowNodeIds;
+  protected @Nullable String id;
+  protected @Nullable String name;
+  protected @Nullable List<String> flowNodeIds;
 
   protected int x = -1;
   protected int y = -1;
   protected int width = -1;
   protected int height = -1;
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 

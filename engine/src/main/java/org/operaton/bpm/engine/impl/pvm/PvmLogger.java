@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.pvm;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
@@ -25,19 +28,19 @@ import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
  * @author Daniel Meyer
  *
  */
-public class PvmLogger extends ProcessEngineLogger {
+public @NullMarked class PvmLogger extends ProcessEngineLogger {
 
   public void notTakingTranistion(PvmTransition outgoingTransition) {
     logDebug(
         "001", "Not taking transition '{}', outgoing execution has ended.", outgoingTransition);
   }
 
-  public void debugExecutesActivity(PvmExecutionImpl execution, ActivityImpl activity, String name) {
+  public void debugExecutesActivity(PvmExecutionImpl execution, @Nullable ActivityImpl activity, String name) {
     logDebug(
         "002", "{} executed activity {}: {}", execution, activity, name);
   }
 
-  public void debugLeavesActivityInstance(PvmExecutionImpl execution, String activityInstanceId) {
+  public void debugLeavesActivityInstance(PvmExecutionImpl execution, @Nullable String activityInstanceId) {
     logDebug(
         "003", "Execution {} leaves activity instance {}", execution, activityInstanceId);
   }
@@ -63,7 +66,7 @@ public class PvmLogger extends ProcessEngineLogger {
         "007", "Interrupting execution execution {}, {}", reason, skipCustomListeners);
   }
 
-  public void debugEnterActivityInstance(PvmExecutionImpl pvmExecutionImpl, String parentActivityInstanceId) {
+  public void debugEnterActivityInstance(PvmExecutionImpl pvmExecutionImpl, @Nullable String parentActivityInstanceId) {
     logDebug(
         "008", "Enter activity instance {} parent: {}", pvmExecutionImpl, parentActivityInstanceId);
   }

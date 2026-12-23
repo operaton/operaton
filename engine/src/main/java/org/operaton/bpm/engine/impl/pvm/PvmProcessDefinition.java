@@ -16,17 +16,20 @@
  */
 package org.operaton.bpm.engine.impl.pvm;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Tom Baeyens
  */
-public interface PvmProcessDefinition extends ReadOnlyProcessDefinition {
+public @NullMarked interface PvmProcessDefinition extends ReadOnlyProcessDefinition {
 
-  String getDeploymentId();
+  @Nullable String getDeploymentId();
 
   PvmProcessInstance createProcessInstance();
 
-  PvmProcessInstance createProcessInstance(String businessKey);
+  PvmProcessInstance createProcessInstance(@Nullable String businessKey);
 
-  PvmProcessInstance createProcessInstance(String businessKey, String caseInstanceId);
+  PvmProcessInstance createProcessInstance(@Nullable String businessKey, @Nullable String caseInstanceId);
 
 }

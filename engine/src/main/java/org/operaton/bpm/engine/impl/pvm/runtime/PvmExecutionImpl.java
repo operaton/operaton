@@ -221,7 +221,7 @@ public abstract @NullMarked class PvmExecutionImpl extends CoreExecution impleme
   public abstract CmmnExecution createSubCaseInstance(CmmnCaseDefinition caseDefinition);
 
   @Override
-  public abstract CmmnExecution createSubCaseInstance(CmmnCaseDefinition caseDefinition, String businessKey);
+  public abstract CmmnExecution createSubCaseInstance(CmmnCaseDefinition caseDefinition, @Nullable String businessKey);
 
   public abstract void initialize();
 

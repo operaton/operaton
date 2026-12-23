@@ -19,18 +19,21 @@ package org.operaton.bpm.engine.impl.pvm;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public interface PvmProcessInstance extends PvmExecution {
+public @NullMarked interface PvmProcessInstance extends PvmExecution {
 
   void start();
 
-  void start(Map<String, Object> variables);
+  void start(@Nullable Map<String, Object> variables);
 
-  PvmExecution findExecution(String activityId);
+  @Nullable PvmExecution findExecution(String activityId);
 
   List<PvmExecution> findExecutions(String activityId);
 
@@ -38,5 +41,5 @@ public interface PvmProcessInstance extends PvmExecution {
 
   boolean isEnded();
 
-  void deleteCascade(String deleteReason);
+  void deleteCascade(@Nullable String deleteReason);
 }

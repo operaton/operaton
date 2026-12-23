@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
 import org.operaton.bpm.engine.impl.migration.instance.parser.MigratingInstanceParseContext;
 
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.migration.instance.parser.MigratingInstanceP
  * @author Thorben Lindhauer
  *
  */
-public interface MigrationObserverBehavior {
+public @NullMarked interface MigrationObserverBehavior {
 
   /**
    * Implement to perform activity-specific migration behavior that is not

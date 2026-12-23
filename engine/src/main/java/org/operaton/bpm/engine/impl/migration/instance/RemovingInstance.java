@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Represents a instance which will be removed by a migration, i.e.
  * removed event subscriptions or jobs.
  */
-public interface RemovingInstance {
+public @NullMarked interface RemovingInstance {
 
   /**
    * Remove this instance from the process instance.

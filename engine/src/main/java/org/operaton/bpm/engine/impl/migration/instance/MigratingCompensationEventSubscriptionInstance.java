@@ -96,7 +96,7 @@ public @NullMarked class MigratingCompensationEventSubscriptionInstance extends 
   }
 
   @Override
-  public void setParent(MigratingScopeInstance parentInstance) {
+  public void setParent(@Nullable MigratingScopeInstance parentInstance) {
     if (this.parentInstance != null) {
       this.parentInstance.removeChild(this);
     }

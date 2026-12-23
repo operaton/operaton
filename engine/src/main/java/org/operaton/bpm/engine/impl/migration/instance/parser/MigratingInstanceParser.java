@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.migration.instance.parser;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -45,7 +47,7 @@ import org.operaton.bpm.engine.runtime.TransitionInstance;
  *
  * @author Thorben Lindhauer
  */
-public class MigratingInstanceParser {
+public @NullMarked class MigratingInstanceParser {
 
   protected ProcessEngine engine;
 

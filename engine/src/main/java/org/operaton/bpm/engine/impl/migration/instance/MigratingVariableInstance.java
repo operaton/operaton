@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.history.HistoryLevel;
 import org.operaton.bpm.engine.impl.history.event.HistoryEvent;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingVariableInstance implements MigratingInstance {
+public @NullMarked class MigratingVariableInstance implements MigratingInstance {
 
   protected VariableInstanceEntity variable;
   protected boolean isConcurrentLocalInParentScope;
@@ -94,7 +97,7 @@ public class MigratingVariableInstance implements MigratingInstance {
     // nothing to do
   }
 
-  public String getVariableName() {
+  public @Nullable String getVariableName() {
     return variable.getName();
   }
 

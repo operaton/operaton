@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.cmmn.model;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.execution.CaseExecutionImpl;
 import org.operaton.bpm.engine.impl.cmmn.execution.CmmnCaseInstance;
 import org.operaton.bpm.engine.impl.cmmn.execution.CmmnExecution;
@@ -27,11 +30,11 @@ import org.operaton.bpm.engine.impl.cmmn.execution.CmmnExecution;
  * @author Roman Smirnov
  *
  */
-public class CmmnCaseDefinition extends CmmnActivity {
+public @NullMarked class CmmnCaseDefinition extends CmmnActivity {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  public CmmnCaseDefinition(String id) {
+  public CmmnCaseDefinition(@Nullable String id) {
     super(id, null);
     caseDefinition = this;
   }
@@ -40,7 +43,7 @@ public class CmmnCaseDefinition extends CmmnActivity {
     return createCaseInstance(null);
   }
 
-  public CmmnCaseInstance createCaseInstance(String businessKey) {
+  public CmmnCaseInstance createCaseInstance(@Nullable String businessKey) {
 
     // create a new case instance
     CmmnExecution caseInstance = newCaseInstance();

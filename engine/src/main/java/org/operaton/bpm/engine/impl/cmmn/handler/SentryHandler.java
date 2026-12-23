@@ -20,9 +20,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
-import org.operaton.bpm.engine.delegate.Expression;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnIfPartDeclaration;
@@ -51,7 +52,7 @@ import org.operaton.bpm.model.xml.instance.ModelElementInstance;
  * @author Roman Smirnov
  *
  */
-public class SentryHandler extends CmmnElementHandler<Sentry, CmmnSentryDeclaration> {
+public @NullMarked class SentryHandler extends CmmnElementHandler<Sentry, CmmnSentryDeclaration> {
 
   protected static final CmmnTransformerLogger LOG = ProcessEngineLogger.CMMN_TRANSFORMER_LOGGER;
 
@@ -100,7 +101,7 @@ public class SentryHandler extends CmmnElementHandler<Sentry, CmmnSentryDeclarat
     return sentryDeclaration;
   }
 
-  private boolean hasValidOnPart(Collection<OnPart> onParts) {
+  private boolean hasValidOnPart(@Nullable Collection<OnPart> onParts) {
     if (onParts == null) {
       return false;
     }
@@ -171,7 +172,7 @@ public class SentryHandler extends CmmnElementHandler<Sentry, CmmnSentryDeclarat
     LOG.ignoredUnsupportedAttribute("onPart", "CaseFileItem", id);
   }
 
-  protected void initializeIfPart(IfPart ifPart, CmmnSentryDeclaration sentryDeclaration, CmmnHandlerContext context) {
+  protected void initializeIfPart(@Nullable IfPart ifPart, CmmnSentryDeclaration sentryDeclaration, CmmnHandlerContext context) {
     if (ifPart == null || ifPart.getCondition() == null) {
       return;
     }

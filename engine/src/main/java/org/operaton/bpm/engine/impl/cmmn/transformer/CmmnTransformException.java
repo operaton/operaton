@@ -18,16 +18,19 @@ package org.operaton.bpm.engine.impl.cmmn.transformer;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 /**
  * Exception throw for errors during the transformation of a cmmn model.
  */
-public class CmmnTransformException extends ProcessEngineException {
+public @NullMarked class CmmnTransformException extends ProcessEngineException {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  public CmmnTransformException(String message, Throwable cause) {
+  public CmmnTransformException(String message, @Nullable Throwable cause) {
     super(message, cause);
   }
 

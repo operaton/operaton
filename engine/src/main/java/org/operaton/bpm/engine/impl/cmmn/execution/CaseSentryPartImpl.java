@@ -18,47 +18,48 @@ package org.operaton.bpm.engine.impl.cmmn.execution;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * @author Roman Smirnov
  *
  */
-public class CaseSentryPartImpl extends CmmnSentryPart {
+public @NullMarked class CaseSentryPartImpl extends CmmnSentryPart {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected CaseExecutionImpl caseInstance;
-  protected CaseExecutionImpl caseExecution;
-  protected CaseExecutionImpl sourceCaseExecution;
+  protected @Nullable CaseExecutionImpl caseInstance;
+  protected @Nullable CaseExecutionImpl caseExecution;
+  protected @Nullable CaseExecutionImpl sourceCaseExecution;
 
   @Override
-  public CaseExecutionImpl getCaseInstance() {
+  public @Nullable CaseExecutionImpl getCaseInstance() {
     return caseInstance;
   }
 
   @Override
-  public void setCaseInstance(CmmnExecution caseInstance) {
+  public void setCaseInstance(@Nullable CmmnExecution caseInstance) {
     this.caseInstance = (CaseExecutionImpl) caseInstance;
   }
 
   @Override
-  public CmmnExecution getCaseExecution() {
+  public @Nullable CmmnExecution getCaseExecution() {
     return caseExecution;
   }
 
   @Override
-  public void setCaseExecution(CmmnExecution caseExecution) {
+  public void setCaseExecution(@Nullable CmmnExecution caseExecution) {
     this.caseExecution = (CaseExecutionImpl) caseExecution;
   }
 
   @Override
-  public CmmnExecution getSourceCaseExecution() {
+  public @Nullable CmmnExecution getSourceCaseExecution() {
     return sourceCaseExecution;
   }
 
   @Override
-  public void setSourceCaseExecution(CmmnExecution sourceCaseExecution) {
+  public void setSourceCaseExecution(@Nullable CmmnExecution sourceCaseExecution) {
     this.sourceCaseExecution = (CaseExecutionImpl) sourceCaseExecution;
   }
 

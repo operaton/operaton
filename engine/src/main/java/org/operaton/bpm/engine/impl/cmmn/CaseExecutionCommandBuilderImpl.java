@@ -20,6 +20,9 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotAllowedException;
 import org.operaton.bpm.engine.exception.NotFoundException;
 import org.operaton.bpm.engine.exception.NotValidException;
@@ -47,35 +50,35 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Roman Smirnov
  *
  */
-public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuilder {
+public @NullMarked class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuilder {
 
-  protected CommandExecutor commandExecutor;
-  protected CommandContext commandContext;
+  protected @Nullable CommandExecutor commandExecutor;
+  protected @Nullable CommandContext commandContext;
 
-  protected String caseExecutionId;
-  protected VariableMapImpl variables;
-  protected VariableMapImpl variablesLocal;
-  protected Collection<String> variableDeletions;
-  protected Collection<String> variableLocalDeletions;
+  protected @Nullable String caseExecutionId;
+  protected @Nullable VariableMapImpl variables;
+  protected @Nullable VariableMapImpl variablesLocal;
+  protected @Nullable Collection<String> variableDeletions;
+  protected @Nullable Collection<String> variableLocalDeletions;
 
-  public CaseExecutionCommandBuilderImpl(CommandExecutor commandExecutor, String caseExecutionId) {
+  public CaseExecutionCommandBuilderImpl(CommandExecutor commandExecutor, @Nullable String caseExecutionId) {
     this(caseExecutionId);
     ensureNotNull("commandExecutor", commandExecutor);
     this.commandExecutor = commandExecutor;
   }
 
-  public CaseExecutionCommandBuilderImpl(CommandContext commandContext, String caseExecutionId) {
+  public CaseExecutionCommandBuilderImpl(CommandContext commandContext, @Nullable String caseExecutionId) {
     this(caseExecutionId);
     ensureNotNull("commandContext", commandContext);
     this.commandContext = commandContext;
   }
 
-  private CaseExecutionCommandBuilderImpl(String caseExecutionId) {
+  private CaseExecutionCommandBuilderImpl(@Nullable String caseExecutionId) {
     this.caseExecutionId = caseExecutionId;
   }
 
   @Override
-  public CaseExecutionCommandBuilder setVariable(String variableName, Object variableValue) {
+  public CaseExecutionCommandBuilder setVariable(String variableName, @Nullable Object variableValue) {
     ensureNotNull(NotValidException.class, "variableName", variableName);
     ensureVariableShouldNotBeRemoved(variableName);
     ensureVariablesInitialized();
@@ -84,7 +87,7 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
   }
 
   @Override
-  public CaseExecutionCommandBuilder setVariables(Map<String, Object> variables) {
+  public CaseExecutionCommandBuilder setVariables(@Nullable Map<String, Object> variables) {
     if (variables != null) {
       ensureVariablesShouldNotBeRemoved(variables.keySet());
       ensureVariablesInitialized();
@@ -94,7 +97,7 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
   }
 
   @Override
-  public CaseExecutionCommandBuilder setVariableLocal(String localVariableName, Object localVariableValue) {
+  public CaseExecutionCommandBuilder setVariableLocal(String localVariableName, @Nullable Object localVariableValue) {
     ensureNotNull(NotValidException.class, "localVariableName", localVariableName);
     ensureVariableShouldNotBeRemoved(localVariableName);
     ensureVariablesLocalInitialized();
@@ -103,7 +106,7 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
   }
 
   @Override
-  public CaseExecutionCommandBuilder setVariablesLocal(Map<String, Object> variablesLocal) {
+  public CaseExecutionCommandBuilder setVariablesLocal(@Nullable Map<String, Object> variablesLocal) {
     if (variablesLocal != null) {
       ensureVariablesShouldNotBeRemoved(variablesLocal.keySet());
       ensureVariablesLocalInitialized();
@@ -122,7 +125,7 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
   }
 
   @Override
-  public CaseExecutionCommandBuilder removeVariables(Collection<String> variableNames) {
+  public CaseExecutionCommandBuilder removeVariables(@Nullable Collection<String> variableNames) {
     if (variableNames != null) {
       ensureVariablesShouldNotBeSet(variableNames);
       ensureVariableDeletionsInitialized();
@@ -141,7 +144,7 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
   }
 
   @Override
-  public CaseExecutionCommandBuilder removeVariablesLocal(Collection<String> variableNames) {
+  public CaseExecutionCommandBuilder removeVariablesLocal(@Nullable Collection<String> variableNames) {
     if (variableNames != null) {
       ensureVariablesShouldNotBeSet(variableNames);
       ensureVariableDeletionsLocalInitialized();
@@ -265,23 +268,23 @@ public class CaseExecutionCommandBuilderImpl implements CaseExecutionCommandBuil
 
   // getters ////////////////////////////////////////////////////////////////////////////////
 
-  public String getCaseExecutionId() {
+  public @Nullable String getCaseExecutionId() {
     return caseExecutionId;
   }
 
-  public VariableMap getVariables() {
+  public @Nullable VariableMap getVariables() {
     return variables;
   }
 
-  public VariableMap getVariablesLocal() {
+  public @Nullable VariableMap getVariablesLocal() {
     return variablesLocal;
   }
 
-  public Collection<String> getVariableDeletions() {
+  public @Nullable Collection<String> getVariableDeletions() {
     return variableDeletions;
   }
 
-  public Collection<String> getVariableLocalDeletions() {
+  public @Nullable Collection<String> getVariableLocalDeletions() {
     return variableLocalDeletions;
   }
 

@@ -19,20 +19,23 @@ package org.operaton.bpm.engine.impl.cmmn.model;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  *
  * @author Deivarayan Azhagappan
  *
  */
 
-public class CmmnVariableOnPartDeclaration implements Serializable {
+public @NullMarked class CmmnVariableOnPartDeclaration implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String variableEvent;
-  protected String variableName;
+  protected @Nullable String variableEvent;
+  protected @Nullable String variableName;
 
-  public String getVariableEvent() {
+  public @Nullable String getVariableEvent() {
     return variableEvent;
   }
 
@@ -40,7 +43,7 @@ public class CmmnVariableOnPartDeclaration implements Serializable {
     this.variableEvent = variableEvent;
   }
 
-  public String getVariableName() {
+  public @Nullable String getVariableName() {
     return variableName;
   }
 

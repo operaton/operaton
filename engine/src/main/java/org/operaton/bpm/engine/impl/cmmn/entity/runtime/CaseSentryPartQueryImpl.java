@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.cmmn.entity.runtime;
 import java.io.Serial;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractQuery;
 import org.operaton.bpm.engine.impl.Page;
@@ -32,19 +35,19 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  *
  * @author Roman Smirnov
  */
-public class CaseSentryPartQueryImpl extends AbstractQuery<CaseSentryPartQueryImpl, CaseSentryPartEntity> {
+public @NullMarked class CaseSentryPartQueryImpl extends AbstractQuery<CaseSentryPartQueryImpl, CaseSentryPartEntity> {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String id;
-  protected String caseInstanceId;
-  protected String caseExecutionId;
-  protected String sentryId;
-  protected String type;
-  protected String sourceCaseExecutionId;
-  protected String standardEvent;
-  protected String variableEvent;
-  protected String variableName;
+  protected @Nullable String id;
+  protected @Nullable String caseInstanceId;
+  protected @Nullable String caseExecutionId;
+  protected @Nullable String sentryId;
+  protected @Nullable String type;
+  protected @Nullable String sourceCaseExecutionId;
+  protected @Nullable String standardEvent;
+  protected @Nullable String variableEvent;
+  protected @Nullable String variableName;
   protected boolean satisfied;
 
   public CaseSentryPartQueryImpl() {
@@ -151,7 +154,7 @@ public class CaseSentryPartQueryImpl extends AbstractQuery<CaseSentryPartQueryIm
   }
 
   @Override
-  public List<CaseSentryPartEntity> executeList(CommandContext commandContext, Page page) {
+  public List<CaseSentryPartEntity> executeList(CommandContext commandContext, @Nullable Page page) {
     checkQueryOk();
     return commandContext
       .getCaseSentryPartManager()
@@ -160,39 +163,39 @@ public class CaseSentryPartQueryImpl extends AbstractQuery<CaseSentryPartQueryIm
 
   // getters /////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public String getCaseInstanceId() {
+  public @Nullable String getCaseInstanceId() {
     return caseInstanceId;
   }
 
-  public String getCaseExecutionId() {
+  public @Nullable String getCaseExecutionId() {
     return caseExecutionId;
   }
 
-  public String getSentryId() {
+  public @Nullable String getSentryId() {
     return sentryId;
   }
 
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
 
-  public String getSourceCaseExecutionId() {
+  public @Nullable String getSourceCaseExecutionId() {
     return sourceCaseExecutionId;
   }
 
-  public String getStandardEvent() {
+  public @Nullable String getStandardEvent() {
     return standardEvent;
   }
 
-  public String getVariableEvent() {
+  public @Nullable String getVariableEvent() {
     return variableEvent;
   }
 
-  public String getVariableName() {
+  public @Nullable String getVariableName() {
     return variableName;
   }
 

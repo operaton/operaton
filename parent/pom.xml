@@ -19,7 +19,7 @@
     <version.resteasy>7.0.7.Final</version.resteasy>
     <!-- Must match Spring Boot's Jersey version; enforced in bom/internal-dependencies. -->
     <version.jersey3>4.0.3</version.jersey3>
-    <version.groovy>5.1.4</version.groovy>
+    <version.groovy>5.1.5</version.groovy>
     <version.rest-assured>6.2.0</version.rest-assured>
     <version.jython>2.7.5</version.jython>
     <version.graal.js>25.4.4.1.1</version.graal.js>

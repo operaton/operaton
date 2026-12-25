@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.runtime.Execution;
 import org.operaton.bpm.engine.runtime.MessageCorrelationResultType;
 import org.operaton.bpm.engine.runtime.MessageCorrelationResultWithVariables;
@@ -26,12 +29,12 @@ import org.operaton.bpm.engine.variable.VariableMap;
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public class MessageCorrelationResultImpl implements MessageCorrelationResultWithVariables {
+public @NullMarked class MessageCorrelationResultImpl implements MessageCorrelationResultWithVariables {
 
-  protected final Execution execution;
+  protected final @Nullable Execution execution;
   protected final MessageCorrelationResultType resultType;
-  protected ProcessInstance processInstance;
-  protected VariableMap variables;
+  protected @Nullable ProcessInstance processInstance;
+  protected @Nullable VariableMap variables;
 
 
   public MessageCorrelationResultImpl(CorrelationHandlerResult handlerResult) {
@@ -40,16 +43,16 @@ public class MessageCorrelationResultImpl implements MessageCorrelationResultWit
   }
 
   @Override
-  public Execution getExecution() {
+  public @Nullable Execution getExecution() {
     return execution;
   }
 
   @Override
-  public ProcessInstance getProcessInstance() {
+  public @Nullable ProcessInstance getProcessInstance() {
     return processInstance;
   }
 
-  public void setProcessInstance(ProcessInstance processInstance) {
+  public void setProcessInstance(@Nullable ProcessInstance processInstance) {
     this.processInstance = processInstance;
   }
 
@@ -59,11 +62,11 @@ public class MessageCorrelationResultImpl implements MessageCorrelationResultWit
   }
 
   @Override
-  public VariableMap getVariables() {
+  public @Nullable VariableMap getVariables() {
     return variables;
   }
 
-  public void setVariables(VariableMap variables) {
+  public void setVariables(@Nullable VariableMap variables) {
     this.variables = variables;
   }
 }

@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.runtime;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.bpmn.helper.BpmnProperties;
 import org.operaton.bpm.engine.impl.bpmn.parser.ConditionalEventDefinition;
@@ -37,7 +39,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
  * @author Yana Vasileva
  *
  */
-public class DefaultConditionHandler implements ConditionHandler {
+public @NullMarked class DefaultConditionHandler implements ConditionHandler {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 

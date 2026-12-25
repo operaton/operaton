@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.telemetry.Command;
 
-public class CommandImpl implements Command {
+public @NullMarked class CommandImpl implements Command {
 
   protected long count;
 

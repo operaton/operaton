@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.management;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
 import org.operaton.bpm.engine.impl.cmd.SetJobRetriesCmd;
@@ -28,17 +31,17 @@ import org.operaton.bpm.engine.management.SetJobRetriesBuilder;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotEmpty;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class SetJobRetriesBuilderImpl implements SetJobRetriesBuilder {
+public @NullMarked class SetJobRetriesBuilderImpl implements SetJobRetriesBuilder {
 
   protected static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
   protected final CommandExecutor commandExecutor;
 
-  protected String jobId;
-  protected List<String> jobIds;
-  protected String jobDefinitionId;
+  protected @Nullable String jobId;
+  protected @Nullable List<String> jobIds;
+  protected @Nullable String jobDefinitionId;
   protected Integer retries;
-  protected Date dueDate;
+  protected @Nullable Date dueDate;
 
   protected boolean isDueDateSet;
   boolean byJobId;
@@ -51,28 +54,28 @@ public class SetJobRetriesBuilderImpl implements SetJobRetriesBuilder {
   }
 
   @Override
-  public SetJobRetriesBuilder jobId(String jobId) {
+  public SetJobRetriesBuilder jobId(@Nullable String jobId) {
     this.jobId = jobId;
     byJobId = true;
     return this;
   }
 
   @Override
-  public SetJobRetriesBuilder jobIds(List<String> jobIds) {
+  public SetJobRetriesBuilder jobIds(@Nullable List<String> jobIds) {
     this.jobIds = jobIds;
     byJobIds = true;
     return this;
   }
 
   @Override
-  public SetJobRetriesBuilder jobDefinitionId(String jobDefinitionId) {
+  public SetJobRetriesBuilder jobDefinitionId(@Nullable String jobDefinitionId) {
     this.jobDefinitionId = jobDefinitionId;
     byJobDefinitionId = true;
     return this;
   }
 
   @Override
-  public SetJobRetriesBuilder dueDate(Date dueDate) {
+  public SetJobRetriesBuilder dueDate(@Nullable Date dueDate) {
     isDueDateSet = true;
     this.dueDate = dueDate;
     return this;

@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.management;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.ActivateJobDefinitionCmd;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
@@ -29,26 +32,27 @@ import org.operaton.bpm.engine.management.UpdateJobDefinitionSuspensionStateTena
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureOnlyOneNotNull;
+import static java.util.Objects.requireNonNull;
 
-public class UpdateJobDefinitionSuspensionStateBuilderImpl
+public @NullMarked class UpdateJobDefinitionSuspensionStateBuilderImpl
   implements UpdateJobDefinitionSuspensionStateBuilder, UpdateJobDefinitionSuspensionStateSelectBuilder, UpdateJobDefinitionSuspensionStateTenantBuilder {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
-  protected final CommandExecutor commandExecutor;
+  protected final @Nullable CommandExecutor commandExecutor;
 
-  protected String jobDefinitionId;
+  protected @Nullable String jobDefinitionId;
 
-  protected String processDefinitionKey;
-  protected String processDefinitionId;
+  protected @Nullable String processDefinitionKey;
+  protected @Nullable String processDefinitionId;
 
-  protected String processDefinitionTenantId;
+  protected @Nullable String processDefinitionTenantId;
   protected boolean isProcessDefinitionTenantIdSet;
 
   protected boolean includeJobs;
-  protected Date executionDate;
+  protected @Nullable Date executionDate;
 
-  public UpdateJobDefinitionSuspensionStateBuilderImpl(CommandExecutor commandExecutor) {
+  public UpdateJobDefinitionSuspensionStateBuilderImpl(@Nullable CommandExecutor commandExecutor) {
     this.commandExecutor = commandExecutor;
   }
 
@@ -105,7 +109,7 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
   }
 
   @Override
-  public UpdateJobDefinitionSuspensionStateBuilderImpl executionDate(Date executionDate) {
+  public UpdateJobDefinitionSuspensionStateBuilderImpl executionDate(@Nullable Date executionDate) {
     this.executionDate = executionDate;
     return this;
   }
@@ -116,7 +120,7 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
     validateParameters();
 
     ActivateJobDefinitionCmd command = new ActivateJobDefinitionCmd(this);
-    commandExecutor.execute(command);
+    requireNonNull(commandExecutor).execute(command);
   }
 
   @Override
@@ -124,7 +128,7 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
     validateParameters();
 
     SuspendJobDefinitionCmd command = new SuspendJobDefinitionCmd(this);
-    commandExecutor.execute(command);
+    requireNonNull(commandExecutor).execute(command);
   }
 
   protected void validateParameters() {
@@ -138,15 +142,15 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
     ensureNotNull("commandExecutor", commandExecutor);
   }
 
-  public String getProcessDefinitionKey() {
+  public @Nullable String getProcessDefinitionKey() {
     return processDefinitionKey;
   }
 
-  public String getProcessDefinitionId() {
+  public @Nullable String getProcessDefinitionId() {
     return processDefinitionId;
   }
 
-  public String getProcessDefinitionTenantId() {
+  public @Nullable String getProcessDefinitionTenantId() {
     return processDefinitionTenantId;
   }
 
@@ -154,7 +158,7 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
     return isProcessDefinitionTenantIdSet;
   }
 
-  public String getJobDefinitionId() {
+  public @Nullable String getJobDefinitionId() {
     return jobDefinitionId;
   }
 
@@ -162,7 +166,7 @@ public class UpdateJobDefinitionSuspensionStateBuilderImpl
     return includeJobs;
   }
 
-  public Date getExecutionDate() {
+  public @Nullable Date getExecutionDate() {
     return executionDate;
   }
 

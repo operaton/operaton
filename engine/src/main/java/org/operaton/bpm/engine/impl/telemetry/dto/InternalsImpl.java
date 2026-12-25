@@ -23,36 +23,38 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.gson.annotations.SerializedName;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.telemetry.Command;
 import org.operaton.bpm.engine.telemetry.Internals;
 import org.operaton.bpm.engine.telemetry.Metric;
 
-public class InternalsImpl implements Internals {
+public @NullMarked class InternalsImpl implements Internals {
 
   public static final String SERIALIZED_APPLICATION_SERVER = "application-server";
   public static final String SERIALIZED_OPERATON_INTEGRATION = "operaton-integration";
   public static final String SERIALIZED_LICENSE_KEY = "license-key";
   public static final String SERIALIZED_DATA_COLLECTION_START_DATE = "data-collection-start-date";
 
-  protected DatabaseImpl database;
+  protected @Nullable DatabaseImpl database;
   @SerializedName(SERIALIZED_APPLICATION_SERVER)
-  protected ApplicationServerImpl applicationServer;
+  protected @Nullable ApplicationServerImpl applicationServer;
   @SerializedName(SERIALIZED_OPERATON_INTEGRATION)
-  protected Set<String> operatonIntegration;
+  protected @Nullable Set<String> operatonIntegration;
   @SerializedName(SERIALIZED_DATA_COLLECTION_START_DATE)
-  protected Date dataCollectionStartDate;
-  protected Map<String, Command> commands;
-  protected Map<String, Metric> metrics;
-  protected Set<String> webapps;
+  protected @Nullable Date dataCollectionStartDate;
+  protected @Nullable Map<String, Command> commands;
+  protected @Nullable Map<String, Metric> metrics;
+  protected @Nullable Set<String> webapps;
 
-  protected JdkImpl jdk;
+  protected @Nullable JdkImpl jdk;
 
   public InternalsImpl() {
     this(null, null, null);
   }
 
-  public InternalsImpl(DatabaseImpl database, ApplicationServerImpl server, JdkImpl jdk) {
+  public InternalsImpl(@Nullable DatabaseImpl database, @Nullable ApplicationServerImpl server, @Nullable JdkImpl jdk) {
     this.database = database;
     this.applicationServer = server;
     this.commands = new HashMap<>();
@@ -70,38 +72,38 @@ public class InternalsImpl implements Internals {
   }
 
   @Override
-  public DatabaseImpl getDatabase() {
+  public @Nullable DatabaseImpl getDatabase() {
     return database;
   }
 
-  public void setDatabase(DatabaseImpl database) {
+  public void setDatabase(@Nullable DatabaseImpl database) {
     this.database = database;
   }
 
   @Override
-  public ApplicationServerImpl getApplicationServer() {
+  public @Nullable ApplicationServerImpl getApplicationServer() {
     return applicationServer;
   }
 
-  public void setApplicationServer(ApplicationServerImpl applicationServer) {
+  public void setApplicationServer(@Nullable ApplicationServerImpl applicationServer) {
     this.applicationServer = applicationServer;
   }
 
   @Override
-  public Date getDataCollectionStartDate() {
+  public @Nullable Date getDataCollectionStartDate() {
     return dataCollectionStartDate;
   }
 
-  public void setDataCollectionStartDate(Date dataCollectionStartDate) {
+  public void setDataCollectionStartDate(@Nullable Date dataCollectionStartDate) {
     this.dataCollectionStartDate = dataCollectionStartDate;
   }
 
   @Override
-  public Map<String, Command> getCommands() {
+  public @Nullable Map<String, Command> getCommands() {
     return commands;
   }
 
-  public void setCommands(Map<String, Command> commands) {
+  public void setCommands(@Nullable Map<String, Command> commands) {
     this.commands = commands;
   }
 
@@ -114,11 +116,11 @@ public class InternalsImpl implements Internals {
   }
 
   @Override
-  public Map<String, Metric> getMetrics() {
+  public @Nullable Map<String, Metric> getMetrics() {
     return metrics;
   }
 
-  public void setMetrics(Map<String, Metric> metrics) {
+  public void setMetrics(@Nullable Map<String, Metric> metrics) {
     this.metrics = metrics;
   }
 
@@ -136,29 +138,29 @@ public class InternalsImpl implements Internals {
   }
 
   @Override
-  public JdkImpl getJdk() {
+  public @Nullable JdkImpl getJdk() {
     return jdk;
   }
 
-  public void setJdk(JdkImpl jdk) {
+  public void setJdk(@Nullable JdkImpl jdk) {
     this.jdk = jdk;
   }
 
   @Override
-  public Set<String> getOperatonIntegration() {
+  public @Nullable Set<String> getOperatonIntegration() {
     return operatonIntegration;
   }
 
-  public void setOperatonIntegration(Set<String> operatonIntegration) {
+  public void setOperatonIntegration(@Nullable Set<String> operatonIntegration) {
     this.operatonIntegration = operatonIntegration;
   }
 
   @Override
-  public Set<String> getWebapps() {
+  public @Nullable Set<String> getWebapps() {
     return webapps;
   }
 
-  public void setWebapps(Set<String> webapps) {
+  public void setWebapps(@Nullable Set<String> webapps) {
     this.webapps = webapps;
   }
 }

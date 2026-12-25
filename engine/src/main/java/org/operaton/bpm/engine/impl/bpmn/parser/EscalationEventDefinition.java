@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.pvm.PvmActivity;
 
 /**
@@ -24,20 +27,20 @@ import org.operaton.bpm.engine.impl.pvm.PvmActivity;
  * @author Philipp Ossler
  *
  */
-public class EscalationEventDefinition {
+public @NullMarked class EscalationEventDefinition {
 
   protected final PvmActivity escalationHandler;
   protected final boolean cancelActivity;
 
-  protected String escalationCode;
-  protected String escalationCodeVariable;
+  protected @Nullable String escalationCode;
+  protected @Nullable String escalationCodeVariable;
 
   public EscalationEventDefinition(PvmActivity escalationHandler, boolean cancelActivity) {
     this.escalationHandler = escalationHandler;
     this.cancelActivity = cancelActivity;
   }
 
-  public String getEscalationCode() {
+  public @Nullable String getEscalationCode() {
     return escalationCode;
   }
 
@@ -49,15 +52,15 @@ public class EscalationEventDefinition {
     return cancelActivity;
   }
 
-  public void setEscalationCode(String escalationCode) {
+  public void setEscalationCode(@Nullable String escalationCode) {
     this.escalationCode = escalationCode;
   }
 
-  public String getEscalationCodeVariable() {
+  public @Nullable String getEscalationCodeVariable() {
     return escalationCodeVariable;
   }
 
-  public void setEscalationCodeVariable(String escalationCodeVariable) {
+  public void setEscalationCodeVariable(@Nullable String escalationCodeVariable) {
     this.escalationCodeVariable = escalationCodeVariable;
   }
 

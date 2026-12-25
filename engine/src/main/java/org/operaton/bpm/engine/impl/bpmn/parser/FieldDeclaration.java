@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 
 /**
@@ -28,13 +30,13 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
  * @author Joram Barrez
  * @author Frederik Heremans
  */
-public class FieldDeclaration {
+public @NullMarked class FieldDeclaration {
 
-  protected String name;
-  protected String type;
-  protected Object value;
+  protected @Nullable String name;
+  protected @Nullable String type;
+  protected @Nullable Object value;
 
-  public FieldDeclaration(String name, String type, Object value) {
+  public FieldDeclaration(@Nullable String name, @Nullable String type, @Nullable Object value) {
     this.name = name;
     this.type = type;
     this.value = value;
@@ -44,22 +46,22 @@ public class FieldDeclaration {
 
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
-  public void setType(String type) {
+  public void setType(@Nullable String type) {
     this.type = type;
   }
-  public Object getValue() {
+  public @Nullable Object getValue() {
     return value;
   }
-  public void setValue(Object value) {
+  public void setValue(@Nullable Object value) {
     this.value = value;
   }
 

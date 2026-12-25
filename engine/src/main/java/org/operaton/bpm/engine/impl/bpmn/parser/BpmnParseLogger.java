@@ -16,26 +16,29 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
 /**
  * @author Stefan Hentschel.
  */
-public class BpmnParseLogger extends ProcessEngineLogger {
+public @NullMarked class BpmnParseLogger extends ProcessEngineLogger {
 
   // LOGGING
 
-  public void parsingElement(String elementType, String elementId) {
+  public void parsingElement(String elementType, @Nullable String elementId) {
     logDebug("001", "Parsing element from type '{}' with id '{}'", elementType, elementId);
   }
 
-  public void ignoringNonExecutableProcess(String elementId) {
+  public void ignoringNonExecutableProcess(@Nullable String elementId) {
     logInfo("002", "Ignoring non-executable process with id '{}'. Set the attribute isExecutable=\"true\" to deploy " +
       "this process.", elementId);
   }
 
-  public void missingIsExecutableAttribute(String elementId) {
+  public void missingIsExecutableAttribute(@Nullable String elementId) {
     logInfo("003", "Process with id '{}' has no attribute isExecutable. Better set the attribute explicitly, " +
       "especially to be compatible with future engine versions which might change the default behavior.", elementId);
   }
@@ -44,7 +47,7 @@ public class BpmnParseLogger extends ProcessEngineLogger {
     logError("004", "Unexpected Exception with message: {} ", cause.getMessage());
   }
 
-  public void intermediateCatchTimerEventWithTimeCycleNotRecommended(String definitionKey, String elementId) {
+  public void intermediateCatchTimerEventWithTimeCycleNotRecommended(@Nullable String definitionKey, @Nullable String elementId) {
     logInfo("005", "definitionKey: {}; It is not recommended to use an intermediate catch timer event with a time cycle, " +
         "element with id '{}'.", definitionKey, elementId);
   }
@@ -61,7 +64,7 @@ public class BpmnParseLogger extends ProcessEngineLogger {
         "Error while generating process diagram, image will not be stored in repository", t);
   }
 
-  public ProcessEngineException messageEventSubscriptionWithSameNameExists(String resourceName, String eventName) {
+  public ProcessEngineException messageEventSubscriptionWithSameNameExists(@Nullable String resourceName, String eventName) {
     throw new ProcessEngineException(exceptionMessage(
         "011",
         "Cannot deploy process definition '{}': there already is a message event subscription for the message with name '{}'.", resourceName, eventName));

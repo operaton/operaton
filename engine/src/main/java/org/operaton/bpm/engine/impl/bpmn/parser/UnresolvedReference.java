@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.pvm.process.ProcessDefinitionImpl;
 
 
 /**
  * @author Joram Barrez
  */
-public interface UnresolvedReference {
+public @NullMarked interface UnresolvedReference {
 
   void resolve(ProcessDefinitionImpl processDefinition);
 

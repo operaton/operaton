@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cfg.BpmnParseFactory;
 import org.operaton.bpm.engine.impl.el.ExpressionManager;
 import org.operaton.bpm.engine.impl.util.xml.Parser;
@@ -36,7 +38,7 @@ import org.operaton.bpm.engine.impl.util.xml.Parser;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public class BpmnParser extends Parser {
+public @NullMarked class BpmnParser extends Parser {
 
   /**
    * The BPMN 2.0 namespace

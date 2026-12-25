@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.BpmnError;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ParameterValueProvider;
 
@@ -26,33 +29,33 @@ import org.operaton.bpm.engine.impl.core.variable.mapping.value.ParameterValuePr
  *
  * @author Joram Barrez
  */
-public class Error {
+public @NullMarked class Error {
 
-  protected String id;
-  protected String errorCode;
-  private ParameterValueProvider errorMessageExpression;
+  protected @Nullable String id;
+  protected @Nullable String errorCode;
+  private @Nullable ParameterValueProvider errorMessageExpression;
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
-  public String getErrorCode() {
+  public @Nullable String getErrorCode() {
     return errorCode;
   }
 
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@Nullable String errorCode) {
     this.errorCode = errorCode;
   }
 
-  public ParameterValueProvider getErrorMessageExpression() {
+  public @Nullable ParameterValueProvider getErrorMessageExpression() {
     return errorMessageExpression;
   }
 
-  public void setErrorMessageExpression(ParameterValueProvider errorMessageExpression) {
+  public void setErrorMessageExpression(@Nullable ParameterValueProvider errorMessageExpression) {
     this.errorMessageExpression = errorMessageExpression;
   }
 }

@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.el.Expression;
 
@@ -24,12 +26,12 @@ import org.operaton.bpm.engine.impl.el.Expression;
  *
  * @author Esteban Robles Luna
  */
-public class MessageDefinition {
+public @NullMarked class MessageDefinition {
 
   protected String id;
-  protected Expression name;
+  protected @Nullable Expression name;
 
-  public MessageDefinition(String id, Expression name) {
+  public MessageDefinition(String id, @Nullable Expression name) {
     this.id = id;
     this.name = name;
   }
@@ -38,7 +40,7 @@ public class MessageDefinition {
     return this.id;
   }
 
-  public Expression getExpression() {
+  public @Nullable Expression getExpression() {
     return name;
   }
 

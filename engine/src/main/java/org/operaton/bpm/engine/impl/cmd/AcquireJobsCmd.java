@@ -24,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.Page;
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.db.entitymanager.OptimisticLockingListener;
@@ -98,7 +99,7 @@ public @NullMarked class AcquireJobsCmd implements Command<AcquiredJobs>, Optimi
   }
 
   protected void lockJob(AcquirableJobEntity job) {
-    String lockOwner = jobExecutor.getLockOwner();
+    @Nullable String lockOwner = jobExecutor.getLockOwner();
     job.setLockOwner(lockOwner);
 
     int lockTimeInMillis = jobExecutor.getLockTimeInMillis();

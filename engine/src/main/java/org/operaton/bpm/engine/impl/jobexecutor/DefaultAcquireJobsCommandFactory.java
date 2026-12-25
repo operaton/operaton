@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmd.AcquireJobsCmd;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.interceptor.Command;
  * @author Thorben Lindhauer
  *
  */
-public class DefaultAcquireJobsCommandFactory implements AcquireJobsCommandFactory {
+public @NullMarked class DefaultAcquireJobsCommandFactory implements AcquireJobsCommandFactory {
 
   protected JobExecutor jobExecutor;
 

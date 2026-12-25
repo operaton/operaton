@@ -16,10 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.interceptor.Command;
 
-public interface FailedJobCommandFactory {
+public @NullMarked interface FailedJobCommandFactory {
 
-	Command<Object> getCommand(String jobId, Throwable exception);
+	Command<Object> getCommand(String jobId, @Nullable Throwable exception);
 
 }

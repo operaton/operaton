@@ -21,7 +21,11 @@ import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>This is a simple implementation of the {@link JobExecutor} using self-managed
@@ -36,7 +40,7 @@ import org.operaton.bpm.engine.impl.ProcessEngineLogger;
  *
  * @author Daniel Meyer
  */
-public class DefaultJobExecutor extends ThreadPoolJobExecutor {
+public @NullMarked class DefaultJobExecutor extends ThreadPoolJobExecutor {
 
   private static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 
@@ -62,7 +66,7 @@ public class DefaultJobExecutor extends ThreadPoolJobExecutor {
     super.stopExecutingJobs();
 
     // Ask the thread pool to finish and exit
-    threadPoolExecutor.shutdown();
+    requireNonNull(threadPoolExecutor).shutdown();
 
     // Waits for 1 minute to finish all currently executing jobs
     try {

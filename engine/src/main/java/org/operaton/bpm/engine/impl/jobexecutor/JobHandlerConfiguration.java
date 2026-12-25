@@ -16,11 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface JobHandlerConfiguration {
+public @NullMarked interface JobHandlerConfiguration {
 
-  String toCanonicalString();
+  @Nullable String toCanonicalString();
 }

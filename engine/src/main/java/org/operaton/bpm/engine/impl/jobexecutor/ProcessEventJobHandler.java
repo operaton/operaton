@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -27,7 +28,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 /**
  * @author Daniel Meyer
  */
-public class ProcessEventJobHandler implements JobHandler<EventSubscriptionJobConfiguration> {
+public @NullMarked class ProcessEventJobHandler implements JobHandler<EventSubscriptionJobConfiguration> {
 
   public static final String TYPE = "event";
 
@@ -37,7 +38,7 @@ public class ProcessEventJobHandler implements JobHandler<EventSubscriptionJobCo
   }
 
   @Override
-  public void execute(EventSubscriptionJobConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(EventSubscriptionJobConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
     // lookup subscription:
     String eventSubscriptionId = configuration.getEventSubscriptionId();
     EventSubscriptionEntity eventSubscription = commandContext.getEventSubscriptionManager()
@@ -51,24 +52,24 @@ public class ProcessEventJobHandler implements JobHandler<EventSubscriptionJobCo
   }
 
   @Override
-  public EventSubscriptionJobConfiguration newConfiguration(String canonicalString) {
+  public EventSubscriptionJobConfiguration newConfiguration(@Nullable String canonicalString) {
     return new EventSubscriptionJobConfiguration(canonicalString);
   }
 
   public static class EventSubscriptionJobConfiguration implements JobHandlerConfiguration {
 
-    protected String eventSubscriptionId;
+    protected @Nullable String eventSubscriptionId;
 
-    public EventSubscriptionJobConfiguration(String eventSubscriptionId) {
+    public EventSubscriptionJobConfiguration(@Nullable String eventSubscriptionId) {
       this.eventSubscriptionId = eventSubscriptionId;
     }
 
-    public String getEventSubscriptionId() {
+    public @Nullable String getEventSubscriptionId() {
       return eventSubscriptionId;
     }
 
     @Override
-    public String toCanonicalString() {
+    public @Nullable String toCanonicalString() {
       return eventSubscriptionId;
     }
 

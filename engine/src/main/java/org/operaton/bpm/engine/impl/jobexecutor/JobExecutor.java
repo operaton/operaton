@@ -21,7 +21,7 @@ import java.util.List;
 import java.util.UUID;
 import java.util.concurrent.CopyOnWriteArrayList;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
@@ -30,6 +30,8 @@ import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 import org.operaton.bpm.engine.management.Metrics;
 import org.operaton.bpm.engine.runtime.Job;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>Interface to the component responsible for performing
@@ -44,16 +46,16 @@ import org.operaton.bpm.engine.runtime.Job;
  *
  * @author Daniel Meyer
  */
-public abstract class JobExecutor {
+public abstract @NullMarked class JobExecutor {
 
   private static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 
   protected String name = "JobExecutor[%s]".formatted(getClass().getName());
   protected List<ProcessEngineImpl> processEngines = new CopyOnWriteArrayList<>();
-  protected AcquireJobsCommandFactory acquireJobsCmdFactory;
-  protected AcquireJobsRunnable acquireJobsRunnable;
-  protected RejectedJobsHandler rejectedJobsHandler;
-  protected Thread jobAcquisitionThread;
+  protected @Nullable AcquireJobsCommandFactory acquireJobsCmdFactory;
+  protected @Nullable AcquireJobsRunnable acquireJobsRunnable;
+  protected @Nullable RejectedJobsHandler rejectedJobsHandler;
+  protected @Nullable Thread jobAcquisitionThread;
 
   protected boolean isAutoActivate;
   protected boolean isActive;
@@ -75,7 +77,7 @@ public abstract class JobExecutor {
    */
   protected int backoffDecreaseThreshold = 100;
 
-  protected String lockOwner = UUID.randomUUID().toString();
+  protected @Nullable String lockOwner = UUID.randomUUID().toString();
   protected int lockTimeInMillis = 5 * 60 * 1000;
 
   public void start() {
@@ -93,7 +95,7 @@ public abstract class JobExecutor {
       return;
     }
     LOG.shuttingDownTheJobExecutor(getClass().getName());
-    acquireJobsRunnable.stop();
+    requireNonNull(acquireJobsRunnable).stop();
     stopExecutingJobs();
     ensureCleanup();
     isActive = false;
@@ -113,7 +115,7 @@ public abstract class JobExecutor {
 
   public void jobWasAdded() {
     if(isActive) {
-      acquireJobsRunnable.jobWasAdded();
+      requireNonNull(acquireJobsRunnable).jobWasAdded();
     }
   }
 
@@ -158,7 +160,7 @@ public abstract class JobExecutor {
     }
   }
 
-  public void logAcquiredJobs(@NonNull ProcessEngineImpl engine, int numJobs) {
+  public void logAcquiredJobs(ProcessEngineImpl engine, int numJobs) {
     if (engine.getProcessEngineConfiguration().isMetricsEnabled()) {
       engine.getProcessEngineConfiguration()
         .getMetricsRegistry()
@@ -166,7 +168,7 @@ public abstract class JobExecutor {
     }
   }
 
-  public void logAcquisitionFailureJobs(@NonNull ProcessEngineImpl engine, int numJobs) {
+  public void logAcquisitionFailureJobs(ProcessEngineImpl engine, int numJobs) {
     if (engine.getProcessEngineConfiguration().isMetricsEnabled()) {
       engine.getProcessEngineConfiguration()
         .getMetricsRegistry()
@@ -174,7 +176,7 @@ public abstract class JobExecutor {
     }
   }
 
-  public void logRejectedExecution(@NonNull ProcessEngineImpl engine, int numJobs) {
+  public void logRejectedExecution(ProcessEngineImpl engine, int numJobs) {
     LOG.rejectedJobExecutions(engine.getName(), numJobs);
     if (engine.getProcessEngineConfiguration().isMetricsEnabled()) {
       engine.getProcessEngineConfiguration()
@@ -250,7 +252,7 @@ public abstract class JobExecutor {
    * @param commandExecutorTxRequired
    */
   @Deprecated(forRemoval = true, since = "1.0")
-  public void setCommandExecutor(CommandExecutor commandExecutorTxRequired) {
+  public void setCommandExecutor(@Nullable CommandExecutor commandExecutorTxRequired) {
 
   }
 
@@ -278,11 +280,11 @@ public abstract class JobExecutor {
     this.lockTimeInMillis = lockTimeInMillis;
   }
 
-  public String getLockOwner() {
+  public @Nullable String getLockOwner() {
     return lockOwner;
   }
 
-  public void setLockOwner(String lockOwner) {
+  public void setLockOwner(@Nullable String lockOwner) {
     this.lockOwner = lockOwner;
   }
 
@@ -343,14 +345,14 @@ public abstract class JobExecutor {
   }
 
   public Command<AcquiredJobs> getAcquireJobsCmd(int numJobs) {
-    return acquireJobsCmdFactory.getCommand(numJobs);
+    return requireNonNull(acquireJobsCmdFactory).getCommand(numJobs);
   }
 
-  public AcquireJobsCommandFactory getAcquireJobsCmdFactory() {
+  public @Nullable AcquireJobsCommandFactory getAcquireJobsCmdFactory() {
     return acquireJobsCmdFactory;
   }
 
-  public void setAcquireJobsCmdFactory(AcquireJobsCommandFactory acquireJobsCmdFactory) {
+  public void setAcquireJobsCmdFactory(@Nullable AcquireJobsCommandFactory acquireJobsCmdFactory) {
     this.acquireJobsCmdFactory = acquireJobsCmdFactory;
   }
 
@@ -358,11 +360,11 @@ public abstract class JobExecutor {
     return isActive;
   }
 
-  public RejectedJobsHandler getRejectedJobsHandler() {
+  public @Nullable RejectedJobsHandler getRejectedJobsHandler() {
     return rejectedJobsHandler;
   }
 
-  public void setRejectedJobsHandler(RejectedJobsHandler rejectedJobsHandler) {
+  public void setRejectedJobsHandler(@Nullable RejectedJobsHandler rejectedJobsHandler) {
     this.rejectedJobsHandler = rejectedJobsHandler;
   }
 
@@ -375,7 +377,7 @@ public abstract class JobExecutor {
 
 	protected void stopJobAcquisitionThread() {
 		try {
-			jobAcquisitionThread.join();
+			requireNonNull(jobAcquisitionThread).join();
 		}
 		catch (InterruptedException e) {
 		  LOG.interruptedWhileShuttingDownjobExecutor(e);
@@ -384,11 +386,11 @@ public abstract class JobExecutor {
 		jobAcquisitionThread = null;
 	}
 
-  public AcquireJobsRunnable getAcquireJobsRunnable() {
+  public @Nullable AcquireJobsRunnable getAcquireJobsRunnable() {
     return acquireJobsRunnable;
   }
 
-  public Runnable getExecuteJobsRunnable(List<String> jobIds, @NonNull ProcessEngineImpl processEngine) {
+  public Runnable getExecuteJobsRunnable(List<String> jobIds, ProcessEngineImpl processEngine) {
     return new ExecuteJobsRunnable(jobIds, processEngine);
   }
 

@@ -20,15 +20,20 @@ import java.util.List;
 import java.util.concurrent.RejectedExecutionException;
 import java.util.concurrent.ThreadPoolExecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Daniel Meyer
  *
  */
-public class ThreadPoolJobExecutor extends JobExecutor {
+public @NullMarked class ThreadPoolJobExecutor extends JobExecutor {
 
-  protected ThreadPoolExecutor threadPoolExecutor;
+  protected @Nullable ThreadPoolExecutor threadPoolExecutor;
 
   @Override
   protected void startExecutingJobs() {
@@ -42,13 +47,14 @@ public class ThreadPoolJobExecutor extends JobExecutor {
 
   @Override
   public void executeJobs(List<String> jobIds, ProcessEngineImpl processEngine) {
+    requireNonNull(threadPoolExecutor);
     try {
       threadPoolExecutor.execute(getExecuteJobsRunnable(jobIds, processEngine));
 
     } catch (RejectedExecutionException e) {
 
       logRejectedExecution(processEngine, jobIds.size());
-      rejectedJobsHandler.jobsRejected(jobIds, processEngine, this);
+      requireNonNull(rejectedJobsHandler).jobsRejected(jobIds, processEngine, this);
 
     } finally {
       int totalQueueCapacity = calculateTotalQueueCapacity(threadPoolExecutor.getQueue().size(),
@@ -61,11 +67,11 @@ public class ThreadPoolJobExecutor extends JobExecutor {
 
   // getters / setters
 
-  public ThreadPoolExecutor getThreadPoolExecutor() {
+  public @Nullable ThreadPoolExecutor getThreadPoolExecutor() {
     return threadPoolExecutor;
   }
 
-  public void setThreadPoolExecutor(ThreadPoolExecutor threadPoolExecutor) {
+  public void setThreadPoolExecutor(@Nullable ThreadPoolExecutor threadPoolExecutor) {
     this.threadPoolExecutor = threadPoolExecutor;
   }
 

@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 
 /**
  *
  * @author Daniel Meyer
  */
-public class CallerRunsRejectedJobsHandler implements RejectedJobsHandler {
+public @NullMarked class CallerRunsRejectedJobsHandler implements RejectedJobsHandler {
 
   @Override
   public void jobsRejected(List<String> jobIds, ProcessEngineImpl processEngine, JobExecutor jobExecutor) {

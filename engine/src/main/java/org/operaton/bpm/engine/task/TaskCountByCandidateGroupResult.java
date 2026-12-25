@@ -16,17 +16,20 @@
  */
 package org.operaton.bpm.engine.task;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Daniel Meyer
  * @author Stefan Hentschel
  *
  */
-public interface TaskCountByCandidateGroupResult {
+public @NullMarked interface TaskCountByCandidateGroupResult {
 
   /** The number of tasks for a specific group */
   int getTaskCount();
 
   /** The group which as the number of tasks */
-  String getGroupName();
+  @Nullable String getGroupName();
 
 }

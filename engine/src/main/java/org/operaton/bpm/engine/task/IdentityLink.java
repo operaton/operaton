@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.task;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.identity.GroupQuery;
@@ -35,7 +36,7 @@ import org.operaton.bpm.engine.identity.UserQuery;
  *
  * @author Joram Barrez
  */
-public interface IdentityLink {
+public @NullMarked interface IdentityLink {
 
   /**
    * Get the Id of identityLink
@@ -51,23 +52,23 @@ public interface IdentityLink {
    * If the identity link involves a user, then this will be a non-null id of a user.
    * That userId can be used to query for user information through the {@link UserQuery} API.
    */
-  String getUserId();
+  @Nullable String getUserId();
 
   /**
    * If the identity link involves a group, then this will be a non-null id of a group.
    * That groupId can be used to query for user information through the {@link GroupQuery} API.
    */
-  String getGroupId();
+  @Nullable String getGroupId();
 
   /**
    * The id of the task associated with this identity link.
    */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /**
    * Get the process definition id
    */
-  String getProcessDefId();
+  @Nullable String getProcessDefId();
 
   /**
    * The id of the tenant associated with this identity link.

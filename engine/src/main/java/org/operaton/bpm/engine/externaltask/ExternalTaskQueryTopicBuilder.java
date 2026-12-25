@@ -19,11 +19,14 @@ package org.operaton.bpm.engine.externaltask;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder {
+public @NullMarked interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder {
 
   /**
    * Define variables to fetch with all tasks for the current topic. Calling
@@ -32,7 +35,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param variables the variable names to fetch, if {@code null} all variables will be fetched
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder variables(String... variables);
+  ExternalTaskQueryTopicBuilder variables(String @Nullable... variables);
 
   /**
    * Define variables to fetch with all tasks for the current topic. Calling
@@ -41,7 +44,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param variables the variable names to fetch, if {@code null} all variables will be fetched
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder variables(List<String> variables);
+  ExternalTaskQueryTopicBuilder variables(@Nullable List<String> variables);
 
   /**
    * Define a HashMap of variables and their values to filter correlated tasks.
@@ -60,7 +63,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param value the value of the variable which you want to filter
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processInstanceVariableEquals(String name, Object value);
+  ExternalTaskQueryTopicBuilder processInstanceVariableEquals(@Nullable String name, @Nullable Object value);
 
   /**
    * Define business key value to filter external tasks by (Process Instance) Business Key.
@@ -68,7 +71,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param businessKey the value of the Business Key to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder businessKey(String businessKey);
+  ExternalTaskQueryTopicBuilder businessKey(@Nullable String businessKey);
 
   /**
    * Define process definition id to filter external tasks by.
@@ -76,7 +79,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param processDefinitionId the definition id to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processDefinitionId(String processDefinitionId);
+  ExternalTaskQueryTopicBuilder processDefinitionId(@Nullable String processDefinitionId);
 
   /**
    * Define process definition ids to filter external tasks by.
@@ -84,7 +87,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param processDefinitionIds the definition ids to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processDefinitionIdIn(String... processDefinitionIds);
+  ExternalTaskQueryTopicBuilder processDefinitionIdIn(String @Nullable... processDefinitionIds);
 
   /**
    * Define process definition key to filter external tasks by.
@@ -92,7 +95,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param processDefinitionKey the definition key to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processDefinitionKey(String processDefinitionKey);
+  ExternalTaskQueryTopicBuilder processDefinitionKey(@Nullable String processDefinitionKey);
 
   /**
    * Define process definition keys to filter external tasks by.
@@ -100,7 +103,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param processDefinitionKey the definition keys to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processDefinitionKeyIn(String... processDefinitionKeys);
+  ExternalTaskQueryTopicBuilder processDefinitionKeyIn(String @Nullable... processDefinitionKeys);
 
 
   /**
@@ -109,7 +112,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param versionTag the version tag to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder processDefinitionVersionTag(String versionTag);
+  ExternalTaskQueryTopicBuilder processDefinitionVersionTag(@Nullable String versionTag);
 
   /**
    * Filter external tasks only with {@code null} tenant id.
@@ -124,7 +127,7 @@ public interface ExternalTaskQueryTopicBuilder extends ExternalTaskQueryBuilder 
    * @param tenantIds the tenant ids to filter by
    * @return this builder
    */
-  ExternalTaskQueryTopicBuilder tenantIdIn(String... tenantIds);
+  ExternalTaskQueryTopicBuilder tenantIdIn(String @Nullable... tenantIds);
 
   /**
    * Enable deserialization of variable values that are custom objects. By default, the query

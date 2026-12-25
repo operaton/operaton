@@ -18,12 +18,14 @@ package org.operaton.bpm.engine.task;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Daniel Meyer
  * @author Stefan Hentschel
  *
  */
-public interface TaskReport {
+public @NullMarked interface TaskReport {
 
   /** Select a list with the number of tasks per group */
   List<TaskCountByCandidateGroupResult> taskCountByCandidateGroup();

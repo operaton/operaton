@@ -20,6 +20,9 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
@@ -32,7 +35,7 @@ import org.operaton.bpm.engine.variable.type.ValueType;
  * @author Joram Barrez
  * @author Falko Menge
  */
-public interface TaskQuery extends Query<TaskQuery, Task> {
+public @NullMarked interface TaskQuery extends Query<TaskQuery, Task> {
 
   /**
    * Only select tasks with the given task id (in practice, there will be
@@ -49,13 +52,13 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Only select tasks with the given name.
    * The query will match the names of tasks in a case-insensitive way.
    */
-  TaskQuery taskName(String name);
+  TaskQuery taskName(@Nullable String name);
 
   /**
    * Only select tasks with a name not matching the given name/
    * The query will match the names of tasks in a case-insensitive way.
    */
-  TaskQuery taskNameNotEqual(String name);
+  TaskQuery taskNameNotEqual(@Nullable String name);
 
   /**
    * Only select tasks with a name matching the parameter.
@@ -181,7 +184,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
   /**
    * Only select tasks with the given {@link DelegationState}.
    */
-  TaskQuery taskDelegationState(DelegationState delegationState);
+  TaskQuery taskDelegationState(@Nullable DelegationState delegationState);
 
   /**
    * Only select tasks for which the given user or one of his groups is a candidate.
@@ -385,17 +388,17 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
   /**
    * Only select tasks for the given process instance id.
    */
-  TaskQuery processInstanceId(String processInstanceId);
+  TaskQuery processInstanceId(@Nullable String processInstanceId);
 
   /**
    * Only select tasks for the given process instance ids.
    */
-  TaskQuery processInstanceIdIn(String... processInstanceIds);
+  TaskQuery processInstanceIdIn(String @Nullable... processInstanceIds);
 
   /**
    * Only select tasks for the given process instance business key
    */
-  TaskQuery processInstanceBusinessKey(String processInstanceBusinessKey);
+  TaskQuery processInstanceBusinessKey(@Nullable String processInstanceBusinessKey);
 
   /**
    * Only select tasks for the given process instance business key described by the given expression
@@ -405,13 +408,13 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
   /**
    * Only select tasks for any of the given the given process instance business keys.
    */
-  TaskQuery processInstanceBusinessKeyIn(String... processInstanceBusinessKeys);
+  TaskQuery processInstanceBusinessKeyIn(String @Nullable... processInstanceBusinessKeys);
 
   /**
    * Only select tasks matching the given process instance business key.
    * The syntax is that of SQL: for example usage: nameLike(%operaton%)
    */
-  TaskQuery processInstanceBusinessKeyLike(String processInstanceBusinessKey);
+  TaskQuery processInstanceBusinessKeyLike(@Nullable String processInstanceBusinessKey);
 
   /**
    * Only select tasks matching the given process instance business key described by the given expression.
@@ -422,52 +425,52 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
   /**
    * Only select tasks for the given execution.
    */
-  TaskQuery executionId(String executionId);
+  TaskQuery executionId(@Nullable String executionId);
 
   /**
    * Only select task which have one of the activity instance ids.
    **/
-  TaskQuery activityInstanceIdIn(String... activityInstanceIds);
+  TaskQuery activityInstanceIdIn(String @Nullable... activityInstanceIds);
 
   /**
    * Only select tasks that are created on the given date.
    **/
-  TaskQuery taskCreatedOn(Date createTime);
+  TaskQuery taskCreatedOn(@Nullable Date createTime);
 
   /**
    * Only select tasks that are created on the date resolved from the given expression.
    **/
-  TaskQuery taskCreatedOnExpression(String createTimeExpression);
+  TaskQuery taskCreatedOnExpression(@Nullable String createTimeExpression);
 
   /**
    * Only select tasks that are created before the given date.
    **/
-  TaskQuery taskCreatedBefore(Date before);
+  TaskQuery taskCreatedBefore(@Nullable Date before);
 
   /**
    * Only select tasks that are created before the date resolved from the given expression.
    **/
-  TaskQuery taskCreatedBeforeExpression(String beforeExpression);
+  TaskQuery taskCreatedBeforeExpression(@Nullable String beforeExpression);
 
   /**
    * Only select tasks that are created after the given date.
    **/
-  TaskQuery taskCreatedAfter(Date after);
+  TaskQuery taskCreatedAfter(@Nullable Date after);
 
   /**
    * Only select tasks that are created after the date resolved from the given expression.
    **/
-  TaskQuery taskCreatedAfterExpression(String afterExpression);
+  TaskQuery taskCreatedAfterExpression(@Nullable String afterExpression);
 
   /**
    * Only select tasks that were updated after the given date.
    **/
-  TaskQuery taskUpdatedAfter(Date after);
+  TaskQuery taskUpdatedAfter(@Nullable Date after);
 
   /**
    * Only select tasks that were updated after the date resolved from the given expression.
    **/
-  TaskQuery taskUpdatedAfterExpression(String afterExpression);
+  TaskQuery taskUpdatedAfterExpression(@Nullable String afterExpression);
 
   /**
    * Only select tasks that have no parent (i.e. do not select subtasks).
@@ -479,7 +482,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * The task definition key is the id of the userTask:
    * &lt;userTask id="xxx" .../&gt;
    **/
-  TaskQuery taskDefinitionKey(String key);
+  TaskQuery taskDefinitionKey(@Nullable String key);
 
   /**
    * Only select tasks with a taskDefinitionKey that match the given parameter.
@@ -487,22 +490,22 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * The task definition key is the id of the userTask:
    * &lt;userTask id="xxx" .../&gt;
    **/
-  TaskQuery taskDefinitionKeyLike(String keyLike);
+  TaskQuery taskDefinitionKeyLike(@Nullable String keyLike);
 
   /**
    * Only select tasks which have one of the taskDefinitionKeys.
    **/
-  TaskQuery taskDefinitionKeyIn(String... taskDefinitionKeys);
+  TaskQuery taskDefinitionKeyIn(String @Nullable... taskDefinitionKeys);
 
   /**
    * Only select tasks which do not have one of the taskDefinitionKeys.
    **/
-  TaskQuery taskDefinitionKeyNotIn(String... taskDefinitionKeys);
+  TaskQuery taskDefinitionKeyNotIn(String @Nullable... taskDefinitionKeys);
 
   /**
    * Select the tasks which are sub tasks of the given parent task.
    */
-  TaskQuery taskParentTaskId(String parentTaskId);
+  TaskQuery taskParentTaskId(@Nullable String parentTaskId);
 
   /**
    * Only select tasks for the given case instance id.
@@ -564,7 +567,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Only select tasks which have a local task variable with the given name
    * set to the given value.
    */
-  TaskQuery taskVariableValueEquals(String variableName, Object variableValue);
+  TaskQuery taskVariableValueEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which have a local task variable with the given name, but
@@ -572,7 +575,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Byte-arrays and {@link Serializable} objects (which are not primitive type wrappers)
    * are not supported.
    */
-  TaskQuery taskVariableValueNotEquals(String variableName, Object variableValue);
+  TaskQuery taskVariableValueNotEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which have a local task variable with the given name
@@ -609,7 +612,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Only select tasks which have are part of a process that have a variable
    * with the given name set to the given value.
    */
-  TaskQuery processVariableValueEquals(String variableName, Object variableValue);
+  TaskQuery processVariableValueEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which have a variable with the given name, but
@@ -617,7 +620,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Byte-arrays and {@link Serializable} objects (which are not primitive type wrappers)
    * are not supported.
    */
-  TaskQuery processVariableValueNotEquals(String variableName, Object variableValue);
+  TaskQuery processVariableValueNotEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which are part of a process that have a variable
@@ -668,7 +671,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *
    * @param variableName name of the variable, cannot be {@code null}.
    */
-  TaskQuery caseInstanceVariableValueEquals(String variableName, Object variableValue);
+  TaskQuery caseInstanceVariableValueEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which are part of a case instance that have a variable
@@ -682,7 +685,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *
    * @param variableName name of the variable, cannot be {@code null}.
    */
-  TaskQuery caseInstanceVariableValueNotEquals(String variableName, Object variableValue);
+  TaskQuery caseInstanceVariableValueNotEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which are part of a case instance that have a variable value
@@ -764,37 +767,37 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    * Only select tasks which are part of a process instance which has the given
    * process definition key.
    */
-  TaskQuery processDefinitionKey(String processDefinitionKey);
+  TaskQuery processDefinitionKey(@Nullable String processDefinitionKey);
 
   /**
    * Only select tasks which are part of a process instance which has one of the
    * given process definition keys.
    */
-  TaskQuery processDefinitionKeyIn(String... processDefinitionKeys);
+  TaskQuery processDefinitionKeyIn(String @Nullable... processDefinitionKeys);
 
   /**
    * Only select tasks which are part of a process instance which has the given
    * process definition id.
    */
-  TaskQuery processDefinitionId(String processDefinitionId);
+  TaskQuery processDefinitionId(@Nullable String processDefinitionId);
 
   /**
    * Only select tasks which are part of a process instance which has the given
    * process definition name.
    */
-  TaskQuery processDefinitionName(String processDefinitionName);
+  TaskQuery processDefinitionName(@Nullable String processDefinitionName);
 
   /**
    * Only select tasks which are part of a process instance which process definition
    * name  is like the given parameter.
    * The syntax is that of SQL: for example usage: nameLike(%processDefinitionName%)
    */
-  TaskQuery processDefinitionNameLike(String processDefinitionName);
+  TaskQuery processDefinitionNameLike(@Nullable String processDefinitionName);
 
   /**
    * Only select tasks with the given due date.
    */
-  TaskQuery dueDate(Date dueDate);
+  TaskQuery dueDate(@Nullable Date dueDate);
 
   /**
    * <p>Only select tasks with the described due date by the given expression.</p>
@@ -806,12 +809,12 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery dueDateExpression(String dueDateExpression);
+  TaskQuery dueDateExpression(@Nullable String dueDateExpression);
 
   /**
    * Only select tasks which have a due date before the given date.
    */
-  TaskQuery dueBefore(Date dueDate);
+  TaskQuery dueBefore(@Nullable Date dueDate);
 
   /**
    * <p>Only select tasks which have a due date before the described date by the given expression.</p>
@@ -823,12 +826,12 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery dueBeforeExpression(String dueDateExpression);
+  TaskQuery dueBeforeExpression(@Nullable String dueDateExpression);
 
   /**
    * Only select tasks which have a due date after the given date.
    */
-  TaskQuery dueAfter(Date dueDate);
+  TaskQuery dueAfter(@Nullable Date dueDate);
 
   /**
    * <p>Only select tasks which have a due date after the described date by the given expression.</p>
@@ -840,12 +843,12 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery dueAfterExpression(String dueDateExpression);
+  TaskQuery dueAfterExpression(@Nullable String dueDateExpression);
 
   /**
    * Only select tasks with the given follow-up date.
    */
-  TaskQuery followUpDate(Date followUpDate);
+  TaskQuery followUpDate(@Nullable Date followUpDate);
 
   /**
    * <p>Only select tasks with the described follow-up date by the given expression.</p>
@@ -857,12 +860,12 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery followUpDateExpression(String followUpDateExpression);
+  TaskQuery followUpDateExpression(@Nullable String followUpDateExpression);
 
   /**
    * Only select tasks which have a follow-up date before the given date.
    */
-  TaskQuery followUpBefore(Date followUpDate);
+  TaskQuery followUpBefore(@Nullable Date followUpDate);
 
   /**
    * <p>Only select tasks which have a follow-up date before the described date by the given expression.</p>
@@ -874,13 +877,13 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery followUpBeforeExpression(String followUpDateExpression);
+  TaskQuery followUpBeforeExpression(@Nullable String followUpDateExpression);
 
   /**
    * Only select tasks which have no follow-up date or a follow-up date before the given date.
    * Serves the typical use case "give me all tasks without follow-up or follow-up date which is already due"
    */
-  TaskQuery followUpBeforeOrNotExistent(Date followUpDate);
+  TaskQuery followUpBeforeOrNotExistent(@Nullable Date followUpDate);
 
   /**
    * <p>Only select tasks which have no follow-up date or a follow-up date before the described date by the given expression.
@@ -893,12 +896,12 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery followUpBeforeOrNotExistentExpression(String followUpDateExpression);
+  TaskQuery followUpBeforeOrNotExistentExpression(@Nullable String followUpDateExpression);
 
   /**
    * Only select tasks which have a follow-up date after the given date.
    */
-  TaskQuery followUpAfter(Date followUpDate);
+  TaskQuery followUpAfter(@Nullable Date followUpDate);
 
   /**
    * <p>Only select tasks which have a follow-up date after the described date by the given expression.</p>
@@ -910,7 +913,7 @@ public interface TaskQuery extends Query<TaskQuery, Task> {
    *                                 <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *                                 <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
    */
-  TaskQuery followUpAfterExpression(String followUpDateExpression);
+  TaskQuery followUpAfterExpression(@Nullable String followUpDateExpression);
 
   /**
    * Only select tasks which are suspended, because its process instance was suspended.

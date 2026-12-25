@@ -22,6 +22,9 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.migration.MigrationLogger;
 import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
@@ -36,7 +39,7 @@ import org.operaton.bpm.engine.runtime.TransitionInstance;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingProcessInstance {
+public @NullMarked class MigratingProcessInstance {
 
   protected static final MigrationLogger LOGGER = ProcessEngineLogger.MIGRATION_LOGGER;
 
@@ -45,7 +48,7 @@ public class MigratingProcessInstance {
   protected List<MigratingTransitionInstance> migratingTransitionInstances;
   protected List<MigratingEventScopeInstance> migratingEventScopeInstances;
   protected List<MigratingCompensationEventSubscriptionInstance> migratingCompensationSubscriptionInstances;
-  protected MigratingActivityInstance rootInstance;
+  protected @Nullable MigratingActivityInstance rootInstance;
   protected ProcessDefinitionEntity sourceDefinition;
   protected ProcessDefinitionEntity targetDefinition;
 
@@ -59,7 +62,7 @@ public class MigratingProcessInstance {
     this.targetDefinition = targetDefinition;
   }
 
-  public MigratingActivityInstance getRootInstance() {
+  public @Nullable MigratingActivityInstance getRootInstance() {
     return rootInstance;
   }
 
@@ -105,10 +108,10 @@ public class MigratingProcessInstance {
   }
 
   public MigratingActivityInstance addActivityInstance(
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       ActivityInstance activityInstance,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
+      @Nullable ScopeImpl targetScope,
       ExecutionEntity scopeExecution) {
 
     MigratingActivityInstance migratingActivityInstance = new MigratingActivityInstance(
@@ -128,10 +131,10 @@ public class MigratingProcessInstance {
   }
 
   public MigratingTransitionInstance addTransitionInstance(
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       TransitionInstance transitionInstance,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
+      @Nullable ScopeImpl targetScope,
       ExecutionEntity asyncExecution) {
 
     MigratingTransitionInstance migratingTransitionInstance = new MigratingTransitionInstance(
@@ -147,14 +150,14 @@ public class MigratingProcessInstance {
   }
 
   public MigratingEventScopeInstance addEventScopeInstance(
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       ExecutionEntity eventScopeExecution,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
-      MigrationInstruction eventSubscriptionInstruction,
+      @Nullable ScopeImpl targetScope,
+      @Nullable MigrationInstruction eventSubscriptionInstruction,
       EventSubscriptionEntity eventSubscription,
       ScopeImpl eventSubscriptionSourceScope,
-      ScopeImpl eventSubscriptionTargetScope) {
+      @Nullable ScopeImpl eventSubscriptionTargetScope) {
 
     MigratingEventScopeInstance compensationInstance = new MigratingEventScopeInstance(
         migrationInstruction,
@@ -172,10 +175,10 @@ public class MigratingProcessInstance {
   }
 
   public MigratingCompensationEventSubscriptionInstance addCompensationSubscriptionInstance(
-      MigrationInstruction eventSubscriptionInstruction,
+      @Nullable MigrationInstruction eventSubscriptionInstruction,
       EventSubscriptionEntity eventSubscription,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope) {
+      @Nullable ScopeImpl targetScope) {
     MigratingCompensationEventSubscriptionInstance compensationInstance = new MigratingCompensationEventSubscriptionInstance(
         eventSubscriptionInstruction,
         sourceScope,

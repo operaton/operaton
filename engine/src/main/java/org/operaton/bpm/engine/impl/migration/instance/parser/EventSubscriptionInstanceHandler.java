@@ -21,6 +21,9 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.bpmn.parser.EventSubscriptionDeclaration;
 import org.operaton.bpm.engine.impl.event.EventType;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
@@ -34,7 +37,7 @@ import org.operaton.bpm.engine.migration.MigrationInstruction;
  * @author Thorben Lindhauer
  *
  */
-public class EventSubscriptionInstanceHandler implements MigratingDependentInstanceParseHandler<MigratingActivityInstance, List<EventSubscriptionEntity>> {
+public @NullMarked class EventSubscriptionInstanceHandler implements MigratingDependentInstanceParseHandler<MigratingActivityInstance, List<EventSubscriptionEntity>> {
 
   private static final Set<String> SUPPORTED_EVENT_TYPES = Set.of(EventType.MESSAGE.name(), EventType.SIGNAL.name(), EventType.CONDITONAL.name());
 
@@ -78,7 +81,7 @@ public class EventSubscriptionInstanceHandler implements MigratingDependentInsta
     return SUPPORTED_EVENT_TYPES;
   }
 
-  protected Map<String, EventSubscriptionDeclaration> getDeclarationsByTriggeringActivity(ScopeImpl eventScope) {
+  protected Map<String, EventSubscriptionDeclaration> getDeclarationsByTriggeringActivity(@Nullable ScopeImpl eventScope) {
     Map<String, EventSubscriptionDeclaration> declarations = EventSubscriptionDeclaration.getDeclarationsForScope(eventScope);
 
     return new HashMap<>(declarations);

@@ -24,6 +24,7 @@ import java.util.Map;
 
 import org.operaton.bpm.engine.impl.ActivityExecutionTreeMapping;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.DbEntity;
@@ -57,7 +58,7 @@ import org.operaton.commons.utils.CollectionUtil;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingInstanceParseContext {
+public @NullMarked class MigratingInstanceParseContext {
 
   protected MigratingProcessInstance migratingProcessInstance;
 
@@ -66,16 +67,16 @@ public class MigratingInstanceParseContext {
   protected Map<String, MigratingJobInstance> migratingJobs = new HashMap<>();
   protected Map<String, MigratingExternalTaskInstance> migratingExternalTasks = new HashMap<>();
 
-  protected Collection<EventSubscriptionEntity> eventSubscriptions;
-  protected Collection<IncidentEntity> incidents;
-  protected Collection<JobEntity> jobs;
-  protected Collection<TaskEntity> tasks;
-  protected Collection<ExternalTaskEntity> externalTasks;
-  protected Collection<VariableInstanceEntity> variables;
+  protected @Nullable Collection<EventSubscriptionEntity> eventSubscriptions;
+  protected @Nullable Collection<IncidentEntity> incidents;
+  protected @Nullable Collection<JobEntity> jobs;
+  protected @Nullable Collection<TaskEntity> tasks;
+  protected @Nullable Collection<ExternalTaskEntity> externalTasks;
+  protected @Nullable Collection<VariableInstanceEntity> variables;
 
   protected ProcessDefinitionEntity sourceProcessDefinition;
   protected ProcessDefinitionEntity targetProcessDefinition;
-  protected Map<String, List<JobDefinitionEntity>> targetJobDefinitions;
+  protected @Nullable Map<String, List<JobDefinitionEntity>> targetJobDefinitions;
   protected ActivityExecutionTreeMapping mapping;
   protected Map<String, List<MigrationInstruction>> instructionsBySourceScope;
 
@@ -201,7 +202,7 @@ public class MigratingInstanceParseContext {
     }
   }
 
-  public @Nullable JobDefinitionEntity getTargetJobDefinition(String activityId, String jobHandlerType) {
+  public @Nullable JobDefinitionEntity getTargetJobDefinition(@Nullable String activityId, String jobHandlerType) {
     List<JobDefinitionEntity> jobDefinitionsForActivity = targetJobDefinitions.get(activityId);
 
     if (jobDefinitionsForActivity != null) {
@@ -230,7 +231,7 @@ public class MigratingInstanceParseContext {
     }
   }
 
-  public @Nullable MigratingActivityInstance getMigratingActivityInstanceById(String activityInstanceId) {
+  public @Nullable MigratingActivityInstance getMigratingActivityInstanceById(@Nullable String activityInstanceId) {
     return activityInstances.get(activityInstanceId);
   }
 
@@ -246,7 +247,7 @@ public class MigratingInstanceParseContext {
     return migratingExternalTasks.get(externalTaskId);
   }
 
-  public @Nullable MigrationInstruction findSingleMigrationInstruction(String sourceScopeId) {
+  public @Nullable MigrationInstruction findSingleMigrationInstruction(@Nullable String sourceScopeId) {
     List<MigrationInstruction> instructions = instructionsBySourceScope.get(sourceScopeId);
 
     if (instructions != null && !instructions.isEmpty()) {

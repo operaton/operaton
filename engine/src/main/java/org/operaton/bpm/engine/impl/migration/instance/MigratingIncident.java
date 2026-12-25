@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.history.HistoryLevel;
 import org.operaton.bpm.engine.impl.history.event.HistoryEvent;
@@ -26,18 +29,18 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.IncidentEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
-public class MigratingIncident implements MigratingInstance {
+public @NullMarked class MigratingIncident implements MigratingInstance {
 
   protected IncidentEntity incident;
-  protected ScopeImpl targetScope;
-  protected String targetJobDefinitionId;
+  protected @Nullable ScopeImpl targetScope;
+  protected @Nullable String targetJobDefinitionId;
 
-  public MigratingIncident(IncidentEntity incident, ScopeImpl targetScope) {
+  public MigratingIncident(IncidentEntity incident, @Nullable ScopeImpl targetScope) {
     this.incident = incident;
     this.targetScope = targetScope;
   }
 
-  public void setTargetJobDefinitionId(String targetJobDefinitionId) {
+  public void setTargetJobDefinitionId(@Nullable String targetJobDefinitionId) {
     this.targetJobDefinitionId = targetJobDefinitionId;
   }
 
@@ -88,7 +91,7 @@ public class MigratingIncident implements MigratingInstance {
     // nothing to do
   }
 
-  protected void attachTo(ExecutionEntity execution) {
+  protected void attachTo(@Nullable ExecutionEntity execution) {
     incident.setExecution(execution);
   }
 }

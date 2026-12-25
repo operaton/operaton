@@ -21,6 +21,7 @@ import java.util.Map;
 
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -29,7 +30,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Thorben Lindhauer
  */
-public class MigratingScopeInstanceBranch {
+public @NullMarked class MigratingScopeInstanceBranch {
   protected Map<ScopeImpl, MigratingScopeInstance> scopeInstances;
 
   public MigratingScopeInstanceBranch() {
@@ -46,11 +47,11 @@ public class MigratingScopeInstanceBranch {
         new HashMap<>(scopeInstances));
   }
 
-  public @Nullable MigratingScopeInstance getInstance(ScopeImpl scope) {
+  public @Nullable MigratingScopeInstance getInstance(@Nullable ScopeImpl scope) {
     return scopeInstances.get(scope);
   }
 
-  public boolean hasInstance(ScopeImpl scope) {
+  public boolean hasInstance(@Nullable ScopeImpl scope) {
     return scopeInstances.containsKey(scope);
   }
 

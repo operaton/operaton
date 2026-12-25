@@ -52,14 +52,14 @@ public @NullMarked class MigratingEventScopeInstance extends MigratingScopeInsta
   protected List<MigratingInstance> migratingDependentInstances = new ArrayList<>();
 
   public MigratingEventScopeInstance(
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       ExecutionEntity eventScopeExecution,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
-      MigrationInstruction eventSubscriptionInstruction,
+      @Nullable ScopeImpl targetScope,
+      @Nullable MigrationInstruction eventSubscriptionInstruction,
       EventSubscriptionEntity eventSubscription,
       ScopeImpl eventSubscriptionSourceScope,
-      ScopeImpl eventSubscriptionTargetScope
+      @Nullable ScopeImpl eventSubscriptionTargetScope
       ) {
     this.migratingEventSubscription =
         new MigratingCompensationEventSubscriptionInstance(

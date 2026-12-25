@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.jobexecutor.TimerDeclarationImpl;
 import org.operaton.bpm.engine.impl.jobexecutor.TimerEventJobHandler.TimerJobConfiguration;
 import org.operaton.bpm.engine.impl.jobexecutor.TimerStartEventSubprocessJobHandler;
@@ -28,10 +31,10 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingTimerJobInstance extends MigratingJobInstance {
+public @NullMarked class MigratingTimerJobInstance extends MigratingJobInstance {
 
-  protected ScopeImpl timerTriggerTargetScope;
-  protected TimerDeclarationImpl targetJobDeclaration;
+  protected @Nullable ScopeImpl timerTriggerTargetScope;
+  protected @Nullable TimerDeclarationImpl targetJobDeclaration;
   protected boolean updateEvent;
 
   public MigratingTimerJobInstance(JobEntity jobEntity) {
@@ -39,10 +42,10 @@ public class MigratingTimerJobInstance extends MigratingJobInstance {
   }
 
   public MigratingTimerJobInstance(JobEntity jobEntity,
-      JobDefinitionEntity jobDefinitionEntity,
+      @Nullable JobDefinitionEntity jobDefinitionEntity,
       ScopeImpl targetScope,
       boolean updateEvent,
-      TimerDeclarationImpl targetTimerDeclaration) {
+      @Nullable TimerDeclarationImpl targetTimerDeclaration) {
     super(jobEntity, jobDefinitionEntity, targetScope);
     timerTriggerTargetScope = determineTimerTriggerTargetScope(jobEntity, targetScope);
     this.updateEvent = updateEvent;

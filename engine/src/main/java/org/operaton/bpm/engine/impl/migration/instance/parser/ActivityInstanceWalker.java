@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.migration.instance.parser;
 import java.util.Arrays;
 import java.util.Collection;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.tree.ReferenceWalker;
 import org.operaton.bpm.engine.runtime.ActivityInstance;
 
@@ -28,7 +30,7 @@ import static java.util.Collections.emptyList;
  * @author Thorben Lindhauer
  *
  */
-public class ActivityInstanceWalker extends ReferenceWalker<ActivityInstance> {
+public @NullMarked class ActivityInstanceWalker extends ReferenceWalker<ActivityInstance> {
 
   public ActivityInstanceWalker(ActivityInstance initialElement) {
     super(initialElement);

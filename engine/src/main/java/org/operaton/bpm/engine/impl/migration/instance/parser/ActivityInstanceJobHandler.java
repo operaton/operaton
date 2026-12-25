@@ -22,6 +22,9 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Objects;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.jobexecutor.JobHandlerConfiguration;
 import org.operaton.bpm.engine.impl.jobexecutor.TimerDeclarationImpl;
 import org.operaton.bpm.engine.impl.jobexecutor.TimerEventJobHandler.TimerJobConfiguration;
@@ -41,7 +44,7 @@ import org.operaton.bpm.engine.migration.MigrationInstruction;
  * @author Thorben Lindhauer
  *
  */
-public class ActivityInstanceJobHandler implements MigratingDependentInstanceParseHandler<MigratingActivityInstance, List<JobEntity>> {
+public @NullMarked class ActivityInstanceJobHandler implements MigratingDependentInstanceParseHandler<MigratingActivityInstance, List<JobEntity>> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, MigratingActivityInstance activityInstance, List<JobEntity> elements) {
@@ -98,7 +101,7 @@ public class ActivityInstanceJobHandler implements MigratingDependentInstancePar
   }
 
   @SuppressWarnings("unused")
-  protected TimerDeclarationImpl getTargetTimerDeclaration(JobEntity job, JobHandlerConfiguration jobHandlerConfiguration,
+  protected @Nullable TimerDeclarationImpl getTargetTimerDeclaration(JobEntity job, JobHandlerConfiguration jobHandlerConfiguration,
       String targetActivity, Map<String, Map<String, TimerDeclarationImpl>> targetTimeoutListenerDeclarationsInEventScope,
       Map<String, TimerDeclarationImpl> targetTimerDeclarationsInEventScope) {
     if (isTimeoutListenerJobInTargetScope(jobHandlerConfiguration, targetActivity, targetTimeoutListenerDeclarationsInEventScope)) {
@@ -107,7 +110,7 @@ public class ActivityInstanceJobHandler implements MigratingDependentInstancePar
     return targetTimerDeclarationsInEventScope.remove(targetActivity);
   }
 
-  protected static boolean isTimerJob(JobEntity job) {
+  protected static boolean isTimerJob(@Nullable JobEntity job) {
     return job != null && TimerEntity.TYPE.equals(job.getType());
   }
 
@@ -125,7 +128,7 @@ public class ActivityInstanceJobHandler implements MigratingDependentInstancePar
         		timerJobConfiguration.getTimerElementSecondaryKey());
   }
 
-  protected static TimerDeclarationImpl removeTimeoutListenerJobFromTargetScope(JobHandlerConfiguration jobHandlerConfiguration,
+  protected static @Nullable TimerDeclarationImpl removeTimeoutListenerJobFromTargetScope(JobHandlerConfiguration jobHandlerConfiguration,
       String targetActivity, Map<String, Map<String, TimerDeclarationImpl>> targetTimeoutListenerDeclarationsInEventScope) {
     if (isTimeoutListenerJobInTargetScope(jobHandlerConfiguration, targetActivity, targetTimeoutListenerDeclarationsInEventScope)) {
       Map<String, TimerDeclarationImpl> activityDeclarations = targetTimeoutListenerDeclarationsInEventScope.get(targetActivity);

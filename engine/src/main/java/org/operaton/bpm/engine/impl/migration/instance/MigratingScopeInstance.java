@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 import java.util.Collection;
 
 /**
@@ -23,7 +25,7 @@ import java.util.Collection;
  *
  * @author Thorben Lindhauer
  */
-public abstract class MigratingScopeInstance extends MigratingProcessElementInstance {
+public abstract @NullMarked class MigratingScopeInstance extends MigratingProcessElementInstance {
 
   public abstract void removeChild(MigratingScopeInstance migratingActivityInstance);
 

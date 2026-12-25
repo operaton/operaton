@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.migration.instance;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.event.EventType;
 import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
@@ -29,7 +31,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
  * @author Thorben Lindhauer
  *
  */
-public class MigrationCompensationInstanceVisitor extends MigratingProcessElementInstanceVisitor {
+public @NullMarked class MigrationCompensationInstanceVisitor extends MigratingProcessElementInstanceVisitor {
 
   @Override
   protected boolean canMigrate(MigratingProcessElementInstance instance) {

@@ -11,6 +11,7 @@
   <description>${project.name}</description>
   <properties>
     <version.json-schema-validator>2.0.8</version.json-schema-validator>
+    <deploy.skip>true</deploy.skip>
   </properties>
   <dependencies>
     <dependency>

@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.entity.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.QueryPropertyImpl;
 import org.operaton.bpm.engine.query.QueryProperty;
 
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.query.QueryProperty;
  * @author Roman Smirnov
  *
  */
-final class CaseDefinitionQueryProperty {
+final @NullMarked class CaseDefinitionQueryProperty {
 
   public static final QueryProperty CASE_DEFINITION_ID = new QueryPropertyImpl("ID_");
   public static final QueryProperty CASE_DEFINITION_KEY = new QueryPropertyImpl("KEY_");

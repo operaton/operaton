@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Roman Smirnov
  *
  */
-public interface CmmnTransformFactory {
+public @NullMarked interface CmmnTransformFactory {
 
   CmmnTransform createTransform(CmmnTransformer cmmnTransformer);
 

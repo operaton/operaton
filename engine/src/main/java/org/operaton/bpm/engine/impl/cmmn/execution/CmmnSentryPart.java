@@ -19,51 +19,54 @@ package org.operaton.bpm.engine.impl.cmmn.execution;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Roman Smirnov
  *
  */
-public abstract class CmmnSentryPart implements Serializable {
+public abstract @NullMarked class CmmnSentryPart implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String type;
-  protected String sentryId;
-  protected String standardEvent;
-  protected String source;
-  protected String variableEvent;
-  protected String variableName;
+  protected @Nullable String type;
+  protected @Nullable String sentryId;
+  protected @Nullable String standardEvent;
+  protected @Nullable String source;
+  protected @Nullable String variableEvent;
+  protected @Nullable String variableName;
   protected boolean satisfied;
 
-  public abstract CmmnExecution getCaseInstance();
+  public abstract @Nullable CmmnExecution getCaseInstance();
 
-  public abstract void setCaseInstance(CmmnExecution caseInstance);
+  public abstract void setCaseInstance(@Nullable CmmnExecution caseInstance);
 
-  public abstract CmmnExecution getCaseExecution();
+  public abstract @Nullable CmmnExecution getCaseExecution();
 
-  public abstract void setCaseExecution(CmmnExecution caseExecution);
+  public abstract void setCaseExecution(@Nullable CmmnExecution caseExecution);
 
-  public String getSentryId() {
+  public @Nullable String getSentryId() {
     return sentryId;
   }
 
-  public void setSentryId(String sentryId) {
+  public void setSentryId(@Nullable String sentryId) {
     this.sentryId = sentryId;
   }
 
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
 
-  public void setType(String type) {
+  public void setType(@Nullable String type) {
     this.type = type;
   }
 
-  public String getSource() {
+  public @Nullable String getSource() {
     return source;
   }
 
-  public void setSource(String source) {
+  public void setSource(@Nullable String source) {
     this.source = source;
   }
 
@@ -72,27 +75,27 @@ public abstract class CmmnSentryPart implements Serializable {
    * does not reference the source case execution id anymore.
    */
   @Deprecated(since = "1.0", forRemoval = true)
-  public abstract String getSourceCaseExecutionId();
+  public abstract @Nullable String getSourceCaseExecutionId();
 
   /**
    * @deprecated since 7.4 A new instance of a sentry
    * does not reference the source case execution id anymore.
    */
   @Deprecated(since = "1.0", forRemoval = true)
-  public abstract CmmnExecution getSourceCaseExecution();
+  public abstract @Nullable CmmnExecution getSourceCaseExecution();
 
   /**
    * @deprecated since 7.4 A new instance of a sentry
    * does not reference the source case execution id anymore.
    */
   @Deprecated(since = "1.0", forRemoval = true)
-  public abstract void setSourceCaseExecution(CmmnExecution sourceCaseExecution);
+  public abstract void setSourceCaseExecution(@Nullable CmmnExecution sourceCaseExecution);
 
-  public String getStandardEvent() {
+  public @Nullable String getStandardEvent() {
     return standardEvent;
   }
 
-  public void setStandardEvent(String standardEvent) {
+  public void setStandardEvent(@Nullable String standardEvent) {
     this.standardEvent = standardEvent;
   }
 
@@ -104,19 +107,19 @@ public abstract class CmmnSentryPart implements Serializable {
     this.satisfied = satisfied;
   }
 
-  public String getVariableEvent() {
+  public @Nullable String getVariableEvent() {
     return variableEvent;
   }
 
-  public void setVariableEvent(String variableEvent) {
+  public void setVariableEvent(@Nullable String variableEvent) {
     this.variableEvent = variableEvent;
   }
 
-  public String getVariableName() {
+  public @Nullable String getVariableName() {
     return variableName;
   }
 
-  public void setVariableName(String variableName) {
+  public void setVariableName(@Nullable String variableName) {
     this.variableName = variableName;
   }
 

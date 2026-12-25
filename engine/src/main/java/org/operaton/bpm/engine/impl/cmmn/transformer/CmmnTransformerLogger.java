@@ -16,23 +16,26 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
 /**
  * @author Stefan Hentschel.
  */
-public class CmmnTransformerLogger extends ProcessEngineLogger {
+public @NullMarked class CmmnTransformerLogger extends ProcessEngineLogger {
 
-  public ProcessEngineException transformResourceException(String name, Throwable cause) {
+  public ProcessEngineException transformResourceException(@Nullable String name, Throwable cause) {
     return new ProcessEngineException(exceptionMessage("001", "Could not transform resource '{}'.", name), cause);
   }
 
-  public ProcessEngineException parseProcessException(String name, Throwable cause) {
+  public ProcessEngineException parseProcessException(@Nullable String name, Throwable cause) {
     return new ProcessEngineException(exceptionMessage("002", "Error while parsing process of resource '{}'.", name), cause);
   }
 
-  public void ignoredSentryWithMissingCondition(String id) {
+  public void ignoredSentryWithMissingCondition(@Nullable String id) {
     logInfo(
       "003",
       "Sentry with id '{}' will be ignored. Reason: Neither ifPart nor onParts are defined with a condition.",
@@ -40,11 +43,11 @@ public class CmmnTransformerLogger extends ProcessEngineLogger {
     );
   }
 
-  public void ignoredSentryWithInvalidParts(String id) {
+  public void ignoredSentryWithInvalidParts(@Nullable String id) {
     logInfo("004", "Sentry with id '{}' will be ignored. Reason: ifPart and all onParts are not valid.", id);
   }
 
-  public void ignoredUnsupportedAttribute(String attribute, String element, String id) {
+  public void ignoredUnsupportedAttribute(String attribute, String element, @Nullable String id) {
     logInfo(
       "005",
       "The attribute '{}' based on the element '{}' of the sentry with id '{}' is not supported and will be ignored.",
@@ -54,7 +57,7 @@ public class CmmnTransformerLogger extends ProcessEngineLogger {
     );
   }
 
-  public void multipleIgnoredConditions(String id) {
+  public void multipleIgnoredConditions(@Nullable String id) {
     logInfo(
       "006",
       "The ifPart of the sentry with id '{}' has more than one condition. " +
@@ -63,7 +66,7 @@ public class CmmnTransformerLogger extends ProcessEngineLogger {
     );
   }
 
-  public CmmnTransformException nonMatchingVariableEvents(String id) {
+  public CmmnTransformException nonMatchingVariableEvents(@Nullable String id) {
     return new CmmnTransformException(exceptionMessage(
       "007",
       "The variableOnPart of the sentry with id '{}' must have one valid variable event. ",
@@ -71,7 +74,7 @@ public class CmmnTransformerLogger extends ProcessEngineLogger {
     ));
   }
 
-  public CmmnTransformException emptyVariableName(String id) {
+  public CmmnTransformException emptyVariableName(@Nullable String id) {
     return new CmmnTransformException(exceptionMessage(
       "008",
       "The variableOnPart of the sentry with id '{}' must have variable name. ",

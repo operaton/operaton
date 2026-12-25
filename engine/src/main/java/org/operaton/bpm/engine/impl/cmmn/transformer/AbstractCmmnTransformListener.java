@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Abstract base class for implementing a {@link CmmnTransformListener} without being forced to implement
  * all methods provided, which make the implementation more robust to future changes.
@@ -25,5 +27,5 @@ package org.operaton.bpm.engine.impl.cmmn.transformer;
  * @deprecated Will be removed, implement CmmnTransformListener directly in your code
  */
 @Deprecated(forRemoval = true, since = "1.0")
-public class AbstractCmmnTransformListener implements CmmnTransformListener {
+public @NullMarked class AbstractCmmnTransformListener implements CmmnTransformListener {
 }

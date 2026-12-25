@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.handler;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnCaseDefinition;
 import org.operaton.bpm.engine.impl.core.handler.HandlerContext;
@@ -30,52 +33,52 @@ import org.operaton.bpm.model.cmmn.CmmnModelInstance;
  * @author Roman Smirnov
  *
  */
-public class CmmnHandlerContext implements HandlerContext {
+public @NullMarked class CmmnHandlerContext implements HandlerContext {
 
-  protected ExpressionManager expressionManager;
-  protected CmmnCaseDefinition caseDefinition;
-  protected CmmnModelInstance model;
-  protected CmmnActivity parent;
-  protected Deployment deployment;
+  protected @Nullable ExpressionManager expressionManager;
+  protected @Nullable CmmnCaseDefinition caseDefinition;
+  protected @Nullable CmmnModelInstance model;
+  protected @Nullable CmmnActivity parent;
+  protected @Nullable Deployment deployment;
 
-  public CmmnModelInstance getModel() {
+  public @Nullable CmmnModelInstance getModel() {
     return model;
   }
 
-  public void setModel(CmmnModelInstance model) {
+  public void setModel(@Nullable CmmnModelInstance model) {
     this.model = model;
   }
 
-  public CmmnCaseDefinition getCaseDefinition() {
+  public @Nullable CmmnCaseDefinition getCaseDefinition() {
     return caseDefinition;
   }
 
-  public void setCaseDefinition(CmmnCaseDefinition caseDefinition) {
+  public void setCaseDefinition(@Nullable CmmnCaseDefinition caseDefinition) {
     this.caseDefinition = caseDefinition;
   }
 
   @Override
-  public CmmnActivity getParent() {
+  public @Nullable CmmnActivity getParent() {
     return parent;
   }
 
-  public void setParent(CmmnActivity parent) {
+  public void setParent(@Nullable CmmnActivity parent) {
     this.parent = parent;
   }
 
-  public Deployment getDeployment() {
+  public @Nullable Deployment getDeployment() {
     return deployment;
   }
 
-  public void setDeployment(Deployment deployment) {
+  public void setDeployment(@Nullable Deployment deployment) {
     this.deployment = deployment;
   }
 
-  public ExpressionManager getExpressionManager() {
+  public @Nullable ExpressionManager getExpressionManager() {
     return expressionManager;
   }
 
-  public void setExpressionManager(ExpressionManager expressionManager) {
+  public void setExpressionManager(@Nullable ExpressionManager expressionManager) {
     this.expressionManager = expressionManager;
   }
 

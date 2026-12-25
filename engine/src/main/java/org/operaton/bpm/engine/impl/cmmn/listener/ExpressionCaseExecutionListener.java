@@ -16,7 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.listener;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.CaseExecutionListener;
 import org.operaton.bpm.engine.delegate.DelegateCaseExecution;
 import org.operaton.bpm.engine.delegate.Expression;
@@ -25,7 +26,7 @@ import org.operaton.bpm.engine.delegate.Expression;
  * @author Roman Smirnov
  *
  */
-public class ExpressionCaseExecutionListener implements CaseExecutionListener {
+public @NullMarked class ExpressionCaseExecutionListener implements CaseExecutionListener {
 
   protected Expression expression;
 
@@ -34,7 +35,7 @@ public class ExpressionCaseExecutionListener implements CaseExecutionListener {
   }
 
   @Override
-  public void notify(@NonNull DelegateCaseExecution caseExecution) throws Exception {
+  public void notify(DelegateCaseExecution caseExecution) throws Exception {
     // Return value of expression is ignored
     expression.getValue(caseExecution);
   }

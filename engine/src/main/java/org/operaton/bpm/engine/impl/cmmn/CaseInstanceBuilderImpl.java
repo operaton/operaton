@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.cmmn;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotAllowedException;
 import org.operaton.bpm.engine.exception.NotFoundException;
 import org.operaton.bpm.engine.exception.NotValidException;
@@ -40,46 +43,46 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Roman Smirnov
  *
  */
-public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
+public @NullMarked class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
 
   private static final CmmnOperationLogger LOG = ProcessEngineLogger.CMMN_OPERATION_LOGGER;
 
-  protected CommandExecutor commandExecutor;
-  protected CommandContext commandContext;
+  protected @Nullable CommandExecutor commandExecutor;
+  protected @Nullable CommandContext commandContext;
 
-  protected String caseDefinitionKey;
-  protected String caseDefinitionId;
-  protected String businessKey;
-  protected VariableMap variables;
+  protected @Nullable String caseDefinitionKey;
+  protected @Nullable String caseDefinitionId;
+  protected @Nullable String businessKey;
+  protected @Nullable VariableMap variables;
 
-  protected String caseDefinitionTenantId;
+  protected @Nullable String caseDefinitionTenantId;
   protected boolean isTenantIdSet;
 
-  public CaseInstanceBuilderImpl(CommandExecutor commandExecutor, String caseDefinitionKey, String caseDefinitionId) {
+  public CaseInstanceBuilderImpl(CommandExecutor commandExecutor, @Nullable String caseDefinitionKey, @Nullable String caseDefinitionId) {
     this(caseDefinitionKey, caseDefinitionId);
     ensureNotNull("commandExecutor", commandExecutor);
     this.commandExecutor = commandExecutor;
   }
 
-  public CaseInstanceBuilderImpl(CommandContext commandContext, String caseDefinitionKey, String caseDefinitionId) {
+  public CaseInstanceBuilderImpl(CommandContext commandContext, @Nullable String caseDefinitionKey, @Nullable String caseDefinitionId) {
     this(caseDefinitionKey, caseDefinitionId);
     ensureNotNull("commandContext", commandContext);
     this.commandContext = commandContext;
   }
 
-  private CaseInstanceBuilderImpl(String caseDefinitionKey, String caseDefinitionId) {
+  private CaseInstanceBuilderImpl(@Nullable String caseDefinitionKey, @Nullable String caseDefinitionId) {
     this.caseDefinitionKey = caseDefinitionKey;
     this.caseDefinitionId = caseDefinitionId;
   }
 
   @Override
-  public CaseInstanceBuilder businessKey(String businessKey) {
+  public CaseInstanceBuilder businessKey(@Nullable String businessKey) {
     this.businessKey = businessKey;
     return this;
   }
 
   @Override
-  public CaseInstanceBuilder caseDefinitionTenantId(String tenantId) {
+  public CaseInstanceBuilder caseDefinitionTenantId(@Nullable String tenantId) {
     this.caseDefinitionTenantId = tenantId;
     isTenantIdSet = true;
     return this;
@@ -93,7 +96,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
   }
 
   @Override
-  public CaseInstanceBuilder setVariable(String variableName, Object variableValue) {
+  public CaseInstanceBuilder setVariable(String variableName, @Nullable Object variableValue) {
     ensureNotNull(NotValidException.class, "variableName", variableName);
     if (variables == null) {
       variables = Variables.createVariables();
@@ -103,7 +106,7 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
   }
 
   @Override
-  public CaseInstanceBuilder setVariables(Map<String, Object> variables) {
+  public CaseInstanceBuilder setVariables(@Nullable Map<String, Object> variables) {
     if (variables != null) {
       if (this.variables == null) {
         this.variables = Variables.fromMap(variables);
@@ -143,23 +146,23 @@ public class CaseInstanceBuilderImpl implements CaseInstanceBuilder {
 
   // getters ////////////////////////////////////
 
-  public String getCaseDefinitionKey() {
+  public @Nullable String getCaseDefinitionKey() {
     return caseDefinitionKey;
   }
 
-  public String getCaseDefinitionId() {
+  public @Nullable String getCaseDefinitionId() {
     return caseDefinitionId;
   }
 
-  public String getBusinessKey() {
+  public @Nullable String getBusinessKey() {
     return businessKey;
   }
 
-  public VariableMap getVariables() {
+  public @Nullable VariableMap getVariables() {
     return variables;
   }
 
-  public String getCaseDefinitionTenantId() {
+  public @Nullable String getCaseDefinitionTenantId() {
     return caseDefinitionTenantId;
   }
 

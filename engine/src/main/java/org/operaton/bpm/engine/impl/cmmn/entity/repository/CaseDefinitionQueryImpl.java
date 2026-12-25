@@ -20,7 +20,8 @@ import java.io.Serial;
 import java.util.Collections;
 import java.util.List;
 
-import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractQuery;
@@ -38,26 +39,26 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensurePositive;
  * @author Roman Smirnov
  *
  */
-public @NullUnmarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, CaseDefinition> implements CaseDefinitionQuery {
+public @NullMarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDefinitionQuery, CaseDefinition> implements CaseDefinitionQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String id;
-  protected String[] ids;
-  protected String category;
-  protected String categoryLike;
-  protected String name;
-  protected String nameLike;
-  protected String deploymentId;
-  protected String key;
-  protected String keyLike;
-  protected String resourceName;
-  protected String resourceNameLike;
-  protected Integer version;
+  protected @Nullable String id;
+  protected String @Nullable[] ids;
+  protected @Nullable String category;
+  protected @Nullable String categoryLike;
+  protected @Nullable String name;
+  protected @Nullable String nameLike;
+  protected @Nullable String deploymentId;
+  protected @Nullable String key;
+  protected @Nullable String keyLike;
+  protected @Nullable String resourceName;
+  protected @Nullable String resourceNameLike;
+  protected @Nullable Integer version;
   protected boolean latest;
 
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
   protected boolean includeDefinitionsWithoutTenantId;
 
   public CaseDefinitionQueryImpl() {
@@ -70,69 +71,69 @@ public @NullUnmarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDef
   // Query parameter //////////////////////////////////////////////////////////////
 
   @Override
-  public CaseDefinitionQuery caseDefinitionId(String caseDefinitionId) {
+  public CaseDefinitionQuery caseDefinitionId(@Nullable String caseDefinitionId) {
     ensureNotNull(NotValidException.class, "caseDefinitionId", caseDefinitionId);
     this.id = caseDefinitionId;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionIdIn(String... ids) {
+  public CaseDefinitionQuery caseDefinitionIdIn(String @Nullable... ids) {
     this.ids = ids;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionCategory(String caseDefinitionCategory) {
+  public CaseDefinitionQuery caseDefinitionCategory(@Nullable String caseDefinitionCategory) {
     ensureNotNull(NotValidException.class, "category", caseDefinitionCategory);
     this.category = caseDefinitionCategory;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionCategoryLike(String caseDefinitionCategoryLike) {
+  public CaseDefinitionQuery caseDefinitionCategoryLike(@Nullable String caseDefinitionCategoryLike) {
     ensureNotNull(NotValidException.class, "categoryLike", caseDefinitionCategoryLike);
     this.categoryLike = caseDefinitionCategoryLike;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionName(String caseDefinitionName) {
+  public CaseDefinitionQuery caseDefinitionName(@Nullable String caseDefinitionName) {
     ensureNotNull(NotValidException.class, "name", caseDefinitionName);
     this.name = caseDefinitionName;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionNameLike(String caseDefinitionNameLike) {
+  public CaseDefinitionQuery caseDefinitionNameLike(@Nullable String caseDefinitionNameLike) {
     ensureNotNull(NotValidException.class, "nameLike", caseDefinitionNameLike);
     this.nameLike = caseDefinitionNameLike;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionKey(String caseDefinitionKey) {
+  public CaseDefinitionQuery caseDefinitionKey(@Nullable String caseDefinitionKey) {
     ensureNotNull(NotValidException.class, "key", caseDefinitionKey);
     this.key = caseDefinitionKey;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionKeyLike(String caseDefinitionKeyLike) {
+  public CaseDefinitionQuery caseDefinitionKeyLike(@Nullable String caseDefinitionKeyLike) {
     ensureNotNull(NotValidException.class, "keyLike", caseDefinitionKeyLike);
     this.keyLike = caseDefinitionKeyLike;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery deploymentId(String deploymentId) {
+  public CaseDefinitionQuery deploymentId(@Nullable String deploymentId) {
     ensureNotNull(NotValidException.class, "deploymentId", deploymentId);
     this.deploymentId = deploymentId;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionVersion(Integer caseDefinitionVersion) {
+  public CaseDefinitionQuery caseDefinitionVersion(@Nullable Integer caseDefinitionVersion) {
     ensureNotNull(NotValidException.class, "version", caseDefinitionVersion);
     ensurePositive(NotValidException.class, "version", caseDefinitionVersion.longValue());
     this.version = caseDefinitionVersion;
@@ -146,21 +147,21 @@ public @NullUnmarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDef
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionResourceName(String resourceName) {
+  public CaseDefinitionQuery caseDefinitionResourceName(@Nullable String resourceName) {
     ensureNotNull(NotValidException.class, "resourceName", resourceName);
     this.resourceName = resourceName;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery caseDefinitionResourceNameLike(String resourceNameLike) {
+  public CaseDefinitionQuery caseDefinitionResourceNameLike(@Nullable String resourceNameLike) {
     ensureNotNull(NotValidException.class, "resourceNameLike", resourceNameLike);
     this.resourceNameLike = resourceNameLike;
     return this;
   }
 
   @Override
-  public CaseDefinitionQuery tenantIdIn(String... tenantIds) {
+  public CaseDefinitionQuery tenantIdIn(String @Nullable... tenantIds) {
     ensureNotNull("tenantIds", (Object[]) tenantIds);
     this.tenantIds = tenantIds;
     isTenantIdSet = true;
@@ -240,7 +241,7 @@ public @NullUnmarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDef
   }
 
   @Override
-  public List<CaseDefinition> executeList(CommandContext commandContext, Page page) {
+  public List<CaseDefinition> executeList(CommandContext commandContext, @Nullable Page page) {
     if (isCmmnEnabled(commandContext)) {
       checkQueryOk();
       return commandContext
@@ -267,51 +268,51 @@ public @NullUnmarked class CaseDefinitionQueryImpl extends AbstractQuery<CaseDef
   }
   // getters ////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public String[] getIds() {
+  public String @Nullable[] getIds() {
     return ids;
   }
 
-  public String getCategory() {
+  public @Nullable String getCategory() {
     return category;
   }
 
-  public String getCategoryLike() {
+  public @Nullable String getCategoryLike() {
     return categoryLike;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public String getNameLike() {
+  public @Nullable String getNameLike() {
     return nameLike;
   }
 
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
-  public String getKey() {
+  public @Nullable String getKey() {
     return key;
   }
 
-  public String getKeyLike() {
+  public @Nullable String getKeyLike() {
     return keyLike;
   }
 
-  public String getResourceName() {
+  public @Nullable String getResourceName() {
     return resourceName;
   }
 
-  public String getResourceNameLike() {
+  public @Nullable String getResourceNameLike() {
     return resourceNameLike;
   }
 
-  public Integer getVersion() {
+  public @Nullable Integer getVersion() {
     return version;
   }
 

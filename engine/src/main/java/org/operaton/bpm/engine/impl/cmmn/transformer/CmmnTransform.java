@@ -22,6 +22,9 @@ import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionEntity;
 import org.operaton.bpm.engine.impl.cmmn.handler.*;
@@ -41,7 +44,7 @@ import org.operaton.bpm.model.cmmn.instance.*;
  * @author Roman Smirnov
  *
  */
-public class CmmnTransform implements Transform<CaseDefinitionEntity> {
+public @NullMarked class CmmnTransform implements Transform<CaseDefinitionEntity> {
 
   protected static final CmmnTransformerLogger LOG = ProcessEngineLogger.CMMN_TRANSFORMER_LOGGER;
 
@@ -51,10 +54,10 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
   protected DefaultCmmnElementHandlerRegistry handlerRegistry;
   protected List<CmmnTransformListener> transformListeners;
 
-  protected ResourceEntity resource;
-  protected DeploymentEntity deployment;
+  protected @Nullable ResourceEntity resource;
+  protected @Nullable DeploymentEntity deployment;
 
-  protected CmmnModelInstance model;
+  protected @Nullable CmmnModelInstance model;
   protected CmmnHandlerContext context = new CmmnHandlerContext();
   protected List<CaseDefinitionEntity> caseDefinitions = new ArrayList<>();
 
@@ -192,7 +195,7 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
 
   }
 
-  protected void transformPlanningTable(PlanningTable planningTable, CmmnActivity parent) {
+  protected void transformPlanningTable(@Nullable PlanningTable planningTable, CmmnActivity parent) {
     // not yet implemented.
 
     // TODO: think about how to organize the planning tables! A tableItem or planningTable
@@ -249,7 +252,7 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
     notifyTransformListeners(planItem, definition, newActivity);
   }
 
-  private ItemHandler getPlanItemHandler(PlanItemDefinition definition) {
+  private @Nullable ItemHandler getPlanItemHandler(PlanItemDefinition definition) {
     if (definition instanceof HumanTask) {
       return getPlanItemHandler(HumanTask.class);
     } else if (definition instanceof ProcessTask) {
@@ -270,7 +273,7 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
     return null;
   }
 
-  private void handleSpecialDefinitionLogic(PlanItemDefinition definition, CmmnActivity newActivity, CmmnActivity parent) {
+  private void handleSpecialDefinitionLogic(PlanItemDefinition definition, @Nullable CmmnActivity newActivity, CmmnActivity parent) {
     if (definition instanceof Stage stage) {
       transformStage(stage, newActivity);
       context.setParent(parent);
@@ -280,7 +283,7 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
     }
   }
 
-  private void notifyTransformListeners(PlanItem planItem, PlanItemDefinition definition, CmmnActivity newActivity) {
+  private void notifyTransformListeners(PlanItem planItem, PlanItemDefinition definition, @Nullable CmmnActivity newActivity) {
     for (CmmnTransformListener transformListener : transformListeners) {
       if (definition instanceof HumanTask task) {
         transformListener.transformHumanTask(planItem, task, newActivity);
@@ -304,19 +307,19 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
 
   // getter/setter ////////////////////////////////////////////////////////////////////
 
-  public DeploymentEntity getDeployment() {
+  public @Nullable DeploymentEntity getDeployment() {
     return deployment;
   }
 
-  public void setDeployment(DeploymentEntity deployment) {
+  public void setDeployment(@Nullable DeploymentEntity deployment) {
     this.deployment = deployment;
   }
 
-  public ResourceEntity getResource() {
+  public @Nullable ResourceEntity getResource() {
     return resource;
   }
 
-  public void setResource(ResourceEntity resource) {
+  public void setResource(@Nullable ResourceEntity resource) {
     this.resource = resource;
   }
 
@@ -329,15 +332,15 @@ public class CmmnTransform implements Transform<CaseDefinitionEntity> {
   }
 
   @SuppressWarnings("unchecked")
-  protected <V extends CmmnElement> CmmnElementHandler<V, CmmnActivity> getDefinitionHandler(Class<V> cls) {
+  protected <V extends CmmnElement> @Nullable CmmnElementHandler<V, CmmnActivity> getDefinitionHandler(Class<V> cls) {
     return (CmmnElementHandler<V, CmmnActivity>) getHandlerRegistry().getDefinitionElementHandlers().get(cls);
   }
 
-  protected ItemHandler getPlanItemHandler(Class<? extends PlanItemDefinition> cls) {
+  protected @Nullable ItemHandler getPlanItemHandler(Class<? extends PlanItemDefinition> cls) {
     return getHandlerRegistry().getPlanItemElementHandlers().get(cls);
   }
 
-  protected ItemHandler getDiscretionaryItemHandler(Class<? extends PlanItemDefinition> cls) {
+  protected @Nullable ItemHandler getDiscretionaryItemHandler(Class<? extends PlanItemDefinition> cls) {
     return getHandlerRegistry().getDiscretionaryElementHandlers().get(cls);
   }
 

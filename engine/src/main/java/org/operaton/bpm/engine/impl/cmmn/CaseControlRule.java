@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.cmmn;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmmn.execution.CmmnActivityExecution;
 
 /**
  * @author Roman Smirnov
  *
  */
-public interface CaseControlRule {
+public @NullMarked interface CaseControlRule {
 
   boolean evaluate(CmmnActivityExecution execution);
 

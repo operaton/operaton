@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.cmmn.entity.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.Page;
 import org.operaton.bpm.engine.impl.persistence.AbstractManager;
 
@@ -27,7 +30,7 @@ import static java.util.Objects.requireNonNull;
  * @author Roman Smirnov
  *
  */
-public class CaseSentryPartManager extends AbstractManager {
+public @NullMarked class CaseSentryPartManager extends AbstractManager {
 
   public void insertCaseSentryPart(CaseSentryPartEntity caseSentryPart) {
     getDbEntityManager().insert(caseSentryPart);
@@ -48,7 +51,7 @@ public class CaseSentryPartManager extends AbstractManager {
   }
 
   @SuppressWarnings("unchecked")
-  public List<CaseSentryPartEntity> findCaseSentryPartByQueryCriteria(CaseSentryPartQueryImpl caseSentryPartQuery, Page page) {
+  public List<CaseSentryPartEntity> findCaseSentryPartByQueryCriteria(CaseSentryPartQueryImpl caseSentryPartQuery, @Nullable Page page) {
     return getDbEntityManager().selectList("selectCaseSentryPartsByQueryCriteria", caseSentryPartQuery, page);
   }
 

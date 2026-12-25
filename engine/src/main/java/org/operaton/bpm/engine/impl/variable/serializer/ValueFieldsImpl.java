@@ -16,19 +16,20 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public class ValueFieldsImpl implements ValueFields {
+public @NullMarked class ValueFieldsImpl implements ValueFields {
 
-  protected String text;
-  protected String text2;
-  protected Long longValue;
-  protected Double doubleValue;
-  protected byte[] byteArrayValue;
+  protected @Nullable String text;
+  protected @Nullable String text2;
+  protected @Nullable Long longValue;
+  protected @Nullable Double doubleValue;
+  protected byte @Nullable[] byteArrayValue;
 
   @Override
   public @Nullable String getName() {
@@ -36,52 +37,52 @@ public class ValueFieldsImpl implements ValueFields {
   }
 
   @Override
-  public String getTextValue() {
+  public @Nullable String getTextValue() {
     return text;
   }
 
   @Override
-  public void setTextValue(String textValue) {
+  public void setTextValue(@Nullable String textValue) {
     this.text = textValue;
   }
 
   @Override
-  public String getTextValue2() {
+  public @Nullable String getTextValue2() {
     return text2;
   }
 
   @Override
-  public void setTextValue2(String textValue2) {
+  public void setTextValue2(@Nullable String textValue2) {
     this.text2 = textValue2;
   }
 
   @Override
-  public Long getLongValue() {
+  public @Nullable Long getLongValue() {
     return longValue;
   }
 
   @Override
-  public void setLongValue(Long longValue) {
+  public void setLongValue(@Nullable Long longValue) {
     this.longValue = longValue;
   }
 
   @Override
-  public Double getDoubleValue() {
+  public @Nullable Double getDoubleValue() {
     return doubleValue;
   }
 
   @Override
-  public void setDoubleValue(Double doubleValue) {
+  public void setDoubleValue(@Nullable Double doubleValue) {
     this.doubleValue = doubleValue;
   }
 
   @Override
-  public byte[] getByteArrayValue() {
+  public byte @Nullable[] getByteArrayValue() {
     return byteArrayValue;
   }
 
   @Override
-  public void setByteArrayValue(byte[] bytes) {
+  public void setByteArrayValue(byte @Nullable[] bytes) {
     this.byteArrayValue = bytes;
   }
 

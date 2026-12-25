@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.operaton.bpm.engine.variable.type.ValueType;
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.variable.value.IntegerValue;
  * @author Joram Barrez
  * @author Daniel Meyer
  */
-public class IntegerValueSerializer extends PrimitiveValueSerializer<IntegerValue> {
+public @NullMarked class IntegerValueSerializer extends PrimitiveValueSerializer<IntegerValue> {
 
   public IntegerValueSerializer() {
     super(ValueType.INTEGER);

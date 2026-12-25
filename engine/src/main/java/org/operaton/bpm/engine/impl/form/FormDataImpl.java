@@ -19,7 +19,9 @@ package org.operaton.bpm.engine.impl.form;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.FormData;
 import org.operaton.bpm.engine.form.FormField;
 import org.operaton.bpm.engine.form.FormProperty;
@@ -29,11 +31,11 @@ import org.operaton.bpm.engine.form.OperatonFormRef;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public abstract @NullUnmarked class FormDataImpl implements FormData {
+public abstract @NullMarked class FormDataImpl implements FormData {
 
-  protected String formKey;
-  protected OperatonFormRef operatonFormRef;
-  protected String deploymentId;
+  protected @Nullable String formKey;
+  protected @Nullable OperatonFormRef operatonFormRef;
+  protected @Nullable String deploymentId;
   protected List<FormProperty> formProperties = new ArrayList<>();
 
   protected List<FormField> formFields = new ArrayList<>();
@@ -41,29 +43,29 @@ public abstract @NullUnmarked class FormDataImpl implements FormData {
   // getters and setters //////////////////////////////////////////////////////
 
   @Override
-  public String getFormKey() {
+  public @Nullable String getFormKey() {
     return formKey;
   }
 
-  public void setFormKey(String formKey) {
+  public void setFormKey(@Nullable String formKey) {
     this.formKey = formKey;
   }
 
   @Override
-  public OperatonFormRef getOperatonFormRef() {
+  public @Nullable OperatonFormRef getOperatonFormRef() {
     return operatonFormRef;
   }
 
-  public void setOperatonFormRef(OperatonFormRef operatonFormRef) {
+  public void setOperatonFormRef(@Nullable OperatonFormRef operatonFormRef) {
     this.operatonFormRef = operatonFormRef;
   }
 
   @Override
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
-  public void setDeploymentId(String deploymentId) {
+  public void setDeploymentId(@Nullable String deploymentId) {
     this.deploymentId = deploymentId;
   }
 

@@ -16,13 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.OperatonFormRef;
 
-public class OperatonFormRefImpl implements OperatonFormRef {
+public @NullMarked class OperatonFormRefImpl implements OperatonFormRef {
 
   String key;
   String binding;
-  Integer version;
+  @Nullable Integer version;
 
   public OperatonFormRefImpl(String key, String binding) {
     this.key = key;
@@ -48,11 +51,11 @@ public class OperatonFormRefImpl implements OperatonFormRef {
   }
 
   @Override
-  public Integer getVersion() {
+  public @Nullable Integer getVersion() {
     return version;
   }
 
-  public void setVersion(Integer version) {
+  public void setVersion(@Nullable Integer version) {
     this.version = version;
   }
 

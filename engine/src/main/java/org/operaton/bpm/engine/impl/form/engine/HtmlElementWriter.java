@@ -23,6 +23,7 @@ import java.util.Map.Entry;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.form.engine.HtmlDocumentBuilder.HtmlWriteContext;
 
 /**
@@ -144,7 +145,7 @@ public @NullMarked class HtmlElementWriter {
     return this;
   }
 
-  public HtmlElementWriter textContent(String text) {
+  public HtmlElementWriter textContent(@Nullable String text) {
     if(isSelfClosing) {
       throw new IllegalStateException("Self-closing element cannot have text content.");
     }

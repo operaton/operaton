@@ -18,42 +18,45 @@ package org.operaton.bpm.engine.impl.form.validator;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.form.FormException;
 
 /**
  * @author Thomas Skjolberg
  */
-public class FormFieldConfigurationException extends FormException {
+public @NullMarked class FormFieldConfigurationException extends FormException {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected final String configuration;
+  protected final @Nullable String configuration;
 
-  public FormFieldConfigurationException(String configuration) {
+  public FormFieldConfigurationException(@Nullable String configuration) {
     super();
 
     this.configuration = configuration;
   }
 
-  public FormFieldConfigurationException(String configuration, String message, Throwable cause) {
+  public FormFieldConfigurationException(@Nullable String configuration, String message, @Nullable Throwable cause) {
     super(message, cause);
 
     this.configuration = configuration;
   }
 
-  public FormFieldConfigurationException(String configuration, String message) {
+  public FormFieldConfigurationException(@Nullable String configuration, String message) {
     super(message);
 
     this.configuration = configuration;
   }
 
-  public FormFieldConfigurationException(String configuration, Throwable cause) {
+  public FormFieldConfigurationException(@Nullable String configuration, @Nullable Throwable cause) {
     super(cause);
 
     this.configuration = configuration;
   }
 
-  public String getConfiguration() {
+  public @Nullable String getConfiguration() {
     return configuration;
   }
 

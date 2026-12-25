@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.form.validator;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.form.FormException;
 
 /**
@@ -26,12 +29,12 @@ import org.operaton.bpm.engine.impl.form.FormException;
  *
  * @author Thomas Skjolberg
  */
-public class FormFieldValidationException extends FormException {
+public @NullMarked class FormFieldValidationException extends FormException {
 
   @Serial private static final long serialVersionUID = 1L;
 
   /** optional object for detailing the nature of the validation error */
-  protected final transient Object detail;
+  protected final transient @Nullable Object detail;
 
   public FormFieldValidationException() {
     super();
@@ -39,32 +42,32 @@ public class FormFieldValidationException extends FormException {
     this.detail = null;
   }
 
-  public FormFieldValidationException(Object detail) {
+  public FormFieldValidationException(@Nullable Object detail) {
     super();
 
     this.detail = detail;
   }
 
-  public FormFieldValidationException(Object detail, String message, Throwable cause) {
+  public FormFieldValidationException(@Nullable Object detail, String message, @Nullable Throwable cause) {
     super(message, cause);
 
     this.detail = detail;
   }
 
-  public FormFieldValidationException(Object detail, String message) {
+  public FormFieldValidationException(@Nullable Object detail, String message) {
     super(message);
 
     this.detail = detail;
   }
 
-  public FormFieldValidationException(Object detail, Throwable cause) {
+  public FormFieldValidationException(@Nullable Object detail, @Nullable Throwable cause) {
     super(cause);
 
     this.detail = detail;
   }
 
   @SuppressWarnings("unchecked")
-  public <T> T getDetail() {
+  public <T> @Nullable T getDetail() {
     return (T) detail;
   }
 }

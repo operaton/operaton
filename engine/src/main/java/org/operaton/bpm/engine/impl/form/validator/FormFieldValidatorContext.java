@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.form.validator;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.form.handler.FormFieldHandler;
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.impl.form.handler.FormFieldHandler;
  * @author Daniel Meyer
  *
  */
-public interface FormFieldValidatorContext {
+public @NullMarked interface FormFieldValidatorContext {
 
   FormFieldHandler getFormFieldHandler();
 
@@ -36,7 +39,7 @@ public interface FormFieldValidatorContext {
    * @deprecated Use {@link #getVariableScope()} instead.
    */
   @Deprecated(forRemoval = true, since = "1.0")
-  DelegateExecution getExecution();
+  @Nullable DelegateExecution getExecution();
 
   /**
    * @return the variable scope in which the value is submitted
@@ -44,7 +47,7 @@ public interface FormFieldValidatorContext {
   VariableScope getVariableScope();
 
   /** @return the configuration of this validator */
-  String getConfiguration();
+  @Nullable String getConfiguration();
 
   /** @return all values submitted in the form */
   Map<String, Object> getSubmittedValues();

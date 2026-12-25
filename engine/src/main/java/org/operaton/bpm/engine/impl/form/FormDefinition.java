@@ -16,38 +16,41 @@
  */
 package org.operaton.bpm.engine.impl.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.Expression;
 
-public class FormDefinition {
+public @NullMarked class FormDefinition {
 
-  protected Expression formKey;
+  protected @Nullable Expression formKey;
   // operaton form definition
-  protected Expression operatonFormDefinitionKey;
-  protected String operatonFormDefinitionBinding;
-  protected Expression operatonFormDefinitionVersion;
+  protected @Nullable Expression operatonFormDefinitionKey;
+  protected @Nullable String operatonFormDefinitionBinding;
+  protected @Nullable Expression operatonFormDefinitionVersion;
 
-  public Expression getFormKey() {
+  public @Nullable Expression getFormKey() {
     return formKey;
   }
-  public void setFormKey(Expression formKey) {
+  public void setFormKey(@Nullable Expression formKey) {
     this.formKey = formKey;
   }
-  public Expression getOperatonFormDefinitionKey() {
+  public @Nullable Expression getOperatonFormDefinitionKey() {
     return operatonFormDefinitionKey;
   }
-  public void setOperatonFormDefinitionKey(Expression operatonFormDefinitionKey) {
+  public void setOperatonFormDefinitionKey(@Nullable Expression operatonFormDefinitionKey) {
     this.operatonFormDefinitionKey = operatonFormDefinitionKey;
   }
-  public String getOperatonFormDefinitionBinding() {
+  public @Nullable String getOperatonFormDefinitionBinding() {
     return operatonFormDefinitionBinding;
   }
-  public void setOperatonFormDefinitionBinding(String operatonFormDefinitionBinding) {
+  public void setOperatonFormDefinitionBinding(@Nullable String operatonFormDefinitionBinding) {
     this.operatonFormDefinitionBinding = operatonFormDefinitionBinding;
   }
-  public Expression getOperatonFormDefinitionVersion() {
+  public @Nullable Expression getOperatonFormDefinitionVersion() {
     return operatonFormDefinitionVersion;
   }
-  public void setOperatonFormDefinitionVersion(Expression operatonFormDefinitionVersion) {
+  public void setOperatonFormDefinitionVersion(@Nullable Expression operatonFormDefinitionVersion) {
     this.operatonFormDefinitionVersion = operatonFormDefinitionVersion;
   }
 }

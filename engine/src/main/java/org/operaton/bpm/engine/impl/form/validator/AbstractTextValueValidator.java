@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.form.validator;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 /**
@@ -42,7 +43,7 @@ public abstract @NullMarked class AbstractTextValueValidator implements FormFiel
     throw new ProcessEngineException("String validator %s cannot be used on non-string value of type %s".formatted(getClass().getSimpleName(), submittedValue.getClass()));
   }
 
-  protected abstract boolean validate(String submittedValue, String configuration);
+  protected abstract boolean validate(String submittedValue, @Nullable String configuration);
 
   protected boolean isNullValid() {
     return true;

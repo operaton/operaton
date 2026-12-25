@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.form.validator;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.form.FormException;
 
 /**
@@ -25,18 +28,18 @@ import org.operaton.bpm.engine.impl.form.FormException;
  *
  * @author Thomas Skjolberg
  */
-public class FormFieldValidatorException extends FormException {
+public @NullMarked class FormFieldValidatorException extends FormException {
 
   @Serial private static final long serialVersionUID = 1L;
 
   /** bpmn element id */
-  protected final String id;
-  protected final String name;
-  protected final String config;
-  protected final transient Object value;
+  protected final @Nullable String id;
+  protected final @Nullable String name;
+  protected final @Nullable String config;
+  protected final transient @Nullable Object value;
 
-  public FormFieldValidatorException(String id, String name, String config, Object value, String message,
-      Throwable cause) {
+  public FormFieldValidatorException(@Nullable String id, @Nullable String name, @Nullable String config, @Nullable Object value, String message,
+      @Nullable Throwable cause) {
     super(message, cause);
 
     this.id = id;
@@ -45,7 +48,7 @@ public class FormFieldValidatorException extends FormException {
     this.value = value;
   }
 
-  public FormFieldValidatorException(String id, String name, String config, Object value, String message) {
+  public FormFieldValidatorException(@Nullable String id, @Nullable String name, @Nullable String config, @Nullable Object value, String message) {
     super(message);
 
     this.id = id;
@@ -54,19 +57,19 @@ public class FormFieldValidatorException extends FormException {
     this.value = value;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public String getConfig() {
+  public @Nullable String getConfig() {
     return config;
   }
 
-  public Object getValue() {
+  public @Nullable Object getValue() {
     return value;
   }
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 

@@ -18,12 +18,15 @@ package org.operaton.bpm.engine.impl.form;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 /**
  * @author Thomas Skjolberg
  */
-public class FormException extends ProcessEngineException {
+public @NullMarked class FormException extends ProcessEngineException {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -31,7 +34,7 @@ public class FormException extends ProcessEngineException {
     super();
   }
 
-  public FormException(String message, Throwable cause) {
+  public FormException(String message, @Nullable Throwable cause) {
     super(message, cause);
   }
 
@@ -39,7 +42,7 @@ public class FormException extends ProcessEngineException {
     super(message);
   }
 
-  public FormException(Throwable cause) {
+  public FormException(@Nullable Throwable cause) {
     super(cause);
   }
 

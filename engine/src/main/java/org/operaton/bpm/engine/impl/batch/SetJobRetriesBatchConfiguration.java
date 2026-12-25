@@ -19,22 +19,25 @@ package org.operaton.bpm.engine.impl.batch;
 import java.util.Date;
 import java.util.List;
 
-public class SetJobRetriesBatchConfiguration extends SetRetriesBatchConfiguration {
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-  protected Date dueDate;
+public @NullMarked class SetJobRetriesBatchConfiguration extends SetRetriesBatchConfiguration {
+
+  protected @Nullable Date dueDate;
   protected boolean isDueDateSet;
 
-  public SetJobRetriesBatchConfiguration(List<String> ids, int retries, Date dueDate, boolean isDueDateSet) {
+  public SetJobRetriesBatchConfiguration(List<String> ids, int retries, @Nullable Date dueDate, boolean isDueDateSet) {
     this(ids, null, retries, dueDate, isDueDateSet);
   }
 
-  public SetJobRetriesBatchConfiguration(List<String> ids, DeploymentMappings mappings, int retries, Date dueDate, boolean isDueDateSet) {
+  public SetJobRetriesBatchConfiguration(List<String> ids, @Nullable DeploymentMappings mappings, int retries, @Nullable Date dueDate, boolean isDueDateSet) {
     super(ids, mappings, retries);
     this.dueDate = dueDate;
     this.isDueDateSet = isDueDateSet;
   }
 
-  public Date getDueDate() {
+  public @Nullable Date getDueDate() {
     return dueDate;
   }
 

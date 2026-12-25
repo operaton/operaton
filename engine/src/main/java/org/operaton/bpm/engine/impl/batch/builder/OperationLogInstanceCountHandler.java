@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.batch.builder;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 
 /**
  * This is a functional interface to pass a callback that writes
  * the Operation Log.
  */
-public interface OperationLogInstanceCountHandler {
+public @NullMarked interface OperationLogInstanceCountHandler {
 
   /**
    * Callback to write the Operation Log.

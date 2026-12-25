@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.batch.variables;
 import java.util.List;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.batch.AbstractBatchConfigurationObjectConverter;
 import org.operaton.bpm.engine.impl.batch.BatchConfiguration;
@@ -26,7 +27,7 @@ import org.operaton.bpm.engine.impl.batch.DeploymentMappingJsonConverter;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 import org.operaton.bpm.engine.impl.util.JsonUtil;
 
-public class SetVariablesJsonConverter extends AbstractBatchConfigurationObjectConverter<BatchConfiguration> {
+public @NullMarked class SetVariablesJsonConverter extends AbstractBatchConfigurationObjectConverter<BatchConfiguration> {
 
   protected static final String IDS = "ids";
   protected static final String ID_MAPPINGS = "idMappings";

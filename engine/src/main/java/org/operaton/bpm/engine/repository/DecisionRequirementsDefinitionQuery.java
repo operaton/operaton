@@ -16,9 +16,12 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
-public interface DecisionRequirementsDefinitionQuery extends Query<DecisionRequirementsDefinitionQuery, DecisionRequirementsDefinition> {
+public @NullMarked interface DecisionRequirementsDefinitionQuery extends Query<DecisionRequirementsDefinitionQuery, DecisionRequirementsDefinition> {
 
   /**
    * Only select decision requirements definition with the given id.
@@ -32,7 +35,7 @@ public interface DecisionRequirementsDefinitionQuery extends Query<DecisionRequi
    *
    * @param ids list of decision requirements definition ids
    */
-  DecisionRequirementsDefinitionQuery decisionRequirementsDefinitionIdIn(String... ids);
+  DecisionRequirementsDefinitionQuery decisionRequirementsDefinitionIdIn(String @Nullable... ids);
 
   /**
    * Only select decision requirements definition with the given category.

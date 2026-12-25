@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Roman Smirnov
  *
  */
-public interface CaseDefinition extends ResourceDefinition {
+public @NullMarked interface CaseDefinition extends ResourceDefinition {
 
 }

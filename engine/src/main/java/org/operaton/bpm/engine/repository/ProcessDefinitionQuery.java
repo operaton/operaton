@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessDefinitionQueryImpl;
 import org.operaton.bpm.engine.query.Query;
@@ -30,13 +33,13 @@ import org.operaton.bpm.engine.query.Query;
  * @author Daniel Meyer
  * @author Saeid Mirzaei
  */
-public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, ProcessDefinition> {
+public @NullMarked interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, ProcessDefinition> {
 
   /** Only select process definition with the given id.  */
-  ProcessDefinitionQuery processDefinitionId(String processDefinitionId);
+  ProcessDefinitionQuery processDefinitionId(@Nullable String processDefinitionId);
 
   /** Only select process definition with the given id.  */
-  ProcessDefinitionQuery processDefinitionIdIn(String... ids);
+  ProcessDefinitionQuery processDefinitionIdIn(String @Nullable... ids);
 
   /** Only select process definitions with the given category. */
   ProcessDefinitionQuery processDefinitionCategory(String processDefinitionCategory);

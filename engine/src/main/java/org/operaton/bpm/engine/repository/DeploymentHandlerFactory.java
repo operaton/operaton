@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngine;
 
 /**
  * <p>Builds the {@link DeploymentHandler} for determining of the deployment process for the
  * Process Engine.</p>
  */
-public interface DeploymentHandlerFactory {
+public @NullMarked interface DeploymentHandlerFactory {
 
   /**
    * Creates a {@link DeploymentHandler} instance.

@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * <p>The {@link DeploymentHandler} interface should be implemented when there is a need to
  * define a custom behavior for determining what Resources should be added to a new Deployment.</p>
@@ -32,7 +34,7 @@ import java.util.Set;
  * <p>See {@link org.operaton.bpm.engine.impl.repository.DefaultDeploymentHandler} for the default
  * behavior of the deployment process.</p>
  */
-public interface DeploymentHandler {
+public @NullMarked interface DeploymentHandler {
 
   /**
    * <p>This method is called in the first stage of the deployment process. It determines if there

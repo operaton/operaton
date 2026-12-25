@@ -22,6 +22,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.zip.ZipInputStream;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ParseException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -67,7 +70,7 @@ import org.operaton.bpm.model.dmn.DmnModelInstance;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public interface DeploymentBuilder {
+public @NullMarked interface DeploymentBuilder {
 
   DeploymentBuilder addInputStream(String resourceName, InputStream inputStream);
   DeploymentBuilder addClasspathResource(String resource);
@@ -142,7 +145,7 @@ public interface DeploymentBuilder {
    * @throws NotValidException
    *    if {@link #nameFromDeployment(String)} has been called before.
    */
-  DeploymentBuilder name(String name);
+  DeploymentBuilder name(@Nullable String name);
 
   /**
    * Sets the deployment id to retrieve the deployment name from it.
@@ -150,7 +153,7 @@ public interface DeploymentBuilder {
    * @throws NotValidException
    *    if {@link #name(String)} has been called before.
    */
-  DeploymentBuilder nameFromDeployment(String deploymentId);
+  DeploymentBuilder nameFromDeployment(@Nullable String deploymentId);
 
   /**
    * <p>If set, this deployment will be compared to any previous deployment.
@@ -183,7 +186,7 @@ public interface DeploymentBuilder {
    * will be activated. This means that all process definitions will be deployed
    * as usual, but they will be suspended from the start until the given activation date.
    */
-  DeploymentBuilder activateProcessDefinitionsOn(Date date);
+  DeploymentBuilder activateProcessDefinitionsOn(@Nullable Date date);
 
   /**
    * <p>Sets the source of a deployment.</p>
@@ -194,7 +197,7 @@ public interface DeploymentBuilder {
    * with the same given source are considered to perform the duplicate check.
    * </p>
    */
-  DeploymentBuilder source(String source);
+  DeploymentBuilder source(@Nullable String source);
 
   /**
    * <p>Deploys all provided sources to the process engine and returns the created deployment.</p>
@@ -263,6 +266,6 @@ public interface DeploymentBuilder {
   /**
    * Sets the tenant id of a deployment.
    */
-  DeploymentBuilder tenantId(String tenantId);
+  DeploymentBuilder tenantId(@Nullable String tenantId);
 
 }

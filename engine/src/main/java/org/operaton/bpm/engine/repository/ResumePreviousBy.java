@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * Contains the constants for the possible values the property {@link ProcessApplicationDeploymentBuilder#resumePreviousVersionsBy(String)}.
  */
-public enum ResumePreviousBy {
+public @NullMarked enum ResumePreviousBy {
   ;
 
   /**

@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.impl.dmn.el;
 
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.impl.spi.el.ElExpression;
 import org.operaton.bpm.dmn.engine.impl.spi.el.ElProvider;
 import org.operaton.bpm.engine.impl.el.JuelExpressionManager;
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.impl.el.JuelExpressionManager;
  * @author Daniel Meyer
  *
  */
-public class ProcessEngineJuelElProvider implements ElProvider {
+public @NullMarked class ProcessEngineJuelElProvider implements ElProvider {
 
   protected final JuelExpressionManager expressionManager;
 

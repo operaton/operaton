@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
 import org.operaton.bpm.engine.batch.Batch;
@@ -35,15 +38,15 @@ import org.operaton.commons.utils.CollectionUtil;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotEmpty;
 
-public class DeleteHistoricDecisionInstancesBatchCmd implements Command<Batch> {
+public @NullMarked class DeleteHistoricDecisionInstancesBatchCmd implements Command<Batch> {
 
-  protected List<String> historicDecisionInstanceIds;
-  protected HistoricDecisionInstanceQuery historicDecisionInstanceQuery;
-  protected String deleteReason;
+  protected @Nullable List<String> historicDecisionInstanceIds;
+  protected @Nullable HistoricDecisionInstanceQuery historicDecisionInstanceQuery;
+  protected @Nullable String deleteReason;
 
-  public DeleteHistoricDecisionInstancesBatchCmd(List<String> ids,
-                                                 HistoricDecisionInstanceQuery query,
-                                                 String deleteReason) {
+  public DeleteHistoricDecisionInstancesBatchCmd(@Nullable List<String> ids,
+                                                 @Nullable HistoricDecisionInstanceQuery query,
+                                                 @Nullable String deleteReason) {
     this.historicDecisionInstanceIds = ids;
     this.historicDecisionInstanceQuery = query;
     this.deleteReason = deleteReason;

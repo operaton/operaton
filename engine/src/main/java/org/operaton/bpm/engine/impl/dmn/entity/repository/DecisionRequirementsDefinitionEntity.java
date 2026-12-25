@@ -19,9 +19,10 @@ package org.operaton.bpm.engine.impl.dmn.entity.repository;
 import java.io.Serial;
 import java.io.Serializable;
 
-import org.operaton.bpm.dmn.engine.impl.DmnDecisionRequirementsGraphImpl;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.dmn.engine.impl.DmnDecisionRequirementsGraphImpl;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.DbEntity;
@@ -31,41 +32,41 @@ import org.operaton.bpm.engine.impl.persistence.deploy.cache.DeploymentCache;
 import org.operaton.bpm.engine.impl.repository.ResourceDefinitionEntity;
 import org.operaton.bpm.engine.repository.DecisionRequirementsDefinition;
 
-public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirementsGraphImpl implements DecisionRequirementsDefinition, ResourceDefinitionEntity<DecisionRequirementsDefinitionEntity>, DbEntity, HasDbRevision, Serializable {
+public @NullMarked class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirementsGraphImpl implements DecisionRequirementsDefinition, ResourceDefinitionEntity<DecisionRequirementsDefinitionEntity>, DbEntity, HasDbRevision, Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String id;
+  protected @Nullable String id;
   protected int revision = 1;
-  protected String category;
+  protected @Nullable String category;
   protected int version;
-  protected String deploymentId;
-  protected String resourceName;
-  protected String diagramResourceName;
+  protected @Nullable String deploymentId;
+  protected @Nullable String resourceName;
+  protected @Nullable String diagramResourceName;
   protected @Nullable String tenantId;
 
   // firstVersion is true, when version == 1 or when
   // this definition does not have any previous definitions
   protected boolean firstVersion;
-  protected String previousDecisionRequirementsDefinitionId;
+  protected @Nullable String previousDecisionRequirementsDefinitionId;
 
   @Override
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
   @Override
-  public String getCategory() {
+  public @Nullable String getCategory() {
     return category;
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
   @Override
-  public String getKey() {
+  public @Nullable String getKey() {
     return key;
   }
 
@@ -75,17 +76,17 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   }
 
   @Override
-  public String getResourceName() {
+  public @Nullable String getResourceName() {
     return resourceName;
   }
 
   @Override
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
   @Override
-  public String getDiagramResourceName() {
+  public @Nullable String getDiagramResourceName() {
     return diagramResourceName;
   }
 
@@ -125,17 +126,17 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   }
 
   @Override
-  public void setCategory(String category) {
+  public void setCategory(@Nullable String category) {
     this.category = category;
   }
 
   @Override
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 
   @Override
-  public void setKey(String key) {
+  public void setKey(@Nullable String key) {
     this.key = key;
   }
 
@@ -145,17 +146,17 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   }
 
   @Override
-  public void setResourceName(String resourceName) {
+  public void setResourceName(@Nullable String resourceName) {
     this.resourceName = resourceName;
   }
 
   @Override
-  public void setDeploymentId(String deploymentId) {
+  public void setDeploymentId(@Nullable String deploymentId) {
     this.deploymentId = deploymentId;
   }
 
   @Override
-  public void setDiagramResourceName(String diagramResourceName) {
+  public void setDiagramResourceName(@Nullable String diagramResourceName) {
     this.diagramResourceName = diagramResourceName;
   }
 
@@ -165,7 +166,7 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   }
 
   @Override
-  public ResourceDefinitionEntity getPreviousDefinition() {
+  public @Nullable ResourceDefinitionEntity getPreviousDefinition() {
     DecisionRequirementsDefinitionEntity previousDecisionDefinition = null;
 
     String previousDecisionDefinitionId = getPreviousDecisionRequirementsDefinitionId();
@@ -194,7 +195,7 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   /**
    * Returns the cached version if exists; does not update the entity from the database in that case
    */
-  protected DecisionRequirementsDefinitionEntity loadDecisionRequirementsDefinition(String decisionRequirementsDefinitionId) {
+  protected @Nullable DecisionRequirementsDefinitionEntity loadDecisionRequirementsDefinition(String decisionRequirementsDefinitionId) {
     ProcessEngineConfigurationImpl configuration = Context.getProcessEngineConfiguration();
     DeploymentCache deploymentCache = configuration.getDeploymentCache();
 
@@ -213,12 +214,12 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
     return decisionRequirementsDefinition;
   }
 
-  public String getPreviousDecisionRequirementsDefinitionId() {
+  public @Nullable String getPreviousDecisionRequirementsDefinitionId() {
     ensurePreviousDecisionRequirementsDefinitionIdInitialized();
     return previousDecisionRequirementsDefinitionId;
   }
 
-  public void setPreviousDecisionDefinitionId(String previousDecisionDefinitionId) {
+  public void setPreviousDecisionDefinitionId(@Nullable String previousDecisionDefinitionId) {
     this.previousDecisionRequirementsDefinitionId = previousDecisionDefinitionId;
   }
 
@@ -241,7 +242,7 @@ public class DecisionRequirementsDefinitionEntity extends DmnDecisionRequirement
   }
 
   @Override
-  public void setHistoryTimeToLive(Integer historyTimeToLive) {
+  public void setHistoryTimeToLive(@Nullable Integer historyTimeToLive) {
     throw new UnsupportedOperationException();
   }
 

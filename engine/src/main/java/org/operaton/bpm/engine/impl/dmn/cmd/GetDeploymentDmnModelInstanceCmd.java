@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.dmn.cmd;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.exception.dmn.DmnModelInstanceNotFoundException;
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.context.Context;
@@ -25,14 +27,14 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.deploy.cache.DeploymentCache;
 import org.operaton.bpm.model.dmn.DmnModelInstance;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Gives access to a deployed DMN model instance which can be accessed by the
  * DMN model API.
  */
-public class GetDeploymentDmnModelInstanceCmd implements Command<DmnModelInstance> {
+public @NullMarked class GetDeploymentDmnModelInstanceCmd implements Command<DmnModelInstance> {
 
   protected String decisionDefinitionId;
 

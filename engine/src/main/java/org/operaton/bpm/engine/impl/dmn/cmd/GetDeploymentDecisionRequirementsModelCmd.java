@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 
 import java.io.InputStream;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmd.GetDeploymentResourceCmd;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
@@ -26,7 +29,7 @@ import org.operaton.bpm.engine.repository.DecisionRequirementsDefinition;
 /**
  * Gives access to a deployed decision requirements model, e.g., a DMN 1.1 XML file, through a stream of bytes.
  */
-public class GetDeploymentDecisionRequirementsModelCmd implements Command<InputStream> {
+public @NullMarked class GetDeploymentDecisionRequirementsModelCmd implements Command<InputStream> {
   protected String decisionRequirementsDefinitionId;
 
   public GetDeploymentDecisionRequirementsModelCmd(String decisionRequirementsDefinitionId) {
@@ -34,7 +37,7 @@ public class GetDeploymentDecisionRequirementsModelCmd implements Command<InputS
   }
 
   @Override
-  public InputStream execute(final CommandContext commandContext) {
+  public @Nullable InputStream execute(final CommandContext commandContext) {
     DecisionRequirementsDefinition decisionRequirementsDefinition = new GetDeploymentDecisionRequirementsDefinitionCmd(decisionRequirementsDefinitionId).execute(commandContext);
 
     final String deploymentId = decisionRequirementsDefinition.getDeploymentId();

@@ -19,15 +19,16 @@ package org.operaton.bpm.engine.impl.el;
 import java.util.Collections;
 import java.util.List;
 
-import org.operaton.bpm.engine.impl.context.Context;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 
 /**
  * @author Sebastian Menski
  */
-public final class CommandContextFunctions {
+public final @NullMarked class CommandContextFunctions {
   public static final String CURRENT_USER = "currentUser";
   public static final String CURRENT_USER_GROUPS = "currentUserGroups";
 

@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.el;
 
 import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
+
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
@@ -29,7 +30,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   protected abstract @Nullable ELResolver getElResolverDelegate();
 
   @Override
-  public @Nullable Class<?> getCommonPropertyType(ELContext context, Object base) {
+  public @Nullable Class<?> getCommonPropertyType(ELContext context, @Nullable Object base) {
     ELResolver delegate = getElResolverDelegate();
     if(delegate == null) {
       return null;
@@ -39,7 +40,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   }
 
   @Override
-  public @Nullable Class<?> getType(ELContext context, Object base, Object property) {
+  public @Nullable Class<?> getType(ELContext context, @Nullable Object base, @Nullable Object property) {
     context.setPropertyResolved(false);
     ELResolver delegate = getElResolverDelegate();
     if(delegate == null) {
@@ -50,7 +51,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   }
 
   @Override
-  public @Nullable Object getValue(ELContext context, Object base, Object property) {
+  public @Nullable Object getValue(ELContext context, @Nullable Object base, @Nullable Object property) {
     context.setPropertyResolved(false);
     ELResolver delegate = getElResolverDelegate();
     if(delegate == null) {
@@ -61,7 +62,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   }
 
   @Override
-  public boolean isReadOnly(ELContext context, Object base, Object property) {
+  public boolean isReadOnly(ELContext context, @Nullable Object base, @Nullable Object property) {
     context.setPropertyResolved(false);
     ELResolver delegate = getElResolverDelegate();
     if(delegate == null) {
@@ -72,7 +73,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   }
 
   @Override
-  public void setValue(ELContext context, Object base, Object property, Object value) {
+  public void setValue(ELContext context, @Nullable Object base, @Nullable Object property, @Nullable Object value) {
     context.setPropertyResolved(false);
     ELResolver delegate = getElResolverDelegate();
     if(delegate != null) {
@@ -81,7 +82,7 @@ public abstract @NullMarked class AbstractElResolverDelegate extends ELResolver 
   }
 
   @Override
-  public @Nullable Object invoke(ELContext context, Object base, Object method, Class<?>[] paramTypes, Object[] params) {
+  public @Nullable Object invoke(ELContext context, @Nullable Object base, Object method, Class<?> @Nullable[] paramTypes, @Nullable Object @Nullable[] params) {
     context.setPropertyResolved(false);
     ELResolver delegate = getElResolverDelegate();
     if(delegate == null) {

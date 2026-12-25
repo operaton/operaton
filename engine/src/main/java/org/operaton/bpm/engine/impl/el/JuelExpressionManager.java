@@ -21,6 +21,9 @@ import java.util.HashMap;
 import java.util.Map;
 import jakarta.el.*;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.impl.spi.el.ElProvider;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.core.variable.scope.AbstractVariableScope;
@@ -37,23 +40,23 @@ import org.operaton.bpm.impl.juel.ExpressionFactoryImpl;
  * @author Dave Syer
  * @author Frederik Heremans
  */
-public class JuelExpressionManager implements ExpressionManager, ElProviderCompatible {
+public @NullMarked class JuelExpressionManager implements ExpressionManager, ElProviderCompatible {
 
   protected Map<String, Method> functions = new HashMap<>();
   protected ExpressionFactory expressionFactory;
-  protected Map<Object, Object> beans;
+  protected @Nullable Map<Object, Object> beans;
   protected volatile boolean initialized;
-  protected ELResolver elResolver;
-  protected FunctionMapper functionMapper;
+  protected @Nullable ELResolver elResolver;
+  protected @Nullable FunctionMapper functionMapper;
   // Default implementation (does nothing)
-  protected ELContext parsingElContext;
-  protected ElProvider elProvider;
+  protected @Nullable ELContext parsingElContext;
+  protected @Nullable ElProvider elProvider;
 
   public JuelExpressionManager() {
     this(null);
   }
 
-  public JuelExpressionManager(Map<Object, Object> beans) {
+  public JuelExpressionManager(@Nullable Map<Object, Object> beans) {
     // Use the ExpressionFactoryImpl built-in version of juel, with parametrised
     // method expressions enabled
     expressionFactory = new ExpressionFactoryImpl();
@@ -83,7 +86,7 @@ public class JuelExpressionManager implements ExpressionManager, ElProviderCompa
     this.expressionFactory = expressionFactory;
   }
 
-  public ELContext getElContext(VariableScope variableScope) {
+  public ELContext getElContext(@Nullable VariableScope variableScope) {
     ensureInitialized();
     ELContext elContext = null;
     if (variableScope instanceof AbstractVariableScope variableScopeImpl) {
@@ -108,7 +111,7 @@ public class JuelExpressionManager implements ExpressionManager, ElProviderCompa
     return elContext;
   }
 
-  protected ProcessEngineElContext createElContext(VariableScope variableScope) {
+  protected ProcessEngineElContext createElContext(@Nullable VariableScope variableScope) {
     ensureInitialized();
     ProcessEngineElContext elContext = new ProcessEngineElContext(functionMapper, elResolver);
     elContext.putContext(ExpressionFactory.class, expressionFactory);
@@ -157,7 +160,7 @@ public class JuelExpressionManager implements ExpressionManager, ElProviderCompa
   protected FunctionMapper createFunctionMapper() {
     return new FunctionMapper() {
       @Override
-      public Method resolveFunction(String prefix, String localName) {
+      public @Nullable Method resolveFunction(@Nullable String prefix, String localName) {
         String fullName = localName;
         if (prefix != null && !prefix.trim().isEmpty()) {
           fullName = prefix + ":" + localName;

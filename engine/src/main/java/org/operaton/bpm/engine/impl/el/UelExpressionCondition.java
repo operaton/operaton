@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.el;
 
 import jakarta.el.PropertyNotFoundException;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -33,7 +35,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Joram Barrez
  * @author Frederik Heremans
  */
-public class UelExpressionCondition implements Condition {
+public @NullMarked class UelExpressionCondition implements Condition {
 
   protected Expression expression;
 

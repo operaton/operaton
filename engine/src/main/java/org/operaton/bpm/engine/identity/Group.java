@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.identity;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.IdentityService;
 
 
@@ -26,14 +29,14 @@ import org.operaton.bpm.engine.IdentityService;
  *
  * @author Tom Baeyens
  */
-public interface Group extends Serializable {
+public @NullMarked interface Group extends Serializable {
 
   String getId();
-  void setId(String id);
+  void setId(@Nullable String id);
 
-  String getName();
-  void setName(String name);
+  @Nullable String getName();
+  void setName(@Nullable String name);
 
-  String getType();
-  void setType(String string);
+  @Nullable String getType();
+  void setType(@Nullable String string);
 }

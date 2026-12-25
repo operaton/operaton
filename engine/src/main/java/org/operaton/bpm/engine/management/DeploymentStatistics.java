@@ -18,9 +18,11 @@ package org.operaton.bpm.engine.management;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.repository.Deployment;
 
-public interface DeploymentStatistics extends Deployment {
+public @NullMarked interface DeploymentStatistics extends Deployment {
 
   /**
    * The number of all process instances of the process definitions contained in this deployment.

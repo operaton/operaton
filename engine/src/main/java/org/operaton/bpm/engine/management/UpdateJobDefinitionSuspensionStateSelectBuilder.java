@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Fluent builder to update the suspension state of job definitions.
  */
-public interface UpdateJobDefinitionSuspensionStateSelectBuilder {
+public @NullMarked interface UpdateJobDefinitionSuspensionStateSelectBuilder {
 
   /**
    * Selects the job definition with the given id.

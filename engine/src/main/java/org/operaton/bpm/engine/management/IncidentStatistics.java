@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Represents a statistic which the aggregate number of incidents to
  * the corresponding incident type.
@@ -23,7 +25,7 @@ package org.operaton.bpm.engine.management;
  * @author roman.smirnov
  *
  */
-public interface IncidentStatistics {
+public @NullMarked interface IncidentStatistics {
 
   /**
    * Returns the type of the incidents.

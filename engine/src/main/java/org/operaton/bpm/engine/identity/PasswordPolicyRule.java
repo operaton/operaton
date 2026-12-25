@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.identity;
 import java.util.Collections;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.IdentityService;
 
 /**
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.IdentityService;
  *
  * @author Miklas Boskamp
  */
-public interface PasswordPolicyRule {
+public @NullMarked interface PasswordPolicyRule {
 
   /**
    * Placeholder string that can be used to display a description of this rule.
@@ -73,7 +76,7 @@ public interface PasswordPolicyRule {
    *         <code>false</code> if the given password is not compliant with this
    *         rule.
    */
-  default boolean execute(String candidatePassword, User user) {
+  default boolean execute(String candidatePassword, @Nullable User user) {
     return execute(candidatePassword);
   }
 

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager.operation;
 
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 
 /**
@@ -24,12 +27,12 @@ import org.operaton.bpm.engine.impl.db.DbEntity;
  * @author Daniel Meyer
  *
  */
-public class DbBulkOperation extends DbOperation {
+public @NullUnmarked class DbBulkOperation extends DbOperation {
 
   public DbBulkOperation() {
   }
 
-  public DbBulkOperation(DbOperationType operationType, Class<? extends DbEntity> entityType, String statement, Object parameter) {
+  public DbBulkOperation(DbOperationType operationType, Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter) {
     this.operationType = operationType;
     this.entityType = entityType;
     this.statement = statement;
@@ -37,7 +40,7 @@ public class DbBulkOperation extends DbOperation {
   }
 
   protected String statement;
-  protected Object parameter;
+  protected @Nullable Object parameter;
 
   @Override
   public void recycle() {
@@ -46,11 +49,11 @@ public class DbBulkOperation extends DbOperation {
     super.recycle();
   }
 
-  public Object getParameter() {
+  public @Nullable Object getParameter() {
     return parameter;
   }
 
-  public void setParameter(Object parameter) {
+  public void setParameter(@Nullable Object parameter) {
     this.parameter = parameter;
   }
 
@@ -76,7 +79,7 @@ public class DbBulkOperation extends DbOperation {
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (this == obj) {
       return true;
     }

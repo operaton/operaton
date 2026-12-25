@@ -20,6 +20,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionEntity;
 import org.operaton.bpm.engine.impl.cmmn.entity.runtime.CaseExecutionEntity;
@@ -36,7 +38,7 @@ import org.operaton.bpm.engine.management.JobDefinition;
  * @author Daniel Meyer
  *
  */
-public class EntityTypeComparatorForModifications implements Comparator<Class<?>> {
+public @NullMarked class EntityTypeComparatorForModifications implements Comparator<Class<?>> {
 
   private static final Map<Class<?>, Integer> TYPE_ORDER = new HashMap<>();
 

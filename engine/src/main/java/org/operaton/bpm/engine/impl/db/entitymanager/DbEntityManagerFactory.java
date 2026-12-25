@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cfg.IdGenerator;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.PersistenceSession;
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.impl.interceptor.SessionFactory;
 /**
  * @author Sebastian Menski
  */
-public class DbEntityManagerFactory implements SessionFactory {
+public @NullMarked class DbEntityManagerFactory implements SessionFactory {
 
   protected IdGenerator idGenerator;
 

@@ -99,7 +99,7 @@ public abstract @NullMarked class DbSqlSession extends AbstractPersistenceSessio
     this.sqlSession = ExceptionUtil.doWithExceptionWrapper(sqlSessionFactory::openSession);
   }
 
-  protected DbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, String catalog, String schema) {
+  protected DbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, @Nullable String catalog, @Nullable String schema) {
     this.dbSqlSessionFactory = dbSqlSessionFactory;
     SqlSessionFactory sqlSessionFactory = dbSqlSessionFactory.getSqlSessionFactory();
     this.sqlSession = ExceptionUtil.doWithExceptionWrapper(() -> sqlSessionFactory.openSession(connection));
@@ -136,7 +136,7 @@ public abstract @NullMarked class DbSqlSession extends AbstractPersistenceSessio
 
   @Override
   @SuppressWarnings("unchecked")
-  public <T extends DbEntity> @Nullable T selectById(Class<T> type, String id) {
+  public <T extends DbEntity> @Nullable T selectById(Class<T> type, @Nullable String id) {
     String selectStatement = dbSqlSessionFactory.getSelectStatement(type);
     String mappedSelectStatement = dbSqlSessionFactory.mapStatement(selectStatement);
     ensureNotNull("no select statement for %s in the ibatis mapping files".formatted(type), "selectStatement", selectStatement);

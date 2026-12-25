@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Interface which can be implemented by {@link DbEntity DbEntities} which
  * want to be aware of their lifecycle.
@@ -23,7 +25,7 @@ package org.operaton.bpm.engine.impl.db;
  * @author Daniel Meyer
  *
  */
-public interface DbEntityLifecycleAware {
+public @NullMarked interface DbEntityLifecycleAware {
 
   void postLoad();
 

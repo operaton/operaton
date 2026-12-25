@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.authorization.Permission;
@@ -26,7 +27,7 @@ import org.operaton.bpm.engine.authorization.Resource;
  * @author Roman Smirnov
  *
  */
-public class PermissionCheck {
+public @NullUnmarked class PermissionCheck {
 
   /** the permission to check for */
   protected Permission permission;
@@ -37,12 +38,12 @@ public class PermissionCheck {
   protected int resourceType;
 
   /** the id of the resource to check permission for */
-  protected String resourceId;
+  protected @Nullable String resourceId;
 
   /** query parameter for resource Id. Is injected as RAW parameter into the query */
-  protected String resourceIdQueryParam;
+  protected @Nullable String resourceIdQueryParam;
 
-  protected Long authorizationNotFoundReturnValue;
+  protected @Nullable Long authorizationNotFoundReturnValue;
 
   public Permission getPermission() {
     return permission;
@@ -75,27 +76,27 @@ public class PermissionCheck {
     return resourceType;
   }
 
-  public String getResourceId() {
+  public @Nullable String getResourceId() {
     return resourceId;
   }
 
-  public void setResourceId(String resourceId) {
+  public void setResourceId(@Nullable String resourceId) {
     this.resourceId = resourceId;
   }
 
-  public String getResourceIdQueryParam() {
+  public @Nullable String getResourceIdQueryParam() {
     return resourceIdQueryParam;
   }
 
-  public void setResourceIdQueryParam(String resourceIdQueryParam) {
+  public void setResourceIdQueryParam(@Nullable String resourceIdQueryParam) {
     this.resourceIdQueryParam = resourceIdQueryParam;
   }
 
-  public Long getAuthorizationNotFoundReturnValue() {
+  public @Nullable Long getAuthorizationNotFoundReturnValue() {
     return authorizationNotFoundReturnValue;
   }
 
-  public void setAuthorizationNotFoundReturnValue(Long authorizationNotFoundReturnValue) {
+  public void setAuthorizationNotFoundReturnValue(@Nullable Long authorizationNotFoundReturnValue) {
     this.authorizationNotFoundReturnValue = authorizationNotFoundReturnValue;
   }
 }

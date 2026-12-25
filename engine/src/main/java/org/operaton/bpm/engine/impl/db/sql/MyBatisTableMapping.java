@@ -16,12 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.db.sql;
 
+import org.jspecify.annotations.NullMarked;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface MyBatisTableMapping {
+public @NullMarked interface MyBatisTableMapping {
 
   String getTableName();
 

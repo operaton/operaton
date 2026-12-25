@@ -28,6 +28,9 @@ import java.util.SortedSet;
 import java.util.TreeMap;
 import java.util.TreeSet;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.db.HasDbReferences;
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator.DbBulkOperationComparator;
@@ -35,6 +38,7 @@ import org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator.DbEnti
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator.EntityTypeComparatorForInserts;
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator.EntityTypeComparatorForModifications;
 
+import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperationType.DELETE;
 import static org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperationType.INSERT;
 
@@ -44,7 +48,7 @@ import static org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperatio
  * @author Daniel Meyer
  *
  */
-public class DbOperationManager {
+public @NullMarked class DbOperationManager {
 
   // comparators ////////////////
 
@@ -73,21 +77,21 @@ public class DbOperationManager {
 
   public boolean addOperation(DbEntityOperation newOperation) {
     if(newOperation.getOperationType() == INSERT) {
-      return getInsertsForType(newOperation.getEntityType(), true)
+      return requireNonNull(getInsertsForType(newOperation.getEntityType(), true))
           .add(newOperation);
 
     } else if(newOperation.getOperationType() == DELETE) {
-      return getDeletesByType(newOperation.getEntityType(), true)
+      return requireNonNull(getDeletesByType(newOperation.getEntityType(), true))
           .add(newOperation);
 
     } else { // UPDATE
-      return getUpdatesByType(newOperation.getEntityType(), true)
+      return requireNonNull(getUpdatesByType(newOperation.getEntityType(), true))
           .add(newOperation);
 
     }
   }
 
-  protected SortedSet<DbEntityOperation> getDeletesByType(Class<? extends DbEntity> type, boolean create) {
+  protected @Nullable SortedSet<DbEntityOperation> getDeletesByType(Class<? extends DbEntity> type, boolean create) {
     SortedSet<DbEntityOperation> deletesByType = deletes.get(type);
     if(deletesByType == null && create) {
       deletesByType = new TreeSet<>(MODIFICATION_OPERATION_COMPARATOR);
@@ -96,7 +100,7 @@ public class DbOperationManager {
     return deletesByType;
   }
 
-  protected SortedSet<DbEntityOperation> getUpdatesByType(Class<? extends DbEntity> type, boolean create) {
+  protected @Nullable SortedSet<DbEntityOperation> getUpdatesByType(Class<? extends DbEntity> type, boolean create) {
     SortedSet<DbEntityOperation> updatesByType = updates.get(type);
     if(updatesByType == null && create) {
       updatesByType = new TreeSet<>(MODIFICATION_OPERATION_COMPARATOR);
@@ -105,7 +109,7 @@ public class DbOperationManager {
     return updatesByType;
   }
 
-  protected SortedSet<DbEntityOperation> getInsertsForType(Class<? extends DbEntity> type, boolean create) {
+  protected @Nullable SortedSet<DbEntityOperation> getInsertsForType(Class<? extends DbEntity> type, boolean create) {
     SortedSet<DbEntityOperation> insertsByType = inserts.get(type);
     if(insertsByType == null && create) {
       insertsByType = new TreeSet<>(INSERT_OPERATION_COMPARATOR);
@@ -182,7 +186,7 @@ public class DbOperationManager {
     }
   }
 
-  protected void addSortedModificationsForType(Class<?> type, SortedSet<DbEntityOperation> preSortedOperations, List<DbOperation> flush) {
+  protected void addSortedModificationsForType(Class<?> type, @Nullable SortedSet<DbEntityOperation> preSortedOperations, List<DbOperation> flush) {
     if(preSortedOperations != null) {
       if(HasDbReferences.class.isAssignableFrom(type)) {
         // if this type has self references, we need to resolve the reference order

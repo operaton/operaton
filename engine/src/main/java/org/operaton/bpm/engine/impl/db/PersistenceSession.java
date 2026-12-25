@@ -75,7 +75,7 @@ public @NullMarked interface PersistenceSession extends Session {
     return selectList(statement, parameter);
   }
 
-  <T extends DbEntity> @Nullable T selectById(Class<T> type, String id);
+  <T extends DbEntity> @Nullable T selectById(Class<T> type, @Nullable String id);
 
   @Nullable Object selectOne(String statement, @Nullable Object parameter);
 

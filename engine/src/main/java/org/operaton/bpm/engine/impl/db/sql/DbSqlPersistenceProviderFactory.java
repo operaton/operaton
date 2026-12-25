@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db.sql;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.PersistenceSession;
 import org.operaton.bpm.engine.impl.interceptor.Session;
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.impl.interceptor.SessionFactory;
  *
  * @author Sebastian Menski
  */
-public class DbSqlPersistenceProviderFactory implements SessionFactory {
+public @NullMarked class DbSqlPersistenceProviderFactory implements SessionFactory {
 
   @Override
   public Class<?> getSessionType() {

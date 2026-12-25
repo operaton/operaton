@@ -28,6 +28,26 @@ import org.operaton.bpm.engine.task.IdentityLinkType;
 import org.operaton.bpm.model.bpmn.instance.UserTask;
 
 /**
+ * The task a {@link TaskListener} is notified about. It gives access to the properties, identity links and
+ * variables of the task and to the execution or case execution the task belongs to.
+ *
+ * <p>Changes made through this interface take part in the current command, but differ from the same changes
+ * made through {@link org.operaton.bpm.engine.TaskService}:</p>
+ * <ul>
+ *   <li>They do not fire the {@link TaskListener#EVENTNAME_UPDATE update} event.</li>
+ *   <li>A changed assignee fires the {@link TaskListener#EVENTNAME_ASSIGNMENT assignment} event only when the
+ *       change is made in a listener for the {@code create} or {@code update} event. The event then fires once
+ *       the listeners of that event have been invoked.</li>
+ *   <li>The existence of users and groups is not checked.</li>
+ * </ul>
+ *
+ * <h2>Variables</h2>
+ *
+ * <p>The task is a variable scope of its own, with the execution or case execution as parent scope. As described
+ * for {@link VariableScope#setVariable(String, Object)}, {@code setVariable} therefore writes to the execution
+ * hierarchy unless the task already has a local variable of that name; use
+ * {@link VariableScope#setVariableLocal(String, Object)} to create a variable on the task itself.</p>
+ *
  * @author Joram Barrez
  * @author Daniel Meyer
  * @author Sebastian Menski
@@ -58,7 +78,7 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
   /** indication of how important/urgent this task is with a number between
    * 0 and 100 where higher values mean a higher priority and lower values mean
    * lower priority: [0..19] lowest, [20..39] low, [40..59] normal, [60..79] high
-   * [80..100] highest */
+   * [80..100] highest. The range is a convention, the value is not validated. */
   void setPriority(int priority);
 
   /** Reference to the process instance or {@code null} if it is not related to a process instance. */
@@ -89,16 +109,27 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
    * */
   Date getLastUpdated();
 
-  /** The id of the activity in the process defining this task or {@code null} if this is not related to a process */
+  /**
+   * The id of the user task in the process or of the human task plan item in the case that defines this task.
+   */
   @Nullable String getTaskDefinitionKey();
 
-  /** Returns the execution currently at the task. */
+  /**
+   * Returns the execution currently at the task, or {@code null} if the task does not belong to a process
+   * instance.
+   */
   DelegateExecution getExecution();
 
-  /** Returns the case execution currently at the task. */
+  /**
+   * Returns the case execution currently at the task, or {@code null} if the task does not belong to a case
+   * instance.
+   */
   DelegateCaseExecution getCaseExecution();
 
-  /** Returns the event name which triggered the task listener to fire for this task. */
+  /**
+   * Returns the event name which triggered the task listener to fire for this task. This is one of the
+   * {@code EVENTNAME_*} constants of {@link TaskListener}.
+   */
   String getEventName();
 
   /** Adds the given user as a candidate user to this task. */
@@ -113,16 +144,35 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
   /** Adds multiple groups as candidate group to this task. */
   void addCandidateGroups(Collection<String> candidateGroups);
 
-  /** The {@link User.getId() userId} of the person responsible for this task. */
+  /**
+   * The {@link org.operaton.bpm.engine.identity.User#getId() userId} of the person that is responsible for this
+   * task. This is used when a task is
+   * {@link org.operaton.bpm.engine.TaskService#delegateTask(String, String) delegated}.
+   */
   String getOwner();
 
-  /** The {@link User.getId() userId} of the person responsible for this task.*/
+  /**
+   * Sets the {@link org.operaton.bpm.engine.identity.User#getId() userId} of the person that is responsible for
+   * this task.
+   *
+   * @throws ProcessEngineException if the task is suspended
+   */
   void setOwner(String owner);
 
-  /** The {@link User.getId() userId} of the person to which this task is delegated. */
+  /**
+   * The {@link org.operaton.bpm.engine.identity.User#getId() userId} of the person to which this task is
+   * assigned or delegated.
+   */
   String getAssignee();
 
-  /** The {@link User.getId() userId} of the person to which this task is delegated. */
+  /**
+   * Sets the {@link org.operaton.bpm.engine.identity.User#getId() userId} of the person to which this task is
+   * assigned. Whether this fires the {@link TaskListener#EVENTNAME_ASSIGNMENT assignment} event is described in
+   * the class comment.
+   *
+   * @param assignee the user id, or {@code null} to unassign the task
+   * @throws ProcessEngineException if the task is suspended
+   */
   void setAssignee(String assignee);
 
   /** Due date of the task. */
@@ -131,14 +181,18 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
   /** Change due date of the task. */
   void setDueDate(Date dueDate);
 
-  /** Get delete reason of the task. */
+  /**
+   * Returns the reason why the task is deleted. It is only set while the task is being deleted, that is in
+   * listeners for the {@link TaskListener#EVENTNAME_DELETE delete} event, and is {@code null} otherwise,
+   * including in listeners for the {@code complete} event.
+   */
   String getDeleteReason();
 
   /**
    * Involves a user with a task. The type of identity link is defined by the given identityLinkType.
    * @param userId id of the user involve, cannot be {@code null}.
    * @param identityLinkType type of identityLink, cannot be {@code null} (@see {@link IdentityLinkType}).
-   * @throws ProcessEngineException when the task or user doesn't exist.
+   * @throws ProcessEngineException if the task is suspended
    */
   void addUserIdentityLink(String userId, String identityLinkType);
 
@@ -146,37 +200,39 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
    * Involves a group with group task. The type of identityLink is defined by the given identityLink.
    * @param groupId id of the group to involve, cannot be {@code null}.
    * @param identityLinkType type of identity, cannot be {@code null} (@see {@link IdentityLinkType}).
-   * @throws ProcessEngineException when the task or group doesn't exist.
+   * @throws ProcessEngineException if the task is suspended
    */
   void addGroupIdentityLink(String groupId, String identityLinkType);
 
   /**
    * Convenience shorthand for {@link #deleteUserIdentityLink(String, String)}; with type {@link IdentityLinkType#CANDIDATE}
-   * @param userId id of the user to use as candidate, cannot be {@code null}.
-   * @throws ProcessEngineException when the task or user doesn't exist.
+   * @param userId id of the user to remove as candidate; {@code null} is ignored
+   * @throws ProcessEngineException if the task is suspended
    */
   void deleteCandidateUser(String userId);
 
   /**
-   * Convenience shorthand for {@link #deleteGroupIdentityLink(String, String, String)}; with type {@link IdentityLinkType#CANDIDATE}
-   * @param groupId id of the group to use as candidate, cannot be {@code null}.
-   * @throws ProcessEngineException when the task or group doesn't exist.
+   * Convenience shorthand for {@link #deleteGroupIdentityLink(String, String)}; with type {@link IdentityLinkType#CANDIDATE}
+   * @param groupId id of the group to remove as candidate; {@code null} is ignored
+   * @throws ProcessEngineException if the task is suspended
    */
   void deleteCandidateGroup(String groupId);
 
   /**
-   * Removes the association between a user and a task for the given identityLinkType.
-   * @param userId id of the user involve, cannot be {@code null}.
+   * Removes the association between a user and a task for the given identityLinkType. Does nothing if there is
+   * no such association.
+   * @param userId id of the user involve; {@code null} is ignored
    * @param identityLinkType type of identityLink, cannot be {@code null} (@see {@link IdentityLinkType}).
-   * @throws ProcessEngineException when the task or user doesn't exist.
+   * @throws ProcessEngineException if the task is suspended
    */
   void deleteUserIdentityLink(String userId, String identityLinkType);
 
   /**
-   * Removes the association between a group and a task for the given identityLinkType.
-   * @param groupId id of the group to involve, cannot be {@code null}.
+   * Removes the association between a group and a task for the given identityLinkType. Does nothing if there is
+   * no such association.
+   * @param groupId id of the group to involve; {@code null} is ignored
    * @param identityLinkType type of identity, cannot be {@code null} (@see {@link IdentityLinkType}).
-   * @throws ProcessEngineException when the task or group doesn't exist.
+   * @throws ProcessEngineException if the task is suspended
    */
   void deleteGroupIdentityLink(String groupId, String identityLinkType);
 
@@ -188,7 +244,8 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
 
   /**
    * Provides access to the current {@link UserTask} Element from the Bpmn Model.
-   * @return the current {@link UserTask} Element from the Bpmn Model.
+   * @return the current {@link UserTask} Element from the Bpmn Model, or {@code null} if the task does not
+   *         belong to a process instance
    */
   @Override
   UserTask getBpmnModelElementInstance();
@@ -206,9 +263,13 @@ public interface DelegateTask extends VariableScope, BpmnModelExecutionContext, 
   void setFollowUpDate(Date followUpDate);
 
   /**
-   * set status to complete.
+   * Completes the task from within a task listener. The listeners for the
+   * {@link TaskListener#EVENTNAME_COMPLETE complete} event are invoked and, for a task of a process instance,
+   * the execution leaves the user task. For a task of a case instance, the case execution is completed.
    *
-   * @throws IllegalStateException if performed on completion or deletion
+   * @throws ProcessEngineException if called in a listener for the {@code complete} or {@code delete} event or if
+   *         the task is already completed; the cause is an {@link IllegalStateException}. Also if a task
+   *         of a process instance is suspended.
    */
   void complete();
 }

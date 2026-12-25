@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.delegate;
 
 /**
+ * Common base of the executions that are passed to delegation code: {@link DelegateExecution} for BPMN processes
+ * and {@link DelegateCaseExecution} for CMMN cases.
  *
  * @author Daniel Meyer
  * @author Roman Smirnov
@@ -28,10 +30,16 @@ public interface BaseDelegateExecution extends VariableScope {
   /** Unique id of this path of execution that can be used as a handle to provide external signals back into the engine after wait states. */
   String getId();
 
-  /** The {@link ExecutionListener#EVENTNAME_START event name} in case this execution is passed in for an {@link ExecutionListener}  */
+  /**
+   * The {@link ExecutionListener#EVENTNAME_START event name} in case this execution is passed in for an
+   * {@link ExecutionListener}. Once all listeners of an event have been invoked, the value is reset to
+   * {@code null}, so a {@link JavaDelegate} that is not used as a listener sees {@code null}.
+   */
   String getEventName();
 
-  /** The business key for the root execution (e.g. process instance).
+  /**
+   * The business key for the root execution (e.g. process instance). Every execution of a process instance
+   * returns the business key of that process instance.
    */
   String getBusinessKey();
 

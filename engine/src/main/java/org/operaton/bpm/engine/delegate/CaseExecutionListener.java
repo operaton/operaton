@@ -25,6 +25,22 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * Listener interface implemented by user code which wants to be notified
  * when a state transition happens on a {@link CaseExecution}.
  *
+ * <p>A listener is declared with an {@code operaton:caseExecutionListener} extension element of a plan item
+ * definition or of the case plan model, which names the implementation by one of {@code class},
+ * {@code expression}, {@code delegateExpression} or a nested {@code operaton:script}. Without the
+ * {@code event} attribute the listener is registered for all events of the element.</p>
+ *
+ * <pre>{@code
+ * <humanTask id="reviewTask">
+ *   <extensionElements>
+ *     <operaton:caseExecutionListener event="complete" class="org.example.ReviewCompletedListener" />
+ *   </extensionElements>
+ * </humanTask>
+ * }</pre>
+ *
+ * <p>When a listener throws an exception, the remaining listeners of the event are not invoked and the
+ * operation that caused the state transition fails.</p>
+ *
  * <p>
  * The following state transition are supported on a {@link CaseInstance}:
  * </p>
@@ -56,6 +72,19 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * <li>{@link #RESUME}</li>
  * <li>{@link #PARENT_SUSPEND}</li>
  * <li>{@link #PARENT_RESUME}</li>
+ * </ul>
+ *
+ * <p>
+ * On a {@link CaseExecution} which is associated with a milestone the following state transition
+ * are supported:
+ * </p>
+ * <ul>
+ * <li>{@link #CREATE}</li>
+ * <li>{@link #OCCUR}</li>
+ * <li>{@link #TERMINATE}</li>
+ * <li>{@link #PARENT_TERMINATE}</li>
+ * <li>{@link #SUSPEND}</li>
+ * <li>{@link #RESUME}</li>
  * </ul>
  *
  * @author Roman Smirnov

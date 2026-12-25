@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.interceptor;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.InvocationContext;
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -39,11 +42,11 @@ import static java.util.Objects.requireNonNull;
  *
  * @author Thorben Lindhauer
  */
-public class CommandInvocationContext {
+public @NullMarked class CommandInvocationContext {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
-  protected Throwable throwable;
+  protected @Nullable Throwable throwable;
   protected Command< ? > command;
   protected boolean isExecuting;
   protected List<AtomicOperationInvocation> queuedInvocations = new ArrayList<>();
@@ -66,7 +69,7 @@ public class CommandInvocationContext {
     this.processDataContext = new ProcessDataContext(configuration, false, isOuterCommand);
   }
 
-  public Throwable getThrowable() {
+  public @Nullable Throwable getThrowable() {
     return throwable;
   }
 
@@ -147,11 +150,11 @@ public class CommandInvocationContext {
     }
   }
 
-  protected boolean requiresContextSwitch(ProcessApplicationReference processApplicationReference) {
+  protected boolean requiresContextSwitch(@Nullable ProcessApplicationReference processApplicationReference) {
     return ProcessApplicationContextUtil.requiresContextSwitch(processApplicationReference);
   }
 
-  protected ProcessApplicationReference getTargetProcessApplication(ExecutionEntity execution) {
+  protected @Nullable ProcessApplicationReference getTargetProcessApplication(ExecutionEntity execution) {
     return ProcessApplicationContextUtil.getTargetProcessApplication(execution);
   }
 

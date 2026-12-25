@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 
 
@@ -24,8 +27,8 @@ package org.operaton.bpm.engine.impl.interceptor;
  *
  * @author Tom Baeyens
  */
-public interface CommandExecutor {
+public @NullMarked interface CommandExecutor {
 
 
-  <T> T execute(Command<T> command);
+  <T> @Nullable T execute(Command<T> command);
 }

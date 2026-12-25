@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+
 
 
 /**
  * @author Tom Baeyens
  */
-public interface SessionFactory {
+public @NullMarked interface SessionFactory {
 
   Class<?> getSessionType();
 

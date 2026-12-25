@@ -16,14 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * @author Tom Baeyens
  */
-public interface Command<T> {
+public @NullMarked interface Command<T> {
 
-  @Nullable T execute(@NonNull CommandContext commandContext);
+  @Nullable T execute(CommandContext commandContext);
 
 }

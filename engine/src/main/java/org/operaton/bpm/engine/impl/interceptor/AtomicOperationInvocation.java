@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.context.Context;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.impl.pvm.runtime.operation.PvmAtomicOperation;
  *
  */
 @SuppressWarnings("deprecation")
-public class AtomicOperationInvocation {
+public @NullMarked class AtomicOperationInvocation {
 
   private static final ContextLogger LOG = ProcessEngineLogger.CONTEXT_LOGGER;
 
@@ -41,9 +44,9 @@ public class AtomicOperationInvocation {
   protected boolean performAsync;
 
   // for logging
-  protected String applicationContextName;
-  protected String activityId;
-  protected String activityName;
+  protected @Nullable String applicationContextName;
+  protected @Nullable String activityId;
+  protected @Nullable String activityName;
 
   public AtomicOperationInvocation(AtomicOperation operation, ExecutionEntity execution, boolean performAsync) {
     init(operation, execution, performAsync);
@@ -124,15 +127,15 @@ public class AtomicOperationInvocation {
     return performAsync;
   }
 
-  public String getApplicationContextName() {
+  public @Nullable String getApplicationContextName() {
     return applicationContextName;
   }
 
-  public String getActivityId() {
+  public @Nullable String getActivityId() {
     return activityId;
   }
 
-  public String getActivityName() {
+  public @Nullable String getActivityName() {
     return activityName;
   }
 

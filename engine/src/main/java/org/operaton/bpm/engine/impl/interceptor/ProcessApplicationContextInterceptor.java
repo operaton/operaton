@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.interceptor;
 
 import java.util.concurrent.Callable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.application.impl.ProcessApplicationContextImpl;
 import org.operaton.bpm.application.impl.ProcessApplicationIdentifier;
@@ -27,11 +30,13 @@ import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
 import org.operaton.bpm.engine.impl.context.Context;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public class ProcessApplicationContextInterceptor extends CommandInterceptor {
+public @NullMarked class ProcessApplicationContextInterceptor extends CommandInterceptor {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
@@ -42,7 +47,7 @@ public class ProcessApplicationContextInterceptor extends CommandInterceptor {
   }
 
   @Override
-  public <T> T execute(final Command<T> command) {
+  public <T> @Nullable T execute(final Command<T> command) {
     ProcessApplicationIdentifier processApplicationIdentifier = ProcessApplicationContextImpl.get();
 
     if (processApplicationIdentifier != null) {
@@ -51,7 +56,7 @@ public class ProcessApplicationContextInterceptor extends CommandInterceptor {
 
       try {
         ProcessApplicationReference reference = getPaReference(processApplicationIdentifier);
-        return Context.executeWithinProcessApplication((Callable<T>) () -> next.execute(command),
+        return Context.executeWithinProcessApplication((Callable<T>) () -> requireNonNull(next).execute(command),
         reference);
 
       }
@@ -61,7 +66,7 @@ public class ProcessApplicationContextInterceptor extends CommandInterceptor {
       }
     }
     else {
-      return next.execute(command);
+      return requireNonNull(next).execute(command);
     }
   }
 

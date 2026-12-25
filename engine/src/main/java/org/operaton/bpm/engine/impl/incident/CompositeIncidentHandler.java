@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.incident;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.util.EnsureUtil;
 import org.operaton.bpm.engine.runtime.Incident;
@@ -31,7 +34,7 @@ import org.operaton.bpm.engine.runtime.Incident;
  * </p>
  * @see IncidentHandler
  */
-public class CompositeIncidentHandler implements IncidentHandler {
+public @NullMarked class CompositeIncidentHandler implements IncidentHandler {
 
   protected IncidentHandler mainIncidentHandler;
   protected final List<IncidentHandler> incidentHandlers = new ArrayList<>();
@@ -97,7 +100,7 @@ public class CompositeIncidentHandler implements IncidentHandler {
   }
 
   @Override
-  public Incident handleIncident(IncidentContext context, String message) {
+  public @Nullable Incident handleIncident(IncidentContext context, @Nullable String message) {
     Incident incident = mainIncidentHandler.handleIncident(context, message);
     for (IncidentHandler incidentHandler : this.incidentHandlers) {
       incidentHandler.handleIncident(context, message);

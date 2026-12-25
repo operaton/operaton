@@ -19,22 +19,23 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.operaton.bpm.engine.impl.cfg.BatchWindowConfiguration;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.cfg.BatchWindowConfiguration;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
  * @author Svetlana Dorokhova.
  */
-public class DefaultBatchWindowManager implements BatchWindowManager {
+public @NullMarked class DefaultBatchWindowManager implements BatchWindowManager {
 
-  public BatchWindow getPreviousDayBatchWindow(Date date, ProcessEngineConfigurationImpl configuration) {
+  public @Nullable BatchWindow getPreviousDayBatchWindow(Date date, ProcessEngineConfigurationImpl configuration) {
     Date previousDay = addDays(date, -1);
     return getBatchWindowForDate(previousDay, configuration);
   }
 
-  private BatchWindow getBatchWindowForDate(Date date, ProcessEngineConfigurationImpl configuration) {
+  private @Nullable BatchWindow getBatchWindowForDate(Date date, ProcessEngineConfigurationImpl configuration) {
 
     //get configuration for given day of week
     BatchWindowConfiguration batchWindowConfiguration = configuration.getHistoryCleanupBatchWindows().get(dayOfWeek(date));
@@ -109,7 +110,7 @@ public class DefaultBatchWindowManager implements BatchWindowManager {
       !configuration.getHistoryCleanupBatchWindows().isEmpty();
   }
 
-  private static Date updateTime(Date now, Date newTime) {
+  private static Date updateTime(Date now, @Nullable Date newTime) {
     Calendar c = Calendar.getInstance();
     c.setTime(now);
     Calendar newTimeCalendar = Calendar.getInstance();

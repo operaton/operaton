@@ -841,7 +841,7 @@ public @NullMarked class DefaultHistoryEventProducer implements HistoryEventProd
     context.setOperationId(operationId);
 
     for (UserOperationLogContextEntry entry : context.getEntries()) {
-      for (PropertyChange propertyChange : entry.getPropertyChanges()) {
+      for (PropertyChange propertyChange : requireNonNull(entry.getPropertyChanges())) {
         UserOperationLogEntryEventEntity evt = new UserOperationLogEntryEventEntity();
 
         initUserOperationLogEvent(evt, context, entry, propertyChange);

@@ -16,17 +16,20 @@
  */
 package org.operaton.bpm.engine.impl.incident;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.runtime.Incident;
 
-public final class IncidentHandling {
+public final @NullMarked class IncidentHandling {
 
   private IncidentHandling() {
   }
 
-  public static Incident createIncident(String incidentType,
+  public static @Nullable Incident createIncident(String incidentType,
       IncidentContext context,
-      String message) {
+      @Nullable String message) {
     IncidentHandler handler = Context
         .getProcessEngineConfiguration()
         .getIncidentHandler(incidentType);

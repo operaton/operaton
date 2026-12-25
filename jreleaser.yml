@@ -176,6 +176,8 @@ deploy:
       MavenCentral:
         active: RELEASE
         applyMavenCentralRules: true
+        # Maven deploy already writes md5/sha1
+        checksums: false
         url: https://central.sonatype.com/api/v1/publisher
         stagingRepositories:
           - target/staging-deploy

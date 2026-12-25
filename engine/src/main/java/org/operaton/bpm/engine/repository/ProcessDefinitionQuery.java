@@ -43,7 +43,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions where the category matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    */
   ProcessDefinitionQuery processDefinitionCategoryLike(String processDefinitionCategoryLike);
 
@@ -52,7 +52,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions where the name matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    */
   ProcessDefinitionQuery processDefinitionNameLike(String processDefinitionNameLike);
 
@@ -95,7 +95,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions where the key matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    */
   ProcessDefinitionQuery processDefinitionKeyLike(String processDefinitionKeyLike);
 

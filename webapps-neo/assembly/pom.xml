@@ -360,7 +360,28 @@
       <dependencies>
         <dependency>
           <groupId>org.jboss.resteasy</groupId>
-          <artifactId>resteasy-jaxrs</artifactId>
+          <artifactId>resteasy-core</artifactId>
+          <scope>runtime</scope>
+        </dependency>
+        <!-- these APIs are "provided" in the main dependencies, but Jetty does not provide them -->
+        <dependency>
+          <groupId>jakarta.ws.rs</groupId>
+          <artifactId>jakarta.ws.rs-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.xml.bind</groupId>
+          <artifactId>jakarta.xml.bind-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.activation</groupId>
+          <artifactId>jakarta.activation-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.glassfish.jaxb</groupId>
+          <artifactId>jaxb-runtime</artifactId>
           <scope>runtime</scope>
         </dependency>
         <dependency>
@@ -404,8 +425,9 @@
           <artifactId>logback-classic</artifactId>
         </dependency>
         <dependency>
-          <groupId>org.graalvm.js</groupId>
+          <groupId>org.graalvm.polyglot</groupId>
           <artifactId>js</artifactId>
+          <type>pom</type>
         </dependency>
         <dependency>
           <groupId>org.graalvm.js</groupId>
@@ -421,28 +443,28 @@
               <execution>
                 <phase>generate-resources</phase>
                 <configuration>
-                  <tasks>
+                  <target>
                     <mkdir dir="${project.basedir}/target/webapp"/>
                     <mkdir dir="${project.basedir}/target/operaton-welcome"/>
-                  </tasks>
+                  </target>
                 </configuration>
               </execution>
             </executions>
           </plugin>
           <plugin>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-maven-plugin</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-maven-plugin</artifactId>
             <configuration>
-              <webAppConfig>
+              <webApp>
                 <contextPath>/operaton</contextPath>
                 <defaultsDescriptor>${project.basedir}/src/main/runtime/develop/jetty/webdefault.xml</defaultsDescriptor>
                 <resourceBases>
                   <resourceBase>${project.basedir}/target/webapp</resourceBase>
                   <resourceBase>${project.basedir}/src/main/webapp</resourceBase>
                 </resourceBases>
-              </webAppConfig>
+              </webApp>
               <contextHandlers>
-                <contextHandler implementation="org.eclipse.jetty.maven.plugin.JettyWebAppContext">
+                <contextHandler implementation="org.eclipse.jetty.ee11.maven.plugin.MavenWebAppContext">
                   <war>${project.basedir}/target/operaton-welcome/</war>
                   <contextPath>/operaton-welcome</contextPath>
                 </contextHandler>
@@ -496,7 +518,28 @@
       <dependencies>
         <dependency>
           <groupId>org.jboss.resteasy</groupId>
-          <artifactId>resteasy-jaxrs</artifactId>
+          <artifactId>resteasy-core</artifactId>
+          <scope>runtime</scope>
+        </dependency>
+        <!-- these APIs are "provided" in the main dependencies, but Jetty does not provide them -->
+        <dependency>
+          <groupId>jakarta.ws.rs</groupId>
+          <artifactId>jakarta.ws.rs-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.xml.bind</groupId>
+          <artifactId>jakarta.xml.bind-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>jakarta.activation</groupId>
+          <artifactId>jakarta.activation-api</artifactId>
+          <scope>compile</scope>
+        </dependency>
+        <dependency>
+          <groupId>org.glassfish.jaxb</groupId>
+          <artifactId>jaxb-runtime</artifactId>
           <scope>runtime</scope>
         </dependency>
       </dependencies>
@@ -509,32 +552,32 @@
               <execution>
                 <phase>generate-resources</phase>
                 <configuration>
-                  <tasks>
+                  <target>
                     <mkdir dir="${project.basedir}/target/webapp"/>
                     <mkdir dir="${project.basedir}/target/operaton-welcome"/>
-                  </tasks>
+                  </target>
                 </configuration>
               </execution>
             </executions>
           </plugin>
           <plugin>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-maven-plugin</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-maven-plugin</artifactId>
             <configuration>
-              <webAppConfig>
+              <webApp>
                 <contextPath>/operaton</contextPath>
                 <defaultsDescriptor>${project.basedir}/src/main/runtime/test/jetty/webdefault.xml</defaultsDescriptor>
                 <resourceBases>
                   <resourceBase>${project.basedir}/target/webapp</resourceBase>
                   <resourceBase>${project.basedir}/src/main/webapp</resourceBase>
                 </resourceBases>
-              </webAppConfig>
+              </webApp>
               <contextHandlers>
-                <contextHandler implementation="org.eclipse.jetty.maven.plugin.JettyWebAppContext">
+                <contextHandler implementation="org.eclipse.jetty.ee11.maven.plugin.MavenWebAppContext">
                   <war>${basedir}/target/engine-rest.war</war>
                   <contextPath>/engine-rest</contextPath>
                 </contextHandler>
-                <contextHandler implementation="org.eclipse.jetty.maven.plugin.JettyWebAppContext">
+                <contextHandler implementation="org.eclipse.jetty.ee11.maven.plugin.MavenWebAppContext">
                   <war>${project.basedir}/target/operaton-welcome/</war>
                   <contextPath>/operaton-welcome</contextPath>
                 </contextHandler>
@@ -554,6 +597,7 @@
               <dependency>
                 <groupId>org.slf4j</groupId>
                 <artifactId>slf4j-jdk14</artifactId>
+                <version>${version.slf4j}</version>
               </dependency>
               <dependency>
                 <groupId>com.h2database</groupId>

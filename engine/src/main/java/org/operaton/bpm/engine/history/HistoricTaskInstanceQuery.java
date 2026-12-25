@@ -108,7 +108,7 @@ public interface HistoricTaskInstanceQuery  extends Query<HistoricTaskInstanceQu
   /**
    * Only select historic task instances with a task name like the given value.
    * This is the last name given to the task.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%.
+   * The syntax that should be used is the same as in SQL, eg. %operaton%.
    * The query will match the names of historic task instances in a case-insensitive way.
    */
   HistoricTaskInstanceQuery taskNameLike(String taskNameLike);
@@ -123,7 +123,7 @@ public interface HistoricTaskInstanceQuery  extends Query<HistoricTaskInstanceQu
   /**
    * Only select historic task instances with a task description like the given value.
    * This is the last description given to the task.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%.
+   * The syntax that should be used is the same as in SQL, eg. %operaton%.
    * The query will match the descriptions of historice task instances in a case-insensitive way.
    */
   HistoricTaskInstanceQuery taskDescriptionLike(String taskDescriptionLike);
@@ -145,7 +145,7 @@ public interface HistoricTaskInstanceQuery  extends Query<HistoricTaskInstanceQu
 
   /**
    * Only select historic task instances with a task description like the given value.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%.
+   * The syntax that should be used is the same as in SQL, eg. %operaton%.
    */
   HistoricTaskInstanceQuery taskDeleteReasonLike(String taskDeleteReasonLike);
 
@@ -163,7 +163,7 @@ public interface HistoricTaskInstanceQuery  extends Query<HistoricTaskInstanceQu
   /**
    * Only select historic task instances which were last taskAssigned to an assignee like
    * the given value.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%.
+   * The syntax that should be used is the same as in SQL, eg. %operaton%.
    */
   HistoricTaskInstanceQuery taskAssigneeLike(String taskAssigneeLike);
 
@@ -174,7 +174,7 @@ public interface HistoricTaskInstanceQuery  extends Query<HistoricTaskInstanceQu
 
   /**
    * Only select historic task instances which have an owner like the one specified.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%.
+   * The syntax that should be used is the same as in SQL, eg. %operaton%.
    */
   HistoricTaskInstanceQuery taskOwnerLike(String taskOwnerLike);
 

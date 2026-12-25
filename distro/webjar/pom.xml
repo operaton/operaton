@@ -30,6 +30,7 @@
       <groupId>org.operaton.bpm.webapp</groupId>
       <artifactId>operaton-webapp</artifactId>
       <type>war</type>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
   <build>

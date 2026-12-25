@@ -50,7 +50,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
 
   /**
    * Only select case definitions where the category matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    *
    * @param caseDefinitionCategoryLike the pattern to match the case definition category
    */
@@ -72,7 +72,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
 
   /**
    * Only select case definitions where the key matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    *
    * @param caseDefinitionKeyLike the pattern to match the case definition key
    */
@@ -80,7 +80,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
 
   /**
    * Only select case definitions where the name matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    *
    * @param caseDefinitionNameLike the pattern to match the case definition name
    */
@@ -125,7 +125,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
 
   /**
    * Only select case definition with a resource name like the given.
-   * The syntax that should be used is the same as in SQL, eg. %activiti%
+   * The syntax that should be used is the same as in SQL, eg. %operaton%
    *
    * @param resourceNameLike the pattern to match the resource name
    */

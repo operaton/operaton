@@ -34,7 +34,7 @@ public interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetr
    * is resolved.
    * </p>
    *
-   * @param retries the new number of retries for the external tasks
+   * @param retries the new number of retries
    *
    * @throws org.operaton.bpm.engine.BadUserRequestException
    *           If no external tasks are found
@@ -63,7 +63,7 @@ public interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetr
    * is resolved.
    * </p>
    *
-   * @param retries the new number of retries for the external tasks
+   * @param retries the new number of retries
    *
    * @throws org.operaton.bpm.engine.BadUserRequestException
    *           If no external tasks are found or if an external task id is set to {@code null}

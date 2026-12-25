@@ -90,7 +90,7 @@ public abstract class AbstractWebIntegrationTest {
 
   @BeforeAll
   public static void setUpClass() {
-    Unirest.config().reset().enableCookieManagement(false).setObjectMapper(new ObjectMapper() {
+    Unirest.config().reset().setObjectMapper(new ObjectMapper() {
       final com.fasterxml.jackson.databind.ObjectMapper mapper = new com.fasterxml.jackson.databind.ObjectMapper();
 
       @Override

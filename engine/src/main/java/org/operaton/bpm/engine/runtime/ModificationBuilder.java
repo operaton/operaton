@@ -66,7 +66,9 @@ public @NullMarked interface ModificationBuilder extends InstantiationBuilder<Mo
    * </p>
    *
    * @param activityId the activity for which all instances should be cancelled
-   * @param cancelCurrentActiveActivityInstances
+   * @param cancelCurrentActiveActivityInstances if {@code true}, only the instances that exist before this
+   *   modification is executed are cancelled; instances created by other instructions of the same modification
+   *   are kept
    */
   ModificationBuilder cancelAllForActivity(String activityId, boolean cancelCurrentActiveActivityInstances);
 

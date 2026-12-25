@@ -105,6 +105,7 @@ const from_env = () => {
           authority,
           client_id: clean(import.meta.env.VITE_OAUTH_CLIENT_ID),
           redirect_uri: clean(import.meta.env.VITE_OAUTH_REDIRECT_URI),
+          user_id_claim: clean(import.meta.env.VITE_OAUTH_USER_ID_CLAIM),
         }
       : undefined,
     engine: clean(import.meta.env.VITE_ENGINE) ?? 'default',
@@ -141,6 +142,7 @@ const from_document = (json) => {
           authority,
           client_id: clean(json.oauth.clientId),
           redirect_uri: clean(json.oauth.redirectUri),
+          user_id_claim: clean(json.oauth.userIdClaim),
         }
       : undefined
 

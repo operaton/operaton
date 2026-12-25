@@ -39,13 +39,13 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  * <h2>Usage</h2>
  * <p>
  * It is sufficient adding a custom
- * subclass of {@link ServletProcessApplication} annotated with
+ * subclass of {@link JakartaServletProcessApplication} annotated with
  * <code>{@literal @}ProcessApplication</code> to your application:
  * </p>
  *
  * <pre>
  * {@literal @}ProcessApplication("Loan Approval App")
- * public class LoanApprovalApplication extends ServletProcessApplication {
+ * public class LoanApprovalApplication extends JakartaServletProcessApplication {
  * // empty implementation
  * }
  * </pre>
@@ -94,7 +94,11 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  * @author Daniel Meyer
  * @author Thorben Lindhauer
  *
+ * @deprecated Duplicate of {@link JakartaServletProcessApplication}, left over from the
+ *   javax/jakarta split. Extend {@link JakartaServletProcessApplication} instead. Subclasses
+ *   of this class are still detected by {@link JakartaServletProcessApplicationDeployer}.
  */
+@Deprecated(since = "2.3")
 public @NullUnmarked class ServletProcessApplication extends AbstractServletProcessApplication implements ServletContextListener {
 
   protected @Nullable ServletContext servletContext;

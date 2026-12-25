@@ -439,6 +439,9 @@ public interface IdentityService {
   void setAuthentication(String userId, List<String> groups, List<String> tenantIds);
 
   /**
+   * Sets the authentication for this thread.
+   * Passing {@code null} clears the authentication, as {@link #clearAuthentication()} does.
+   *
    * @param currentAuthentication the authentication to set, or {@code null} to clear it
    */
   void setAuthentication(@Nullable Authentication currentAuthentication);

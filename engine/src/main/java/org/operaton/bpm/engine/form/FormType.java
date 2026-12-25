@@ -30,9 +30,9 @@ public @NullMarked interface FormType {
 
   /** Retrieve type specific extra information like
    * the list of values for enum types or the format
-   * for date types. Look in the user guide for
-   * which extra information keys each type provides
-   * and what return type they give. */
+   * for date types. The built-in enum type provides its values under
+   * the key {@code values}, the built-in date type its pattern under the
+   * key {@code datePattern}. Both return {@code null} for any other key. */
   @Nullable Object getInformation(String key);
 
 }

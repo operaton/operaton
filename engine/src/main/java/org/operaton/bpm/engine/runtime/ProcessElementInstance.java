@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * A ProcessElementInstance is an instance of a process construct
  * such as an Activity (see {@link ActivityInstance}) or a transition
@@ -24,13 +27,13 @@ package org.operaton.bpm.engine.runtime;
  * @author Daniel Meyer
  *
  */
-public interface ProcessElementInstance {
+public @NullMarked interface ProcessElementInstance {
 
   /** The id of the process element instance */
   String getId();
 
   /** The id of the parent activity instance. */
-  String getParentActivityInstanceId();
+  @Nullable String getParentActivityInstanceId();
 
   /** the process definition id */
   String getProcessDefinitionId();

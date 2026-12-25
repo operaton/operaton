@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * <p>A transition instance represents an execution token that
  * has just completed a transition (sequence flow in BPMN) or is about
@@ -31,7 +34,7 @@ package org.operaton.bpm.engine.runtime;
  * @author Thorben Lindhauer
  *
  */
-public interface TransitionInstance extends ProcessElementInstance {
+public @NullMarked interface TransitionInstance extends ProcessElementInstance {
 
   /**
    * returns the id of the target activity
@@ -57,12 +60,12 @@ public interface TransitionInstance extends ProcessElementInstance {
    * The type of the root activity instance (the one corresponding to the process instance)
    * is 'processDefinition'.
    */
-  String getActivityType();
+  @Nullable String getActivityType();
 
   /**
    * returns the name of the activity a transition is made from/to
    */
-  String getActivityName();
+  @Nullable String getActivityName();
 
   /** the ids of currently open incidents */
   String[] getIncidentIds();

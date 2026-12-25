@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
@@ -27,7 +30,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Roman Smirnov
  *
  */
-public interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecution> {
+public @NullMarked interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecution> {
 
   /**
    * Only select case executions which have the given case instance id.
@@ -130,7 +133,7 @@ public interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecut
    * @throws NotValidException when the given name is {@code null}
    *
    */
-  CaseExecutionQuery variableValueEquals(String name, Object value);
+  CaseExecutionQuery variableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select case executions which have a local variable with the given name, but
@@ -147,7 +150,7 @@ public interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecut
    * @throws NotValidException when the given name is {@code null}
    *
    */
-  CaseExecutionQuery variableValueNotEquals(String name, Object value);
+  CaseExecutionQuery variableValueNotEquals(String name, @Nullable Object value);
 
 
   /**
@@ -248,7 +251,7 @@ public interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecut
    * @throws NotValidException when the given name is {@code null}
    *
    */
-  CaseExecutionQuery caseInstanceVariableValueEquals(String name, Object value);
+  CaseExecutionQuery caseInstanceVariableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select case executions which are part of a case instance that have a variable
@@ -265,7 +268,7 @@ public interface CaseExecutionQuery extends Query<CaseExecutionQuery, CaseExecut
    * @throws NotValidException when the given name is {@code null}
    *
    */
-  CaseExecutionQuery caseInstanceVariableValueNotEquals(String name, Object value);
+  CaseExecutionQuery caseInstanceVariableValueNotEquals(String name, @Nullable Object value);
 
 
   /**

@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.query.Query;
 
@@ -27,7 +30,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Joram Barrez
  * @author Frederik Heremans
  */
-public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
+public @NullMarked interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
 
   /**
    * Only select executions which have the given process definition key.
@@ -57,7 +60,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
   /**
    * Only select executions which contain an activity with the given id.
    **/
-  ExecutionQuery activityId(String activityId);
+  ExecutionQuery activityId(@Nullable String activityId);
 
   /**
    * The query will match the names of variables in a case-insensitive way.
@@ -78,7 +81,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
    *
    * @param name name of the variable, cannot be {@code null}.
    */
-  ExecutionQuery variableValueEquals(String name, Object value);
+  ExecutionQuery variableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select executions which have a local variable with the given name, but
@@ -88,7 +91,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
    *
    * @param name name of the variable, cannot be {@code null}.
    */
-  ExecutionQuery variableValueNotEquals(String name, Object value);
+  ExecutionQuery variableValueNotEquals(String name, @Nullable Object value);
 
   /**
    * Only select executions which have a local variable value greater than the passed value.
@@ -145,7 +148,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
    * Only select executions which are part of a process that have a variable
    * with the given name set to the given value.
    */
-  ExecutionQuery processVariableValueEquals(String variableName, Object variableValue);
+  ExecutionQuery processVariableValueEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select executions which are part of a process that have a variable  with the given name, but
@@ -153,7 +156,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
    * Byte-arrays and {@link Serializable} objects (which are not primitive type wrappers)
    * are not supported.
    */
-  ExecutionQuery processVariableValueNotEquals(String variableName, Object variableValue);
+  ExecutionQuery processVariableValueNotEquals(String variableName, @Nullable Object variableValue);
 
   // event subscriptions //////////////////////////////////////////////////
 
@@ -187,7 +190,7 @@ public interface ExecutionQuery extends Query<ExecutionQuery, Execution> {
    *
    * @param messageName the name of the message the execution has subscribed to
    */
-  ExecutionQuery messageEventSubscriptionName(String messageName);
+  ExecutionQuery messageEventSubscriptionName(@Nullable String messageName);
 
   /**
    * Only select executions that have a message event subscription.

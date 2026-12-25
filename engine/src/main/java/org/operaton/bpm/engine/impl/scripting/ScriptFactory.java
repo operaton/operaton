@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.scripting;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.Expression;
 
 /**
@@ -27,7 +29,7 @@ import org.operaton.bpm.engine.delegate.Expression;
  * @author Daniel Meyer
  *
  */
-public class ScriptFactory {
+public @NullMarked class ScriptFactory {
 
   public ExecutableScript createScriptFromResource(String language, String resource) {
     return new ResourceExecutableScript(language, resource);

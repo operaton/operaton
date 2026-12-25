@@ -22,6 +22,9 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 import javax.script.ScriptEngineManager;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.AbstractProcessApplication;
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.application.ProcessApplicationReference;
@@ -32,6 +35,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 
+import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
 /**
@@ -50,7 +54,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class ScriptingEngines implements DmnScriptEngineResolver {
+public @NullMarked class ScriptingEngines implements DmnScriptEngineResolver {
 
   public static final String DEFAULT_SCRIPTING_LANGUAGE = "juel";
   public static final String GROOVY_SCRIPTING_LANGUAGE = "groovy";
@@ -62,7 +66,7 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
   public static final String DEFAULT_JS_SCRIPTING_LANGUAGE = GRAAL_JS_SCRIPT_ENGINE_NAME;
 
   protected ScriptEngineResolver scriptEngineResolver;
-  protected ScriptBindingsFactory scriptBindingsFactory;
+  protected @Nullable ScriptBindingsFactory scriptBindingsFactory;
 
   protected boolean enableScriptEngineCaching = true;
 
@@ -121,7 +125,7 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
     return engine;
   }
 
-  protected ScriptEngine getPaScriptEngine(String language, ProcessApplicationReference pa) {
+  protected @Nullable ScriptEngine getPaScriptEngine(String language, ProcessApplicationReference pa) {
     try {
       ProcessApplicationInterface processApplication = pa.getProcessApplication();
       ProcessApplicationInterface rawObject = processApplication.getRawObject();
@@ -148,11 +152,11 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
   /**
    * override to build a Spring-aware Scripting engine
    */
-  public Bindings createBindings(ScriptEngine scriptEngine, VariableScope variableScope) {
+  public Bindings createBindings(ScriptEngine scriptEngine, @Nullable VariableScope variableScope) {
     if (!isCachableEngine(scriptEngine)) {
       return createBindingsForNonCachableEngine(scriptEngine, variableScope);
     }
-    return scriptBindingsFactory.createBindings(variableScope, scriptEngine.createBindings());
+    return requireNonNull(scriptBindingsFactory).createBindings(variableScope, scriptEngine.createBindings());
   }
 
   /**
@@ -174,9 +178,9 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
    * Use explicit {@code execution.setVariable()} calls inside scripts to persist variables.
    * </p>
    */
-  private Bindings createBindingsForNonCachableEngine(ScriptEngine scriptEngine, VariableScope variableScope) {
+  private Bindings createBindingsForNonCachableEngine(ScriptEngine scriptEngine, @Nullable VariableScope variableScope) {
     Bindings engineBindings = scriptEngine.getBindings(ScriptContext.ENGINE_SCOPE);
-    for (ResolverFactory resolverFactory : scriptBindingsFactory.getResolverFactories()) {
+    for (ResolverFactory resolverFactory : requireNonNull(scriptBindingsFactory).getResolverFactories()) {
       Resolver resolver = resolverFactory.createResolver(variableScope);
       if (resolver != null) {
         for (String key : resolver.keySet()) {
@@ -197,11 +201,11 @@ public class ScriptingEngines implements DmnScriptEngineResolver {
     return threading != null;
   }
 
-  public ScriptBindingsFactory getScriptBindingsFactory() {
+  public @Nullable ScriptBindingsFactory getScriptBindingsFactory() {
     return scriptBindingsFactory;
   }
 
-  public void setScriptBindingsFactory(ScriptBindingsFactory scriptBindingsFactory) {
+  public void setScriptBindingsFactory(@Nullable ScriptBindingsFactory scriptBindingsFactory) {
     this.scriptBindingsFactory = scriptBindingsFactory;
   }
 

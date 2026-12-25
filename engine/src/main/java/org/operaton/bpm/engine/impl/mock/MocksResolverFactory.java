@@ -30,7 +30,7 @@ import org.operaton.bpm.engine.impl.scripting.engine.ResolverFactory;
 public @NullMarked class MocksResolverFactory implements ResolverFactory, Resolver {
 
   @Override
-  public Resolver createResolver(VariableScope variableScope) {
+  public Resolver createResolver(@Nullable VariableScope variableScope) {
     return this;
   }
 

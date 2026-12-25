@@ -21,39 +21,44 @@ import javax.script.CompiledScript;
 import javax.script.ScriptEngine;
 import javax.script.ScriptException;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ScriptEvaluationException;
 import org.operaton.bpm.engine.delegate.BpmnError;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
-public class CompiledExecutableScript extends ExecutableScript {
+import static java.util.Objects.requireNonNull;
+
+public @NullMarked class CompiledExecutableScript extends ExecutableScript {
 
   private static final ScriptLogger LOG = ProcessEngineLogger.SCRIPT_LOGGER;
 
-  protected CompiledScript compiledScript;
+  protected @Nullable CompiledScript compiledScript;
 
   protected CompiledExecutableScript(String language) {
     this(language, null);
   }
 
-  protected CompiledExecutableScript(String language, CompiledScript compiledScript) {
+  protected CompiledExecutableScript(String language, @Nullable CompiledScript compiledScript) {
     super(language);
     this.compiledScript = compiledScript;
   }
 
-  public CompiledScript getCompiledScript() {
+  public @Nullable CompiledScript getCompiledScript() {
     return compiledScript;
   }
 
-  public void setCompiledScript(CompiledScript compiledScript) {
+  public void setCompiledScript(@Nullable CompiledScript compiledScript) {
     this.compiledScript = compiledScript;
   }
 
   @Override
-  public Object evaluate(ScriptEngine scriptEngine, VariableScope variableScope, Bindings bindings) {
+  public @Nullable Object evaluate(ScriptEngine scriptEngine, @Nullable VariableScope variableScope, Bindings bindings) {
     try {
       LOG.debugEvaluatingCompiledScript(language);
-      return getCompiledScript().eval(bindings);
+      return requireNonNull(getCompiledScript()).eval(bindings);
     } catch (ScriptException e) {
       Throwable cause = e.getCause();
       if (cause instanceof BpmnError bpmnError) {

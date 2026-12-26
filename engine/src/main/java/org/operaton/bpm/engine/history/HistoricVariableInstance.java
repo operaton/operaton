@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -29,7 +30,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Christian Lipphardt (Camunda)
  * @author ruecker
  */
-public interface HistoricVariableInstance {
+public @NullMarked interface HistoricVariableInstance {
 
   String STATE_CREATED = "CREATED";
   String STATE_DELETED = "DELETED";
@@ -54,12 +55,12 @@ public interface HistoricVariableInstance {
   /**
    * Returns the value of this variable instance.
    */
-  Object getValue();
+  @Nullable Object getValue();
 
   /**
    * Returns the {@link TypedValue} of this variable instance.
    */
-  TypedValue getTypedValue();
+  @Nullable TypedValue getTypedValue();
 
   /**
    * Returns the name of this variable instance.
@@ -85,27 +86,27 @@ public interface HistoricVariableInstance {
   /**
    * The process definition key reference.
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * The process definition reference.
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * The root process instance reference.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /**
    * The process instance reference.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * Return the corresponding execution id.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * Returns the corresponding activity instance id.
@@ -113,45 +114,45 @@ public interface HistoricVariableInstance {
    * @deprecated since 1.0, typo in method name. Use {@link #getActivityInstanceId()} instead.
    */
   @Deprecated(since = "1.0")
-  default String getActivtyInstanceId() {
+  default @Nullable String getActivtyInstanceId() {
     return getActivityInstanceId();
   }
 
   /**
    * Returns the corresponding activity instance id.
    */
-  String getActivityInstanceId();
+  @Nullable String getActivityInstanceId();
 
   /**
    * The case definition key reference.
    */
-  String getCaseDefinitionKey();
+  @Nullable String getCaseDefinitionKey();
 
   /**
    * The case definition reference.
    */
-  String getCaseDefinitionId();
+  @Nullable String getCaseDefinitionId();
 
   /**
    * The case instance reference.
    */
-  String getCaseInstanceId();
+  @Nullable String getCaseInstanceId();
 
   /**
    * Return the corresponding case execution id.
    */
-  String getCaseExecutionId();
+  @Nullable String getCaseExecutionId();
 
   /**
    * Return the corresponding task id.
    */
-  String getTaskId();
+  @Nullable String getTaskId();
 
   /**
    * If the variable value could not be loaded, this returns the error message.
    * @return an error message indicating why the variable value could not be loaded.
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * The id of the tenant this variable belongs to. Can be <code>null</code>
@@ -162,13 +163,13 @@ public interface HistoricVariableInstance {
   /**
    * The current state of the variable. Can be 'CREATED' or 'DELETED'
    */
-  String getState();
+  @Nullable String getState();
 
   /**
    * The time when the variable was created.
    */
-  Date getCreateTime();
+  @Nullable Date getCreateTime();
 
   /** The time when the historic variable instance will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 }

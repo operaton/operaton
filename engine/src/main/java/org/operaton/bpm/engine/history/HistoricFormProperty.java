@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * A single field that was submitted in either a start form or a task form.
@@ -28,12 +31,12 @@ package org.operaton.bpm.engine.history;
  * @author Tom Baeyens
  */
 @Deprecated(since = "1.0")
-public interface HistoricFormProperty extends HistoricDetail {
+public @NullMarked interface HistoricFormProperty extends HistoricDetail {
 
   /** the id or key of the property */
   String getPropertyId();
 
   /** the submitted value */
-  String getPropertyValue();
+  @Nullable String getPropertyValue();
 
 }

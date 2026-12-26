@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /** Update of a process variable.  This is only available if history
@@ -23,14 +26,14 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  *
  * @author Tom Baeyens
  */
-public interface HistoricVariableUpdate extends HistoricDetail {
+public @NullMarked interface HistoricVariableUpdate extends HistoricDetail {
 
   String getVariableName();
 
   /**
    * Returns the id of the corresponding variable instance.
    */
-  String getVariableInstanceId();
+  @Nullable String getVariableInstanceId();
 
   /**
    * Returns the type name of the variable
@@ -46,12 +49,12 @@ public interface HistoricVariableUpdate extends HistoricDetail {
   @Deprecated(forRemoval = true, since = "1.0")
   String getVariableTypeName();
 
-  Object getValue();
+  @Nullable Object getValue();
 
   /**
    * @return the {@link TypedValue} for this variable update
    */
-  TypedValue getTypedValue();
+  @Nullable TypedValue getTypedValue();
 
   int getRevision();
 
@@ -59,10 +62,10 @@ public interface HistoricVariableUpdate extends HistoricDetail {
    * If the variable value could not be loaded, this returns the error message.
    * @return an error message indicating why the variable value could not be loaded.
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * @return true if the detail historic variable update is created during the process instance start
    */
-  Boolean isInitial();
+  @Nullable Boolean isInitial();
 }

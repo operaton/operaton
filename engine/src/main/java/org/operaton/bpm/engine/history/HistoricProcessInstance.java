@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.IdentityService;
@@ -29,7 +30,7 @@ import org.operaton.bpm.engine.runtime.ProcessInstance;
  * @author Christian Stettler
  * @author Askar Akhmerov
  */
-public interface HistoricProcessInstance {
+public @NullMarked interface HistoricProcessInstance {
 
   String STATE_ACTIVE = "ACTIVE";
   String STATE_SUSPENDED = "SUSPENDED";
@@ -41,31 +42,31 @@ public interface HistoricProcessInstance {
   String getId();
 
   /** The user provided unique reference to this process instance. */
-  String getBusinessKey();
+  @Nullable String getBusinessKey();
 
   /** The process definition key reference. */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** The process definition reference. */
   String getProcessDefinitionId();
 
   /** The process definition name. */
-  String getProcessDefinitionName();
+  @Nullable String getProcessDefinitionName();
 
   /** The process definition version. */
-  Integer getProcessDefinitionVersion();
+  @Nullable Integer getProcessDefinitionVersion();
 
   /** The time the process was started. */
   Date getStartTime();
 
   /** The time the process was ended. */
-  Date getEndTime();
+  @Nullable Date getEndTime();
 
   /** The time the historic process instance will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /** The difference between {@link #getEndTime()} and {@link #getStartTime()} . */
-  Long getDurationInMillis();
+  @Nullable Long getDurationInMillis();
 
   /**
    * Reference to the activity in which this process instance ended.
@@ -78,17 +79,17 @@ public interface HistoricProcessInstance {
    *             to query for end events instead.
    */
   @Deprecated(since = "1.0")
-  String getEndActivityId();
+  @Nullable String getEndActivityId();
 
   /** The authenticated user that started this process instance.
    * @see IdentityService#setAuthenticatedUserId(String) */
-  String getStartUserId();
+  @Nullable String getStartUserId();
 
   /** The start activity. */
-  String getStartActivityId();
+  @Nullable String getStartActivityId();
 
   /** Obtains the reason for the process instance's deletion. */
-  String getDeleteReason();
+  @Nullable String getDeleteReason();
 
   /**
    * The process instance id of a potential super process instance or {@code null} if no super process instance exists
@@ -127,10 +128,10 @@ public interface HistoricProcessInstance {
    *  STATE_INTERNALLY_TERMINATED - terminated internally, for instance by terminating boundary event
    * </p>
    */
-  String getState();
+  @Nullable String getState();
 
   /**
    * The id of the original process instance which was restarted.
   */
-  String getRestartedProcessInstanceId();
+  @Nullable String getRestartedProcessInstanceId();
 }

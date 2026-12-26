@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.HistoryService;
@@ -42,7 +43,7 @@ import org.operaton.bpm.engine.runtime.Job;
  * @author Roman Smirnov
  *
  */
-public interface HistoricJobLog {
+public @NullMarked interface HistoricJobLog {
 
   /**
    * Returns the unique identifier for <code>this</code> historic job log.
@@ -62,7 +63,7 @@ public interface HistoricJobLog {
   /**
    * Returns the due date of the associated job when <code>this</code> log occurred.
    */
-  Date getJobDueDate();
+  @Nullable Date getJobDueDate();
 
   /**
    * Returns the retries of the associated job before the associated job has
@@ -84,63 +85,63 @@ public interface HistoricJobLog {
    * use {@link HistoryService#getHistoricJobLogExceptionStacktrace(String)}
    * </p>
    */
-  String getJobExceptionMessage();
+  @Nullable String getJobExceptionMessage();
 
   /**
    * Returns the id of the job definition on which the associated job was created.
    */
-  String getJobDefinitionId();
+  @Nullable String getJobDefinitionId();
 
   /**
    * Returns the job definition type of the associated job.
    */
-  String getJobDefinitionType();
+  @Nullable String getJobDefinitionType();
 
   /**
    * Returns the job definition configuration type of the associated job.
    */
-  String getJobDefinitionConfiguration();
+  @Nullable String getJobDefinitionConfiguration();
 
   /**
    * Returns the id of the activity on which the associated job was created.
    */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /**
    * Returns the id of the activity on which the last exception occurred.
    */
-  String getFailedActivityId();
+  @Nullable String getFailedActivityId();
 
   /**
    * Returns the specific execution id on which the associated job was created.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * Returns the specific root process instance id of the process instance
    * on which the associated job was created.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /**
    * Returns the specific process instance id on which the associated job was created.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * Returns the specific process definition id on which the associated job was created.
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Returns the specific process definition key on which the associated job was created.
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * Returns the specific deployment id on which the associated job was created.
    */
-  String getDeploymentId();
+  @Nullable String getDeploymentId();
 
   /**
    * Returns the id of the tenant this job log entry belongs to. Can be <code>null</code>
@@ -151,7 +152,7 @@ public interface HistoricJobLog {
   /**
    * Returns the name of the host where the Process Engine that added this job log runs.
    */
-  String getHostname();
+  @Nullable String getHostname();
 
   /**
    * Returns <code>true</code> when <code>this</code> log represents
@@ -178,12 +179,12 @@ public interface HistoricJobLog {
   boolean isDeletionLog();
 
   /** The time the historic job log will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /**
    * Returns the ID of the batch associated with the job or {@code null} if no batch is associated with the job.
    * @return the ID of the batch associated with the job
    */
-  String getBatchId();
+  @Nullable String getBatchId();
 
 }

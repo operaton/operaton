@@ -23,10 +23,12 @@ import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.el.Expression;
 
+import static java.util.Collections.emptyList;
+
 public @NullMarked class FailedJobRetryConfiguration {
 
   protected int retries;
-  protected @Nullable List<String> retryIntervals;
+  protected List<String> retryIntervals = emptyList();
   protected @Nullable Expression expression;
 
   public FailedJobRetryConfiguration(Expression expression) {
@@ -42,7 +44,7 @@ public @NullMarked class FailedJobRetryConfiguration {
     return retries;
   }
 
-  public @Nullable List<String> getRetryIntervals() {
+  public List<String> getRetryIntervals() {
     return retryIntervals;
   }
 

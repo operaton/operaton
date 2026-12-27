@@ -19,6 +19,10 @@
   color: "#0075ca"
   description: "Architectural Decision Record (ADR) documentation"
 
+- name: "documentation:javadoc"
+  color: "#0075ca"
+  description: "Javadoc improvements following docs/api/javadoc-guidelines.md"
+
 - name: "idea"
   color: "#9BDF57"
   description: "New feature idea for Operaton"
@@ -305,3 +309,8 @@
 - name: "backport:patch-release"
   color: "#57589D"
   description: "Should be ported back to the latest feature release branch."
+
+# CI
+- name: "ci:skip-build"
+  color: "#ededed"
+  description: "Skip the PR build and integration tests (e.g. comment-only changes)"

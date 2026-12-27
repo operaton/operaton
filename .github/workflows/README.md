@@ -20,6 +20,9 @@ serves a specific purpose in the CI/CD pipeline.
   against the staged artifacts.
 - **Triggers**:
     - On pull request to the `main`, `release/**` and `staging/**` branches (with certain paths ignored)
+- **Skipping**: With the label `ci:skip-build` all jobs are skipped, for changes that do not need a build such as
+  comment-only Javadoc PRs. The label is read from the event that started the run, so after removing it, push a commit or
+  close and reopen the PR to run the build; a re-run of the skipped run still sees the label.
 - **Jobs**:
     - `prepare`: Runs `.github/actions/prepare-build`, which derives build shortcuts from the changed files, actor and branch:
       `skip_tests` (Dependabot GitHub Actions / npm PRs), `skip_engine_tests` (no engine-related change) and `changed_modules`

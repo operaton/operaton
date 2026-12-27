@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface MigratingInstance {
+public @NullMarked interface MigratingInstance {
 
   boolean isDetached();
 

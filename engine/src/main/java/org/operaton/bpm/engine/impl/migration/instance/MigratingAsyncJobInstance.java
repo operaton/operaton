@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.migration.instance;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.jobexecutor.AsyncContinuationJobHandler.AsyncContinuationConfiguration;
 import org.operaton.bpm.engine.impl.jobexecutor.MessageJobDeclaration;
@@ -34,9 +37,9 @@ import org.operaton.bpm.engine.management.JobDefinition;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingAsyncJobInstance extends MigratingJobInstance {
+public @NullMarked class MigratingAsyncJobInstance extends MigratingJobInstance {
 
-  public MigratingAsyncJobInstance(JobEntity jobEntity, JobDefinitionEntity jobDefinitionEntity, ScopeImpl targetScope) {
+  public MigratingAsyncJobInstance(JobEntity jobEntity, @Nullable JobDefinitionEntity jobDefinitionEntity, ScopeImpl targetScope) {
     super(jobEntity, jobDefinitionEntity, targetScope);
   }
 

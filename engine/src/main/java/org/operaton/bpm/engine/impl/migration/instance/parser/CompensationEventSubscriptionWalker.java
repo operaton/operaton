@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.bpmn.helper.CompensationUtil;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
 import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
@@ -35,7 +37,7 @@ import static java.util.Collections.emptyList;
  *
  * @author Thorben Lindhauer
  */
-public class CompensationEventSubscriptionWalker extends ReferenceWalker<EventSubscriptionEntity> {
+public @NullMarked class CompensationEventSubscriptionWalker extends ReferenceWalker<EventSubscriptionEntity> {
 
   public CompensationEventSubscriptionWalker(Collection<MigratingActivityInstance> collection) {
     super(collectCompensationEventSubscriptions(collection));

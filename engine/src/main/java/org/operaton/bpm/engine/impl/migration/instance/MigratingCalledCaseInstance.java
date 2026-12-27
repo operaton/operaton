@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmmn.entity.runtime.CaseExecutionEntity;
 import org.operaton.bpm.engine.impl.migration.MigrationLogger;
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.impl.migration.MigrationLogger;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingCalledCaseInstance implements MigratingInstance {
+public @NullMarked class MigratingCalledCaseInstance implements MigratingInstance {
 
   public static final MigrationLogger MIGRATION_LOGGER = ProcessEngineLogger.MIGRATION_LOGGER;
 

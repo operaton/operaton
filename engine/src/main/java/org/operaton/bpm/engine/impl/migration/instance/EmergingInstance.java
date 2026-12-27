@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 
 /**
  * Represents a instance which will be created by a migration, i.e.
  * new event subscriptions or jobs.
  */
-public interface EmergingInstance {
+public @NullMarked interface EmergingInstance {
 
   /**
    * Creates this instance and attachs it to the given execution.

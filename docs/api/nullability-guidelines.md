@@ -112,6 +112,9 @@ Work outward from the declaration. Do not stop at the method body.
 5. **Mind the lifecycle.** A field assigned in an `init()` method, by a setter or by dependency injection is
    nullable until then, even if it is always set in a running engine. `ProcessEngineConfigurationImpl` is the
    prominent case ([Section 9](#9-internal-api-used-by-engine-plugins)).
+   A collection field set this way can instead be initialized to an empty collection (`emptyList()`, `emptySet()`,
+   `emptyMap()`, `new HashMap<>()`) and stay non-null, provided no code path assigns `null` to it or checks it for
+   `null`. Only then is the empty collection behavior-neutral; otherwise the field is `@Nullable`.
 6. **Read the tests.** A test that passes `null` and expects a result documents that `null` is accepted. A test that
    expects a `NullValueException` or `NotValidException` documents that the parameter is non-null *and* which
    exception the check must keep throwing.
@@ -178,9 +181,14 @@ Rules for hard checks:
 
 - Never add a check where `null` did not fail before. A check in front of a call that merely *passes the value on*
   is a behavior change, because the callee may have handled `null`.
-- Never add a check to a getter that returns a field. Getters of lazily initialized state return `@Nullable`; the
-  check goes to the call site that needs the value
-  ([Section 9](#9-internal-api-used-by-engine-plugins)).
+- A getter that returns a nullable field may check it with `ensureNotNull` and declare a non-null return type, but
+  only when all of the following hold: the field is non-null whenever the getter can be reached, every caller needs
+  a non-null value, the class is not one that engine plugins call before initialization
+  ([Section 9](#9-internal-api-used-by-engine-plugins)), and the proof of [Section 4](#4-deciding-whether-something-is-nullable)
+  covers every caller. Otherwise the getter returns `@Nullable` and the check goes to the call site that needs the
+  value. The pull request description names the callers that were checked.
+- A getter of state that is assigned during initialization, or that plugins may read before initialization, never
+  throws. It returns `@Nullable`.
 - Never remove an existing `null` check, and never change its exception type or message, unless every caller is
   proven to pass non-null. A removed check needs the proof in the pull request description.
 - Use `EnsureUtil.ensureNotNull(...)` where the failure can reach a user of the engine API: it throws
@@ -300,7 +308,9 @@ behavior far from the changed line; the unit tests of the engine are the only pl
 - [ ] Overrides and implementations in all modules are consistent with the annotated supertype.
 - [ ] Every added check sits directly in front of an unconditional dereference; no check was removed, and no
       exception type or message changed.
-- [ ] No getter of lazily initialized state throws.
+- [ ] No getter of state that is assigned during initialization, or that plugins read before it, throws.
+- [ ] Collection fields that are set after construction are initialized to an empty collection only where no code
+      path depends on `null`; otherwise they are `@Nullable`.
 - [ ] Public API: identifiers of persisted objects are non-null; parameters that accept `null` are `@Nullable`;
       tightened contracts are listed in the description.
 - [ ] Types used by engine plugins were checked against plugin usage.

@@ -18,13 +18,23 @@ package org.operaton.bpm.engine.impl.cfg;
 
 
 /**
+ * The points in the life of a transaction at which a {@link TransactionListener} can be invoked.
+ *
+ * <p>With transactions that are managed outside the engine (JTA or Spring), listeners for {@link #ROLLINGBACK}
+ * are invoked from the before-completion callback of the transaction, which does not check the outcome of the
+ * transaction.</p>
+ *
  * @author Tom Baeyens
  */
 public enum TransactionState {
 
+  /** The transaction has been committed. */
   COMMITTED,
+  /** The transaction has been rolled back. */
   ROLLED_BACK,
+  /** The transaction is about to be committed. */
   COMMITTING,
+  /** The transaction is about to be rolled back. */
   ROLLINGBACK
 
 }

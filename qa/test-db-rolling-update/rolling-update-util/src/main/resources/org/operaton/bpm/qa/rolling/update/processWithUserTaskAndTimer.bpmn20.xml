@@ -16,7 +16,7 @@
     <bpmn:boundaryEvent id="BoundaryEvent_0x4cd5k" attachedToRef="Task_1vsjcui">
       <bpmn:outgoing>SequenceFlow_0psloxe</bpmn:outgoing>
       <bpmn:timerEventDefinition>
-        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT2M</bpmn:timeDuration>
+        <bpmn:timeDuration xsi:type="bpmn:tFormalExpression">PT1H</bpmn:timeDuration>
       </bpmn:timerEventDefinition>
     </bpmn:boundaryEvent>
     <bpmn:endEvent id="EndEvent_1eevm2p" name="End2">

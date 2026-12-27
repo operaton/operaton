@@ -41,15 +41,15 @@ class CompleteProcessWithUserTaskAndTimerTest extends AbstractRollingUpdateTestC
     //given a process instance with user task and timer boundary event
     Job job = rule.jobQuery().singleResult();
     assertThat(job).isNotNull();
-    //job is not available since timer is set to 2 mintues in the future
+    //job is not available since timer is set to one hour in the future
     assertThat(!job.isSuspended()
             && job.getRetries() > 0
             && (job.getDuedate() == null
                 || ClockUtil.getCurrentTime().after(job.getDuedate())))
             .isFalse();
 
-    //when time is incremented by five minutes
-    ClockUtil.setCurrentTime(new Date(ClockUtil.getCurrentTime().getTime() + 60 * 1000 * 5));
+    //when time is moved past the due date of the timer
+    ClockUtil.setCurrentTime(new Date(job.getDuedate().getTime() + 60 * 1000));
 
     //then job is available and timer should executed and process instance ends
     job = rule.jobQuery().singleResult();

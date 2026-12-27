@@ -16,36 +16,17 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance.parser;
 
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-
-import org.operaton.bpm.engine.impl.ActivityExecutionTreeMapping;
+import java.util.*;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.ActivityExecutionTreeMapping;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.DbEntity;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingEventScopeInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingExternalTaskInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingJobInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingProcessElementInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingProcessInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingScopeInstance;
-import org.operaton.bpm.engine.impl.migration.instance.MigratingTransitionInstance;
+import org.operaton.bpm.engine.impl.migration.instance.*;
 import org.operaton.bpm.engine.impl.migration.validation.instance.MigratingProcessInstanceValidationReportImpl;
-import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.ExternalTaskEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.IncidentEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.JobDefinitionEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
-import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
+import org.operaton.bpm.engine.impl.persistence.entity.*;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 import org.operaton.bpm.engine.impl.pvm.process.ProcessDefinitionImpl;
 import org.operaton.bpm.engine.impl.util.StringUtil;
@@ -53,6 +34,10 @@ import org.operaton.bpm.engine.migration.MigrationInstruction;
 import org.operaton.bpm.engine.migration.MigrationPlan;
 import org.operaton.bpm.engine.runtime.TransitionInstance;
 import org.operaton.commons.utils.CollectionUtil;
+
+import static java.util.Collections.emptyMap;
+import static java.util.Collections.emptySet;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Thorben Lindhauer
@@ -67,16 +52,16 @@ public @NullMarked class MigratingInstanceParseContext {
   protected Map<String, MigratingJobInstance> migratingJobs = new HashMap<>();
   protected Map<String, MigratingExternalTaskInstance> migratingExternalTasks = new HashMap<>();
 
-  protected @Nullable Collection<EventSubscriptionEntity> eventSubscriptions;
-  protected @Nullable Collection<IncidentEntity> incidents;
-  protected @Nullable Collection<JobEntity> jobs;
-  protected @Nullable Collection<TaskEntity> tasks;
-  protected @Nullable Collection<ExternalTaskEntity> externalTasks;
-  protected @Nullable Collection<VariableInstanceEntity> variables;
+  protected Collection<EventSubscriptionEntity> eventSubscriptions = emptySet();
+  protected Collection<IncidentEntity> incidents = emptySet();
+  protected Collection<JobEntity> jobs = emptySet();
+  protected Collection<TaskEntity> tasks = emptySet();
+  protected Collection<ExternalTaskEntity> externalTasks = emptySet();
+  protected Collection<VariableInstanceEntity> variables = emptySet();
 
   protected ProcessDefinitionEntity sourceProcessDefinition;
   protected ProcessDefinitionEntity targetProcessDefinition;
-  protected @Nullable Map<String, List<JobDefinitionEntity>> targetJobDefinitions;
+  protected Map<String, List<JobDefinitionEntity>> targetJobDefinitions = emptyMap();
   protected ActivityExecutionTreeMapping mapping;
   protected Map<String, List<MigrationInstruction>> instructionsBySourceScope;
 
@@ -88,7 +73,7 @@ public @NullMarked class MigratingInstanceParseContext {
       ExecutionEntity processInstance,
       ProcessDefinitionEntity targetProcessDefinition) {
     this.parser = parser;
-    this.sourceProcessDefinition = processInstance.getProcessDefinition();
+    this.sourceProcessDefinition = requireNonNull(processInstance.getProcessDefinition());
     this.targetProcessDefinition = targetProcessDefinition;
     this.migratingProcessInstance = new MigratingProcessInstance(processInstance.getId(), sourceProcessDefinition, targetProcessDefinition);
     this.mapping = new ActivityExecutionTreeMapping(Context.getCommandContext(), processInstance.getId());
@@ -208,7 +193,7 @@ public @NullMarked class MigratingInstanceParseContext {
     if (jobDefinitionsForActivity != null) {
       for (JobDefinitionEntity jobDefinition : jobDefinitionsForActivity) {
         if (jobHandlerType.equals(jobDefinition.getJobType())) {
-          // assuming there is no more than one job definition per pair of activity and type
+          // assuming there is no more than one job definition per a pair of activity and type
           return jobDefinition;
         }
       }

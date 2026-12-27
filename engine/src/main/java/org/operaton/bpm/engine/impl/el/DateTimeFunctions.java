@@ -19,13 +19,14 @@ package org.operaton.bpm.engine.impl.el;
 import java.util.Date;
 
 import org.joda.time.DateTime;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.util.ClockUtil;
 
 /**
  * @author Sebastian Menski
  */
-public final class DateTimeFunctions {
+public final @NullMarked class DateTimeFunctions {
   public static final String NOW = "now";
   public static final String DATE_TIME = "dateTime";
 

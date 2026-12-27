@@ -18,14 +18,19 @@ package org.operaton.bpm.engine.impl.interceptor;
 
 import java.lang.reflect.UndeclaredThrowableException;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * Base interceptor class for handling transactions for a command. Provides a
  * general template method to handle the transaction-based calls for a command
  * execution.
  */
-public abstract class AbstractTransactionInterceptor extends CommandInterceptor {
+public abstract @NullMarked class AbstractTransactionInterceptor extends CommandInterceptor {
 
   protected final boolean requiresNew;
   protected ProcessEngineConfigurationImpl processEngineConfiguration;
@@ -37,7 +42,7 @@ public abstract class AbstractTransactionInterceptor extends CommandInterceptor 
   }
 
   @Override
-  public <T> T execute(Command<T> command) {
+  public <T> @Nullable T execute(Command<T> command) {
     Object oldTx = null;
     try {
       boolean existing = isExisting();
@@ -50,7 +55,7 @@ public abstract class AbstractTransactionInterceptor extends CommandInterceptor 
       }
       T result;
       try {
-        result = next.execute(command);
+        result = requireNonNull(next).execute(command);
       } catch (RuntimeException ex) {
         doRollback(isNew);
         throw ex;
@@ -74,10 +79,10 @@ public abstract class AbstractTransactionInterceptor extends CommandInterceptor 
     throw new TransactionException("Unable to commit transaction", rollbackException);
   }
 
-  protected abstract void doResume(Object oldTx);
+  protected abstract void doResume(@Nullable Object oldTx);
   protected abstract void doCommit();
   protected abstract void doRollback(boolean isNew);
   protected abstract void doBegin();
-  protected abstract Object doSuspend();
+  protected abstract @Nullable Object doSuspend();
   protected abstract boolean isExisting();
 }

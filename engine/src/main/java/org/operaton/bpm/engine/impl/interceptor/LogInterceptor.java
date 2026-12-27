@@ -16,22 +16,27 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
+
+import static java.util.Objects.requireNonNull;
 
 
 /**
  * @author Tom Baeyens
  */
-public class LogInterceptor extends CommandInterceptor {
+public @NullMarked class LogInterceptor extends CommandInterceptor {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
   @Override
-  public <T> T execute(Command<T> command) {
+  public <T> @Nullable T execute(Command<T> command) {
     LOG.debugStartingCommand(command);
     try {
-      return next.execute(command);
+      return requireNonNull(next).execute(command);
     }
     finally {
       LOG.debugFinishingCommand(command);

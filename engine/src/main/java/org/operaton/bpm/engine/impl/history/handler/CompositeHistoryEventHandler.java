@@ -26,7 +26,8 @@ import org.operaton.bpm.engine.impl.util.EnsureUtil;
 
 /**
  * A {@link HistoryEventHandler} implementation which delegates to a list of
- * {@link HistoryEventHandler}.
+ * {@link HistoryEventHandler}. The handlers are called in the order in which they were added. An exception
+ * thrown by a handler is not caught, so the handlers after it do not receive the event.
  *
  * @author Alexander Tyatenkov
  *

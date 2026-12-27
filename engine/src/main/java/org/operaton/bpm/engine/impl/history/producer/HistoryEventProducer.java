@@ -37,6 +37,14 @@ import org.operaton.bpm.engine.task.IdentityLink;
  * responsible for extracting data from the runtime structures
  * (Executions, Tasks, ...) and adding the data to a {@link HistoryEvent}.
  *
+ * <p>The events it returns are passed to the
+ * {@link org.operaton.bpm.engine.impl.history.handler.HistoryEventHandler} of the engine. A custom producer is
+ * set with
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setHistoryEventProducer(HistoryEventProducer)}
+ * before the engine is initialized; otherwise the engine uses a {@link CacheAwareHistoryEventProducer}. To add
+ * data to the standard events or to change them, extend that class or {@link DefaultHistoryEventProducer}
+ * instead of implementing this interface from scratch.</p>
+ *
  * @author Daniel Meyer
  * @author Marcel Wieczorek
  * @author Ingo Richtsmeier
@@ -175,7 +183,7 @@ public interface HistoryEventProducer {
    * Creates the history event fired when a variable is <strong>created</strong>.
    *
    * @param variableInstance the runtime variable instance
-   * @param the scope to which the variable is linked
+   * @param sourceVariableScope the variable scope on which the variable was set
    * @return the history event
    */
   HistoryEvent createHistoricVariableCreateEvt(VariableInstanceEntity variableInstance, VariableScope sourceVariableScope);
@@ -184,7 +192,7 @@ public interface HistoryEventProducer {
    * Creates the history event fired when a variable is <strong>updated</strong>.
    *
    * @param variableInstance the runtime variable instance
-   * @param the scope to which the variable is linked
+   * @param sourceVariableScope the variable scope on which the variable was set
    * @return the history event
    */
   HistoryEvent createHistoricVariableUpdateEvt(VariableInstanceEntity variableInstance, VariableScope sourceVariableScope);
@@ -193,7 +201,6 @@ public interface HistoryEventProducer {
    * Creates the history event fired when a variable is <strong>migrated</strong>.
    *
    * @param variableInstance the runtime variable instance
-   * @param the scope to which the variable is linked
    * @return the history event
    */
   HistoryEvent createHistoricVariableMigrateEvt(VariableInstanceEntity variableInstance);
@@ -201,8 +208,8 @@ public interface HistoryEventProducer {
   /**
    * Creates the history event fired when a variable is <strong>deleted</strong>.
    *
-   * @param variableInstance
-   * @param variableScopeImpl
+   * @param variableInstance the runtime variable instance
+   * @param sourceVariableScope the variable scope on which the variable was removed
    * @return the history event
    */
   HistoryEvent createHistoricVariableDeleteEvt(VariableInstanceEntity variableInstance, VariableScope sourceVariableScope);
@@ -212,10 +219,10 @@ public interface HistoryEventProducer {
   /**
    * Creates the history event fired when a form property is <strong>updated</strong>.
    *
-   * @param processInstance the id for the process instance
+   * @param execution the execution the form was submitted for
    * @param propertyId the id of the form property
    * @param propertyValue the value of the form property
-   * @param taskId
+   * @param taskId the id of the task whose form was submitted, or {@code null} for a start form
    * @return the history event
    */
   HistoryEvent createFormPropertyUpdateEvt(ExecutionEntity execution, String propertyId, String propertyValue, String taskId);

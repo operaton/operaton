@@ -25,17 +25,23 @@ import java.io.Serializable;
  * See {@link HistoryEventTypes} for a set of built-in events
  * </p>
  *
+ * <p>
+ * A type identifies the kind of entity an event is about and what happened to it. It is what a
+ * {@link org.operaton.bpm.engine.impl.history.HistoryLevel} decides on, and its event name is available from
+ * {@link HistoryEvent#getEventType()}.
+ * </p>
+ *
  * @author Daniel Meyer
  */
 public interface HistoryEventType extends Serializable {
 
   /**
-   * The type of the entity.
+   * The type of the entity, for example {@code "process-instance"} or {@code "task-instance"}.
    */
   String getEntityType();
 
   /**
-   * The name of the event fired on the entity
+   * The name of the event fired on the entity, for example {@code "start"} or {@code "end"}.
    */
   String getEventName();
 

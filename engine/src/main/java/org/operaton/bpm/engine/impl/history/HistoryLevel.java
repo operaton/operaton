@@ -25,7 +25,8 @@ import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
 
 /**
  * The history level controls what kind of data is logged to the history database.
- * More formally, it controls which history events are produced by the {@link HistoryEventProducer}.
+ * More formally, it controls which history events are produced by the
+ * {@link org.operaton.bpm.engine.impl.history.producer.HistoryEventProducer}.
  *
  * <p>
  * <strong>Built-in history levels:</strong> The process engine provides a set of built-in history levels
@@ -58,13 +59,22 @@ import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
  */
 public interface HistoryLevel {
 
+  /** Produces no history events. */
   HistoryLevel HISTORY_LEVEL_NONE = new HistoryLevelNone();
+  /** Produces the events of {@link HistoryLevelActivity}. */
   HistoryLevel HISTORY_LEVEL_ACTIVITY = new HistoryLevelActivity();
+  /** Produces the events of {@link #HISTORY_LEVEL_ACTIVITY} and those added by {@link HistoryLevelAudit}. */
   HistoryLevel HISTORY_LEVEL_AUDIT = new HistoryLevelAudit();
+  /** Produces all history events. */
   HistoryLevel HISTORY_LEVEL_FULL = new HistoryLevelFull();
 
   /** An unique id identifying the history level.
    * The id is used internally to uniquely identify the history level and also stored in the database.
+   *
+   * <p>The built-in history levels use the ids 0 to 3. The id of the configured history level is written to
+   * the database when an engine first starts on it. On every later start it is compared with the configured
+   * level, and the engine fails to start if the ids differ or if no history level with the stored id is
+   * registered. The id of a custom history level must therefore remain stable.</p>
    */
   int getId();
 

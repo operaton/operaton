@@ -182,12 +182,20 @@ public class TopicSubscriptionManager implements Runnable {
   }
 
   protected void subscribe(TopicSubscription subscription) {
-    if (!subscriptions.addIfAbsent(subscription)) {
-      String topicName = subscription.getTopicName();
-      throw LOG.topicNameAlreadySubscribedException(topicName);
-    }
+    // Add and signal atomically. Otherwise, the acquisition thread could already have processed the
+    // new subscription and be waiting when the signal arrives, which would cut its backoff short.
+    ACQUISITION_MONITOR.lock();
+    try {
+      if (!subscriptions.addIfAbsent(subscription)) {
+        String topicName = subscription.getTopicName();
+        throw LOG.topicNameAlreadySubscribedException(topicName);
+      }
 
-    resume();
+      resume();
+    }
+    finally {
+      ACQUISITION_MONITOR.unlock();
+    }
   }
 
   protected void unsubscribe(TopicSubscriptionImpl subscription) {

@@ -17,13 +17,30 @@
 package org.operaton.bpm.engine.delegate;
 
 /**
+ * Base interface of listeners that are notified when a variable is created, updated or deleted.
+ *
+ * <p>The engine invokes variable listeners for CMMN cases only; implement {@link CaseVariableListener} for that.
+ * There is no variable listener for BPMN processes: a listener registered on a BPMN activity is not invoked.
+ * To react to variable changes in a process, use a conditional event.</p>
+ *
+ * @param <T> the type of variable instance the listener is notified about
  * @author Thorben Lindhauer
  */
 public interface VariableListener<T extends DelegateVariableInstance<?>> {
 
+  /** Event name for the creation of a variable. */
   String CREATE = "create";
+  /** Event name for the change of the value of an existing variable. */
   String UPDATE = "update";
+  /** Event name for the removal of a variable. */
   String DELETE = "delete";
 
+  /**
+   * Invoked when a variable event occurs for which this listener is registered.
+   *
+   * @param variableInstance the variable the event occurred on, with the
+   *        {@link DelegateVariableInstance#getEventName() event name} and the execution that caused the event
+   * @throws Exception if the listener fails, which fails the operation that changed the variable
+   */
   void notify(T variableInstance) throws Exception;
 }

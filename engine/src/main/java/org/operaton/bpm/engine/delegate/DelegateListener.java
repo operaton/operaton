@@ -17,6 +17,10 @@
 package org.operaton.bpm.engine.delegate;
 
 /**
+ * Common base of the listeners that are notified about events on an execution: {@link ExecutionListener} for
+ * BPMN processes and {@link CaseExecutionListener} for CMMN cases. Implement one of these, not this interface.
+ *
+ * @param <T> the type of execution the listener is notified about
  * @author Daniel Meyer
  * @author Roman Smirnov
  * @author Sebastian Menski
@@ -24,6 +28,12 @@ package org.operaton.bpm.engine.delegate;
  */
 public interface DelegateListener<T extends BaseDelegateExecution> {
 
+  /**
+   * Invoked when the event occurs for which this listener is registered.
+   *
+   * @param instance the execution the event occurs on
+   * @throws Exception if the listener fails; the remaining listeners of the event are then not invoked
+   */
   void notify(T instance) throws Exception;
 
 }

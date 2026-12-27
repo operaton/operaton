@@ -19,12 +19,24 @@ package org.operaton.bpm.engine.delegate;
 import org.operaton.bpm.engine.runtime.VariableInstance;
 
 /**
+ * The variable a {@link VariableListener} is notified about, together with the event that occurred. It is a
+ * snapshot of the variable at the time of the event.
+ *
+ * @param <T> the type of execution that caused the event
  * @author Thorben Lindhauer
  *
  */
 public interface DelegateVariableInstance<T extends BaseDelegateExecution> extends VariableInstance, ProcessEngineServicesAware {
 
+  /**
+   * Returns the event that caused the listener to be notified: {@link VariableListener#CREATE},
+   * {@link VariableListener#UPDATE} or {@link VariableListener#DELETE}.
+   */
   String getEventName();
 
+  /**
+   * Returns the execution on which the variable was set or removed. This is not necessarily the execution that
+   * holds the variable, which can be an ancestor.
+   */
   T getSourceExecution();
 }

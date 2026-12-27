@@ -35,6 +35,8 @@ import org.operaton.bpm.engine.migration.MigrationInstruction;
 import org.operaton.bpm.engine.runtime.ActivityInstance;
 import org.operaton.bpm.engine.runtime.TransitionInstance;
 
+import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+
 /**
  * @author Thorben Lindhauer
  *
@@ -62,7 +64,8 @@ public @NullMarked class MigratingProcessInstance {
     this.targetDefinition = targetDefinition;
   }
 
-  public @Nullable MigratingActivityInstance getRootInstance() {
+  public MigratingActivityInstance getRootInstance() {
+    ensureNotNull("rootInstance", rootInstance);
     return rootInstance;
   }
 

@@ -33,10 +33,16 @@ concurrency:
   group: "${{ github.workflow }}-${{ github.ref }}"
   cancel-in-progress: true
 
+# The label ci:skip-build skips the whole pipeline (for example for comment-only
+# Javadoc PRs). The three root jobs check it; all other jobs depend on them and
+# are skipped with them. The label is read from the event payload: after
+# removing it, push a commit or close and reopen the PR to run the build, since
+# a re-run reuses the labels of the original event.
 jobs:
   determine-pr-config:
     name: Determine PR Configuration
     runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-build') }}
     permissions:
       contents: read
     outputs:
@@ -166,6 +172,7 @@ jobs:
   prepare:
     name: Prepare Build
     runs-on: ubuntu-slim
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-build') }}
     continue-on-error: true
     permissions:
       contents: read
@@ -564,6 +571,7 @@ jobs:
   webapps-neo-frontend:
     name: Webapps Neo Frontend
     runs-on: ubuntu-latest
+    if: ${{ !contains(github.event.pull_request.labels.*.name, 'ci:skip-build') }}
     permissions:
       contents: read
     env:

@@ -20,19 +20,19 @@ import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * Aggregated information on deployment ids and the number of related resources
  */
-public class DeploymentMapping {
+public @NullMarked class DeploymentMapping {
   protected static final String NULL_ID = "$NULL";
 
   protected String deploymentId;
   protected int count;
 
-  public DeploymentMapping(String deploymentId, int count) {
+  public DeploymentMapping(@Nullable String deploymentId, int count) {
     this.deploymentId = deploymentId == null ? NULL_ID : deploymentId;
     this.count = count;
   }
@@ -45,7 +45,7 @@ public class DeploymentMapping {
     return count;
   }
 
-  public List<String> getIds(@NonNull List<String> ids) {
+  public List<String> getIds(List<String> ids) {
     return ids.subList(0, count);
   }
 
@@ -64,7 +64,7 @@ public class DeploymentMapping {
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (this == obj) {
       return true;
     }

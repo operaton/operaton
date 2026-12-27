@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.batch;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchSeedJobHandler.BatchSeedJobConfiguration;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ConstantValueProvider;
@@ -31,7 +34,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.MessageEntity;
  * Job declaration for batch seed jobs. The batch seed job
  * creates all batch jobs required to complete the batch.
  */
-public class BatchSeedJobDeclaration extends JobDeclaration<BatchEntity, MessageEntity> {
+public @NullMarked class BatchSeedJobDeclaration extends JobDeclaration<BatchEntity, MessageEntity> {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -39,7 +42,7 @@ public class BatchSeedJobDeclaration extends JobDeclaration<BatchEntity, Message
     super(BatchSeedJobHandler.TYPE);
   }
 
-  protected ExecutionEntity resolveExecution(BatchEntity batch) {
+  protected @Nullable ExecutionEntity resolveExecution(BatchEntity batch) {
     return null;
   }
 
@@ -53,7 +56,7 @@ public class BatchSeedJobDeclaration extends JobDeclaration<BatchEntity, Message
   }
 
   @Override
-  protected String resolveJobDefinitionId(BatchEntity batch) {
+  protected @Nullable String resolveJobDefinitionId(BatchEntity batch) {
     return batch.getSeedJobDefinitionId();
   }
 

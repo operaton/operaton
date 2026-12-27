@@ -18,10 +18,13 @@ package org.operaton.bpm.engine.impl.batch.update;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchConfiguration;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 
-public class UpdateProcessInstancesSuspendStateBatchConfiguration extends BatchConfiguration {
+public @NullMarked class UpdateProcessInstancesSuspendStateBatchConfiguration extends BatchConfiguration {
 
 
   protected final boolean suspended;
@@ -31,7 +34,7 @@ public class UpdateProcessInstancesSuspendStateBatchConfiguration extends BatchC
   }
 
   public UpdateProcessInstancesSuspendStateBatchConfiguration(List<String> ids,
-      DeploymentMappings mappings, boolean suspended) {
+      @Nullable DeploymentMappings mappings, boolean suspended) {
     super(ids, mappings);
     this.suspended = suspended;
   }

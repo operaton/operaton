@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.batch.externaltask;
 import java.util.List;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.batch.AbstractBatchConfigurationObjectConverter;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappingJsonConverter;
@@ -26,7 +27,7 @@ import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 import org.operaton.bpm.engine.impl.batch.SetRetriesBatchConfiguration;
 import org.operaton.bpm.engine.impl.util.JsonUtil;
 
-public class SetExternalTaskRetriesBatchConfigurationJsonConverter
+public @NullMarked class SetExternalTaskRetriesBatchConfigurationJsonConverter
   extends AbstractBatchConfigurationObjectConverter<SetRetriesBatchConfiguration> {
 
   public static final String EXTERNAL_TASK_IDS = "externalTaskIds";

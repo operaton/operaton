@@ -20,6 +20,7 @@ import java.util.Date;
 import java.util.List;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.batch.AbstractBatchConfigurationObjectConverter;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappingJsonConverter;
@@ -30,7 +31,7 @@ import org.operaton.bpm.engine.impl.util.JsonUtil;
 /**
  * @author Askar Akhmerov
  */
-public class SetJobRetriesBatchConfigurationJsonConverter
+public @NullMarked class SetJobRetriesBatchConfigurationJsonConverter
   extends AbstractBatchConfigurationObjectConverter<SetJobRetriesBatchConfiguration> {
 
   public static final String JOB_IDS = "jobIds";

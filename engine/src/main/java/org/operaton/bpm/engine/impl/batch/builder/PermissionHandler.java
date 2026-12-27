@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.batch.builder;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 
 /**
  * This is a functional interface to pass a callback that performs
  * the permission check.
  */
-public interface PermissionHandler {
+public @NullMarked interface PermissionHandler {
 
   /**
    * Callback that performs the permission check.

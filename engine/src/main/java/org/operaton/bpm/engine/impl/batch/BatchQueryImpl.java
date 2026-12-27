@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.batch;
 import java.io.Serial;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.batch.BatchQuery;
 import org.operaton.bpm.engine.impl.AbstractQuery;
@@ -30,15 +33,15 @@ import org.operaton.bpm.engine.impl.persistence.entity.SuspensionState;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements BatchQuery {
+public @NullMarked class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements BatchQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String batchId;
-  protected String type;
+  protected @Nullable String batchId;
+  protected @Nullable String type;
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
-  protected SuspensionState suspensionState;
+  protected String @Nullable[] tenantIds;
+  protected @Nullable SuspensionState suspensionState;
 
   public BatchQueryImpl(CommandExecutor commandExecutor) {
     super(commandExecutor);
@@ -51,7 +54,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
     return this;
   }
 
-  public String getBatchId() {
+  public @Nullable String getBatchId() {
     return batchId;
   }
 
@@ -62,7 +65,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
     return this;
   }
 
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
 
@@ -74,7 +77,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
     return this;
   }
 
-  public String[] getTenantIds() {
+  public String @Nullable[] getTenantIds() {
     return tenantIds;
   }
 
@@ -101,7 +104,7 @@ public class BatchQueryImpl extends AbstractQuery<BatchQuery, Batch> implements 
     return this;
   }
 
-  public SuspensionState getSuspensionState() {
+  public @Nullable SuspensionState getSuspensionState() {
     return suspensionState;
   }
 

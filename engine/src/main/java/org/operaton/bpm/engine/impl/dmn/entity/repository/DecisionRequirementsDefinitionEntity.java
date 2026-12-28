@@ -151,12 +151,12 @@ public @NullMarked class DecisionRequirementsDefinitionEntity extends DmnDecisio
   }
 
   @Override
-  public void setDeploymentId(@Nullable String deploymentId) {
+  public void setDeploymentId(String deploymentId) {
     this.deploymentId = deploymentId;
   }
 
   @Override
-  public void setDiagramResourceName(@Nullable String diagramResourceName) {
+  public void setDiagramResourceName(String diagramResourceName) {
     this.diagramResourceName = diagramResourceName;
   }
 

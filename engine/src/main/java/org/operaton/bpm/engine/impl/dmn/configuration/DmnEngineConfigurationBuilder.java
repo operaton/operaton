@@ -74,7 +74,7 @@ public @NullMarked class DmnEngineConfigurationBuilder {
     return this;
   }
 
-  public DmnEngineConfigurationBuilder elProvider(@Nullable ElProvider elProvider) {
+  public DmnEngineConfigurationBuilder elProvider(ElProvider elProvider) {
     this.elProvider = elProvider;
 
     return this;

@@ -133,7 +133,7 @@ public @NullMarked class DecisionDefinitionEntity extends DmnDecisionImpl implem
   }
 
   @Override
-  public void setDeploymentId(@Nullable String deploymentId) {
+  public void setDeploymentId(String deploymentId) {
     this.deploymentId = deploymentId;
   }
 
@@ -153,7 +153,7 @@ public @NullMarked class DecisionDefinitionEntity extends DmnDecisionImpl implem
   }
 
   @Override
-  public void setDiagramResourceName(@Nullable String diagramResourceName) {
+  public void setDiagramResourceName(String diagramResourceName) {
     this.diagramResourceName = diagramResourceName;
   }
 

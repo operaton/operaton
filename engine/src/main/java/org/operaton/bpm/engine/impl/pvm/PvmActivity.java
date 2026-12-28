@@ -62,7 +62,7 @@ public @NullMarked interface PvmActivity extends PvmScope {
    * @param transitionId the id of the transition to find
    * @return the transition or {@code null} in case it cannot be found
    */
-  @Nullable PvmTransition findOutgoingTransition(@Nullable String transitionId);
+  @Nullable PvmTransition findOutgoingTransition(String transitionId);
 
   /**
    * @return the list of outgoing sequence flows (transitions)

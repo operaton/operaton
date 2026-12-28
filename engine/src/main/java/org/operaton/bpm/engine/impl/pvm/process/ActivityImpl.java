@@ -87,7 +87,7 @@ public @NullMarked class ActivityImpl extends ScopeImpl implements PvmActivity, 
   }
 
   @Override
-  public @Nullable TransitionImpl findOutgoingTransition(@Nullable String transitionId) {
+  public @Nullable TransitionImpl findOutgoingTransition(String transitionId) {
     return namedOutgoingTransitions.get(transitionId);
   }
 
@@ -116,7 +116,7 @@ public @NullMarked class ActivityImpl extends ScopeImpl implements PvmActivity, 
     return activityBehavior;
   }
 
-  public void setActivityBehavior(@Nullable ActivityBehavior activityBehavior) {
+  public void setActivityBehavior(ActivityBehavior activityBehavior) {
     this.activityBehavior = activityBehavior;
   }
 

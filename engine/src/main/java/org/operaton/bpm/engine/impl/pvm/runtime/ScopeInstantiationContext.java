@@ -55,11 +55,11 @@ public @NullMarked class ScopeInstantiationContext {
     this.instantiationStack = instantiationStack;
   }
 
-  public void setVariables(@Nullable Map<String, Object> variables) {
+  public void setVariables(Map<String, Object> variables) {
     this.variables = variables;
   }
 
-  public void setVariablesLocal(@Nullable Map<String, Object> variablesLocal) {
+  public void setVariablesLocal(Map<String, Object> variablesLocal) {
     this.variablesLocal = variablesLocal;
   }
 }

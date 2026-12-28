@@ -41,5 +41,5 @@ public @NullMarked interface PvmProcessInstance extends PvmExecution {
 
   boolean isEnded();
 
-  void deleteCascade(@Nullable String deleteReason);
+  void deleteCascade(String deleteReason);
 }

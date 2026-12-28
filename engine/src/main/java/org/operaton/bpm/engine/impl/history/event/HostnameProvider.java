@@ -39,9 +39,9 @@ import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 public interface HostnameProvider {
 
   /**
-   * Provides a {@code String} that identifies the host of the given Process Engine.
+   * Provides a {@code String} that identifies the host of the given process engine.
    *
-   * @param processEngineConfiguration of the Process Engine that will run on the current host. Its initialization
+   * @param processEngineConfiguration of the process engine that will run on the current host. Its initialization
    * is not finished when this method is called
    * @return a String identifying the current host
    */

@@ -56,7 +56,7 @@ public @NullMarked class JavaObjectSerializer extends AbstractObjectValueSeriali
   }
 
   @Override
-  protected @Nullable Object deserializeFromByteArray(byte[] bytes, @Nullable String objectTypeName) throws Exception {
+  protected @Nullable Object deserializeFromByteArray(byte[] bytes, String objectTypeName) throws Exception {
     try (ByteArrayInputStream bais = new ByteArrayInputStream(bytes); ObjectInputStream ois = new ClassloaderAwareObjectInputStream(bais)) {
       return ois.readObject();
     }

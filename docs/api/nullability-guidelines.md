@@ -31,6 +31,8 @@
    ([Section 9](#9-internal-api-used-by-engine-plugins)).
 2. **Annotate what the code does, not what it should do.** If a method can return `null` on any path, it is
    `@Nullable`, however rare the path. If a parameter is dereferenced without a check on every path, it is non-null.
+   In internal API, a parameter that no caller passes as `null` is non-null even if the code would tolerate `null`
+   ([Section 4](#prefer-non-null-parameters-in-internal-api)).
 3. **Prove non-null, assume nullable.** Leaving a type unannotated inside `@NullMarked` code is a guarantee. Give it
    only after reading the implementation *and* its callers ([Section 4](#4-deciding-whether-something-is-nullable)).
    When the proof is missing, use `@Nullable` or leave the type `@NullUnmarked`.
@@ -92,6 +94,17 @@ public @NullUnmarked class TopicFetchInstruction implements Serializable {
 
 `@NullUnmarked` is a marker for remaining work, not a way to silence a finding.
 
+### `@NullUnmarked` for types where almost everything is nullable
+
+A type in which almost every member is nullable gains nothing from `@NullMarked`: it would carry `@Nullable` on
+nearly every field, parameter and return type, and promise nothing in return. Keep such a type `@NullUnmarked` and
+leave its members unannotated, apart from the few that are proven non-null (`@NonNull`).
+
+The typical case is a value holder that mirrors nullable database columns, such as `ValueFields` and
+`ValueFieldsImpl`, whose text, long, double and byte array values are each `null` for most variable types. Use this
+sparingly: a type with a handful of nullable members among non-null ones is `@NullMarked` with `@Nullable` where
+needed.
+
 ## 4. Deciding Whether Something Is Nullable
 
 Work outward from the declaration. Do not stop at the method body.
@@ -119,6 +132,25 @@ Work outward from the declaration. Do not stop at the method body.
    that receives such a field accepts `null`.
 
 If the evidence is contradictory, the type is nullable.
+
+### Prefer non-null parameters in internal API
+
+A parameter that merely *tolerates* `null` is not therefore `@Nullable`. In internal API (`impl` packages) a
+parameter is non-null when
+
+- no caller passes `null`, including the callers in engine plugins and other modules,
+- no known subclass or implementation calls or overrides the method with `null`, and
+- `null` has no meaning for the parameter ([step 3](#4-deciding-whether-something-is-nullable)).
+
+For example, the `objectTypeName` of `AbstractObjectValueSerializer#deserializeFromByteArray(byte[], String)` is
+non-null: the engine writes a type name for every serialized object, and deserializing an object of no type makes no
+sense, even though `JavaObjectSerializer` does not read the parameter. The stricter contract documents the intent and
+lets the IDE flag a caller that passes `null` in the future.
+
+This rule does not apply to public API ([Section 8](#8-public-api)), where a parameter that accepts `null` today
+stays `@Nullable` for Kotlin callers, and it never justifies a new runtime check
+([Section 7](#7-runtime-checks)): a non-null annotation on a parameter that the code tolerates as `null` adds no
+check.
 
 ## 5. Notation
 
@@ -296,6 +328,10 @@ behavior far from the changed line; the unit tests of the engine are the only pl
 
 - [ ] Every non-null declaration is backed by the implementation **and** all callers.
 - [ ] `null` with a meaning ("all", "none", "not set") is still accepted where it was accepted before.
+- [ ] Internal API parameters that no caller passes as `null` are non-null, not `@Nullable` because `null` happens
+      to be tolerated.
+- [ ] Types in which almost every member is nullable stay `@NullUnmarked` instead of `@NullMarked` with `@Nullable`
+      everywhere.
 - [ ] `@NullMarked` is at type level; no `package-info.java` was changed by a coding agent.
 - [ ] Overrides and implementations in all modules are consistent with the annotated supertype.
 - [ ] Every added check sits directly in front of an unconditional dereference; no check was removed, and no

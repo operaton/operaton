@@ -111,7 +111,7 @@ public abstract @NullMarked class AbstractObjectValueSerializer extends Abstract
    * @param deserializedObject. Guaranteed not to be {@code null}
    * @return the type name fot the object.
    */
-  protected abstract @Nullable String getTypeNameForDeserialized(Object deserializedObject);
+  protected abstract String getTypeNameForDeserialized(Object deserializedObject);
 
   /**
    * Implementations must return a byte[] representation of the provided object.
@@ -138,7 +138,7 @@ public abstract @NullMarked class AbstractObjectValueSerializer extends Abstract
    * @return the deserialized object
    * @throws Exception in case the object cannot be deserialized
    */
-  protected abstract @Nullable Object deserializeFromByteArray(byte[] object, @Nullable String objectTypeName) throws Exception;
+  protected abstract @Nullable Object deserializeFromByteArray(byte[] object, String objectTypeName) throws Exception;
 
   /**
    * Return true if the serialization is text based. Return false otherwise

@@ -16,30 +16,28 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
-
+import org.jspecify.annotations.NullUnmarked;
 import org.operaton.bpm.engine.impl.persistence.entity.Nameable;
 
 /**
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public @NullMarked interface ValueFields extends Nameable {
+public @NullUnmarked interface ValueFields extends Nameable {
 
-  @Nullable String getTextValue();
-  void setTextValue(@Nullable String textValue);
+  String getTextValue();
+  void setTextValue(String textValue);
 
-  @Nullable String getTextValue2();
-  void setTextValue2(@Nullable String textValue2);
+  String getTextValue2();
+  void setTextValue2(String textValue2);
 
-  @Nullable Long getLongValue();
-  void setLongValue(@Nullable Long longValue);
+  Long getLongValue();
+  void setLongValue(Long longValue);
 
-  @Nullable Double getDoubleValue();
-  void setDoubleValue(@Nullable Double doubleValue);
+  Double getDoubleValue();
+  void setDoubleValue(Double doubleValue);
 
-  byte @Nullable[] getByteArrayValue();
-  void setByteArrayValue(byte @Nullable[] bytes);
+  byte[] getByteArrayValue();
+  void setByteArrayValue(byte[] bytes);
 
 }

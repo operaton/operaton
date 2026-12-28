@@ -259,12 +259,12 @@ public @NullMarked class VariableInstanceEntity implements VariableInstance, Cor
   }
 
   @Override
-  public byte @Nullable[] getByteArrayValue() {
+  public byte[] getByteArrayValue() {
     return byteArrayField.getByteArrayValue();
   }
 
   @Override
-  public void setByteArrayValue(byte @Nullable[] bytes) {
+  public void setByteArrayValue(byte[] bytes) {
     byteArrayField.setByteArrayValue(bytes, isTransient);
   }
 

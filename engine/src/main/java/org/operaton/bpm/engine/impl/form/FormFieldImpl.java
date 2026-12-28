@@ -63,7 +63,7 @@ public @NullMarked class FormFieldImpl implements FormField {
     return label;
   }
 
-  public void setLabel(@Nullable String label) {
+  public void setLabel(String label) {
     this.label = label;
   }
 
@@ -95,7 +95,7 @@ public @NullMarked class FormFieldImpl implements FormField {
     this.defaultValue = defaultValue;
   }
 
-  public void setValue(@Nullable TypedValue value) {
+  public void setValue(TypedValue value) {
     this.value = value;
   }
 

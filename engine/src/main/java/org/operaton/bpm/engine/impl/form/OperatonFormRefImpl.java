@@ -55,7 +55,7 @@ public @NullMarked class OperatonFormRefImpl implements OperatonFormRef {
     return version;
   }
 
-  public void setVersion(@Nullable Integer version) {
+  public void setVersion(Integer version) {
     this.version = version;
   }
 

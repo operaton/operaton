@@ -32,25 +32,25 @@ public @NullMarked class FormDefinition {
   public @Nullable Expression getFormKey() {
     return formKey;
   }
-  public void setFormKey(@Nullable Expression formKey) {
+  public void setFormKey(Expression formKey) {
     this.formKey = formKey;
   }
   public @Nullable Expression getOperatonFormDefinitionKey() {
     return operatonFormDefinitionKey;
   }
-  public void setOperatonFormDefinitionKey(@Nullable Expression operatonFormDefinitionKey) {
+  public void setOperatonFormDefinitionKey(Expression operatonFormDefinitionKey) {
     this.operatonFormDefinitionKey = operatonFormDefinitionKey;
   }
   public @Nullable String getOperatonFormDefinitionBinding() {
     return operatonFormDefinitionBinding;
   }
-  public void setOperatonFormDefinitionBinding(@Nullable String operatonFormDefinitionBinding) {
+  public void setOperatonFormDefinitionBinding(String operatonFormDefinitionBinding) {
     this.operatonFormDefinitionBinding = operatonFormDefinitionBinding;
   }
   public @Nullable Expression getOperatonFormDefinitionVersion() {
     return operatonFormDefinitionVersion;
   }
-  public void setOperatonFormDefinitionVersion(@Nullable Expression operatonFormDefinitionVersion) {
+  public void setOperatonFormDefinitionVersion(Expression operatonFormDefinitionVersion) {
     this.operatonFormDefinitionVersion = operatonFormDefinitionVersion;
   }
 }

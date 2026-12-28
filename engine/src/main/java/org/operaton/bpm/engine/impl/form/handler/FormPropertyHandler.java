@@ -193,7 +193,7 @@ public @NullMarked class FormPropertyHandler {
     return variableExpression;
   }
 
-  public void setVariableExpression(@Nullable Expression variableExpression) {
+  public void setVariableExpression(Expression variableExpression) {
     this.variableExpression = variableExpression;
   }
 
@@ -201,7 +201,7 @@ public @NullMarked class FormPropertyHandler {
     return defaultExpression;
   }
 
-  public void setDefaultExpression(@Nullable Expression defaultExpression) {
+  public void setDefaultExpression(Expression defaultExpression) {
     this.defaultExpression = defaultExpression;
   }
 

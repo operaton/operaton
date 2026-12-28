@@ -47,7 +47,7 @@ public abstract @NullMarked class FormDataImpl implements FormData {
     return formKey;
   }
 
-  public void setFormKey(@Nullable String formKey) {
+  public void setFormKey(String formKey) {
     this.formKey = formKey;
   }
 
@@ -56,7 +56,7 @@ public abstract @NullMarked class FormDataImpl implements FormData {
     return operatonFormRef;
   }
 
-  public void setOperatonFormRef(@Nullable OperatonFormRef operatonFormRef) {
+  public void setOperatonFormRef(OperatonFormRef operatonFormRef) {
     this.operatonFormRef = operatonFormRef;
   }
 

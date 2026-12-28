@@ -163,7 +163,7 @@ public @NullMarked class FormFieldHandler {
     return id;
   }
 
-  public void setId(@Nullable String id) {
+  public void setId(String id) {
     this.id = id;
   }
 
@@ -171,7 +171,7 @@ public @NullMarked class FormFieldHandler {
     return label;
   }
 
-  public void setLabel(@Nullable Expression name) {
+  public void setLabel(Expression name) {
     this.label = name;
   }
 
@@ -195,7 +195,7 @@ public @NullMarked class FormFieldHandler {
     return defaultValueExpression;
   }
 
-  public void setDefaultValueExpression(@Nullable Expression defaultValue) {
+  public void setDefaultValueExpression(Expression defaultValue) {
     this.defaultValueExpression = defaultValue;
   }
 

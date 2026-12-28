@@ -80,7 +80,7 @@ public @NullMarked class FormFieldValidationConstraintHandler {
     return config;
   }
 
-  public void setValidator(@Nullable FormFieldValidator validator) {
+  public void setValidator(FormFieldValidator validator) {
     this.validator = validator;
   }
 

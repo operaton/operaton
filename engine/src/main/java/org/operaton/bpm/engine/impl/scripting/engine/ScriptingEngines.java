@@ -205,7 +205,7 @@ public @NullMarked class ScriptingEngines implements DmnScriptEngineResolver {
     return scriptBindingsFactory;
   }
 
-  public void setScriptBindingsFactory(@Nullable ScriptBindingsFactory scriptBindingsFactory) {
+  public void setScriptBindingsFactory(ScriptBindingsFactory scriptBindingsFactory) {
     this.scriptBindingsFactory = scriptBindingsFactory;
   }
 

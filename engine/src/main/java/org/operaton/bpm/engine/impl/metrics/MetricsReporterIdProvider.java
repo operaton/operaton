@@ -20,6 +20,14 @@ import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.impl.history.event.HostnameProvider;
 
 /**
+ * Provider of the id under which a process engine reports its metrics.
+ *
+ * <p>The provider is registered with the configuration property {@code metricsReporterIdProvider}. The engine
+ * calls it once when the engine is built, and only if metrics are enabled, no {@code hostname} is configured and
+ * no custom {@link HostnameProvider} is registered. In every other case the host name of the engine is the
+ * reporter id and this provider is ignored. The provided id is used for metrics only. It does not change the host
+ * name that the engine writes to the historic job log.</p>
+ *
  * @deprecated Use {@link HostnameProvider} instead.
  *
  * @author Thorben Lindhauer

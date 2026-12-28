@@ -23,30 +23,45 @@ import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.form.handler.FormFieldHandler;
 
 /**
- * <p>Object passed in to a {@link FormFieldValidator} providing access to validation properties</p>
+ * Object passed in to a {@code FormFieldValidator} providing access to validation properties.
+ *
+ * <p>The engine creates a new context for every invocation of a {@link FormFieldValidator}.</p>
  *
  * @author Daniel Meyer
  *
  */
 public interface FormFieldValidatorContext {
 
+  /**
+   * Returns the handler of the form field that is validated. It provides the id, the type and the default value
+   * expression of the field.
+   */
   FormFieldHandler getFormFieldHandler();
 
-  /** @return the execution
+  /**
+   * @return the execution the form is submitted for. For a task form this is the execution of the task.
+   * {@code null} if the variable scope is neither an execution nor a task, or if the task has no execution
    * @deprecated Use {@link #getVariableScope()} instead.
    */
   @Deprecated(forRemoval = true, since = "1.0")
   DelegateExecution getExecution();
 
   /**
-   * @return the variable scope in which the value is submitted
+   * @return the variable scope in which the value is submitted. This is the new process instance for a start form
+   * and the task for a task form
    */
   VariableScope getVariableScope();
 
-  /** @return the configuration of this validator */
+  /**
+   * @return the configuration of this validator, which is the value of the {@code config} attribute of the
+   * {@code operaton:constraint} element. {@code null} if the attribute is not set
+   */
   String getConfiguration();
 
-  /** @return all values submitted in the form */
+  /**
+   * @return all values submitted in the form, by variable name. The map also contains the values that do not
+   * belong to a form field
+   */
   Map<String, Object> getSubmittedValues();
 
 }

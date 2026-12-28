@@ -157,6 +157,12 @@ These follow Oracle's conventions for doc comments.
   "in ascending order by creation time".
 - **American English.** Use BPMN, CMMN and DMN terms exactly as the specifications and the rest of the API do
   (process instance, execution, activity instance, user task, incident, job, external task).
+- **Engine concepts are written in lower case.** Nouns that name a concept of the engine are common nouns: process
+  engine, deployment, resource, process definition, process instance, execution, task, job, incident, batch, tenant,
+  authorization, user, group, variable, process application. This is the spelling of nearly all existing Javadoc, and
+  the goal is consistency. Do not write "Process Engine", "Deployment" or "Resource" in running text. Capitalize such
+  a noun only at the start of a sentence, in a heading, or when it is the name of a type in `{@link}` or `{@code}`.
+  When you touch a comment that capitalizes these nouns, convert them.
 - **No history in Javadoc.** Who wrote it, which ticket caused it and how it used to work belong in version control.
   The exceptions are `@since` and `@deprecated`.
 - **No TODOs in Javadoc.** Use a normal `//` comment with an issue reference.
@@ -479,10 +485,12 @@ The type comment of an extension point states:
 Good models: `TenantIdProvider` (when invoked, how registered, `null` semantics per method),
 `DelegateInterceptor` (what counts as user code, obligation to call `proceed()`),
 `HistoryEventHandler`, `IncidentHandler`, `HistoryLevel` (recipe for custom levels) and
-`BpmnParseListener` (points implementors to the abstract base class).
+`BpmnParseListener` (invocation and listener order, registration, a comment on every callback).
 
 Each method of an extension point is documented from the **implementor's** point of view ("Invoked when …",
-"Implementations must …"), not from the caller's.
+"Implementations must …"), not from the caller's. This applies to every method, including callbacks whose name seems
+to say everything: the implementor still needs to know when exactly the method is invoked and what its arguments
+are. A callback the engine never invokes says so.
 
 ---
 

@@ -16,43 +16,43 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
-import org.jspecify.annotations.NonNull;
-import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.telemetry.ApplicationServer;
 
 import static org.operaton.bpm.engine.impl.util.ParseUtil.parseServerVendor;
 
-public @NullUnmarked class ApplicationServerImpl implements ApplicationServer {
+public @NullMarked class ApplicationServerImpl implements ApplicationServer {
 
-  protected String vendor;
-  protected String version;
+  protected @Nullable String vendor;
+  protected @Nullable String version;
 
-  public ApplicationServerImpl(String vendor, String version) {
+  public ApplicationServerImpl(@Nullable String vendor, @Nullable String version) {
     this.vendor = vendor;
     this.version = version;
   }
 
-  public ApplicationServerImpl(@NonNull String version) {
+  public ApplicationServerImpl(String version) {
     this.vendor = parseServerVendor(version);
     this.version = version;
   }
 
   @Override
-  public String getVendor() {
+  public @Nullable String getVendor() {
     return vendor;
   }
 
-  public void setVendor(String vendor) {
+  public void setVendor(@Nullable String vendor) {
     this.vendor = vendor;
   }
 
   @Override
-  public String getVersion() {
+  public @Nullable String getVersion() {
     return version;
   }
 
-  public void setVersion(String version) {
+  public void setVersion(@Nullable String version) {
     this.version = version;
   }
 

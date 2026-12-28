@@ -16,13 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public class ValueFieldsImpl implements ValueFields {
+public @NullUnmarked class ValueFieldsImpl implements ValueFields {
 
   protected String text;
   protected String text2;

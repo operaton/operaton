@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.type.PrimitiveValueType;
 import org.operaton.bpm.engine.variable.value.PrimitiveValue;
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  *
  */
-public abstract class PrimitiveValueSerializer<T extends PrimitiveValue<?>> extends AbstractTypedValueSerializer<T> {
+public abstract @NullMarked class PrimitiveValueSerializer<T extends PrimitiveValue<?>> extends AbstractTypedValueSerializer<T> {
 
   protected PrimitiveValueSerializer(PrimitiveValueType variableType) {
     super(variableType);

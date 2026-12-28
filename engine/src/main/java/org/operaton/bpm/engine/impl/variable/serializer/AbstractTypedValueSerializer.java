@@ -18,16 +18,17 @@ package org.operaton.bpm.engine.impl.variable.serializer;
 
 import java.util.Set;
 
-import org.operaton.bpm.engine.variable.type.ValueType;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.variable.type.ValueType;
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
  *
  * @author Daniel Meyer
  */
-public abstract class AbstractTypedValueSerializer<T extends TypedValue> implements TypedValueSerializer<T> {
+public abstract @NullMarked class AbstractTypedValueSerializer<T extends TypedValue> implements TypedValueSerializer<T> {
 
   public static final Set<String> BINARY_VALUE_TYPES = Set.of(ValueType.BYTES.getName(),ValueType.FILE.getName());
 

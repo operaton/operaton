@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager.operation;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
@@ -87,7 +88,7 @@ public abstract @NullUnmarked class DbOperation implements Recyclable {
     return state;
   }
 
-  public void setState(@Nullable State state) {
+  public void setState(@NonNull State state) {
     this.state = state;
   }
 
@@ -95,7 +96,7 @@ public abstract @NullUnmarked class DbOperation implements Recyclable {
     return failure;
   }
 
-  public void setFailure(@Nullable Exception failure) {
+  public void setFailure(@NonNull Exception failure) {
     this.failure = failure;
   }
 

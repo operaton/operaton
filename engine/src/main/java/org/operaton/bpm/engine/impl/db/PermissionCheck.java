@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.NullUnmarked;
 import org.jspecify.annotations.Nullable;
 
@@ -88,7 +89,7 @@ public @NullUnmarked class PermissionCheck {
     return resourceIdQueryParam;
   }
 
-  public void setResourceIdQueryParam(@Nullable String resourceIdQueryParam) {
+  public void setResourceIdQueryParam(@NonNull String resourceIdQueryParam) {
     this.resourceIdQueryParam = resourceIdQueryParam;
   }
 

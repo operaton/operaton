@@ -58,7 +58,7 @@ public @NullMarked class JobExecutorContext {
     return entityCache;
   }
 
-  public void setEntityCache(@Nullable DbEntityCache entityCache) {
+  public void setEntityCache(DbEntityCache entityCache) {
     this.entityCache = entityCache;
   }
 

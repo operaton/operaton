@@ -103,7 +103,7 @@ public interface WritableIdentityProvider extends Session {
    * <p>The engine has deleted the picture and the identity info entries of the user before. The built-in
    * provider also deletes the group and tenant memberships and the authorizations of the user.</p>
    *
-   * @param userId the id of the User object to delete.
+   * @param userId the id of the user to delete
    * @return a result with {@link IdentityOperationResult#OPERATION_DELETE}, or with
    *         {@link IdentityOperationResult#OPERATION_NONE} if no such user exists
    * @throws IdentityProviderException in case an internal error occurs
@@ -119,7 +119,7 @@ public interface WritableIdentityProvider extends Session {
    * authenticated caller gets an {@link org.operaton.bpm.engine.AuthorizationException} and this method is
    * not invoked.</p>
    *
-   * @param userId the id of the User object to unlock.
+   * @param userId the id of the user to unlock
    * @return a result with {@link IdentityOperationResult#OPERATION_UNLOCK}, or with
    *         {@link IdentityOperationResult#OPERATION_NONE} if the user does not exist or is not locked
    */

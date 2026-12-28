@@ -23,6 +23,10 @@ import java.util.Map;
 import org.operaton.commons.utils.CollectionUtil;
 
 /**
+ * Collects what happened in one job acquisition cycle, by process engine name. The job acquisition resets the
+ * context at the start of a cycle, fills it during the cycle and passes it to
+ * {@link JobAcquisitionStrategy#reconfigure(JobAcquisitionContext)} at the end.
+ *
  * @author Thorben Lindhauer
  *
  */
@@ -107,7 +111,6 @@ public class JobAcquisitionContext {
 
   /**
    * Jobs that were acquired in the current acquisition cycle.
-   * @return
    */
   public Map<String, AcquiredJobs> getAcquiredJobsByEngine() {
     return acquiredJobsByEngine;

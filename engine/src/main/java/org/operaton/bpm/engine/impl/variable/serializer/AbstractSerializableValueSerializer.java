@@ -29,6 +29,24 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * Abstract base class for serializers that handle serializable values.
  * Provides common functionality for serialization and deserialization of objects.
  *
+ * <p>A {@link SerializableValue} has two representations: the object and its serialized form in a serialization
+ * data format. Either of them can be missing in a given value. This class implements the handling of the two
+ * representations and leaves the conversion and the mapping to the {@link ValueFields} to the subclass:</p>
+ *
+ * <ul>
+ *   <li>On writing, a deserialized value is serialized with {@link #serializeToByteArray(Object)}. For a value
+ *   that is only available in serialized form, the serialized form is stored as it is and the object is not
+ *   created.</li>
+ *   <li>On reading, the object is only created with {@link #deserializeFromByteArray(byte[], ValueFields)} if the
+ *   caller requests the deserialized value. Otherwise the value is returned in serialized form, so that the
+ *   classes of the object need not be available.</li>
+ *   <li>An exception thrown by one of these two methods is wrapped in a {@link ProcessEngineException} that names
+ *   the variable.</li>
+ * </ul>
+ *
+ * <p>Extend {@link AbstractObjectValueSerializer} for object values. See {@link TypedValueSerializer} for the
+ * contract of a serializer and its registration.</p>
+ *
  * @param <T> the type of the serializable value
  * @author Roman Smirnov
  */
@@ -60,6 +78,9 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
 
   /**
    * Serializes the given value and writes it to the provided value fields.
+   *
+   * <p>The given value is updated as well, so that it is consistent with the fields: after the call it contains
+   * the serialized form that was written.</p>
    *
    * @param value the value to serialize
    * @param valueFields the fields to write the serialized value to
@@ -100,7 +121,8 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
    * @param valueFields the fields containing the serialized value
    * @param deserializeObjectValue whether to deserialize the object value
    * @param asTransientValue whether the value is transient
-   * @return the deserialized value
+   * @return the deserialized value, or the value in serialized form if {@code deserializeObjectValue} is
+   *   {@code false}
    */
   @Override
   public T readValue(ValueFields valueFields, boolean deserializeObjectValue, boolean asTransientValue) {
@@ -173,10 +195,12 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
   }
 
   /**
-   * Converts a byte array to a serialized string representation.
+   * Converts a byte array to a serialized string representation. If the serialization is
+   * {@link #isSerializationTextBased() text based}, the bytes are decoded with the default charset of the process
+   * engine. Otherwise they are Base64 encoded.
    *
    * @param serializedByteValue the byte array to convert
-   * @return the serialized string representation
+   * @return the serialized string representation, or {@code null} if the byte array is {@code null}
    */
   protected String getSerializedStringValue(byte[] serializedByteValue) {
     if(serializedByteValue != null) {
@@ -191,10 +215,11 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
   }
 
   /**
-   * Converts a serialized string representation to a byte array.
+   * Converts a serialized string representation to a byte array. This is the inverse of
+   * {@link #getSerializedStringValue(byte[])}.
    *
    * @param serializedStringValue the string to convert
-   * @return the byte array representation
+   * @return the byte array representation, or {@code null} if the string is {@code null}
    */
   protected byte[] getSerializedBytesValue(String serializedStringValue) {
     if(serializedStringValue != null) {
@@ -211,6 +236,19 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
 
   /**
    * Checks if the serializer can write the given typed value.
+   *
+   * <p>The result depends on the representation of the value:</p>
+   *
+   * <ul>
+   *   <li>A value in serialized form is accepted if its serialization data format equals the data format of this
+   *   serializer.</li>
+   *   <li>A deserialized value is accepted if it wraps {@code null} or an object for which
+   *   {@link #canSerializeValue(Object)} returns {@code true}, and if it requests either no serialization data
+   *   format or the data format of this serializer.</li>
+   *   <li>A value that was set without a type is accepted if it wraps {@code null} or an object for which
+   *   {@code canSerializeValue} returns {@code true}.</li>
+   *   <li>All other values are rejected.</li>
+   * </ul>
    *
    * @param typedValue the value to check
    * @return true if the serializer can write the value, false otherwise
@@ -239,7 +277,7 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
 
 
   /**
-   * return true if this serializer is able to serialize the provided object.
+   * Returns true if this serializer is able to serialize the provided object.
    *
    * @param value the object to test (guaranteed to be a non-null value)
    * @return true if the serializer can handle the object.
@@ -269,8 +307,11 @@ public abstract class AbstractSerializableValueSerializer<T extends Serializable
   protected abstract Object deserializeFromByteArray(byte[] object, ValueFields valueFields) throws Exception;
 
   /**
-   * Return true if the serialization is text based. Return false otherwise
+   * Returns true if the serialization is text based, false otherwise.
    *
+   * <p>The result determines how the engine derives the serialized string representation of a value from the
+   * stored bytes. For a text based serialization the bytes are the text in the default charset of the process
+   * engine. For a binary serialization the string representation is the Base64 encoding of the bytes.</p>
    */
   protected abstract boolean isSerializationTextBased();
 

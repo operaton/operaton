@@ -26,6 +26,21 @@ import org.operaton.bpm.engine.variable.value.ObjectValue;
 /**
  * Abstract implementation of a {@link TypedValueSerializer} for {@link ObjectValue ObjectValues}.
  *
+ * <p>This is the base class for a serializer that persists Java objects in a serialization data format. The data
+ * format is passed to the constructor. A subclass implements the conversion between an object and its bytes and
+ * the methods {@link #getName()}, {@link #canSerializeValue(Object)} and
+ * {@link #getTypeNameForDeserialized(Object)}. The built-in serializer for Java serialization is a subclass.</p>
+ *
+ * <p>The serialized object is stored in the byte array of the {@link ValueFields} and the type name of the object
+ * in the second text field. Writing a value that is only available in serialized form fails with a
+ * {@link ProcessEngineException} if the serialized form is not {@code null} and the value has no object type
+ * name.</p>
+ *
+ * <p>A deserialized value is treated as {@link #isMutableValue(ObjectValue) mutable}. The engine therefore
+ * serializes it again when the command ends, to detect changes of the object.</p>
+ *
+ * <p>See {@link TypedValueSerializer} for an example, the contract of a serializer and its registration.</p>
+ *
  * @author Daniel Meyer
  *
  */
@@ -105,8 +120,11 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   /**
    * Returns the type name for the deserialized object.
    *
-   * @param deserializedObject. Guaranteed not to be {@code null}
-   * @return the type name fot the object.
+   * <p>The name is stored with the variable, is available as {@link ObjectValue#getObjectTypeName()} and is
+   * passed to {@link #deserializeFromByteArray(byte[], String)} when the object is read.</p>
+   *
+   * @param deserializedObject the object that is written. Guaranteed not to be {@code null}
+   * @return the type name for the object.
    */
   protected abstract String getTypeNameForDeserialized(Object deserializedObject);
 
@@ -116,7 +134,7 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
    *
    * @param deserializedObject the object to serialize
    * @return the byte array value of the object
-   * @throws exception in case the object cannot be serialized
+   * @throws Exception in case the object cannot be serialized
    */
   @Override
   protected abstract byte[] serializeToByteArray(Object deserializedObject) throws Exception;
@@ -130,8 +148,9 @@ public abstract class AbstractObjectValueSerializer extends AbstractSerializable
   /**
    * Deserialize the object from a byte array.
    *
-   * @param object the object to deserialize
-   * @param objectTypeName the type name of the object to deserialize
+   * @param object the serialized object
+   * @param objectTypeName the type name of the object to deserialize, as returned by
+   *   {@link #getTypeNameForDeserialized(Object)} or provided with a value in serialized form
    * @return the deserialized object
    * @throws Exception in case the object cannot be deserialized
    */

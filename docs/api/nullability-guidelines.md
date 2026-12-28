@@ -105,6 +105,10 @@ The typical case is a value holder that mirrors nullable database columns, such 
 sparingly: a type with a handful of nullable members among non-null ones is `@NullMarked` with `@Nullable` where
 needed.
 
+This applies to internal API (`impl` packages) only. Public API types stay `@NullMarked` however many of their
+members are `@Nullable`: for Kotlin callers the nullability of each getter is real information, and `@NullUnmarked`
+would turn it into platform types ([Section 8](#8-public-api)).
+
 ## 4. Deciding Whether Something Is Nullable
 
 Work outward from the declaration. Do not stop at the method body.
@@ -330,8 +334,8 @@ behavior far from the changed line; the unit tests of the engine are the only pl
 - [ ] `null` with a meaning ("all", "none", "not set") is still accepted where it was accepted before.
 - [ ] Internal API parameters that no caller passes as `null` are non-null, not `@Nullable` because `null` happens
       to be tolerated.
-- [ ] Types in which almost every member is nullable stay `@NullUnmarked` instead of `@NullMarked` with `@Nullable`
-      everywhere.
+- [ ] Internal types in which almost every member is nullable stay `@NullUnmarked` instead of `@NullMarked` with
+      `@Nullable` everywhere; public API types stay `@NullMarked`.
 - [ ] `@NullMarked` is at type level; no `package-info.java` was changed by a coding agent.
 - [ ] Overrides and implementations in all modules are consistent with the annotated supertype.
 - [ ] Every added check sits directly in front of an unconditional dereference; no check was removed, and no

@@ -92,6 +92,7 @@ public class HttpRequestConfigTest {
     assertThat(config.isCircularRedirectsAllowed()).isTrue();
   }
 
+  @SuppressWarnings("deprecation") // RequestConfig#getConnectTimeout() has no non-deprecated replacement
   @ParameterizedTest
   @MethodSource("timeout_args")
   void shouldParseConnectionTimeout(Object timeoutValue, int expectedTimeout) {

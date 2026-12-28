@@ -49,7 +49,7 @@ public class HttpRequestInvocation extends AbstractRequestInvocation<BasicClassi
       HttpEntity entity = response.getEntity();
       if (entity != null) {
         response.setEntity(new ByteArrayEntity(
-            EntityUtils.toByteArray(entity),
+            EntityUtils.toByteArray(entity, Integer.MAX_VALUE),
             ContentType.parseLenient(entity.getContentType())));
       }
       return response;

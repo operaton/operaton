@@ -32,7 +32,7 @@ public @NullMarked class BatchWindow {
   public BatchWindow() {
   }
 
-  public BatchWindow(@Nullable Date start, @Nullable Date end) {
+  public BatchWindow(Date start, Date end) {
     this.start = start;
     this.end = end;
   }
@@ -41,7 +41,7 @@ public @NullMarked class BatchWindow {
     return start;
   }
 
-  public void setStart(@Nullable Date start) {
+  public void setStart(Date start) {
     this.start = start;
   }
 
@@ -49,7 +49,7 @@ public @NullMarked class BatchWindow {
     return end;
   }
 
-  public void setEnd(@Nullable Date end) {
+  public void setEnd(Date end) {
     this.end = end;
   }
 

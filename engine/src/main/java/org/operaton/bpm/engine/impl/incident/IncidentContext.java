@@ -16,24 +16,23 @@
  */
 package org.operaton.bpm.engine.impl.incident;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.runtime.Incident;
 
 /**
  * The context of an {@link Incident}.
  */
-public @NullMarked class IncidentContext {
+public @NullUnmarked class IncidentContext {
 
-  protected @Nullable String processDefinitionId;
-  protected @Nullable String activityId;
-  protected @Nullable String executionId;
-  protected @Nullable String configuration;
-  protected @Nullable String tenantId;
-  protected @Nullable String jobDefinitionId;
-  protected @Nullable String historyConfiguration;
-  protected @Nullable String failedActivityId;
+  protected String processDefinitionId;
+  protected String activityId;
+  protected String executionId;
+  protected String configuration;
+  protected String tenantId;
+  protected String jobDefinitionId;
+  protected String historyConfiguration;
+  protected String failedActivityId;
 
   public IncidentContext() {}
 
@@ -46,67 +45,67 @@ public @NullMarked class IncidentContext {
     this.jobDefinitionId = incident.getJobDefinitionId();
   }
 
-  public @Nullable String getProcessDefinitionId() {
+  public String getProcessDefinitionId() {
     return processDefinitionId;
   }
 
-  public void setProcessDefinitionId(@Nullable String processDefinitionId) {
+  public void setProcessDefinitionId(String processDefinitionId) {
     this.processDefinitionId = processDefinitionId;
   }
 
-  public @Nullable String getActivityId() {
+  public String getActivityId() {
     return activityId;
   }
 
-  public void setActivityId(@Nullable String activityId) {
+  public void setActivityId(String activityId) {
     this.activityId = activityId;
   }
 
-  public @Nullable String getExecutionId() {
+  public String getExecutionId() {
     return executionId;
   }
 
-  public void setExecutionId(@Nullable String executionId) {
+  public void setExecutionId(String executionId) {
     this.executionId = executionId;
   }
 
-  public @Nullable String getConfiguration() {
+  public String getConfiguration() {
     return configuration;
   }
 
-  public void setConfiguration(@Nullable String configuration) {
+  public void setConfiguration(String configuration) {
     this.configuration = configuration;
   }
 
-  public @Nullable String getTenantId() {
+  public String getTenantId() {
     return tenantId;
   }
 
-  public void setTenantId(@Nullable String tenantId) {
+  public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
   }
 
-  public @Nullable String getJobDefinitionId() {
+  public String getJobDefinitionId() {
     return jobDefinitionId;
   }
 
-  public void setJobDefinitionId(@Nullable String jobDefinitionId) {
+  public void setJobDefinitionId(String jobDefinitionId) {
     this.jobDefinitionId = jobDefinitionId;
   }
 
-  public @Nullable String getHistoryConfiguration() {
+  public String getHistoryConfiguration() {
     return historyConfiguration;
   }
 
-  public void setHistoryConfiguration(@Nullable String historicConfiguration) {
+  public void setHistoryConfiguration(String historicConfiguration) {
     this.historyConfiguration = historicConfiguration;
   }
 
-  public @Nullable String getFailedActivityId() {
+  public String getFailedActivityId() {
     return failedActivityId;
   }
 
-  public void setFailedActivityId(@Nullable String failedActivityId) {
+  public void setFailedActivityId(String failedActivityId) {
     this.failedActivityId = failedActivityId;
   }
 

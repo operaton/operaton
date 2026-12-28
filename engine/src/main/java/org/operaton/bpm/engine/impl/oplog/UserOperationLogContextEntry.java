@@ -18,8 +18,8 @@ package org.operaton.bpm.engine.impl.oplog;
 
 import java.util.List;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 
@@ -29,191 +29,191 @@ import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
  *
  * @author Thorben Lindhauer
  */
-public @NullMarked class UserOperationLogContextEntry {
+public @NullUnmarked class UserOperationLogContextEntry {
 
-  protected @Nullable String deploymentId;
-  protected @Nullable String processDefinitionId;
-  protected @Nullable String processDefinitionKey;
-  protected @Nullable String processInstanceId;
-  protected @Nullable String executionId;
-  protected @Nullable String caseDefinitionId;
-  protected @Nullable String caseInstanceId;
-  protected @Nullable String caseExecutionId;
-  protected @Nullable String taskId;
-  protected @Nullable String operationType;
-  protected @Nullable String entityType;
-  protected @Nullable List<PropertyChange> propertyChanges;
-  protected @Nullable String jobDefinitionId;
-  protected @Nullable String jobId;
-  protected @Nullable String batchId;
-  protected @Nullable String category;
-  protected @Nullable String rootProcessInstanceId;
-  protected @Nullable String externalTaskId;
-  protected @Nullable String annotation;
-  protected @Nullable String tenantId;
+  protected String deploymentId;
+  protected String processDefinitionId;
+  protected String processDefinitionKey;
+  protected String processInstanceId;
+  protected String executionId;
+  protected String caseDefinitionId;
+  protected String caseInstanceId;
+  protected String caseExecutionId;
+  protected String taskId;
+  protected String operationType;
+  protected @NonNull String entityType;
+  protected List<PropertyChange> propertyChanges;
+  protected String jobDefinitionId;
+  protected String jobId;
+  protected String batchId;
+  protected String category;
+  protected String rootProcessInstanceId;
+  protected String externalTaskId;
+  protected String annotation;
+  protected String tenantId;
 
-  public UserOperationLogContextEntry(@Nullable String operationType, @Nullable String entityType) {
+  public UserOperationLogContextEntry(String operationType, @NonNull String entityType) {
     this.operationType = operationType;
     this.entityType = entityType;
   }
 
-  public @Nullable String getDeploymentId() {
+  public String getDeploymentId() {
     return deploymentId;
   }
 
-  public void setDeploymentId(@Nullable String deploymentId) {
+  public void setDeploymentId(String deploymentId) {
     this.deploymentId = deploymentId;
   }
 
-  public @Nullable String getProcessDefinitionId() {
+  public String getProcessDefinitionId() {
     return processDefinitionId;
   }
 
-  public void setProcessDefinitionId(@Nullable String processDefinitionId) {
+  public void setProcessDefinitionId(String processDefinitionId) {
     this.processDefinitionId = processDefinitionId;
   }
 
-  public @Nullable String getProcessInstanceId() {
+  public String getProcessInstanceId() {
     return processInstanceId;
   }
 
-  public void setProcessInstanceId(@Nullable String processInstanceId) {
+  public void setProcessInstanceId(String processInstanceId) {
     this.processInstanceId = processInstanceId;
   }
 
-  public @Nullable String getExecutionId() {
+  public String getExecutionId() {
     return executionId;
   }
 
-  public void setExecutionId(@Nullable String executionId) {
+  public void setExecutionId(String executionId) {
     this.executionId = executionId;
   }
 
-  public @Nullable String getCaseDefinitionId() {
+  public String getCaseDefinitionId() {
     return caseDefinitionId;
   }
 
-  public void setCaseDefinitionId(@Nullable String caseDefinitionId) {
+  public void setCaseDefinitionId(String caseDefinitionId) {
     this.caseDefinitionId = caseDefinitionId;
   }
 
-  public @Nullable String getCaseInstanceId() {
+  public String getCaseInstanceId() {
     return caseInstanceId;
   }
 
-  public void setCaseInstanceId(@Nullable String caseInstanceId) {
+  public void setCaseInstanceId(String caseInstanceId) {
     this.caseInstanceId = caseInstanceId;
   }
 
-  public @Nullable String getCaseExecutionId() {
+  public String getCaseExecutionId() {
     return caseExecutionId;
   }
 
-  public void setCaseExecutionId(@Nullable String caseExecutionId) {
+  public void setCaseExecutionId(String caseExecutionId) {
     this.caseExecutionId = caseExecutionId;
   }
 
-  public @Nullable String getTaskId() {
+  public String getTaskId() {
     return taskId;
   }
 
-  public void setTaskId(@Nullable String taskId) {
+  public void setTaskId(String taskId) {
     this.taskId = taskId;
   }
 
-  public @Nullable String getOperationType() {
+  public String getOperationType() {
     return operationType;
   }
 
-  public void setOperationType(@Nullable String operationType) {
+  public void setOperationType(String operationType) {
     this.operationType = operationType;
   }
 
-  public @Nullable String getEntityType() {
+  public @NonNull String getEntityType() {
     return entityType;
   }
 
-  public void setEntityType(@Nullable String entityType) {
+  public void setEntityType(@NonNull String entityType) {
     this.entityType = entityType;
   }
 
-  public @Nullable List<PropertyChange> getPropertyChanges() {
+  public List<PropertyChange> getPropertyChanges() {
     return propertyChanges;
   }
 
-  public void setPropertyChanges(@Nullable List<PropertyChange> propertyChanges) {
+  public void setPropertyChanges(List<PropertyChange> propertyChanges) {
     this.propertyChanges = propertyChanges;
   }
 
-  public @Nullable String getProcessDefinitionKey() {
+  public String getProcessDefinitionKey() {
     return processDefinitionKey;
   }
 
-  public void setProcessDefinitionKey(@Nullable String processDefinitionKey) {
+  public void setProcessDefinitionKey(String processDefinitionKey) {
     this.processDefinitionKey = processDefinitionKey;
   }
 
-  public @Nullable String getJobDefinitionId() {
+  public String getJobDefinitionId() {
     return jobDefinitionId;
   }
 
-  public void setJobDefinitionId(@Nullable String jobDefinitionId) {
+  public void setJobDefinitionId(String jobDefinitionId) {
     this.jobDefinitionId = jobDefinitionId;
   }
 
-  public @Nullable String getJobId() {
+  public String getJobId() {
     return jobId;
   }
 
-  public void setJobId(@Nullable String jobId) {
+  public void setJobId(String jobId) {
     this.jobId = jobId;
   }
 
-  public @Nullable String getBatchId() {
+  public String getBatchId() {
     return batchId;
   }
 
-  public void setBatchId(@Nullable String batchId) {
+  public void setBatchId(String batchId) {
     this.batchId = batchId;
   }
 
-  public @Nullable String getCategory() {
+  public String getCategory() {
     return category;
   }
 
-  public void setCategory(@Nullable String category) {
+  public void setCategory(String category) {
     this.category = category;
   }
 
-  public @Nullable String getRootProcessInstanceId() {
+  public String getRootProcessInstanceId() {
     return rootProcessInstanceId;
   }
 
-  public void setRootProcessInstanceId(@Nullable String rootProcessInstanceId) {
+  public void setRootProcessInstanceId(String rootProcessInstanceId) {
     this.rootProcessInstanceId = rootProcessInstanceId;
   }
 
-  public @Nullable String getExternalTaskId() {
+  public String getExternalTaskId() {
     return externalTaskId;
   }
 
-  public void setExternalTaskId(@Nullable String externalTaskId) {
+  public void setExternalTaskId(String externalTaskId) {
     this.externalTaskId = externalTaskId;
   }
 
-  public @Nullable String getAnnotation() {
+  public String getAnnotation() {
     return annotation;
   }
 
-  public void setAnnotation(@Nullable String annotation) {
+  public void setAnnotation(String annotation) {
     this.annotation = annotation;
   }
 
-  public @Nullable String getTenantId() {
+  public String getTenantId() {
     return tenantId;
   }
 
-  public void setTenantId(@Nullable String tenantId) {
+  public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
   }
 }

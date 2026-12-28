@@ -103,6 +103,11 @@ public interface VariableSerializers {
    */
   VariableSerializers addSerializer(TypedValueSerializer<?> serializer, int index);
 
+  /**
+   * Removes the given serializer from the list and removes the entry for its name from the lookup by name.
+   *
+   * @return this instance
+   */
   VariableSerializers removeSerializer(TypedValueSerializer<?> serializer);
 
   /**

@@ -32,7 +32,7 @@ public enum RequestConfigOption {
   CIRCULAR_REDIRECTS_ALLOWED("circular-redirects-allowed",
       (builder, value) -> builder.setCircularRedirectsAllowed((boolean) value)),
   CONNECTION_TIMEOUT("connection-timeout",
-      (builder, value) -> builder.setConnectTimeout(toTimeout(value))),
+      (builder, value) -> setConnectTimeout(builder, toTimeout(value))),
   CONNECTION_KEEP_ALIVE("connection-keep-alive",
       (builder, value) -> builder.setConnectionKeepAlive(toTimeout(value))),
   CONNECTION_REQUEST_TIMEOUT("connection-request-timeout",
@@ -72,6 +72,19 @@ public enum RequestConfigOption {
 
   public void apply(Builder configBuilder, Object value) {
     this.consumer.accept(configBuilder, value);
+  }
+
+  /**
+   * {@link Builder#setConnectTimeout(Timeout)} is deprecated in favor of
+   * {@link org.apache.hc.client5.http.config.ConnectionConfig.Builder#setConnectTimeout(Timeout)}, which only
+   * applies at the connection-manager level. Apache HttpClient 5 itself still honors a per-request connect
+   * timeout set on {@link org.apache.hc.client5.http.config.RequestConfig} as an override of the connection
+   * manager default (see {@code InternalExecRuntime#connectEndpoint}), so the deprecated setter is kept here,
+   * suppressed, to preserve the existing per-request "connection-timeout" configuration option.
+   */
+  @SuppressWarnings("deprecation")
+  private static Builder setConnectTimeout(Builder builder, Timeout timeout) {
+    return builder.setConnectTimeout(timeout);
   }
 
   private static Timeout toTimeout(Object value) {

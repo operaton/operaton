@@ -18,63 +18,63 @@ package org.operaton.bpm.engine.impl.cmmn.execution;
 
 import java.io.Serial;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 /**
  * @author Roman Smirnov
  *
  */
-public @NullMarked class CaseSentryPartImpl extends CmmnSentryPart {
+public @NullUnmarked class CaseSentryPartImpl extends CmmnSentryPart {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected @Nullable CaseExecutionImpl caseInstance;
-  protected @Nullable CaseExecutionImpl caseExecution;
-  protected @Nullable CaseExecutionImpl sourceCaseExecution;
+  protected CaseExecutionImpl caseInstance;
+  protected CaseExecutionImpl caseExecution;
+  protected CaseExecutionImpl sourceCaseExecution;
 
   @Override
-  public @Nullable CaseExecutionImpl getCaseInstance() {
+  public CaseExecutionImpl getCaseInstance() {
     return caseInstance;
   }
 
   @Override
-  public void setCaseInstance(@Nullable CmmnExecution caseInstance) {
+  public void setCaseInstance(CmmnExecution caseInstance) {
     this.caseInstance = (CaseExecutionImpl) caseInstance;
   }
 
   @Override
-  public @Nullable CmmnExecution getCaseExecution() {
+  public CmmnExecution getCaseExecution() {
     return caseExecution;
   }
 
   @Override
-  public void setCaseExecution(@Nullable CmmnExecution caseExecution) {
+  public void setCaseExecution(@NonNull CmmnExecution caseExecution) {
     this.caseExecution = (CaseExecutionImpl) caseExecution;
   }
 
   @Override
-  public @Nullable CmmnExecution getSourceCaseExecution() {
+  public CmmnExecution getSourceCaseExecution() {
     return sourceCaseExecution;
   }
 
   @Override
-  public void setSourceCaseExecution(@Nullable CmmnExecution sourceCaseExecution) {
+  public void setSourceCaseExecution(CmmnExecution sourceCaseExecution) {
     this.sourceCaseExecution = (CaseExecutionImpl) sourceCaseExecution;
   }
 
-  public String getId() {
+  public @NonNull String getId() {
     return String.valueOf(System.identityHashCode(this));
   }
 
-  public @Nullable String getCaseInstanceId() {
+  public String getCaseInstanceId() {
     if (caseInstance != null) {
       return caseInstance.getId();
     }
     return null;
   }
 
-  public @Nullable String getCaseExecutionId() {
+  public String getCaseExecutionId() {
     if (caseExecution != null) {
       return caseExecution.getId();
     }
@@ -82,7 +82,7 @@ public @NullMarked class CaseSentryPartImpl extends CmmnSentryPart {
   }
 
   @Override
-  public @Nullable String getSourceCaseExecutionId() {
+  public String getSourceCaseExecutionId() {
     if (sourceCaseExecution != null) {
       return sourceCaseExecution.getId();
     }

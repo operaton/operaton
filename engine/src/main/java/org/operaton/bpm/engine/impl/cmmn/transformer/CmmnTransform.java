@@ -311,7 +311,7 @@ public @NullMarked class CmmnTransform implements Transform<CaseDefinitionEntity
     return deployment;
   }
 
-  public void setDeployment(@Nullable DeploymentEntity deployment) {
+  public void setDeployment(DeploymentEntity deployment) {
     this.deployment = deployment;
   }
 
@@ -319,7 +319,7 @@ public @NullMarked class CmmnTransform implements Transform<CaseDefinitionEntity
     return resource;
   }
 
-  public void setResource(@Nullable ResourceEntity resource) {
+  public void setResource(ResourceEntity resource) {
     this.resource = resource;
   }
 

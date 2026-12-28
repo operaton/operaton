@@ -101,7 +101,7 @@ public @NullMarked class SentryHandler extends CmmnElementHandler<Sentry, CmmnSe
     return sentryDeclaration;
   }
 
-  private boolean hasValidOnPart(@Nullable Collection<OnPart> onParts) {
+  private boolean hasValidOnPart(Collection<OnPart> onParts) {
     if (onParts == null) {
       return false;
     }

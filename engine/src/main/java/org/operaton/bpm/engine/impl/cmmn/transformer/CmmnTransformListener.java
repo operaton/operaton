@@ -102,6 +102,14 @@ public interface CmmnTransformListener {
   default void transformRootElement(Definitions definitions, List<? extends CmmnCaseDefinition> caseDefinitions) {
   }
 
+  /**
+   * Invoked for each case after its case plan model and everything the case plan model contains have been transformed.
+   *
+   * <p>The listener can still change the case definition, for example its key or name. The id and the version of
+   * the case definition are assigned after the transformation and are not set yet.</p>
+   *
+   * @param caseDefinition the case definition created for the case
+   */
   default void transformCase(Case element, CmmnCaseDefinition caseDefinition) {
   }
 
@@ -118,33 +126,108 @@ public interface CmmnTransformListener {
     transformCasePlanModel((org.operaton.bpm.model.cmmn.instance.CasePlanModel) casePlanModel, caseActivity);
   }
 
+  /**
+   * Invoked when a case plan model has been transformed.
+   *
+   * <p>The stages, plan items and sentries the case plan model contains have been reported before, and
+   * {@link #transformCase} follows. The engine does not invoke this method directly. It invokes the deprecated
+   * overload, whose default implementation delegates to this method. If an implementation overrides the deprecated
+   * overload, this method is only invoked if that override delegates to it.</p>
+   *
+   * @param caseActivity the activity created for the case plan model, a child of the case definition
+   */
   default void transformCasePlanModel(CasePlanModel casePlanModel, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a human task, after the activity for the plan item is created.
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformHumanTask(PlanItem planItem, HumanTask humanTask, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a process task, after the activity for the plan item is created.
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformProcessTask(PlanItem planItem, ProcessTask processTask, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a case task, after the activity for the plan item is created.
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformCaseTask(PlanItem planItem, CaseTask caseTask, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a decision task, after the activity for the plan item is created.
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformDecisionTask(PlanItem planItem, DecisionTask decisionTask, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a plain task, after the activity for the plan item is created.
+   *
+   * <p>A plain task is a {@code task} element that is not a human task, process task, case task or decision
+   * task. Those are reported to their own methods only.</p>
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformTask(PlanItem planItem, Task task, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a stage, after the content of the stage has been transformed.
+   *
+   * <p>The sentries and plan items of the stage have been reported before. The case plan model is not reported to
+   * this method but to {@code transformCasePlanModel}.</p>
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformStage(PlanItem planItem, Stage stage, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references a milestone, after the activity for the plan item is created.
+   *
+   * @param caseActivity the activity created for the plan item, a child of the activity of the enclosing stage or
+   *          case plan model
+   */
   default void transformMilestone(PlanItem planItem, Milestone milestone, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each plan item that references an event listener, if a handler for event listeners is registered.
+   *
+   * <p>The engine currently does not invoke this method. It does not support event listeners: its handler registry
+   * contains no handler for them, and the transformation skips a plan item without a handler.</p>
+   */
   default void transformEventListener(PlanItem planItem, EventListener eventListener, CmmnActivity caseActivity) {
   }
 
+  /**
+   * Invoked for each sentry of a stage or case plan model, after its on parts have been resolved.
+   *
+   * <p>The engine invokes this method after it has transformed all plan items of the stage or case plan model that
+   * contains the sentry, and before it invokes {@link #transformStage} or {@code transformCasePlanModel} for
+   * that container.</p>
+   *
+   * @param sentryDeclaration the declaration created for the sentry. It is {@code null} if the engine ignores the
+   *          sentry because it has neither an if part with a condition, nor a variable on part, nor a plan item on
+   *          part with a source and a standard event.
+   */
   default void transformSentry(Sentry sentry, CmmnSentryDeclaration sentryDeclaration) {
   }
 

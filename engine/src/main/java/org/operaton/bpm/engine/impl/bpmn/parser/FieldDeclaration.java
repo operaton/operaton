@@ -36,7 +36,7 @@ public @NullMarked class FieldDeclaration {
   protected @Nullable String type;
   protected @Nullable Object value;
 
-  public FieldDeclaration(@Nullable String name, @Nullable String type, @Nullable Object value) {
+  public FieldDeclaration(@Nullable String name, String type, @Nullable Object value) {
     this.name = name;
     this.type = type;
     this.value = value;
@@ -55,7 +55,7 @@ public @NullMarked class FieldDeclaration {
   public @Nullable String getType() {
     return type;
   }
-  public void setType(@Nullable String type) {
+  public void setType(String type) {
     this.type = type;
   }
   public @Nullable Object getValue() {

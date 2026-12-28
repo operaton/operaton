@@ -60,7 +60,7 @@ public @NullMarked class EscalationEventDefinition {
     return escalationCodeVariable;
   }
 
-  public void setEscalationCodeVariable(@Nullable String escalationCodeVariable) {
+  public void setEscalationCodeVariable(String escalationCodeVariable) {
     this.escalationCodeVariable = escalationCodeVariable;
   }
 

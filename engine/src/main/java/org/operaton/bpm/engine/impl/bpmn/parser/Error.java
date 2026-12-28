@@ -47,7 +47,7 @@ public @NullMarked class Error {
     return errorCode;
   }
 
-  public void setErrorCode(@Nullable String errorCode) {
+  public void setErrorCode(String errorCode) {
     this.errorCode = errorCode;
   }
 
@@ -55,7 +55,7 @@ public @NullMarked class Error {
     return errorMessageExpression;
   }
 
-  public void setErrorMessageExpression(@Nullable ParameterValueProvider errorMessageExpression) {
+  public void setErrorMessageExpression(ParameterValueProvider errorMessageExpression) {
     this.errorMessageExpression = errorMessageExpression;
   }
 }

@@ -38,7 +38,7 @@ public @NullMarked class Escalation {
     return name;
   }
 
-  public void setName(@Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
 
@@ -46,7 +46,7 @@ public @NullMarked class Escalation {
     return escalationCode;
   }
 
-  public void setEscalationCode(@Nullable String escalationCode) {
+  public void setEscalationCode(String escalationCode) {
     this.escalationCode = escalationCode;
   }
 

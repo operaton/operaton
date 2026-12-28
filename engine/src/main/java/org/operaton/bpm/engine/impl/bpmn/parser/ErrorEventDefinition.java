@@ -92,7 +92,7 @@ public @NullMarked class ErrorEventDefinition {
     }
   }
 
-  public void setErrorCodeVariable(@Nullable String errorCodeVariable) {
+  public void setErrorCodeVariable(String errorCodeVariable) {
     this.errorCodeVariable = errorCodeVariable;
   }
 
@@ -100,7 +100,7 @@ public @NullMarked class ErrorEventDefinition {
     return errorCodeVariable;
   }
 
-  public void setErrorMessageVariable(@Nullable String errorMessageVariable) {
+  public void setErrorMessageVariable(String errorMessageVariable) {
     this.errorMessageVariable = errorMessageVariable;
   }
 

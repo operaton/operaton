@@ -16,62 +16,62 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.delegate.Expression;
 
 /**
  * A data association (Input or Output) between a source and a target
  */
-public @NullMarked class DataAssociation {
+public @NullUnmarked class DataAssociation {
 
-  protected @Nullable String source;
+  protected String source;
 
-  protected @Nullable Expression sourceExpression;
+  protected Expression sourceExpression;
 
-  protected @Nullable String target;
+  protected String target;
 
-  protected @Nullable String variables;
+  protected String variables;
 
-  protected @Nullable Expression businessKeyExpression;
+  protected Expression businessKeyExpression;
 
-  protected DataAssociation(@Nullable String source, @Nullable String target) {
+  protected DataAssociation(@NonNull String source, @NonNull String target) {
     this.source = source;
     this.target = target;
   }
 
-  protected DataAssociation(@Nullable Expression sourceExpression, @Nullable String target) {
+  protected DataAssociation(@NonNull Expression sourceExpression, @NonNull String target) {
     this.sourceExpression = sourceExpression;
     this.target = target;
   }
 
-  protected DataAssociation(@Nullable String variables) {
+  protected DataAssociation(@NonNull String variables) {
     this.variables = variables;
   }
 
-  protected DataAssociation(@Nullable Expression businessKeyExpression) {
+  protected DataAssociation(@NonNull Expression businessKeyExpression) {
     this.businessKeyExpression = businessKeyExpression;
   }
 
-  public @Nullable String getSource() {
+  public String getSource() {
     return source;
   }
 
-  public @Nullable String getTarget() {
+  public String getTarget() {
     return target;
   }
 
 
-  public @Nullable Expression getSourceExpression() {
+  public Expression getSourceExpression() {
     return sourceExpression;
   }
 
-  public @Nullable String getVariables() {
+  public String getVariables() {
     return variables;
   }
 
-  public @Nullable Expression getBusinessKeyExpression() {
+  public Expression getBusinessKeyExpression() {
     return businessKeyExpression;
   }
 }

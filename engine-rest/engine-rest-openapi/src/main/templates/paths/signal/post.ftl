@@ -9,7 +9,7 @@
               active handlers. Internally this maps to the engine's signal event received builder
               method `RuntimeService#createSignalEvent()`. For more information about the signal
               behavior, see the [Signal Events](${docsUrl}/reference/bpmn20/events/signal-events/)
-              section of the [BPMN 2.0 Implementation Reference](${docsUrl}/reference/bpmn20/)." />
+              section of the [BPMN 2.0 Reference](${docsUrl}/reference/bpmn20/)." />
 
   "parameters" : [],
 

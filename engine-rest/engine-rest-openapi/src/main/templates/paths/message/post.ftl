@@ -9,7 +9,7 @@
               catching event. Internally this maps to the engine's message correlation builder methods
               `MessageCorrelationBuilder#correlateWithResult()` and `MessageCorrelationBuilder#correlateAllWithResult()`.
               For more information about the correlation behavior, see the [Message Events](${docsUrl}/reference/bpmn20/events/message-events/)
-              section of the [BPMN 2.0 Implementation Reference](${docsUrl}/reference/bpmn20/)." />
+              section of the [BPMN 2.0 Reference](${docsUrl}/reference/bpmn20/)." />
 
   <@lib.requestBody
       mediaType = "application/json"

@@ -6,7 +6,8 @@
       tag = "External Task"
       summary = "Handle BPMN Error"
       desc = "Reports a business error in the context of a running external task by id. The error code must be specified
-              to identify the BPMN error handler." />
+              to identify the BPMN error handler. See [Error Events](${docsUrl}/reference/bpmn20/events/error-events/)
+              in the [BPMN 2.0 Reference](${docsUrl}/reference/bpmn20/) for how the engine finds the handler." />
 
   "parameters" : [
 

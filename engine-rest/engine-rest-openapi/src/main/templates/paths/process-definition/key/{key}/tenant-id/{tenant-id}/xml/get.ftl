@@ -5,8 +5,9 @@
       id = "getProcessDefinitionBpmn20XmlByKeyAndTenantId"
       tag = "Process Definition"
       summary = "Get XML"
-      desc = "Retrieves latest version the BPMN 2.0 XML of a process definition.
-              Returns the XML for the latest version of the process definition for tenant." />
+      desc = "Retrieves the BPMN 2.0 XML of the latest version of a process definition for a tenant.
+              See the [BPMN 2.0 Reference](${docsUrl}/reference/bpmn20/) for the elements
+              the engine executes and their Operaton extensions." />
 
   "parameters" : [
 

@@ -36,16 +36,69 @@ import org.operaton.bpm.model.cmmn.instance.Stage;
 import org.operaton.bpm.model.cmmn.instance.Task;
 
 /**
- * Listener which can be registered within the engine to receive events during transforming (and
- * maybe influence it). Instead of implementing this interface you might consider to extend
- * the {@link AbstractCmmnTransformListener}, which contains an empty implementation for all methods
- * and makes your implementation easier and more robust to future changes.
+ * Listener that is notified about each CMMN element the engine transforms and can adjust the result.
+ *
+ * <p>The engine transforms a CMMN resource into its executable model: a {@link CmmnCaseDefinition} with
+ * {@link CmmnActivity} and {@link CmmnSentryDeclaration} objects. After the engine has transformed an element, it
+ * invokes the matching method of every registered listener with the model API element and the object created for
+ * it. A listener can read the element and change the created object, for example add a case execution
+ * listener.</p>
+ *
+ * <h2>Invocation</h2>
+ *
+ * <p>Listeners are invoked on every transformation of a CMMN resource. That is when the resource is deployed,
+ * and again each time a case definition has to be loaded into the deployment cache, for example after an engine
+ * restart or after the definition was evicted from the cache. The changes a listener makes to the model are not
+ * stored in the database. A listener must therefore produce the same result on every transformation.</p>
+ *
+ * <p>A method is invoked after the engine has transformed the element itself. For a stage, the plan items and
+ * sentries it contains are reported before {@code transformStage}. For a case, {@code transformCasePlanModel}
+ * follows the content of the case plan model and is itself followed by {@code transformCase}.
+ * {@code transformRootElement} comes last.</p>
+ *
+ * <p>For each element the listeners are invoked in this order:</p>
+ * <ol>
+ * <li>the listeners of the {@code customPreCmmnTransformListeners} property, in list order</li>
+ * <li>the listeners the engine registers itself for history and metrics</li>
+ * <li>the listeners of the {@code customPostCmmnTransformListeners} property, in list order</li>
+ * </ol>
+ *
+ * <h2>Registration</h2>
+ *
+ * <p>Listeners are registered with
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setCustomPreCmmnTransformListeners(List)}
+ * or
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setCustomPostCmmnTransformListeners(List)}
+ * before the process engine is built, typically in
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEnginePlugin#preInit ProcessEnginePlugin.preInit}. The engine
+ * reads both lists once while it is built. They have no effect if CMMN is disabled in the configuration.</p>
+ *
+ * <h2>Contract for implementations</h2>
+ *
+ * <ul>
+ * <li>All methods have an empty default implementation. Implement this interface directly and override only the
+ * methods you need, which also keeps the implementation robust to methods added in the future.
+ * {@link AbstractCmmnTransformListener} is deprecated.</li>
+ * <li>One listener instance is used for all transformations of the process engine and can be invoked by several
+ * threads at the same time. Implementations must be stateless or thread-safe.</li>
+ * <li>The methods are invoked inside the command that deploys the resource or that needs the case
+ * definition.</li>
+ * <li>An exception thrown by a listener is wrapped in a {@link org.operaton.bpm.engine.ProcessEngineException}.
+ * The deployment, or the command that needed the case definition, fails.</li>
+ * </ul>
+ *
+ * <p>This interface is a supported extension point although it lives in an {@code impl} package.</p>
  *
  * @author Sebastian Menski
  *
  */
 public interface CmmnTransformListener {
 
+  /**
+   * Invoked once per CMMN resource, after all other methods of this listener.
+   *
+   * @param caseDefinitions all case definitions transformed from the resource
+   */
   default void transformRootElement(Definitions definitions, List<? extends CmmnCaseDefinition> caseDefinitions) {
   }
 
@@ -53,6 +106,11 @@ public interface CmmnTransformListener {
   }
 
   /**
+   * Invoked when a case plan model has been transformed.
+   *
+   * <p>This is the method the engine invokes. Its default implementation delegates to
+   * {@link #transformCasePlanModel(org.operaton.bpm.model.cmmn.instance.CasePlanModel, CmmnActivity)}.</p>
+   *
    * @deprecated Use {@link #transformCasePlanModel(org.operaton.bpm.model.cmmn.instance.CasePlanModel, CmmnActivity)} instead.
    */
   @Deprecated(forRemoval = true, since = "1.0")

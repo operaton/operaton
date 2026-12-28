@@ -17,13 +17,15 @@
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
 /**
- * Abstract base class for implementing a {@link BpmnParseListener} without being forced
- * to implement all methods provided, which makes the implementation more robust to
- * future changes.
+ * Base class for a {@link BpmnParseListener} that implements all methods as no-ops.
+ *
+ * <p>The interface itself provides an empty default implementation for every method, so this class adds
+ * nothing to it. It is retained for backward compatibility only.</p>
  *
  * @author ruecker
  *
- * @deprecated Will be removed in a future version. Implement BpmnParseListener directly.
+ * @deprecated Will be removed in a future version. Implement {@link BpmnParseListener} directly, all of its
+ * methods have an empty default implementation.
  */
 @Deprecated(forRemoval = true, since = "1.0")
 public class AbstractBpmnParseListener implements BpmnParseListener {

@@ -16,36 +16,35 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.telemetry.Database;
 
-public @NullMarked class DatabaseImpl implements Database {
+public @NullUnmarked class DatabaseImpl implements Database {
 
-  protected @Nullable String vendor;
-  protected @Nullable String version;
+  protected String vendor;
+  protected String version;
 
-  public DatabaseImpl(@Nullable String vendor, @Nullable String version) {
+  public DatabaseImpl(String vendor, String version) {
     this.vendor = vendor;
     this.version = version;
   }
 
   @Override
-  public @Nullable String getVendor() {
+  public String getVendor() {
     return vendor;
   }
 
-  public void setVendor(@Nullable String vendor) {
+  public void setVendor(String vendor) {
     this.vendor = vendor;
   }
 
   @Override
-  public @Nullable String getVersion() {
+  public String getVersion() {
     return version;
   }
 
-  public void setVersion(@Nullable String version) {
+  public void setVersion(String version) {
     this.version = version;
   }
 

@@ -16,36 +16,35 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.telemetry.Jdk;
 
-public @NullMarked class JdkImpl implements Jdk {
+public @NullUnmarked class JdkImpl implements Jdk {
 
-  protected @Nullable String version;
-  protected @Nullable String vendor;
+  protected String version;
+  protected String vendor;
 
-  public JdkImpl(@Nullable String version, @Nullable String vendor) {
+  public JdkImpl(String version, String vendor) {
     this.version = version;
     this.vendor = vendor;
   }
 
   @Override
-  public @Nullable String getVersion() {
+  public String getVersion() {
     return version;
   }
 
-  public void setVersion(@Nullable String version) {
+  public void setVersion(String version) {
     this.version = version;
   }
 
   @Override
-  public @Nullable String getVendor() {
+  public String getVendor() {
     return vendor;
   }
 
-  public void setVendor(@Nullable String vendor) {
+  public void setVendor(String vendor) {
     this.vendor = vendor;
   }
 

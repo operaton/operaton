@@ -18,25 +18,25 @@ package org.operaton.bpm.engine.impl.runtime;
 
 import java.util.Map;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.impl.MessageCorrelationBuilderImpl;
 
 import static java.util.Collections.emptyMap;
 
-public @NullMarked class CorrelationSet {
+public @NullUnmarked class CorrelationSet {
 
-  protected final @Nullable String businessKey;
-  protected final @Nullable Map<String, Object> correlationKeys;
-  protected final @Nullable Map<String, Object> localCorrelationKeys;
-  protected final @Nullable String processInstanceId;
-  protected final @Nullable String processDefinitionId;
-  protected final @Nullable String tenantId;
+  protected final String businessKey;
+  protected final Map<String, Object> correlationKeys;
+  protected final Map<String, Object> localCorrelationKeys;
+  protected final String processInstanceId;
+  protected final String processDefinitionId;
+  protected final String tenantId;
   protected final boolean isTenantIdSet;
   protected final boolean isExecutionsOnly;
 
-  public CorrelationSet(MessageCorrelationBuilderImpl builder) {
+  public CorrelationSet(@NonNull MessageCorrelationBuilderImpl builder) {
     this.businessKey = builder.getBusinessKey();
     this.processInstanceId = builder.getProcessInstanceId();
     this.correlationKeys = builder.getCorrelationProcessInstanceVariables();
@@ -47,27 +47,27 @@ public @NullMarked class CorrelationSet {
     this.isExecutionsOnly = builder.isExecutionsOnly();
   }
 
-  public @Nullable String getBusinessKey() {
+  public String getBusinessKey() {
     return businessKey;
   }
 
-  public Map<String, Object> getCorrelationKeys() {
+  public @NonNull Map<String, Object> getCorrelationKeys() {
     return correlationKeys != null ? correlationKeys : emptyMap();
   }
 
-  public Map<String, Object> getLocalCorrelationKeys() {
+  public @NonNull Map<String, Object> getLocalCorrelationKeys() {
     return localCorrelationKeys != null ? localCorrelationKeys : emptyMap();
   }
 
-  public @Nullable String getProcessInstanceId() {
+  public String getProcessInstanceId() {
     return processInstanceId;
   }
 
-  public @Nullable String getProcessDefinitionId() {
+  public String getProcessDefinitionId() {
     return processDefinitionId;
   }
 
-  public @Nullable String getTenantId() {
+  public String getTenantId() {
     return tenantId;
   }
 

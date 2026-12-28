@@ -42,7 +42,7 @@ public final @NullMarked class ProcessApplicationContextUtil {
   private ProcessApplicationContextUtil() {
   }
 
-  public static @Nullable ProcessApplicationReference getTargetProcessApplication(@Nullable CoreExecution execution) {
+  public static @Nullable ProcessApplicationReference getTargetProcessApplication(CoreExecution execution) {
     if (execution instanceof ExecutionEntity executionEntity) {
       return getTargetProcessApplication(executionEntity);
     } else {

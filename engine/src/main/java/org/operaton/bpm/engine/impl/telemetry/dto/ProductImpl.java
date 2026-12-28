@@ -16,62 +16,62 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.telemetry.Product;
 
-public @NullMarked class ProductImpl implements Product {
+public @NullUnmarked class ProductImpl implements Product {
 
-  protected @Nullable String name;
-  protected @Nullable String version;
-  protected @Nullable String edition;
-  protected InternalsImpl internals;
+  protected String name;
+  protected String version;
+  protected String edition;
+  protected @NonNull InternalsImpl internals;
 
-  public ProductImpl(@Nullable String name, @Nullable String version, @Nullable String edition, InternalsImpl internals) {
+  public ProductImpl(String name, String version, String edition, @NonNull InternalsImpl internals) {
     this.name = name;
     this.version = version;
     this.edition = edition;
     this.internals = internals;
   }
 
-  public ProductImpl(ProductImpl other) {
+  public ProductImpl(@NonNull ProductImpl other) {
     this(other.name, other.version, other.edition, new InternalsImpl(other.internals));
   }
 
   @Override
-  public @Nullable String getName() {
+  public String getName() {
     return name;
   }
 
-  public void setName(@Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
 
   @Override
-  public @Nullable String getVersion() {
+  public String getVersion() {
     return version;
   }
 
-  public void setVersion(@Nullable String version) {
+  public void setVersion(String version) {
     this.version = version;
   }
 
   @Override
-  public @Nullable String getEdition() {
+  public String getEdition() {
     return edition;
   }
 
-  public void setEdition(@Nullable String edition) {
+  public void setEdition(String edition) {
     this.edition = edition;
   }
 
   @Override
-  public InternalsImpl getInternals() {
+  public @NonNull InternalsImpl getInternals() {
     return internals;
   }
 
-  public void setInternals(InternalsImpl internals) {
+  public void setInternals(@NonNull InternalsImpl internals) {
     this.internals = internals;
   }
 

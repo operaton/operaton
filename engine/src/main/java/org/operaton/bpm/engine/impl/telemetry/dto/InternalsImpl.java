@@ -23,38 +23,38 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.gson.annotations.SerializedName;
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.telemetry.Command;
 import org.operaton.bpm.engine.telemetry.Internals;
 import org.operaton.bpm.engine.telemetry.Metric;
 
-public @NullMarked class InternalsImpl implements Internals {
+public @NullUnmarked class InternalsImpl implements Internals {
 
   public static final String SERIALIZED_APPLICATION_SERVER = "application-server";
   public static final String SERIALIZED_OPERATON_INTEGRATION = "operaton-integration";
   public static final String SERIALIZED_LICENSE_KEY = "license-key";
   public static final String SERIALIZED_DATA_COLLECTION_START_DATE = "data-collection-start-date";
 
-  protected @Nullable DatabaseImpl database;
+  protected DatabaseImpl database;
   @SerializedName(SERIALIZED_APPLICATION_SERVER)
-  protected @Nullable ApplicationServerImpl applicationServer;
+  protected ApplicationServerImpl applicationServer;
   @SerializedName(SERIALIZED_OPERATON_INTEGRATION)
-  protected @Nullable Set<String> operatonIntegration;
+  protected Set<String> operatonIntegration;
   @SerializedName(SERIALIZED_DATA_COLLECTION_START_DATE)
-  protected @Nullable Date dataCollectionStartDate;
-  protected @Nullable Map<String, Command> commands;
-  protected @Nullable Map<String, Metric> metrics;
-  protected @Nullable Set<String> webapps;
+  protected Date dataCollectionStartDate;
+  protected Map<String, Command> commands;
+  protected Map<String, Metric> metrics;
+  protected Set<String> webapps;
 
-  protected @Nullable JdkImpl jdk;
+  protected JdkImpl jdk;
 
   public InternalsImpl() {
     this(null, null, null);
   }
 
-  public InternalsImpl(@Nullable DatabaseImpl database, @Nullable ApplicationServerImpl server, @Nullable JdkImpl jdk) {
+  public InternalsImpl(DatabaseImpl database, ApplicationServerImpl server, JdkImpl jdk) {
     this.database = database;
     this.applicationServer = server;
     this.commands = new HashMap<>();
@@ -62,7 +62,7 @@ public @NullMarked class InternalsImpl implements Internals {
     this.operatonIntegration = new HashSet<>();
   }
 
-  public InternalsImpl(InternalsImpl internals) {
+  public InternalsImpl(@NonNull InternalsImpl internals) {
     this(internals.database, internals.applicationServer, internals.jdk);
     this.operatonIntegration = internals.operatonIntegration == null ? null : new HashSet<>(internals.getOperatonIntegration());
     this.commands = new HashMap<>(internals.getCommands());
@@ -72,42 +72,42 @@ public @NullMarked class InternalsImpl implements Internals {
   }
 
   @Override
-  public @Nullable DatabaseImpl getDatabase() {
+  public DatabaseImpl getDatabase() {
     return database;
   }
 
-  public void setDatabase(@Nullable DatabaseImpl database) {
+  public void setDatabase(DatabaseImpl database) {
     this.database = database;
   }
 
   @Override
-  public @Nullable ApplicationServerImpl getApplicationServer() {
+  public ApplicationServerImpl getApplicationServer() {
     return applicationServer;
   }
 
-  public void setApplicationServer(@Nullable ApplicationServerImpl applicationServer) {
+  public void setApplicationServer(ApplicationServerImpl applicationServer) {
     this.applicationServer = applicationServer;
   }
 
   @Override
-  public @Nullable Date getDataCollectionStartDate() {
+  public Date getDataCollectionStartDate() {
     return dataCollectionStartDate;
   }
 
-  public void setDataCollectionStartDate(@Nullable Date dataCollectionStartDate) {
+  public void setDataCollectionStartDate(Date dataCollectionStartDate) {
     this.dataCollectionStartDate = dataCollectionStartDate;
   }
 
   @Override
-  public @Nullable Map<String, Command> getCommands() {
+  public Map<String, Command> getCommands() {
     return commands;
   }
 
-  public void setCommands(@Nullable Map<String, Command> commands) {
+  public void setCommands(Map<String, Command> commands) {
     this.commands = commands;
   }
 
-  public void putCommand(String commandName, int count) {
+  public void putCommand(@NonNull String commandName, int count) {
     if (commands == null) {
       commands = new HashMap<>();
     }
@@ -116,15 +116,15 @@ public @NullMarked class InternalsImpl implements Internals {
   }
 
   @Override
-  public @Nullable Map<String, Metric> getMetrics() {
+  public Map<String, Metric> getMetrics() {
     return metrics;
   }
 
-  public void setMetrics(@Nullable Map<String, Metric> metrics) {
+  public void setMetrics(Map<String, Metric> metrics) {
     this.metrics = metrics;
   }
 
-  public void putMetric(String metricName, int count) {
+  public void putMetric(@NonNull String metricName, int count) {
     if (metrics == null) {
       metrics = new HashMap<>();
     }
@@ -132,35 +132,35 @@ public @NullMarked class InternalsImpl implements Internals {
     metrics.put(metricName, new MetricImpl(count));
   }
 
-  public void mergeDynamicData(InternalsImpl other) {
+  public void mergeDynamicData(@NonNull InternalsImpl other) {
     this.commands = other.commands;
     this.metrics = other.metrics;
   }
 
   @Override
-  public @Nullable JdkImpl getJdk() {
+  public JdkImpl getJdk() {
     return jdk;
   }
 
-  public void setJdk(@Nullable JdkImpl jdk) {
+  public void setJdk(JdkImpl jdk) {
     this.jdk = jdk;
   }
 
   @Override
-  public @Nullable Set<String> getOperatonIntegration() {
+  public Set<String> getOperatonIntegration() {
     return operatonIntegration;
   }
 
-  public void setOperatonIntegration(@Nullable Set<String> operatonIntegration) {
+  public void setOperatonIntegration(Set<String> operatonIntegration) {
     this.operatonIntegration = operatonIntegration;
   }
 
   @Override
-  public @Nullable Set<String> getWebapps() {
+  public Set<String> getWebapps() {
     return webapps;
   }
 
-  public void setWebapps(@Nullable Set<String> webapps) {
+  public void setWebapps(Set<String> webapps) {
     this.webapps = webapps;
   }
 }

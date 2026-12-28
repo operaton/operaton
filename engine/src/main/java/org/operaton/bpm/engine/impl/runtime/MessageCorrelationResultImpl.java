@@ -52,7 +52,7 @@ public @NullMarked class MessageCorrelationResultImpl implements MessageCorrelat
     return processInstance;
   }
 
-  public void setProcessInstance(@Nullable ProcessInstance processInstance) {
+  public void setProcessInstance(ProcessInstance processInstance) {
     this.processInstance = processInstance;
   }
 
@@ -66,7 +66,7 @@ public @NullMarked class MessageCorrelationResultImpl implements MessageCorrelat
     return variables;
   }
 
-  public void setVariables(@Nullable VariableMap variables) {
+  public void setVariables(VariableMap variables) {
     this.variables = variables;
   }
 }

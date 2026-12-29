@@ -35,6 +35,11 @@
 
     <!-- Testcontainers JDBC URL parameters. By default, an empty string -->
     <database.tc.params>TC_DAEMON=true</database.tc.params>
+
+    <!-- MySQL server version used by the mysql profile; switch with profile mysql-8 or mysql-9 -->
+    <version.mysql.server>8.4</version.mysql.server>
+    <!-- Database server version for the Arquillian database container. Empty: the container's default version -->
+    <database.version></database.version>
   </properties>
 
   <dependencyManagement>
@@ -301,7 +306,8 @@
         <database.type>mysql</database.type>
         <database.driver>com.mysql.cj.jdbc.Driver</database.driver>
         <database.datasource.class>com.mysql.cj.jdbc.MysqlDataSource</database.datasource.class>
-        <database.tc.url>operatonmysql:8.4</database.tc.url>
+        <database.tc.url>operatonmysql:${version.mysql.server}</database.tc.url>
+        <database.version>${version.mysql.server}</database.version>
         <jboss.datasource.filename>mysql-ds.xml</jboss.datasource.filename>
         <database.tc.params>/${database.name}?sendFractionalSeconds=false&amp;amp;user=${database.username}&amp;amp;password=${database.password}&amp;amp;TC_DAEMON=true</database.tc.params>
         <database.url>jdbc:tc:${database.tc.url}://localhost:${database.port}${database.tc.params}</database.url>
@@ -331,6 +337,21 @@
           </plugins>
         </pluginManagement>
       </build>
+    </profile>
+
+    <!-- MySQL server version switches, used together with the mysql profile (-Pmysql,mysql-9) -->
+    <profile>
+      <id>mysql-8</id>
+      <properties>
+        <version.mysql.server>8.4</version.mysql.server>
+      </properties>
+    </profile>
+
+    <profile>
+      <id>mysql-9</id>
+      <properties>
+        <version.mysql.server>9.7</version.mysql.server>
+      </properties>
     </profile>
 
     <profile>

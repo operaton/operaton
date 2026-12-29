@@ -517,6 +517,7 @@
             <configuration>
               <systemPropertyVariables>
                 <databaseType>${database.type}</databaseType>
+                <databaseVersion>${database.version}</databaseVersion>
                 <jboss.http.port>${jboss.http.port}</jboss.http.port>
               </systemPropertyVariables>
               <excludes>

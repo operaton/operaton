@@ -12,13 +12,14 @@ on:
           - '["h2-in-memory"]'
           - '["postgresql"]'
           - '["postgresql-xa"]'
-          - '["mysql"]'
+          - '["mysql-8"]'
+          - '["mysql-9"]'
           - '["mariadb"]'
           - '["oracle"]'
           - '["db2"]'
           - '["db2-115"]'
           - '["sqlserver"]'
-          - '["h2-in-memory", "postgresql", "mysql", "mariadb", "oracle", "db2", "sqlserver"]'
+          - '["h2-in-memory", "postgresql", "mysql-8", "mysql-9", "mariadb", "oracle", "db2", "sqlserver"]'
       java_version:
         description: 'Java version to use'
         type: choice

@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.scripting;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.context.BpmnExecutionContext;
@@ -39,7 +40,7 @@ public @NullMarked class DynamicResourceExecutableScript extends DynamicExecutab
   }
 
   @Override
-  public String getScriptSource(VariableScope variableScope) {
+  public String getScriptSource(@Nullable VariableScope variableScope) {
     String scriptPath = evaluateExpression(variableScope);
     return ResourceUtil.loadResourceContent(scriptPath, getDeployment());
   }

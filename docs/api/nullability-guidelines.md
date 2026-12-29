@@ -154,6 +154,11 @@ non-null: the engine writes a type name for every serialized object, and deseria
 sense, even though `JavaObjectSerializer` does not read the parameter. The stricter contract documents the intent and
 lets the IDE flag a caller that passes `null` in the future.
 
+The same holds for a setter or constructor parameter that stores into a `@Nullable` field. The field stays
+`@Nullable` because it is unset before the setter runs or reset elsewhere
+([step 5](#4-deciding-whether-something-is-nullable)), but the parameter is non-null when every caller passes a
+non-null value, as for `CompiledExecutableScript#setCompiledScript(CompiledScript)`.
+
 This rule does not apply to public API ([Section 8](#8-public-api)), where a parameter that accepts `null` today
 stays `@Nullable` for Kotlin callers, and it never justifies a new runtime check
 ([Section 7](#7-runtime-checks)): a non-null annotation on a parameter that the code tolerates as `null` adds no

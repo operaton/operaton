@@ -24,6 +24,7 @@ import javax.script.ScriptException;
 
 import org.operaton.bpm.engine.ScriptCompilationException;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.ScriptEvaluationException;
 import org.operaton.bpm.engine.delegate.BpmnError;
@@ -38,23 +39,23 @@ import org.operaton.bpm.engine.impl.context.Context;
  * @author Daniel Meyer
  *
  */
-public class SourceExecutableScript extends CompiledExecutableScript {
+public @NullMarked class SourceExecutableScript extends CompiledExecutableScript {
 
   private static final ScriptLogger LOG = ProcessEngineLogger.SCRIPT_LOGGER;
 
   /** The source of the script. */
-  protected String scriptSource;
+  protected @Nullable String scriptSource;
 
   /** Flag to signal if the script should be compiled */
   protected boolean shouldBeCompiled = true;
 
-  public SourceExecutableScript(String language, String source) {
+  public SourceExecutableScript(String language, @Nullable String source) {
     super(language);
     scriptSource = source;
   }
 
   @Override
-  public Object evaluate(ScriptEngine engine, VariableScope variableScope, Bindings bindings) {
+  public @Nullable Object evaluate(ScriptEngine engine, @Nullable VariableScope variableScope, Bindings bindings) {
     if (shouldBeCompiled) {
       compileScript(engine);
     }
@@ -100,7 +101,7 @@ public class SourceExecutableScript extends CompiledExecutableScript {
     }
   }
 
-  public @Nullable CompiledScript compile(ScriptEngine scriptEngine, String language, String src) {
+  public @Nullable CompiledScript compile(ScriptEngine scriptEngine, String language, @Nullable String src) {
     if (scriptEngine instanceof Compilable compilingEngine && !"ecmascript".equalsIgnoreCase(scriptEngine.getFactory().getLanguageName())) {
       try {
         CompiledScript compiledScript = compilingEngine.compile(src);
@@ -121,12 +122,12 @@ public class SourceExecutableScript extends CompiledExecutableScript {
 
   }
 
-  protected Object evaluateScript(ScriptEngine engine, Bindings bindings) throws ScriptException {
+  protected @Nullable Object evaluateScript(ScriptEngine engine, Bindings bindings) throws ScriptException {
     LOG.debugEvaluatingNonCompiledScript(scriptSource);
     return engine.eval(scriptSource, bindings);
   }
 
-  public String getScriptSource() {
+  public @Nullable String getScriptSource() {
     return scriptSource;
   }
 

@@ -20,6 +20,7 @@ import java.util.Set;
 
 import org.operaton.bpm.engine.delegate.VariableScope;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.context.Context;
 
@@ -27,10 +28,10 @@ import org.operaton.bpm.engine.impl.context.Context;
 /**
  * @author Tom Baeyens
  */
-public class BeansResolverFactory implements ResolverFactory, Resolver {
+public @NullMarked class BeansResolverFactory implements ResolverFactory, Resolver {
 
   @Override
-  public Resolver createResolver(VariableScope variableScope) {
+  public Resolver createResolver(@Nullable VariableScope variableScope) {
     return this;
   }
 

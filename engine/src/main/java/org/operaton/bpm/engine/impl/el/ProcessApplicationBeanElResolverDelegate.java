@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.el;
 import jakarta.el.BeanELResolver;
 import jakarta.el.ELResolver;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.application.ProcessApplicationUnavailableException;
@@ -36,7 +38,7 @@ import org.operaton.bpm.engine.impl.context.Context;
  *
  * @author Thorben Lindhauer
  */
-public class ProcessApplicationBeanElResolverDelegate extends AbstractElResolverDelegate {
+public @NullMarked class ProcessApplicationBeanElResolverDelegate extends AbstractElResolverDelegate {
 
   @Override
   protected ELResolver getElResolverDelegate() {

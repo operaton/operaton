@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
@@ -33,7 +34,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  *
  */
-public interface TypedValueSerializer<T extends TypedValue> {
+public @NullMarked interface TypedValueSerializer<T extends TypedValue> {
 
   /**
    * The name of this serializer. The name is used when persisting the ValueFields populated by this serializer.

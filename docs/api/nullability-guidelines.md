@@ -31,6 +31,8 @@
    ([Section 9](#9-internal-api-used-by-engine-plugins)).
 2. **Annotate what the code does, not what it should do.** If a method can return `null` on any path, it is
    `@Nullable`, however rare the path. If a parameter is dereferenced without a check on every path, it is non-null.
+   In internal API, a parameter that no caller passes as `null` is non-null even if the code would tolerate `null`
+   ([Section 4](#prefer-non-null-parameters-in-internal-api)).
 3. **Prove non-null, assume nullable.** Leaving a type unannotated inside `@NullMarked` code is a guarantee. Give it
    only after reading the implementation *and* its callers ([Section 4](#4-deciding-whether-something-is-nullable)).
    When the proof is missing, use `@Nullable` or leave the type `@NullUnmarked`.
@@ -92,6 +94,21 @@ public @NullUnmarked class TopicFetchInstruction implements Serializable {
 
 `@NullUnmarked` is a marker for remaining work, not a way to silence a finding.
 
+### `@NullUnmarked` for types where almost everything is nullable
+
+A type in which almost every member is nullable gains nothing from `@NullMarked`: it would carry `@Nullable` on
+nearly every field, parameter and return type, and promise nothing in return. Keep such a type `@NullUnmarked` and
+leave its members unannotated, apart from the few that are proven non-null (`@NonNull`).
+
+The typical case is a value holder that mirrors nullable database columns, such as `ValueFields` and
+`ValueFieldsImpl`, whose text, long, double and byte array values are each `null` for most variable types. Use this
+sparingly: a type with a handful of nullable members among non-null ones is `@NullMarked` with `@Nullable` where
+needed.
+
+This applies to internal API (`impl` packages) only. Public API types stay `@NullMarked` however many of their
+members are `@Nullable`: for Kotlin callers the nullability of each getter is real information, and `@NullUnmarked`
+would turn it into platform types ([Section 8](#8-public-api)).
+
 ## 4. Deciding Whether Something Is Nullable
 
 Work outward from the declaration. Do not stop at the method body.
@@ -112,12 +129,9 @@ Work outward from the declaration. Do not stop at the method body.
 5. **Mind the lifecycle.** A field assigned in an `init()` method, by a setter or by dependency injection is
    nullable until then, even if it is always set in a running engine. `ProcessEngineConfigurationImpl` is the
    prominent case ([Section 9](#9-internal-api-used-by-engine-plugins)).
-   The nullability of a field does not decide the nullability of its setter. In internal API (`impl` packages), a
-   setter or constructor parameter that stores into a `@Nullable` field is non-null when every caller passes a
-   non-null value; the field stays `@Nullable` because it is unset before the setter runs or reset elsewhere. This
-   does not apply to public API, whose setters accept `null` when the implementation does
-   ([Section 8](#8-public-api)), nor to setters that plugins call
-   ([Section 9](#9-internal-api-used-by-engine-plugins)).
+   A collection field set this way can instead be initialized to an empty collection (`emptyList()`, `emptySet()`,
+   `emptyMap()`, `new HashMap<>()`) and stay non-null, provided no code path assigns `null` to it or checks it for
+   `null`. Only then is the empty collection behavior-neutral; otherwise the field is `@Nullable`.
 6. **Read the tests.** A test that passes `null` and expects a result documents that `null` is accepted. A test that
    expects a `NullValueException` or `NotValidException` documents that the parameter is non-null *and* which
    exception the check must keep throwing.
@@ -125,6 +139,30 @@ Work outward from the declaration. Do not stop at the method body.
    that receives such a field accepts `null`.
 
 If the evidence is contradictory, the type is nullable.
+
+### Prefer non-null parameters in internal API
+
+A parameter that merely *tolerates* `null` is not therefore `@Nullable`. In internal API (`impl` packages) a
+parameter is non-null when
+
+- no caller passes `null`, including the callers in engine plugins and other modules,
+- no known subclass or implementation calls or overrides the method with `null`, and
+- `null` has no meaning for the parameter ([step 3](#4-deciding-whether-something-is-nullable)).
+
+For example, the `objectTypeName` of `AbstractObjectValueSerializer#deserializeFromByteArray(byte[], String)` is
+non-null: the engine writes a type name for every serialized object, and deserializing an object of no type makes no
+sense, even though `JavaObjectSerializer` does not read the parameter. The stricter contract documents the intent and
+lets the IDE flag a caller that passes `null` in the future.
+
+The same holds for a setter or constructor parameter that stores into a `@Nullable` field. The field stays
+`@Nullable` because it is unset before the setter runs or reset elsewhere
+([step 5](#4-deciding-whether-something-is-nullable)), but the parameter is non-null when every caller passes a
+non-null value, as for `CompiledExecutableScript#setCompiledScript(CompiledScript)`.
+
+This rule does not apply to public API ([Section 8](#8-public-api)), where a parameter that accepts `null` today
+stays `@Nullable` for Kotlin callers, and it never justifies a new runtime check
+([Section 7](#7-runtime-checks)): a non-null annotation on a parameter that the code tolerates as `null` adds no
+check.
 
 ## 5. Notation
 
@@ -184,9 +222,14 @@ Rules for hard checks:
 
 - Never add a check where `null` did not fail before. A check in front of a call that merely *passes the value on*
   is a behavior change, because the callee may have handled `null`.
-- Never add a check to a getter that returns a field. Getters of lazily initialized state return `@Nullable`; the
-  check goes to the call site that needs the value
-  ([Section 9](#9-internal-api-used-by-engine-plugins)).
+- A getter that returns a nullable field may check it with `ensureNotNull` and declare a non-null return type, but
+  only when all of the following hold: the field is non-null whenever the getter can be reached, every caller needs
+  a non-null value, the class is not one that engine plugins call before initialization
+  ([Section 9](#9-internal-api-used-by-engine-plugins)), and the proof of [Section 4](#4-deciding-whether-something-is-nullable)
+  covers every caller. Otherwise the getter returns `@Nullable` and the check goes to the call site that needs the
+  value. The pull request description names the callers that were checked.
+- A getter of state that is assigned during initialization, or that plugins may read before initialization, never
+  throws. It returns `@Nullable`.
 - Never remove an existing `null` check, and never change its exception type or message, unless every caller is
   proven to pass non-null. A removed check needs the proof in the pull request description.
 - Use `EnsureUtil.ensureNotNull(...)` where the failure can reach a user of the engine API: it throws
@@ -302,11 +345,17 @@ behavior far from the changed line; the unit tests of the engine are the only pl
 
 - [ ] Every non-null declaration is backed by the implementation **and** all callers.
 - [ ] `null` with a meaning ("all", "none", "not set") is still accepted where it was accepted before.
+- [ ] Internal API parameters that no caller passes as `null` are non-null, not `@Nullable` because `null` happens
+      to be tolerated.
+- [ ] Internal types in which almost every member is nullable stay `@NullUnmarked` instead of `@NullMarked` with
+      `@Nullable` everywhere; public API types stay `@NullMarked`.
 - [ ] `@NullMarked` is at type level; no `package-info.java` was changed by a coding agent.
 - [ ] Overrides and implementations in all modules are consistent with the annotated supertype.
 - [ ] Every added check sits directly in front of an unconditional dereference; no check was removed, and no
       exception type or message changed.
-- [ ] No getter of lazily initialized state throws.
+- [ ] No getter of state that is assigned during initialization, or that plugins read before it, throws.
+- [ ] Collection fields that are set after construction are initialized to an empty collection only where no code
+      path depends on `null`; otherwise they are `@Nullable`.
 - [ ] Public API: identifiers of persisted objects are non-null; parameters that accept `null` are `@Nullable`;
       tightened contracts are listed in the description.
 - [ ] Types used by engine plugins were checked against plugin usage.

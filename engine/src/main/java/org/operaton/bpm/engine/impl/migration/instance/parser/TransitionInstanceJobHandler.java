@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.migration.instance.parser;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.jobexecutor.AsyncContinuationJobHandler;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingAsyncJobInstance;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingTransitionInstance;
@@ -29,7 +32,7 @@ import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
  * @author Thorben Lindhauer
  *
  */
-public class TransitionInstanceJobHandler implements MigratingDependentInstanceParseHandler<MigratingTransitionInstance, List<JobEntity>> {
+public @NullMarked class TransitionInstanceJobHandler implements MigratingDependentInstanceParseHandler<MigratingTransitionInstance, List<JobEntity>> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, MigratingTransitionInstance transitionInstance, List<JobEntity> elements) {
@@ -54,7 +57,7 @@ public class TransitionInstanceJobHandler implements MigratingDependentInstanceP
     }
   }
 
-  protected static boolean isAsyncContinuation(JobEntity job) {
+  protected static boolean isAsyncContinuation(@Nullable JobEntity job) {
     return job != null && AsyncContinuationJobHandler.TYPE.equals(job.getJobHandlerType());
   }
 

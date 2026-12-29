@@ -16,7 +16,9 @@
  */
  package org.operaton.bpm.engine.impl.interceptor;
 
-public class TransactionException extends RuntimeException {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked class TransactionException extends RuntimeException {
   protected static final long serialVersionUID = 1L;
 
   protected TransactionException() {

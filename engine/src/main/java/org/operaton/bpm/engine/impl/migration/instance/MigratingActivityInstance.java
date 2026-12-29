@@ -75,9 +75,9 @@ public @NullMarked class MigratingActivityInstance extends MigratingScopeInstanc
    * Creates a migrating activity instances
    */
   public MigratingActivityInstance(ActivityInstance activityInstance,
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
+      @Nullable ScopeImpl targetScope,
       ExecutionEntity scopeExecution) {
 
     this.activityInstance = activityInstance;

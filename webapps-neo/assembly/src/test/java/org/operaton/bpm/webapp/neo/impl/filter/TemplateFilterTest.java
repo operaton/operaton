@@ -69,7 +69,7 @@ class TemplateFilterTest {
       isNotEmpty()
       .startsWith("""
         <?xml version="1.0" encoding="UTF-8"?>
-        <web-app version="6.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        <web-app version="6.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         """);
   }
 

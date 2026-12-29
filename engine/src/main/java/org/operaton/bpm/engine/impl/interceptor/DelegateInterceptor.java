@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.DmnDecision;
 import org.operaton.bpm.engine.impl.delegate.DelegateInvocation;
 
@@ -40,7 +42,7 @@ import org.operaton.bpm.engine.impl.delegate.DelegateInvocation;
  *
  * @author Daniel Meyer
  */
-public interface DelegateInterceptor {
+public @NullMarked interface DelegateInterceptor {
 
   void handleInvocation(DelegateInvocation invocation) throws Exception;
 

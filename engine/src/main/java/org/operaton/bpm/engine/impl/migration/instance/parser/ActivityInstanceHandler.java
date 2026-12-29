@@ -20,6 +20,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.core.delegate.CoreActivityBehavior;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
 import org.operaton.bpm.engine.impl.persistence.entity.EventSubscriptionEntity;
@@ -36,7 +38,7 @@ import org.operaton.bpm.engine.runtime.TransitionInstance;
  * @author Thorben Lindhauer
  *
  */
-public class ActivityInstanceHandler implements MigratingInstanceParseHandler<ActivityInstance> {
+public @NullMarked class ActivityInstanceHandler implements MigratingInstanceParseHandler<ActivityInstance> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, ActivityInstance element) {

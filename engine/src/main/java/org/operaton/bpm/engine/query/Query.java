@@ -79,7 +79,7 @@ public interface Query<T extends Query< ? , ? >, U extends Object> {
    * @param maxResults the maximum number of results
    * @return a list of results
    * @throws BadUserRequestException
-   *   When {@param maxResults} exceeds the maximum results limit. A maximum results limit can
+   *   When {@code maxResults} exceeds the maximum results limit. A maximum results limit can
    *   be specified with the process engine configuration property <code>queryMaxResultsLimit</code>
    *   (default {@link Integer#MAX_VALUE}).
    */

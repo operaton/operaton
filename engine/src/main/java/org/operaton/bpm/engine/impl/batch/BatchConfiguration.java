@@ -37,7 +37,7 @@ public @NullMarked class BatchConfiguration {
     this(ids, null, failIfNotExists);
   }
 
-  public BatchConfiguration(List<String> ids, DeploymentMappings mappings) {
+  public BatchConfiguration(List<String> ids, @Nullable DeploymentMappings mappings) {
     this(ids, mappings, true);
   }
 
@@ -82,7 +82,7 @@ public @NullMarked class BatchConfiguration {
     return batchId;
   }
 
-  public void setBatchId(String batchId) {
+  public void setBatchId(@Nullable String batchId) {
     this.batchId = batchId;
   }
 

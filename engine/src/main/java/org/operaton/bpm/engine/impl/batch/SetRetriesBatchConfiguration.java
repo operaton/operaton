@@ -18,7 +18,10 @@ package org.operaton.bpm.engine.impl.batch;
 
 import java.util.List;
 
-public class SetRetriesBatchConfiguration extends BatchConfiguration {
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+public @NullMarked class SetRetriesBatchConfiguration extends BatchConfiguration {
 
   protected int retries;
 
@@ -26,7 +29,7 @@ public class SetRetriesBatchConfiguration extends BatchConfiguration {
     this(ids, null, retries);
   }
 
-  public SetRetriesBatchConfiguration(List<String> ids, DeploymentMappings mappings, int retries) {
+  public SetRetriesBatchConfiguration(List<String> ids, @Nullable DeploymentMappings mappings, int retries) {
     super(ids, mappings);
     this.retries = retries;
   }

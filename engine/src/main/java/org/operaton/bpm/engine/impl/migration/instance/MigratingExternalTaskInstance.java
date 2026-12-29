@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.migration.instance;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.migration.MigrationLogger;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.repository.ProcessDefinition;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingExternalTaskInstance implements MigratingInstance {
+public @NullMarked class MigratingExternalTaskInstance implements MigratingInstance {
 
   public static final MigrationLogger MIGRATION_LOGGER = ProcessEngineLogger.MIGRATION_LOGGER;
 
@@ -89,7 +92,7 @@ public class MigratingExternalTaskInstance implements MigratingInstance {
     return externalTask.getId();
   }
 
-  public ScopeImpl getTargetScope() {
+  public @Nullable ScopeImpl getTargetScope() {
     return migratingActivityInstance.getTargetScope();
   }
 

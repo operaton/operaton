@@ -16,7 +16,13 @@
  */
 package org.operaton.bpm.client.impl;
 
+import java.net.InetSocketAddress;
+import java.util.concurrent.atomic.AtomicReference;
+
+import com.sun.net.httpserver.HttpServer;
+import org.apache.hc.client5.http.classic.methods.HttpGet;
 import org.apache.hc.client5.http.config.RequestConfig;
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
 import org.apache.hc.core5.util.Timeout;
 import org.junit.jupiter.api.Test;
@@ -103,4 +109,33 @@ class ExternalTaskClientBuilderImplTest {
     assertThat(builder.urlResolver).isNotNull();
   }
 
+  @Test
+  void defaultHttpClientBuilderUsesUserAgentFromSystemProperty() throws Exception {
+    // given
+    AtomicReference<String> userAgent = new AtomicReference<>();
+    HttpServer server = HttpServer.create(new InetSocketAddress("localhost", 0), 0);
+    server.createContext("/", exchange -> {
+      userAgent.set(exchange.getRequestHeaders().getFirst("User-Agent"));
+      exchange.sendResponseHeaders(204, -1);
+      exchange.close();
+    });
+    server.start();
+    String previous = System.setProperty("http.agent", "foo");
+
+    try (CloseableHttpClient httpClient = ExternalTaskClientBuilderImpl.createDefaultHttpClientBuilder().build()) {
+      // when
+      httpClient.execute(new HttpGet("http://localhost:" + server.getAddress().getPort() + "/"),
+          response -> null);
+
+      // then
+      assertThat(userAgent.get()).isEqualTo("foo");
+    } finally {
+      if (previous == null) {
+        System.clearProperty("http.agent");
+      } else {
+        System.setProperty("http.agent", previous);
+      }
+      server.stop(0);
+    }
+  }
 }

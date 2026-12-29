@@ -69,7 +69,10 @@ if [[ ! -d "${PLAYWRIGHT_DIR}/node_modules/playwright" ]]; then
   cd "$PLAYWRIGHT_DIR" && npm install playwright --save-quiet 2>/dev/null || true
 fi
 # Install/update browser executable (no-op if already current)
-cd "$PLAYWRIGHT_DIR" && npx playwright install chromium --quiet 2>/dev/null || true
+if ! (cd "$PLAYWRIGHT_DIR" && npx playwright install chromium >/dev/null); then
+  echo "ERROR: could not install the Playwright Chromium browser" >&2
+  exit 1
+fi
 
 # ── Teardown on exit ─────────────────────────────────────────────────────────
 cleanup() {

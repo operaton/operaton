@@ -12,7 +12,8 @@ const oauth_config = () => get_config().oauth ?? {}
 
 const AUTHORITY = () => oauth_config().authority,
   CLIENT_ID = () => oauth_config().client_id,
-  REDIRECT_URI = () => oauth_config().redirect_uri
+  REDIRECT_URI = () => oauth_config().redirect_uri,
+  USER_ID_CLAIM = () => oauth_config().user_id_claim
 
 /**
  * Whether the web apps authenticate through an identity provider. Read at call
@@ -278,7 +279,7 @@ const is_token_expired = (token) => {
 const set_user_from_token = (state, token) => {
   try {
     const claims = parse_jwt(token)
-    state.auth.user.id.value = claims.preferred_username || claims.sub
+    state.auth.user.id.value = claims[USER_ID_CLAIM()] || claims.preferred_username || claims.sub
   } catch {
     // ignore parse errors
   }

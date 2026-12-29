@@ -20,9 +20,10 @@ import java.util.Collection;
 import java.util.Collections;
 import java.util.Map;
 
-import org.operaton.bpm.engine.delegate.VariableScope;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.core.variable.CoreVariableInstance;
 import org.operaton.bpm.engine.variable.VariableMap;
 import org.operaton.bpm.engine.variable.Variables;
@@ -36,7 +37,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  *
  * @author Frederik Heremans
  */
-public class StartProcessVariableScope implements VariableScope {
+public @NullMarked class StartProcessVariableScope implements VariableScope {
 
   private static final VariableMap EMPTY_VARIABLE_MAP = Variables.fromMap(Collections.emptyMap());
 
@@ -116,22 +117,22 @@ public class StartProcessVariableScope implements VariableScope {
   }
 
   @Override
-  public void setVariable(String variableName, Object value) {
+  public void setVariable(String variableName, @Nullable Object value) {
     throw new UnsupportedOperationException("No execution active, no variables can be set");
   }
 
   @Override
-  public void setVariableLocal(String variableName, Object value) {
+  public void setVariableLocal(String variableName, @Nullable Object value) {
     throw new UnsupportedOperationException("No execution active, no variables can be set");
   }
 
   @Override
-  public void setVariables(Map<String, ? extends Object> variables) {
+  public void setVariables(Map<String, ? extends @Nullable Object> variables) {
     throw new UnsupportedOperationException("No execution active, no variables can be set");
   }
 
   @Override
-  public void setVariablesLocal(Map<String, ? extends Object> variables) {
+  public void setVariablesLocal(Map<String, ? extends @Nullable Object> variables) {
     throw new UnsupportedOperationException("No execution active, no variables can be set");
   }
 

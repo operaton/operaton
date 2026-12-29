@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.migration.instance;
 import java.util.LinkedList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.migration.instance.MigratingProcessElementInstanceTopDownWalker.MigrationContext;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 import org.operaton.bpm.engine.impl.tree.FlowScopeWalker;
@@ -28,7 +30,7 @@ import org.operaton.bpm.engine.impl.tree.TreeVisitor;
  * @author Thorben Lindhauer
  *
  */
-public abstract class MigratingProcessElementInstanceVisitor implements TreeVisitor<MigrationContext> {
+public abstract @NullMarked class MigratingProcessElementInstanceVisitor implements TreeVisitor<MigrationContext> {
 
   @Override
   public void visit(MigrationContext obj) {

@@ -46,6 +46,28 @@ describe("config", () => {
       expect((await load_config()).user).toEqual({ id: "demo" });
     });
 
+    it("reports the pkce settings, including the user id claim", async () => {
+      serve({
+        authMode: "oauth2",
+        oauth: {
+          flow: "pkce",
+          authority: "https://idp.example.com",
+          clientId: "operaton-web-apps",
+          redirectUri: "https://webapps.example.com/",
+          userIdClaim: "email",
+        },
+      });
+      const config = await load_config();
+
+      expect(config.oauth).toMatchObject({
+        flow: "pkce",
+        authority: "https://idp.example.com",
+        client_id: "operaton-web-apps",
+        redirect_uri: "https://webapps.example.com/",
+        user_id_claim: "email",
+      });
+    });
+
     it("defaults to a single same-origin backend", async () => {
       serve({ authMode: "basic" });
       expect((await load_config()).backends).toEqual([
@@ -76,6 +98,20 @@ describe("config", () => {
 
       expect(config.auth_mode).toBe("basic");
       expect(config.plugins_url).toBeUndefined();
+    });
+
+    it("ignores an unsubstituted user id claim placeholder", async () => {
+      serve({
+        authMode: "oauth2",
+        oauth: {
+          flow: "pkce",
+          authority: "https://idp.example.com",
+          userIdClaim: "DOCKER_RUN_PLACEHOLDER_OAUTH_USER_ID_CLAIM",
+        },
+      });
+      const config = await load_config();
+
+      expect(config.oauth.user_id_claim).toBeUndefined();
     });
 
     // Otherwise the SPA shows a login button that navigates nowhere - which is

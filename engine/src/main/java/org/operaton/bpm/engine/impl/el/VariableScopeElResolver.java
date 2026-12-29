@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.el;
 import java.util.List;
 import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -40,7 +42,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
  * @author Joram Barrez
  * @author Frederik Heremans
  */
-public class VariableScopeElResolver extends ELResolver {
+public @NullMarked class VariableScopeElResolver extends ELResolver {
 
   public static final String EXECUTION_KEY = "execution";
   public static final String CASE_EXECUTION_KEY = "caseExecution";
@@ -49,7 +51,7 @@ public class VariableScopeElResolver extends ELResolver {
   public static final String LOGGED_IN_USER_KEY = "authenticatedUserId";
 
   @Override
-  public @Nullable Object getValue(ELContext context, Object base, Object property) {
+  public @Nullable Object getValue(ELContext context, @Nullable Object base, @Nullable Object property) {
     if (base != null) {
       return null;
     }
@@ -92,14 +94,14 @@ public class VariableScopeElResolver extends ELResolver {
     return null;
   }
 
-  private boolean isScopeReference(VariableScope variableScope, String property) {
+  private boolean isScopeReference(VariableScope variableScope, @Nullable String property) {
     return (EXECUTION_KEY.equals(property) && variableScope instanceof ExecutionEntity)
         || (TASK_KEY.equals(property) && variableScope instanceof TaskEntity)
         || (variableScope instanceof CaseExecutionEntity
             && (CASE_EXECUTION_KEY.equals(property) || EXECUTION_KEY.equals(property)));
   }
 
-  private boolean isExternalTaskReference(VariableScope variableScope, String property) {
+  private boolean isExternalTaskReference(VariableScope variableScope, @Nullable String property) {
     return EXTERNAL_TASK_KEY.equals(property)
         && variableScope instanceof ExecutionEntity executionEntity
         && executionEntity.getActivity() != null
@@ -116,7 +118,7 @@ public class VariableScopeElResolver extends ELResolver {
   }
 
   @Override
-  public boolean isReadOnly(ELContext context, Object base, Object property) {
+  public boolean isReadOnly(ELContext context, @Nullable Object base, @Nullable Object property) {
     if (base == null) {
       String variable = (String) property;
       Object object = context.getContext(VariableScope.class);
@@ -126,7 +128,7 @@ public class VariableScopeElResolver extends ELResolver {
   }
 
   @Override
-  public void setValue(ELContext context, Object base, Object property, Object value) {
+  public void setValue(ELContext context, @Nullable Object base, @Nullable Object property, @Nullable Object value) {
     if (base == null) {
       String variable = (String) property;
       Object object = context.getContext(VariableScope.class);
@@ -141,12 +143,12 @@ public class VariableScopeElResolver extends ELResolver {
   }
 
   @Override
-  public Class<?> getCommonPropertyType(ELContext arg0, Object arg1) {
+  public Class<?> getCommonPropertyType(ELContext arg0, @Nullable Object arg1) {
     return Object.class;
   }
 
   @Override
-  public Class<?> getType(ELContext arg0, Object arg1, Object arg2) {
+  public Class<?> getType(ELContext arg0, @Nullable Object arg1, @Nullable Object arg2) {
     return Object.class;
   }
 

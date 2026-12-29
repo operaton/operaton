@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance.parser;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingExternalTaskInstance;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingIncident;
@@ -33,7 +35,7 @@ import static org.operaton.bpm.engine.runtime.Incident.FAILED_JOB_HANDLER_TYPE;
  * @author Thorben Lindhauer
  *
  */
-public class IncidentInstanceHandler implements MigratingInstanceParseHandler<IncidentEntity> {
+public @NullMarked class IncidentInstanceHandler implements MigratingInstanceParseHandler<IncidentEntity> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, IncidentEntity incident) {

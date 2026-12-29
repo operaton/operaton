@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import java.util.Optional;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.delegate.ProcessEngineServicesAware;
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.impl.cmd.CommandLogger;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.context.ProcessEngineContextImpl;
 
-import java.util.Optional;
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>Interceptor used for opening the {@link CommandContext} and {@link CommandInvocationContext}.</p>
@@ -57,12 +59,12 @@ import java.util.Optional;
  * @author Daniel Meyer
  * @author Thorben Lindhauer
  */
-public class CommandContextInterceptor extends CommandInterceptor {
+public @NullMarked class CommandContextInterceptor extends CommandInterceptor {
 
   private static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
-  protected CommandContextFactory commandContextFactory;
-  protected ProcessEngineConfigurationImpl processEngineConfiguration;
+  protected @Nullable CommandContextFactory commandContextFactory;
+  protected @Nullable ProcessEngineConfigurationImpl processEngineConfiguration;
 
   /** if true, we will always open a new command context */
   protected boolean alwaysOpenNew;
@@ -97,13 +99,13 @@ public class CommandContextInterceptor extends CommandInterceptor {
     boolean isOuterCommand = context == null;
     boolean openNew = isOuterCommand || isNew;
 
-    CommandInvocationContext commandInvocationContext = new CommandInvocationContext(command, processEngineConfiguration, isOuterCommand);
+    CommandInvocationContext commandInvocationContext = new CommandInvocationContext(command, requireNonNull(processEngineConfiguration), isOuterCommand);
     Context.setCommandInvocationContext(commandInvocationContext);
 
     try {
       if(openNew) {
         LOG.debugOpeningNewCommandContext();
-        context = commandContextFactory.createCommandContext();
+        context = requireNonNull(commandContextFactory).createCommandContext();
       } else {
         LOG.debugReusingExistingCommandContext();
       }
@@ -112,7 +114,7 @@ public class CommandContextInterceptor extends CommandInterceptor {
       Context.setProcessEngineConfiguration(processEngineConfiguration);
 
       // delegate to next interceptor in chain
-      return next.execute(command);
+      return requireNonNull(next).execute(command);
 
     } catch (Throwable t) {
       commandInvocationContext.trySetThrowable(t);
@@ -141,7 +143,7 @@ public class CommandContextInterceptor extends CommandInterceptor {
     return processEngineConfiguration == existingCommandContext.getProcessEngineConfiguration();
   }
 
-  public CommandContextFactory getCommandContextFactory() {
+  public @Nullable CommandContextFactory getCommandContextFactory() {
     return commandContextFactory;
   }
 
@@ -149,7 +151,7 @@ public class CommandContextInterceptor extends CommandInterceptor {
     this.commandContextFactory = commandContextFactory;
   }
 
-  public ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
+  public @Nullable ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
     return processEngineConfiguration;
   }
 

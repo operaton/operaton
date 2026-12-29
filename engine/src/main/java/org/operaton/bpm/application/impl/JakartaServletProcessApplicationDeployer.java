@@ -28,10 +28,10 @@ import org.operaton.bpm.application.ProcessApplication;
 
 /**
  * <p>This class is an implementation of {@link ServletContainerInitializer} and
- * is notified whenever a subclass of {@link ServletProcessApplication} annotated
- * with the {@link ProcessApplication} annotation is deployed. In such an event,
- * we automatically add the class as {@link ServletContextListener} to the
- * {@link ServletContext}.</p>
+ * is notified whenever a subclass of {@link JakartaServletProcessApplication} or
+ * {@link ServletProcessApplication} annotated with the {@link ProcessApplication}
+ * annotation is deployed. In such an event, we automatically add the class as
+ * {@link ServletContextListener} to the {@link ServletContext}.</p>
  *
  * <p><strong>NOTE:</strong> Only works with Servlet 3.0 or better.</p>
  *
@@ -42,12 +42,21 @@ public @NullMarked class JakartaServletProcessApplicationDeployer extends Abstra
   @Override
   public void onStartup(Set<Class<?>> c, ServletContext ctx) throws ServletException {
     try {
-      onStartUp(c, ctx.getContextPath(), JakartaServletProcessApplication.class, ctx::addListener);
+      onStartUp(c, ctx.getContextPath(), JakartaServletProcessApplicationDeployer::isServletProcessApplication, ctx::addListener);
+    } catch (ServletException e) {
+      throw e;
     } catch (Exception e) {
-      if (e instanceof ServletException servletException) {
-        throw servletException;
-      }
+      throw new ServletException(LOG.exceptionWhileDetectingPa(ctx.getContextPath(), e), e);
     }
+  }
+
+  /**
+   * A process application is added as listener if it is a servlet process application,
+   * i.e. a subclass of {@link JakartaServletProcessApplication} or {@link ServletProcessApplication}.
+   */
+  protected static boolean isServletProcessApplication(Class<?> paClass) {
+    return AbstractServletProcessApplication.class.isAssignableFrom(paClass)
+        && ServletContextListener.class.isAssignableFrom(paClass);
   }
 
   @Override

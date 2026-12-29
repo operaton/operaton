@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.jobexecutor.TimerDeclarationImpl;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
  * @author Thorben Lindhauer
  *
  */
-public class EmergingJobInstance implements EmergingInstance {
+public @NullMarked class EmergingJobInstance implements EmergingInstance {
 
   protected TimerDeclarationImpl timerDeclaration;
 

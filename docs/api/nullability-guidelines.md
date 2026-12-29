@@ -112,6 +112,12 @@ Work outward from the declaration. Do not stop at the method body.
 5. **Mind the lifecycle.** A field assigned in an `init()` method, by a setter or by dependency injection is
    nullable until then, even if it is always set in a running engine. `ProcessEngineConfigurationImpl` is the
    prominent case ([Section 9](#9-internal-api-used-by-engine-plugins)).
+   The nullability of a field does not decide the nullability of its setter. In internal API (`impl` packages), a
+   setter or constructor parameter that stores into a `@Nullable` field is non-null when every caller passes a
+   non-null value; the field stays `@Nullable` because it is unset before the setter runs or reset elsewhere. This
+   does not apply to public API, whose setters accept `null` when the implementation does
+   ([Section 8](#8-public-api)), nor to setters that plugins call
+   ([Section 9](#9-internal-api-used-by-engine-plugins)).
 6. **Read the tests.** A test that passes `null` and expects a result documents that `null` is accepted. A test that
    expects a `NullValueException` or `NotValidException` documents that the parameter is non-null *and* which
    exception the check must keep throwing.

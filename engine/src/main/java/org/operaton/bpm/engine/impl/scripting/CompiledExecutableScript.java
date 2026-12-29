@@ -50,7 +50,7 @@ public @NullMarked class CompiledExecutableScript extends ExecutableScript {
     return compiledScript;
   }
 
-  public void setCompiledScript(@Nullable CompiledScript compiledScript) {
+  public void setCompiledScript(CompiledScript compiledScript) {
     this.compiledScript = compiledScript;
   }
 

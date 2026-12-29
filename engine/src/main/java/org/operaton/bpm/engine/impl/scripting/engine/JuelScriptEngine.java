@@ -139,9 +139,9 @@ public @NullMarked class JuelScriptEngine extends AbstractScriptEngine {
 
     ELContext elContext = new ELContext() {
 
-      ELResolver resolver = createElResolver();
-      VariableMapper varMapper = new ScriptContextVariableMapper(scriptCtx);
-      FunctionMapper funcMapper = new ScriptContextFunctionMapper(scriptCtx);
+      final ELResolver resolver = createElResolver();
+      final VariableMapper varMapper = new ScriptContextVariableMapper(scriptCtx);
+      final FunctionMapper funcMapper = new ScriptContextFunctionMapper(scriptCtx);
 
       @Override
       public ELResolver getELResolver() {
@@ -210,6 +210,7 @@ public @NullMarked class JuelScriptEngine extends AbstractScriptEngine {
    *
    * @author Frederik Heremans
    */
+  @SuppressWarnings("java:S6665")
   private class ScriptContextVariableMapper extends VariableMapper {
 
     private final ScriptContext scriptContext;
@@ -247,6 +248,7 @@ public @NullMarked class JuelScriptEngine extends AbstractScriptEngine {
    *
    * @author Frederik Heremans
    */
+  @SuppressWarnings("java:S6665")
   private class ScriptContextFunctionMapper extends FunctionMapper {
 
     private final ScriptContext scriptContext;

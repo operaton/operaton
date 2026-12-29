@@ -106,9 +106,6 @@ alter table ACT_RU_INCIDENT
     drop FOREIGN KEY ACT_FK_INC_CAUSE;
 
 alter table ACT_RU_INCIDENT
-    drop FOREIGN KEY ACT_FK_INC_RCAUSE;
-
-alter table ACT_RU_INCIDENT
     drop FOREIGN KEY ACT_FK_INC_JOB_DEF;
 
 alter table ACT_RU_EXT_TASK

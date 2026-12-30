@@ -58,7 +58,7 @@ public interface PriorityProvider<T> {
    * Determines the priority that the engine stores with the new job or external task.
    *
    * @param execution may be {@code null} when the job is not created in the context of a
-   *   running process instance (for example a timer start event or a batch job)
+   *   running process instance (e.g. a timer start event or a batch job)
    * @param param extra parameter to determine priority on. For jobs this is the declaration of the job, for
    *   external tasks the behavior of the activity that creates the external task
    * @param jobDefinitionId the job definition id if related to a job. May be {@code null} for jobs without a job

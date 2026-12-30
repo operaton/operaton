@@ -45,7 +45,7 @@ public interface AcquireJobsCommandFactory {
   /**
    * Creates the command for one acquisition attempt.
    *
-   * <p>The command has to lock the jobs it acquires for the job executor, as {@code AcquireJobsCmd} does with
+   * <p>The command has to lock the jobs it acquires for the job executor, as {@link org.operaton.bpm.engine.impl.cmd.AcquireJobsCmd AcquireJobsCmd} does with
    * {@link JobExecutor#getLockOwner()} and {@link JobExecutor#getLockTimeInMillis()}. The job executor executes
    * each batch of job ids of the returned {@link AcquiredJobs} sequentially in one thread.</p>
    *

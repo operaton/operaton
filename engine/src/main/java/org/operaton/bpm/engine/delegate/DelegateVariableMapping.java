@@ -38,7 +38,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  * {@code operaton:field} injection is not available.</p>
  *
  * <p>Any exception thrown by a mapping method, including a {@link BpmnError}, is wrapped in a
- * {@link org.operaton.bpm.engine.ProcessEngineException} and fails the current command. A {@code BpmnError}
+ * {@link org.operaton.bpm.engine.ProcessEngineException} and fails the current command. A {@link BpmnError}
  * is therefore not caught by an error boundary event of the call activity.</p>
  *
  * @author Christopher Zell <christopher.zell@camunda.com>

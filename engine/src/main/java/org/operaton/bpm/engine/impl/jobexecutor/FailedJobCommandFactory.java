@@ -45,7 +45,7 @@ import org.operaton.bpm.engine.impl.interceptor.Command;
  *     (jobId, exception) -> new AlertingJobRetryCmd(jobId, exception));
  * }</pre>
  *
- * <p>Here {@code AlertingJobRetryCmd} is a custom subclass of {@code DefaultJobRetryCmd}.</p>
+ * <p>Here {@code AlertingJobRetryCmd} is a custom subclass of {@link org.operaton.bpm.engine.impl.cmd.DefaultJobRetryCmd DefaultJobRetryCmd}.</p>
  *
  * <h2>Contract for implementations</h2>
  *

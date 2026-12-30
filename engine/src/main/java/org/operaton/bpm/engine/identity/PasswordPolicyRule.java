@@ -22,12 +22,12 @@ import java.util.Map;
 import org.operaton.bpm.engine.IdentityService;
 
 /**
- * Describes a rule of a {@code PasswordPolicy}. All rules attached to a
+ * Describes a rule of a {@link PasswordPolicy}. All rules attached to a
  * {@link PasswordPolicy} must be matched by passwords for engine-managed users
  * to be policy compliant.
  *
  * <p>A rule is evaluated as part of the policy that returns it from {@link PasswordPolicy#getRules()}. See
- * {@code PasswordPolicy} for the registration, for the situations in which rules are evaluated and for the
+ * {@link PasswordPolicy} for the registration, for the situations in which rules are evaluated and for the
  * thread safety requirements. The engine only calls
  * {@link #execute(String, User)}, whose default implementation delegates to {@link #execute(String)}.</p>
  *

@@ -52,7 +52,7 @@ import org.operaton.bpm.engine.task.Task;
  * <p>Set the provider with
  * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setResourceAuthorizationProvider
  * resourceAuthorizationProvider} before the engine is built. To change the default authorizations of single
- * events only, extend {@code DefaultAuthorizationProvider}. The following provider additionally lets the
+ * events only, extend {@link DefaultAuthorizationProvider}. The following provider additionally lets the
  * group {@code management} read every new process instance:</p>
  *
  * <pre>{@code
@@ -76,7 +76,7 @@ import org.operaton.bpm.engine.task.Task;
  *   <li>The engine persists the returned authorizations without checking the permissions of the current
  *   user. An authorization without an id is inserted, one with an id is updated. To extend an existing
  *   authorization instead of creating a second one for the same identity and resource, load it and return
- *   it with the added permissions, as {@code DefaultAuthorizationProvider} does for tasks. The
+ *   it with the added permissions, as {@link DefaultAuthorizationProvider} does for tasks. The
  *   authorizations returned by the {@code delete} methods are deleted.</li>
  *   <li>Return an empty array if the event requires no authorization.</li>
  *   <li>Exceptions are not caught. They fail the command that performs the change.</li>
@@ -242,7 +242,7 @@ public @NullMarked interface ResourceAuthorizationProvider {
    *
    * @param task the task on which a new identity link has been added
    * @param userId the user for which the identity link has been created
-   * @param type the type of the identity link (for example {@link IdentityLinkType#CANDIDATE})
+   * @param type the type of the identity link (e.g. {@link IdentityLinkType#CANDIDATE})
    *
    * @return a list of authorizations to be automatically added when
    *          a new user identity link has been added. Never {@code null}.
@@ -254,7 +254,7 @@ public @NullMarked interface ResourceAuthorizationProvider {
    *
    * @param task the task on which a new identity link has been added
    * @param groupId the group for which the identity link has been created
-   * @param type the type of the identity link (for example {@link IdentityLinkType#CANDIDATE})
+   * @param type the type of the identity link (e.g. {@link IdentityLinkType#CANDIDATE})
    *
    * @return a list of authorizations to be automatically added when
    *          a new group identity link has been added. Never {@code null}.
@@ -266,7 +266,7 @@ public @NullMarked interface ResourceAuthorizationProvider {
    *
    * @param task the task on which the identity link has been deleted
    * @param userId the user for which the identity link has been deleted
-   * @param type the type of the identity link (for example {@link IdentityLinkType#CANDIDATE})
+   * @param type the type of the identity link (e.g. {@link IdentityLinkType#CANDIDATE})
    *
    * @return a list of authorizations to be automatically deleted when
    *          a user identity link has been deleted. Never {@code null}.
@@ -278,7 +278,7 @@ public @NullMarked interface ResourceAuthorizationProvider {
    *
    * @param task the task on which the identity link has been deleted
    * @param groupId the group for which the identity link has been deleted
-   * @param type the type of the identity link (for example {@link IdentityLinkType#CANDIDATE})
+   * @param type the type of the identity link (e.g. {@link IdentityLinkType#CANDIDATE})
    *
    * @return a list of authorizations to be automatically deleted when
    *          a group identity link has been deleted. Never {@code null}.

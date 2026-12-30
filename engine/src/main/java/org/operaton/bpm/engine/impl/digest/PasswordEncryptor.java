@@ -80,10 +80,10 @@ package org.operaton.bpm.engine.impl.digest;
 public interface PasswordEncryptor {
 
   /**
-   * Hashes the given password.
+   * Encrypts the given password.
    *
    * @param password the plain text password with the salt of the user appended
-   * @return the hash as a string, without the algorithm prefix, which the engine adds
+   * @return the encrypted password hash as a string, without the algorithm prefix, which the engine adds
    */
   String encrypt(String password);
 

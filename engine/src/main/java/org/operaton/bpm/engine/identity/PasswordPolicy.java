@@ -56,7 +56,7 @@ import java.util.List;
  *   management with a new password. If a rule is violated, the user is not saved and the call fails with a
  *   {@link org.operaton.bpm.engine.ProcessEngineException}.</li>
  *   <li>When a caller asks for it with one of the {@code checkPasswordAgainstPolicy} methods of the
- *   {@code IdentityService}. These report the violated and the fulfilled rules in a
+ *   {@link org.operaton.bpm.engine.IdentityService}. These report the violated and the fulfilled rules in a
  *   {@link PasswordPolicyResult}. The methods without a policy argument use the configured policy and fail
  *   if the password policy is not enabled.</li>
  * </ul>

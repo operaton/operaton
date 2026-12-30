@@ -138,10 +138,11 @@ A one-sentence comment with no tags is perfectly good Javadoc when that sentence
 These follow Oracle's conventions for doc comments.
 
 - **First sentence is the summary.** It appears alone in overview tables, so it must be complete, concise and end at
-  the first period followed by whitespace. Keep it short and to the point, and keep it free of `{@link}` tags, which
-  clutter overview tables; use `{@code}` there and link from the second sentence on.
-- **No Latin abbreviations.** Write "for example" and "that is" instead of "e.g." and "i.e.". They read better, and
-  in a first sentence their periods end the summary early.
+  the first period followed by whitespace. Keep it short and to the point. A type that can be resolved is linked
+  with `{@link}` even in the first sentence, see [Section 7.6](#76-see-and-link).
+- **Latin abbreviations.** "e.g." is an accepted abbreviation, especially in parentheses, and is not rewritten.
+  Do not use it in the first sentence, where its period ends the summary early. Write "for example" and
+  "that is" instead of "i.e." and in running text where it reads better.
 - **Methods: start with a verb in third person.** "Starts a new process instance …", "Returns the …", "Deletes …".
   Not "Start a …", not "This method starts …".
 - **Types and fields: start with a noun phrase.** "Service for …", "Builder to …", "A fluent query for …".
@@ -333,6 +334,9 @@ Use the annotation and the tag together:
 - Link a type or member the **first time** it is mentioned in a comment, and only if the reader is likely to want to
   follow it. For later mentions in the same comment use `{@code}`. Do not link `java.lang` types or other API every
   Java developer knows.
+- Use `{@link}` instead of `{@code}` whenever the type or member can be resolved, in the first sentence as well. Use
+  `{@code}` for names that cannot be resolved, such as a configuration property or a type of another library, and for
+  a type mentioned in its own comment.
 - Use `{@link Type#member label}` when the plain form reads badly in a sentence.
 - Use `@see` for related elements that are not mentioned in the text: the counterpart method, the query that finds
   what this method creates, the implementation to extend.

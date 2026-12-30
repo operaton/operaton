@@ -22,11 +22,11 @@ import org.operaton.bpm.engine.identity.User;
 import org.operaton.bpm.engine.impl.interceptor.Session;
 
 /**
- * Session through which the engine creates, changes and deletes users, groups, tenants and memberships.
+ * SPI interface for identity service implementations which offer read / write access to the user database.
  *
  * <p>The engine delegates the modifying methods of the {@link org.operaton.bpm.engine.IdentityService} to
- * this type. It complements {@link ReadOnlyIdentityProvider} for identity service implementations which offer
- * read / write access to the user database. This is a supported extension point even though it lives in an
+ * this type to create, change and delete users, groups, tenants and memberships. It complements
+ * {@link ReadOnlyIdentityProvider}. This is a supported extension point even though it lives in an
  * {@code impl} package.</p>
  *
  * <h2>Registration</h2>
@@ -34,7 +34,7 @@ import org.operaton.bpm.engine.impl.interceptor.Session;
  * <p>There is no separate registration. A provider is writable if the class that the identity provider
  * session factory reports as its session type implements this interface. See
  * {@link ReadOnlyIdentityProvider} for how the factory is set. The same factory always serves
- * {@code ReadOnlyIdentityProvider} too, so the provider class must implement both interfaces. To adapt the
+ * {@link ReadOnlyIdentityProvider} too, so the provider class must implement both interfaces. To adapt the
  * built-in user management, extend
  * {@link org.operaton.bpm.engine.impl.identity.db.DbIdentityServiceProvider}.</p>
  *
@@ -83,7 +83,7 @@ public interface WritableIdentityProvider extends Session {
   User createNewUser(String userId);
 
   /**
-   * Saves a new {@code User} or updates an existing one.
+   * Saves a new {@link User} or updates an existing one.
    *
    * <p>The engine has validated the user id against the configured whitelist pattern for user ids before.
    * If the password policy is enabled and the caller did not ask to skip it, the engine has also checked a
@@ -98,7 +98,7 @@ public interface WritableIdentityProvider extends Session {
   IdentityOperationResult saveUser(User user);
 
   /**
-   * Deletes a persistent {@code User} object.
+   * Deletes a persistent {@link User} object.
    *
    * <p>The engine has deleted the picture and the identity info entries of the user before. The built-in
    * provider also deletes the group and tenant memberships and the authorizations of the user.</p>
@@ -141,7 +141,7 @@ public interface WritableIdentityProvider extends Session {
   Group createNewGroup(String groupId);
 
   /**
-   * Saves a new {@code Group} or updates an existing one.
+   * Saves a new {@link Group} or updates an existing one.
    *
    * <p>The engine has validated the group id against the configured whitelist pattern for group ids before.</p>
    *
@@ -153,7 +153,7 @@ public interface WritableIdentityProvider extends Session {
   IdentityOperationResult saveGroup(Group group);
 
   /**
-   * Deletes a persistent {@code Group} object.
+   * Deletes a persistent {@link Group} object.
    *
    * <p>The built-in provider also deletes the memberships and the authorizations of the group.</p>
    *
@@ -182,7 +182,7 @@ public interface WritableIdentityProvider extends Session {
   Tenant createNewTenant(String tenantId);
 
   /**
-   * Saves a new {@code Tenant} or updates an existing one.
+   * Saves a new {@link Tenant} or updates an existing one.
    *
    * <p>The engine has validated the tenant id against the configured whitelist pattern for tenant ids before.</p>
    *
@@ -196,7 +196,7 @@ public interface WritableIdentityProvider extends Session {
   IdentityOperationResult saveTenant(Tenant tenant);
 
   /**
-   * Deletes a persistent {@code Tenant} object.
+   * Deletes a persistent {@link Tenant} object.
    *
    * <p>The built-in provider also deletes the memberships and the authorizations of the tenant.</p>
    *

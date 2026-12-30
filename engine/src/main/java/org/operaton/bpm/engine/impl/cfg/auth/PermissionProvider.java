@@ -27,7 +27,7 @@ import org.operaton.bpm.engine.authorization.Resource;
  *
  * <p>It resolves {@link Permission}s and the names of {@link Resource}s. An authorization is stored with the
  * number of its resource type and a bit mask of permissions. This provider translates between these numbers
- * and the names and {@code Permission} objects they stand for. It is called outside of the authorization
+ * and the names and {@link Permission} objects they stand for. It is called outside of the authorization
  * check itself:</p>
  *
  * <ul>
@@ -41,7 +41,7 @@ import org.operaton.bpm.engine.authorization.Resource;
  * resources} and their permissions. To make custom permissions and resources known, extend it and set the
  * subclass with
  * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setPermissionProvider
- * permissionProvider}. {@code Permission} explains how to define a custom permission. This is a supported
+ * permissionProvider}. {@link Permission} explains how to define a custom permission. This is a supported
  * extension point even though it lives in an {@code impl} package.</p>
  *
  * <p>One instance serves all threads of an engine, so an implementation must be thread-safe. The REST API

@@ -23,10 +23,11 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.interceptor.Session;
 
 /**
- * Session through which the engine reads users, groups and tenants and verifies passwords.
+ * SPI interface for read-only identity service providers.
  *
- * <p>The engine delegates the reading part of the {@link org.operaton.bpm.engine.IdentityService} to this type:
- * the user, group and tenant queries and {@code checkPassword}. It also uses it internally, for example to
+ * <p>This interface provides access to a read-only user / group repository. The engine delegates the reading
+ * part of the {@link org.operaton.bpm.engine.IdentityService} to this type: the user, group and tenant queries
+ * and {@code checkPassword}. It also uses it internally, for example to
  * resolve the groups of a user for the candidate group filters of task and process definition queries.
  * Implement it to connect the engine to an existing user directory. This is a supported extension point even
  * though it lives in an {@code impl} package.</p>

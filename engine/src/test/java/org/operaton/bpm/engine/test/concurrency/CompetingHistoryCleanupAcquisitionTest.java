@@ -250,7 +250,7 @@ public class CompetingHistoryCleanupAcquisitionTest extends ConcurrencyTestHelpe
   protected void clearDatabase() {
     testRule.deleteHistoryCleanupJobs();
 
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       commandContext.getMeterLogManager()
         .deleteAll();
@@ -263,7 +263,7 @@ public class CompetingHistoryCleanupAcquisitionTest extends ConcurrencyTestHelpe
   }
 
   protected void lockEverLivingJob(final String jobId) {
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       JobEntity job = commandContext.getJobManager().findJobById(jobId);
 

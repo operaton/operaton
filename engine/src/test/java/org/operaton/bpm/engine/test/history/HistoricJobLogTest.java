@@ -34,7 +34,6 @@ import org.operaton.bpm.engine.TaskService;
 import org.operaton.bpm.engine.history.HistoricJobLog;
 import org.operaton.bpm.engine.history.HistoricJobLogQuery;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.jobexecutor.AsyncContinuationJobHandler;
 import org.operaton.bpm.engine.impl.jobexecutor.MessageJobDeclaration;
 import org.operaton.bpm.engine.impl.jobexecutor.ProcessEventJobHandler;
@@ -1319,7 +1318,7 @@ class HistoricJobLogTest {
   void testDeleteByteArray() {
     final String processDefinitionId = "myProcessDefition";
 
-    processEngineConfiguration.getCommandExecutorTxRequiresNew().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequiresNew().execute(commandContext -> {
 
       for (int i = 0; i < 1234; i++) {
         HistoricJobLogEventEntity log = new HistoricJobLogEventEntity();
@@ -1343,7 +1342,7 @@ class HistoricJobLogTest {
 
     assertThat(historyService.createHistoricJobLogQuery().count()).isEqualTo(1234);
 
-    processEngineConfiguration.getCommandExecutorTxRequiresNew().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequiresNew().execute(commandContext -> {
       commandContext.getHistoricJobLogManager().deleteHistoricJobLogsByProcessDefinitionId(processDefinitionId);
       return null;
     });

@@ -35,7 +35,6 @@ import org.operaton.bpm.engine.RuntimeService;
 import org.operaton.bpm.engine.TaskService;
 import org.operaton.bpm.engine.delegate.TaskListener;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.persistence.entity.TimerEntity;
 import org.operaton.bpm.engine.impl.util.ClockUtil;
 import org.operaton.bpm.engine.runtime.Execution;
@@ -647,7 +646,7 @@ class BoundaryTimerNonInterruptingEventTest {
 
     // WHEN
     // we update the repeat property of the timer job
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       TimerEntity timerEntity = (TimerEntity) commandContext.getProcessEngineConfiguration()
         .getManagementService()

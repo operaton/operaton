@@ -18,7 +18,6 @@ package org.operaton.bpm.engine.test.concurrency.partitioning;
 
 import org.junit.jupiter.api.Test;
 
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.HistoricVariableInstanceEntity;
 import org.operaton.bpm.engine.variable.Variables;
@@ -45,7 +44,7 @@ class CompetingHistoricVariableInstancePartitioningTest extends AbstractPartitio
     asyncThread.reportInterrupts();
     asyncThread.waitForSync();
 
-    commandExecutor.execute((Command<Void>) commandContext -> {
+    commandExecutor.execute(commandContext -> {
       HistoricVariableInstanceEntity historicVariableInstanceEntity =
         (HistoricVariableInstanceEntity) historyService.createHistoricVariableInstanceQuery().singleResult();
 

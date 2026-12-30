@@ -297,7 +297,7 @@ class MultiTenancyRepositoryServiceTest {
   }
 
   protected <T extends ResourceDefinitionEntity> T getPreviousDefinition(final T definitionEntity) {
-    return ((ProcessEngineConfigurationImpl) processEngineConfiguration).getCommandExecutorTxRequired().execute(commandContext -> (T) definitionEntity.getPreviousDefinition());
+    return processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> (T) definitionEntity.getPreviousDefinition());
   }
 
   protected DeploymentBuilder createDeploymentBuilder() {

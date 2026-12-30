@@ -18,10 +18,10 @@ package org.operaton.bpm.engine.impl.cmd;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.exception.NotFoundException;
@@ -41,8 +41,8 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionManager;
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 import org.operaton.bpm.engine.runtime.ProcessInstance;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Created by aakhmerov on 16.09.16.
@@ -103,7 +103,7 @@ public abstract class AbstractDeleteProcessInstanceCmd {
     final ExecutionEntity superExecution = execution.getSuperExecution();
 
     if (superExecution != null) {
-      commandContext.runWithoutAuthorization((Callable<Void>) () -> {
+      commandContext.runWithoutAuthorization(() -> {
         ProcessInstanceModificationBuilderImpl builder = (ProcessInstanceModificationBuilderImpl) new ProcessInstanceModificationBuilderImpl(commandContext, superExecution.getProcessInstanceId(), deleteReason)
           .cancellationSourceExternal(externallyTerminated).cancelActivityInstance(superExecution.getActivityInstanceId());
         builder.execute(false, skipCustomListeners, skipIoMappings);

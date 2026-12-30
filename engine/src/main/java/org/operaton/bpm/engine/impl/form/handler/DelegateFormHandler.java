@@ -53,7 +53,7 @@ public abstract class DelegateFormHandler {
 
     if(targetProcessApplication != null) {
 
-      return Context.executeWithinProcessApplication((Callable<T>) () -> doCall(callable), targetProcessApplication);
+      return Context.executeWithinProcessApplication(() -> doCall(callable), targetProcessApplication);
 
     } else {
       return doCall(callable);

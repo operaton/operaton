@@ -18,7 +18,6 @@ package org.operaton.bpm.engine.test.concurrency.partitioning;
 
 import org.junit.jupiter.api.Test;
 
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.AttachmentEntity;
 import org.operaton.bpm.engine.task.Attachment;
@@ -46,7 +45,7 @@ class CompetingHistoricAttachmentPartitioningTest extends AbstractPartitioningTe
     // assume
     assertThat(taskService.getAttachment(attachment.getId())).isNotNull();
 
-    commandExecutor.execute((Command<Void>) commandContext -> {
+    commandExecutor.execute(commandContext -> {
 
       commandContext.getAttachmentManager().delete((AttachmentEntity) attachment);
       return null;

@@ -18,10 +18,10 @@ package org.operaton.bpm.engine.impl.persistence.deploy.cache;
 
 import java.util.Collections;
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.deploy.Deployer;
 import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
@@ -43,7 +43,7 @@ public @NullMarked class CacheDeployer {
   }
 
   public void deploy(final DeploymentEntity deployment) {
-    Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+    Context.getCommandContext().runWithoutAuthorization(() -> {
       for (Deployer deployer : deployers) {
         deployer.deploy(deployment);
       }
@@ -53,7 +53,7 @@ public @NullMarked class CacheDeployer {
 
   public void deployOnlyGivenResourcesOfDeployment(final DeploymentEntity deployment, String... resourceNames) {
     initDeployment(deployment, resourceNames);
-    Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+    Context.getCommandContext().runWithoutAuthorization(() -> {
       for (Deployer deployer : deployers) {
         deployer.deploy(deployment);
       }

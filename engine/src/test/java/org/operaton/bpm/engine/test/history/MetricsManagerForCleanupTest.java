@@ -27,7 +27,6 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.RuntimeService;
 import org.operaton.bpm.engine.TaskService;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.util.ClockUtil;
 import org.operaton.bpm.engine.test.junit5.ParameterizedTestExtension.Parameter;
 import org.operaton.bpm.engine.test.junit5.ParameterizedTestExtension.Parameterized;
@@ -104,7 +103,7 @@ public class MetricsManagerForCleanupTest {
     // given
     prepareTaskMetrics();
 
-    engineRule.getProcessEngineConfiguration().getCommandExecutorTxRequired().execute((Command<Object>) commandContext -> {
+    engineRule.getProcessEngineConfiguration().getCommandExecutorTxRequired().execute(commandContext -> {
       // when
       List<String> taskMetricIdsForCleanup = commandContext.getMeterLogManager()
           .findTaskMetricsForCleanup(batchSize, taskMetricHistoryTTL, 0, 59);

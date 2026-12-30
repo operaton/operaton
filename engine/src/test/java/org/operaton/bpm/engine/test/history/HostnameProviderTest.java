@@ -30,7 +30,6 @@ import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.history.HistoricJobLog;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.history.event.HostnameProvider;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.metrics.MetricsReporterIdProvider;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.management.MetricIntervalValue;
@@ -145,7 +144,7 @@ public class HostnameProviderTest {
 
   protected void closeProcessEngine() {
     final HistoryService historyService = engine.getHistoryService();
-    configuration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    configuration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       List<Job> jobs = historyService.findHistoryCleanupJobs();
       for (Job job: jobs) {

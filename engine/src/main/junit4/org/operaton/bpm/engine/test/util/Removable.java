@@ -154,7 +154,7 @@ public final class Removable {
     HistoryService historyService = engine.getHistoryService();
     ProcessEngineConfigurationImpl config = (ProcessEngineConfigurationImpl) engine.getProcessEngineConfiguration();
 
-    config.getCommandExecutorTxRequired().execute((Command<Void>) context -> {
+    config.getCommandExecutorTxRequired().execute(context -> {
 
       List<Job> jobs = historyService.findHistoryCleanupJobs();
 

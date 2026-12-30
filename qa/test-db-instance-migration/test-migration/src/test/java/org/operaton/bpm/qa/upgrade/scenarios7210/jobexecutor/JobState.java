@@ -24,7 +24,6 @@ import java.util.Map;
 
 import org.operaton.bpm.engine.ProcessEngine;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.runtime.Job;
@@ -77,7 +76,7 @@ public final class JobState {
     }
 
     private void restoreJobIfLockStateChanged(String jobId, Date originalLockExpirationTime, String originalLockOwner) {
-        commandExecutor.execute((Command<Void>) context -> {
+        commandExecutor.execute(context -> {
             var jobManager = context.getJobManager();
             var job = jobManager.findJobById(jobId);
 

@@ -18,7 +18,6 @@ package org.operaton.bpm.engine.test.concurrency.partitioning;
 
 import org.junit.jupiter.api.Test;
 
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.ByteArrayEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
@@ -47,7 +46,7 @@ class CompetingHistoricByteArrayPartitioningTest extends AbstractPartitioningTes
       .getId();
 
     final String[] historicByteArrayId = new String[1];
-    commandExecutor.execute((Command<Void>) commandContext -> {
+    commandExecutor.execute(commandContext -> {
 
       ExecutionEntity execution = commandContext.getExecutionManager().findExecutionById(processInstanceId);
 
@@ -64,7 +63,7 @@ class CompetingHistoricByteArrayPartitioningTest extends AbstractPartitioningTes
     asyncThread.reportInterrupts();
     asyncThread.waitForSync();
 
-    commandExecutor.execute((Command<Void>) commandContext -> {
+    commandExecutor.execute(commandContext -> {
 
       commandContext.getByteArrayManager()
         .deleteByteArrayById(historicByteArrayId[0]);
@@ -72,7 +71,7 @@ class CompetingHistoricByteArrayPartitioningTest extends AbstractPartitioningTes
       return null;
     });
 
-    commandExecutor.execute((Command<Void>) commandContext -> {
+    commandExecutor.execute(commandContext -> {
 
       // assume
       assertThat(commandContext.getDbEntityManager().selectById(ByteArrayEntity.class, historicByteArrayId[0])).isNull();

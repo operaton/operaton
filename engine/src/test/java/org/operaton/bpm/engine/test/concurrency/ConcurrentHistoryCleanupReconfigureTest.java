@@ -23,7 +23,6 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 
 import org.operaton.bpm.engine.HistoryService;
 import org.operaton.bpm.engine.impl.BootstrapEngineCommand;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.test.junit5.ProcessEngineExtension;
@@ -130,7 +129,7 @@ class ConcurrentHistoryCleanupReconfigureTest extends ConcurrencyTestHelper {
   protected void clearDatabase() {
     testRule.deleteHistoryCleanupJobs();
 
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       commandContext.getMeterLogManager()
         .deleteAll();
@@ -143,7 +142,7 @@ class ConcurrentHistoryCleanupReconfigureTest extends ConcurrencyTestHelper {
   }
 
   protected void makeEverLivingJobFail(final String jobId) {
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       JobEntity job = commandContext.getJobManager().findJobById(jobId);
 

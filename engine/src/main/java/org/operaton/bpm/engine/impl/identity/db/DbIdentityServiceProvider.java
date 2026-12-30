@@ -20,7 +20,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Callable;
 
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
@@ -92,7 +91,7 @@ public class DbIdentityServiceProvider extends DbReadOnlyIdentityServiceProvider
 
       deleteAuthorizations(Resources.USER, userId);
 
-      Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+      Context.getCommandContext().runWithoutAuthorization(() -> {
         final List<Tenant> tenants = createTenantQuery().userMember(userId).list();
         if (tenants != null && !tenants.isEmpty()) {
           for (Tenant tenant : tenants) {
@@ -219,7 +218,7 @@ public class DbIdentityServiceProvider extends DbReadOnlyIdentityServiceProvider
 
       deleteAuthorizations(Resources.GROUP, groupId);
 
-      Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+      Context.getCommandContext().runWithoutAuthorization(() -> {
         final List<Tenant> tenants = createTenantQuery().groupMember(groupId).list();
         if (tenants != null && !tenants.isEmpty()) {
           for (Tenant tenant : tenants) {

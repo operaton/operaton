@@ -288,7 +288,7 @@ public abstract class AuthorizationTest {
   }
 
   public void executeAvailableJobs() {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       testRule.executeAvailableJobs();
       return null;
     });
@@ -300,7 +300,7 @@ public abstract class AuthorizationTest {
   }
 
   protected void createTask(final String taskId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       Task task = taskService.newTask(taskId);
       taskService.saveTask(task);
       return null;
@@ -308,7 +308,7 @@ public abstract class AuthorizationTest {
   }
 
   protected void deleteTask(final String taskId, final boolean cascade) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.deleteTask(taskId, cascade);
       return null;
     });
@@ -319,28 +319,28 @@ public abstract class AuthorizationTest {
   }
 
   protected void addCandidateUser(final String taskId, final String user) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.addCandidateUser(taskId, user);
       return null;
     });
   }
 
   protected void addCandidateGroup(final String taskId, final String group) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.addCandidateGroup(taskId, group);
       return null;
     });
   }
 
   protected void setAssignee(final String taskId, final String userId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.setAssignee(taskId, userId);
       return null;
     });
   }
 
   protected void delegateTask(final String taskId, final String userId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.delegateTask(taskId, userId);
       return null;
     });
@@ -352,7 +352,7 @@ public abstract class AuthorizationTest {
 
   protected void setTaskVariables(final String taskId,
                                   final Map<String, ? extends Object> variables) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.setVariables(taskId, variables);
       return null;
     });
@@ -360,21 +360,21 @@ public abstract class AuthorizationTest {
 
   protected void setTaskVariablesLocal(final String taskId,
                                        final Map<String, ? extends Object> variables) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.setVariablesLocal(taskId, variables);
       return null;
     });
   }
 
   protected void setTaskVariable(final String taskId, final String name, final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.setVariable(taskId, name, value);
       return null;
     });
   }
 
   protected void setTaskVariableLocal(final String taskId, final String name, final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       taskService.setVariableLocal(taskId, name, value);
       return null;
     });
@@ -382,7 +382,7 @@ public abstract class AuthorizationTest {
 
   protected void setExecutionVariable(final String executionId, final String name,
                                       final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       runtimeService.setVariable(executionId, name, value);
       return null;
     });
@@ -390,7 +390,7 @@ public abstract class AuthorizationTest {
 
   protected void setExecutionVariableLocal(final String executionId, final String name,
                                            final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       runtimeService.setVariableLocal(executionId, name, value);
       return null;
     });
@@ -398,7 +398,7 @@ public abstract class AuthorizationTest {
 
   protected void setCaseVariable(final String caseExecution, final String name,
                                  final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       caseService.setVariable(caseExecution, name, value);
       return null;
     });
@@ -406,7 +406,7 @@ public abstract class AuthorizationTest {
 
   protected void setCaseVariableLocal(final String caseExecution, final String name,
                                       final Object value) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       caseService.setVariableLocal(caseExecution, name, value);
       return null;
     });
@@ -426,98 +426,98 @@ public abstract class AuthorizationTest {
   }
 
   protected void suspendProcessDefinitionByKey(final String processDefinitionKey) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       repositoryService.suspendProcessDefinitionByKey(processDefinitionKey);
       return null;
     });
   }
 
   protected void suspendProcessDefinitionById(final String processDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       repositoryService.suspendProcessDefinitionById(processDefinitionId);
       return null;
     });
   }
 
   protected void suspendProcessInstanceById(final String processInstanceId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       runtimeService.suspendProcessInstanceById(processInstanceId);
       return null;
     });
   }
 
   protected void suspendJobById(final String jobId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobById(jobId);
       return null;
     });
   }
 
   protected void suspendJobByProcessInstanceId(final String processInstanceId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobByProcessInstanceId(processInstanceId);
       return null;
     });
   }
 
   protected void suspendJobByJobDefinitionId(final String jobDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobByJobDefinitionId(jobDefinitionId);
       return null;
     });
   }
 
   protected void suspendJobByProcessDefinitionId(final String processDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobByProcessDefinitionId(processDefinitionId);
       return null;
     });
   }
 
   protected void suspendJobByProcessDefinitionKey(final String processDefinitionKey) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobByProcessDefinitionKey(processDefinitionKey);
       return null;
     });
   }
 
   protected void suspendJobDefinitionById(final String jobDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionById(jobDefinitionId);
       return null;
     });
   }
 
   protected void suspendJobDefinitionByProcessDefinitionId(final String processDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionByProcessDefinitionId(processDefinitionId);
       return null;
     });
   }
 
   protected void suspendJobDefinitionByProcessDefinitionKey(final String processDefinitionKey) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionByProcessDefinitionKey(processDefinitionKey);
       return null;
     });
   }
 
   protected void suspendJobDefinitionIncludingJobsById(final String jobDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionById(jobDefinitionId, true);
       return null;
     });
   }
 
   protected void suspendJobDefinitionIncludingJobsByProcessDefinitionId(final String processDefinitionId) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionByProcessDefinitionId(processDefinitionId, true);
       return null;
     });
   }
 
   protected void suspendJobDefinitionIncludingJobsByProcessDefinitionKey(final String processDefinitionKey) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       managementService.suspendJobDefinitionByProcessDefinitionKey(processDefinitionKey, true);
       return null;
     });
@@ -543,7 +543,7 @@ public abstract class AuthorizationTest {
     Authentication authentication = identityService.getCurrentAuthentication();
     try {
       identityService.clearAuthentication();
-      runWithoutAuthorization((Callable<Void>) () -> {
+      runWithoutAuthorization(() -> {
         repositoryService.deleteDeployment(deploymentId, cascade);
         return null;
       });
@@ -563,7 +563,7 @@ public abstract class AuthorizationTest {
   }
 
   protected void executeAvailableJobs(final String key) {
-    runWithoutAuthorization((Callable<Void>) () -> {
+    runWithoutAuthorization(() -> {
       List<Job> jobs =
           managementService.createJobQuery().processDefinitionKey(key).withRetriesLeft().list();
 

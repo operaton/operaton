@@ -22,7 +22,6 @@ import org.junit.jupiter.api.TestInfo;
 import org.springframework.test.context.ContextConfiguration;
 
 import org.operaton.bpm.engine.RepositoryService;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.spring.test.SpringProcessEngineTestCase;
 import org.operaton.bpm.model.bpmn.Bpmn;
 import org.operaton.bpm.model.bpmn.BpmnModelInstance;
@@ -42,7 +41,7 @@ class SpringTransactionIntegrationDeleteDeploymentFailTest extends SpringProcess
   @Override
   @AfterEach
   protected void tearDown(TestInfo testInfo) throws Exception {
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
       commandContext
         .getDeploymentManager()
         .deleteDeployment(deploymentId, false, false, false);

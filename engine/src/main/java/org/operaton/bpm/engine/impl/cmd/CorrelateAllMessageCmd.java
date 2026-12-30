@@ -21,9 +21,9 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.history.UserOperationLogEntry;
 import org.operaton.bpm.engine.impl.MessageCorrelationBuilderImpl;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
@@ -38,8 +38,8 @@ import org.operaton.bpm.engine.impl.runtime.CorrelationSet;
 import org.operaton.bpm.engine.impl.runtime.MessageCorrelationResultImpl;
 import org.operaton.bpm.engine.runtime.ProcessInstance;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureAtLeastOneNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Thorben Lindhauer
@@ -66,7 +66,7 @@ public @NullMarked class CorrelateAllMessageCmd extends AbstractCorrelateMessage
     ProcessEngineConfigurationImpl processEngineConfiguration = requireNonNull(Context.getProcessEngineConfiguration());
     final CorrelationHandler correlationHandler = processEngineConfiguration.getCorrelationHandler();
     final CorrelationSet correlationSet = new CorrelationSet(builder);
-    List<CorrelationHandlerResult> correlationResults = commandContext.runWithoutAuthorization((Callable<List<CorrelationHandlerResult>>) () -> correlationHandler.correlateMessages(commandContext, messageName, correlationSet));
+    List<CorrelationHandlerResult> correlationResults = commandContext.runWithoutAuthorization(() -> correlationHandler.correlateMessages(commandContext, messageName, correlationSet));
 
     // check authorization
     for (CorrelationHandlerResult correlationResult : correlationResults) {

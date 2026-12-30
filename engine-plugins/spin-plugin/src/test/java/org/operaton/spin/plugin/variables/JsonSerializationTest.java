@@ -29,7 +29,6 @@ import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.RuntimeService;
 import org.operaton.bpm.engine.TaskService;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.runtime.ProcessInstance;
 import org.operaton.bpm.engine.runtime.VariableInstance;
 import org.operaton.bpm.engine.task.Task;
@@ -194,7 +193,7 @@ class JsonSerializationTest {
     final ProcessInstance instance = runtimeService.startProcessInstanceByKey("oneTaskProcess");
 
     ((ProcessEngineConfigurationImpl)processEngineConfiguration).getCommandExecutorTxRequired().execute(
-      (Command<Void>) commandContext -> {
+      commandContext -> {
         JsonSerializable bean = new JsonSerializable("a String", 42, true);
         runtimeService.setVariable(instance.getId(), "simpleBean", bean);
 

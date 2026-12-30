@@ -34,7 +34,6 @@ import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.authorization.TaskPermissions;
 import org.operaton.bpm.engine.identity.User;
 import org.operaton.bpm.engine.impl.errorcode.BuiltinExceptionCode;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.runtime.Execution;
 import org.operaton.bpm.engine.test.junit5.ProcessEngineExtension;
@@ -163,7 +162,7 @@ class ExceptionBuiltinCodesTest {
 
       engineRule.getProcessEngineConfiguration()
           .getCommandExecutorTxRequired()
-          .execute((Command<Void>) commandContext -> {
+          .execute(commandContext -> {
             commandContext.getDbEntityManager().merge((ExecutionEntity) execution);
             return null;
           });

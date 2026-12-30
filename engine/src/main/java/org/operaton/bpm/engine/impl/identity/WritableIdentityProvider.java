@@ -22,8 +22,45 @@ import org.operaton.bpm.engine.identity.User;
 import org.operaton.bpm.engine.impl.interceptor.Session;
 
 /**
- * <p>SPI Interface for identity service implementations which offer
- * read / write access to the user database.</p>
+ * SPI interface for identity service implementations which offer read / write access to the user database.
+ *
+ * <p>The engine delegates the modifying methods of the {@link org.operaton.bpm.engine.IdentityService} to
+ * this type to create, change and delete users, groups, tenants and memberships. It complements
+ * {@link ReadOnlyIdentityProvider}. This is a supported extension point even though it lives in an
+ * {@code impl} package.</p>
+ *
+ * <h2>Registration</h2>
+ *
+ * <p>There is no separate registration. A provider is writable if the class that the identity provider
+ * session factory reports as its session type implements this interface. See
+ * {@link ReadOnlyIdentityProvider} for how the factory is set. The same factory always serves
+ * {@link ReadOnlyIdentityProvider} too, so the provider class must implement both interfaces. To adapt the
+ * built-in user management, extend
+ * {@link org.operaton.bpm.engine.impl.identity.db.DbIdentityServiceProvider}.</p>
+ *
+ * <p>If the session type does not implement this interface, the identity service is read-only. The methods
+ * listed at {@link org.operaton.bpm.engine.IdentityService#isReadOnly()} then throw an
+ * {@link UnsupportedOperationException} without calling a provider.</p>
+ *
+ * <h2>Implementor's contract</h2>
+ *
+ * <ul>
+ *   <li>The session rules of {@link ReadOnlyIdentityProvider} apply: one instance per command context, called
+ *   inside a command, flushed and closed with the command context. The engine asks the factory separately
+ *   for the read-only and for the writable session. A command that uses both may therefore work with two
+ *   instances of the same provider class.</li>
+ *   <li>With the exception of {@link #unlockUser(String)}, the engine does not check authorizations before
+ *   it calls a provider. The built-in provider checks the {@code CREATE}, {@code UPDATE} and {@code DELETE}
+ *   permissions on the affected resource itself. If authorization is enabled, it also stores the default
+ *   authorizations supplied by the
+ *   {@link org.operaton.bpm.engine.impl.cfg.auth.ResourceAuthorizationProvider}.</li>
+ *   <li>Every modifying method returns an {@link IdentityOperationResult}. Its operation tells the engine
+ *   what happened, and the engine writes the matching entry to the user operation log. Return
+ *   {@link IdentityOperationResult#OPERATION_NONE} if nothing was changed, for example when the entity to
+ *   delete does not exist. No entry is written then.</li>
+ *   <li>The engine does not catch exceptions thrown by a provider. They fail the current command, roll back
+ *   its transaction and reach the caller of the identity service.</li>
+ * </ul>
  *
  * @author Daniel Meyer
  *
@@ -40,34 +77,51 @@ public interface WritableIdentityProvider extends Session {
    * <p>NOTE: the implementation does not validate the uniqueness of the userId
    * parameter at this time.</p>
    *
-   * @param userId
+   * @param userId the id of the new user
    * @return an non-persistent user object.
    */
   User createNewUser(String userId);
 
   /**
-   * Allows saving or updates a {@link User} object
+   * Saves a new {@link User} or updates an existing one.
    *
-   * @param user a User object.
-   * @return the operation result object.
+   * <p>The engine has validated the user id against the configured whitelist pattern for user ids before.
+   * If the password policy is enabled and the caller did not ask to skip it, the engine has also checked a
+   * new password of a {@link org.operaton.bpm.engine.impl.persistence.entity.UserEntity} against the policy.
+   * The built-in provider encrypts a new password here.</p>
+   *
+   * @param user a user created by {@link #createNewUser(String)} or read from this provider
+   * @return a result with {@link IdentityOperationResult#OPERATION_CREATE} for a new user and
+   *         {@link IdentityOperationResult#OPERATION_UPDATE} for an existing one
    * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult saveUser(User user);
 
   /**
-   * Allows deleting a persistent {@link User} object.
+   * Deletes a persistent {@link User} object.
    *
-   * @param UserId the id of the User object to delete.
-   * @return the operation result object.
+   * <p>The engine has deleted the picture and the identity info entries of the user before. The built-in
+   * provider also deletes the group and tenant memberships and the authorizations of the user.</p>
+   *
+   * @param userId the id of the user to delete
+   * @return a result with {@link IdentityOperationResult#OPERATION_DELETE}, or with
+   *         {@link IdentityOperationResult#OPERATION_NONE} if no such user exists
    * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult deleteUser(String userId);
 
   /**
-   * Allows unlocking a {@link User} object.
-   * @param userId the id of the User object to delete.
-   * @return the operation result object.
-   * @throws AuthorizationException if the user is not OPERATON_ADMIN
+   * Unlocks a user that was locked after failed login attempts.
+   *
+   * <p>The engine performs the authorization check before it calls this method. If authorization is enabled,
+   * only an administrator may unlock a user, that is a member of a configured admin group such as
+   * {@link org.operaton.bpm.engine.authorization.Groups#OPERATON_ADMIN} or a configured admin user. Any other
+   * authenticated caller gets an {@link org.operaton.bpm.engine.AuthorizationException} and this method is
+   * not invoked.</p>
+   *
+   * @param userId the id of the user to unlock
+   * @return a result with {@link IdentityOperationResult#OPERATION_UNLOCK}, or with
+   *         {@link IdentityOperationResult#OPERATION_NONE} if the user does not exist or is not locked
    */
   IdentityOperationResult unlockUser(String userId);
 
@@ -81,25 +135,31 @@ public interface WritableIdentityProvider extends Session {
    * <p>NOTE: the implementation does not validate the uniqueness of the groupId
    * parameter at this time.</p>
    *
-   * @param groupId
+   * @param groupId the id of the new group
    * @return an non-persistent group object.
    */
   Group createNewGroup(String groupId);
 
   /**
-   * Allows saving a {@link Group} object which is not yet persistent.
+   * Saves a new {@link Group} or updates an existing one.
    *
-   * @param group a group object.
-   * @return the operation result object.
+   * <p>The engine has validated the group id against the configured whitelist pattern for group ids before.</p>
+   *
+   * @param group a group created by {@link #createNewGroup(String)} or read from this provider
+   * @return a result with {@link IdentityOperationResult#OPERATION_CREATE} for a new group and
+   *         {@link IdentityOperationResult#OPERATION_UPDATE} for an existing one
    * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult saveGroup(Group group);
 
   /**
-   * Allows deleting a persistent {@link Group} object.
+   * Deletes a persistent {@link Group} object.
+   *
+   * <p>The built-in provider also deletes the memberships and the authorizations of the group.</p>
    *
    * @param groupId the id of the group object to delete.
-   * @return the operation result object.
+   * @return a result with {@link IdentityOperationResult#OPERATION_DELETE}, or with
+   *         {@link IdentityOperationResult#OPERATION_NONE} if no such group exists
    * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult deleteGroup(String groupId);
@@ -122,22 +182,28 @@ public interface WritableIdentityProvider extends Session {
   Tenant createNewTenant(String tenantId);
 
   /**
-   * Allows saving a {@link Tenant} object which is not yet persistent.
+   * Saves a new {@link Tenant} or updates an existing one.
+   *
+   * <p>The engine has validated the tenant id against the configured whitelist pattern for tenant ids before.</p>
    *
    * @param tenant
-   *          the tenant object to save.
-   * @return the operation result object.
+   *          a tenant created by {@link #createNewTenant(String)} or read from this provider
+   * @return a result with {@link IdentityOperationResult#OPERATION_CREATE} for a new tenant and
+   *         {@link IdentityOperationResult#OPERATION_UPDATE} for an existing one
    * @throws IdentityProviderException
    *           in case an internal error occurs
    */
   IdentityOperationResult saveTenant(Tenant tenant);
 
   /**
-   * Allows deleting a persistent {@link Tenant} object.
+   * Deletes a persistent {@link Tenant} object.
+   *
+   * <p>The built-in provider also deletes the memberships and the authorizations of the tenant.</p>
    *
    * @param tenantId
    *          the id of the tenant object to delete.
-   * @return the operation result object.
+   * @return a result with {@link IdentityOperationResult#OPERATION_DELETE}, or with
+   *         {@link IdentityOperationResult#OPERATION_NONE} if no such tenant exists
    * @throws IdentityProviderException
    *           in case an internal error occurs
    */
@@ -146,13 +212,16 @@ public interface WritableIdentityProvider extends Session {
   // Membership ///////////////////////////////////////////////
 
   /**
-   * Creates a membership relation between a user and a group. If the user is already part of that group,
-   * IdentityProviderException is thrown.
+   * Creates a membership relation between a user and a group.
+   *
+   * <p>The call must fail if the user or the group does not exist or if the user is already part of that
+   * group. The built-in provider does not look for an existing membership. It relies on the database to
+   * reject the duplicate row when the session is flushed.</p>
    *
    * @param userId the id of the user
    * @param groupId id of the group
-   * @return the operation result object.
-   * @throws IdentityProviderException
+   * @return a result with {@link IdentityOperationResult#OPERATION_CREATE}
+   * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult createMembership(String userId, String groupId);
 
@@ -161,8 +230,9 @@ public interface WritableIdentityProvider extends Session {
    *
    * @param userId the id of the user
    * @param groupId id of the group
-   * @return the operation result object.
-   * @throws IdentityProviderException
+   * @return a result with {@link IdentityOperationResult#OPERATION_DELETE}, or with
+   *         {@link IdentityOperationResult#OPERATION_NONE} if the user is not a member of the group
+   * @throws IdentityProviderException in case an internal error occurs
    */
   IdentityOperationResult deleteMembership(String userId, String groupId);
 

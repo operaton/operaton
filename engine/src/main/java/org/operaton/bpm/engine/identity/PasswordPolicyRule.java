@@ -26,6 +26,26 @@ import org.operaton.bpm.engine.IdentityService;
  * {@link PasswordPolicy} must be matched by passwords for engine-managed users
  * to be policy compliant.
  *
+ * <p>A rule is evaluated as part of the policy that returns it from {@link PasswordPolicy#getRules()}. See
+ * {@link PasswordPolicy} for the registration, for the situations in which rules are evaluated and for the
+ * thread safety requirements. The engine only calls
+ * {@link #execute(String, User)}, whose default implementation delegates to {@link #execute(String)}.</p>
+ *
+ * <p>The following rule rejects passwords that contain a space:</p>
+ *
+ * <pre>{@code
+ * public class NoSpaceRule implements PasswordPolicyRule {
+ *
+ *   public String getPlaceholder() {
+ *     return "PASSWORD_POLICY_NO_SPACE";
+ *   }
+ *
+ *   public boolean execute(String candidatePassword) {
+ *     return !candidatePassword.contains(" ");
+ *   }
+ * }
+ * }</pre>
+ *
  * @author Miklas Boskamp
  */
 public interface PasswordPolicyRule {
@@ -34,6 +54,10 @@ public interface PasswordPolicyRule {
    * Placeholder string that can be used to display a description of this rule.
    * The actual description text must be managed on the calling side.
    *
+   * <p>The engine does not interpret the value. The REST API returns it together with the
+   * {@link #getParameters() parameters} so that a client can look up a text for it. The built-in rules use
+   * keys such as {@code PASSWORD_POLICY_LENGTH}.</p>
+   *
    * @return the placeholder for the description text.
    */
   String getPlaceholder();
@@ -41,7 +65,10 @@ public interface PasswordPolicyRule {
   /**
    * Additional parameter that can be used to display a meaningful description.
    *
-   * @return a map of parameters
+   * <p>For example, the built-in length rule returns its minimum length under the key
+   * {@code minLength}.</p>
+   *
+   * @return a map of parameters, empty by default
    */
   default Map<String, String> getParameters() {
     return Collections.emptyMap();
@@ -55,8 +82,8 @@ public interface PasswordPolicyRule {
    *
    * @param candidatePassword
    *          which is checked against a password policy
-   * @return <code>true</code> if the given password matches this rule.
-   *         <code>false</code> if the given password is not compliant with this
+   * @return {@code true} if the given password matches this rule.
+   *         {@code false} if the given password is not compliant with this
    *         rule.
    */
   boolean execute(String candidatePassword);
@@ -68,9 +95,10 @@ public interface PasswordPolicyRule {
    *          which is checked against a password policy
    * @param user
    *          to be taken into account when checking the candidate password. Can be {@code null}
-   *          when {@link IdentityService#checkPassword(String, String)} is called.
-   * @return <code>true</code> if the given password matches this rule.
-   *         <code>false</code> if the given password is not compliant with this
+   *          when the password is checked without a user, as
+   *          {@link IdentityService#checkPasswordAgainstPolicy(String)} does.
+   * @return {@code true} if the given password matches this rule.
+   *         {@code false} if the given password is not compliant with this
    *         rule.
    */
   default boolean execute(String candidatePassword, User user) {

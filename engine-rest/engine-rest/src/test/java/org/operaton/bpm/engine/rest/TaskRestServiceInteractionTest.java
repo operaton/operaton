@@ -51,6 +51,7 @@ import org.operaton.bpm.engine.impl.calendar.DateTimeUtil;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.form.OperatonFormRefImpl;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidationException;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorException;
 import org.operaton.bpm.engine.impl.util.IoUtil;
 import org.operaton.bpm.engine.repository.CaseDefinition;
 import org.operaton.bpm.engine.repository.CaseDefinitionQuery;
@@ -1179,6 +1180,25 @@ public class TaskRestServiceInteractionTest extends
   void testSubmitTaskFormThrowsFormFieldValidationException() {
     String message = "expected exception";
     doThrow(new FormFieldValidationException("form-exception", message)).when(formServiceMock).submitTaskForm(anyString(), any());
+
+    given()
+      .pathParam("id", EXAMPLE_TASK_ID)
+      .header("accept", MediaType.APPLICATION_JSON)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.BAD_REQUEST.getStatusCode())
+      .contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot submit task form " + EXAMPLE_TASK_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_URL);
+  }
+
+  @Test
+  void testSubmitTaskFormThrowsFormFieldValidatorException() {
+    String message = "expected exception";
+    doThrow(new FormFieldValidatorException("deposit", "min", "1", 0, message)).when(formServiceMock).submitTaskForm(anyString(), any());
 
     given()
       .pathParam("id", EXAMPLE_TASK_ID)

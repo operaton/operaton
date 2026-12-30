@@ -23,7 +23,7 @@ import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParser;
 /**
  * Factory for the {@link BpmnParse} objects that parse BPMN 2.0 resources.
  *
- * <p>A custom factory returns a subclass of {@code BpmnParse} to change how the engine parses BPMN elements. It
+ * <p>A custom factory returns a subclass of {@link BpmnParse} to change how the engine parses BPMN elements. It
  * is set with {@link ProcessEngineConfigurationImpl#setBpmnParseFactory(BpmnParseFactory)} before the process
  * engine is built. If none is set, the engine uses {@link DefaultBpmnParseFactory}. To react to parsed elements
  * without replacing the parse, register a
@@ -39,7 +39,7 @@ public interface BpmnParseFactory {
   /**
    * Creates the parse for one BPMN 2.0 resource.
    *
-   * <p>Invoked once for every parse of a BPMN resource. A {@code BpmnParse} holds the state of one parse, so
+   * <p>Invoked once for every parse of a BPMN resource. A {@link BpmnParse} holds the state of one parse, so
    * implementations must return a new instance on each call.</p>
    *
    * @param bpmnParser the parser that requests the parse and provides the registered parse listeners

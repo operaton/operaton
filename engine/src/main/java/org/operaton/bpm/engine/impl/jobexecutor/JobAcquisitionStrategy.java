@@ -36,7 +36,7 @@ package org.operaton.bpm.engine.impl.jobexecutor;
  *
  * <p>There is no configuration property for the strategy. The runnable creates it in
  * {@link SequentialJobAcquisitionRunnable#initializeAcquisitionStrategy()} each time the acquisition starts. To
- * use a custom strategy, override that method in a subclass and let a {@code JobExecutor} subclass create that
+ * use a custom strategy, override that method in a subclass and let a {@link JobExecutor} subclass create that
  * runnable in {@link JobExecutor#ensureInitialization()}.</p>
  *
  * <h2>Contract for implementations</h2>

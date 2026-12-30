@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.db.sql;
 
-public class DeploymentTableMapping implements MyBatisTableMapping {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked class DeploymentTableMapping implements MyBatisTableMapping {
 
   @Override
   public String getTableName() {

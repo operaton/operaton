@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.OptimisticLockingException;
 
 /**
@@ -24,5 +26,5 @@ import org.operaton.bpm.engine.OptimisticLockingException;
  *
  * @author Tassilo Weidner
  */
-public interface HistoricEntity {
+public @NullMarked interface HistoricEntity {
 }

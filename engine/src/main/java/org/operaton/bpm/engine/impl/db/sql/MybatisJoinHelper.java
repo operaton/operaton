@@ -24,6 +24,7 @@ import java.util.Set;
 
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.HistoricProcessInstanceQueryImpl;
 import org.operaton.bpm.engine.impl.HistoricTaskInstanceQueryImpl;
@@ -37,7 +38,7 @@ import org.operaton.bpm.engine.query.QueryProperty;
 /**
  * @author Thorben Lindhauer
  */
-public final class MybatisJoinHelper {
+public final @NullMarked class MybatisJoinHelper {
   protected static final EnginePersistenceLogger LOG = ProcessEngineLogger.PERSISTENCE_LOGGER;
 
   protected static final String DEFAULT_ORDER = "RES.ID_ asc";
@@ -115,7 +116,7 @@ public final class MybatisJoinHelper {
 
   }
 
-  public static String buildOrderBy(List<QueryOrderingProperty> orderingProperties) {
+  public static String buildOrderBy(@Nullable List<QueryOrderingProperty> orderingProperties) {
     if (orderingProperties == null || orderingProperties.isEmpty()) {
       return DEFAULT_ORDER;
     }
@@ -140,7 +141,7 @@ public final class MybatisJoinHelper {
    * bindings into a per-iteration snapshot instead of delegating writes back to the parent,
    * so a {@code <bind>} written during one iteration is no longer visible after the loop ends.
    */
-  public static TaskJoinFlags computeTaskJoinFlags(List<TaskQueryImpl> queries) {
+  public static TaskJoinFlags computeTaskJoinFlags(List<@Nullable TaskQueryImpl> queries) {
     boolean identityLinkJoin = false;
     boolean processDefinitionJoin = false;
     boolean executionJoin = false;
@@ -202,7 +203,7 @@ public final class MybatisJoinHelper {
    * See {@link #computeTaskJoinFlags(List)} for why this is precomputed in Java rather than
    * accumulated via nested {@code <bind>} elements inside a mapper {@code <foreach>}.
    */
-  public static ProcessInstanceJoinFlags computeProcessInstanceJoinFlags(List<ProcessInstanceQueryImpl> queries) {
+  public static ProcessInstanceJoinFlags computeProcessInstanceJoinFlags(List<@Nullable ProcessInstanceQueryImpl> queries) {
     boolean incidentJoin = false;
     boolean executionJoin = false;
     String joinType = "inner join";
@@ -238,7 +239,7 @@ public final class MybatisJoinHelper {
    * accumulated via nested {@code <bind>} elements inside a mapper {@code <foreach>}.
    */
   public static HistoricProcessInstanceJoinFlags computeHistoricProcessInstanceJoinFlags(
-      List<HistoricProcessInstanceQueryImpl> queries) {
+      List<@Nullable HistoricProcessInstanceQueryImpl> queries) {
     boolean incidentJoin = false;
     boolean historicActivityInstanceJoin = false;
     boolean executionJoin = false;
@@ -284,7 +285,7 @@ public final class MybatisJoinHelper {
    * accumulated via nested {@code <bind>} elements inside a mapper {@code <foreach>}.
    */
   public static HistoricTaskInstanceJoinFlags computeHistoricTaskInstanceJoinFlags(
-      List<HistoricTaskInstanceQueryImpl> queries) {
+      List<@Nullable HistoricTaskInstanceQueryImpl> queries) {
     boolean historicProcessInstanceJoin = false;
     boolean processDefinitionJoin = false;
     boolean caseDefinitionJoin = false;
@@ -337,7 +338,7 @@ public final class MybatisJoinHelper {
   }
 
   public static List<VariableConditionGroup> computeVariableConditionGroups(
-      List<HistoricProcessInstanceQueryImpl> queries) {
+      List<@Nullable HistoricProcessInstanceQueryImpl> queries) {
     List<VariableConditionGroup> groups = new ArrayList<>();
     int index = 0;
 
@@ -355,7 +356,7 @@ public final class MybatisJoinHelper {
   }
 
   public static List<VariableConditionGroup> variableConditionGroupsForQuery(List<VariableConditionGroup> groups,
-      Object query) {
+      @Nullable Object query) {
     List<VariableConditionGroup> result = new ArrayList<>();
 
     for (VariableConditionGroup group : groups) {

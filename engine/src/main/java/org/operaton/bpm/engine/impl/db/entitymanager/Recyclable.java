@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  *
  * @author Daniel Meyer
  *
  */
-public interface Recyclable {
+public @NullMarked interface Recyclable {
 
   void recycle();
 

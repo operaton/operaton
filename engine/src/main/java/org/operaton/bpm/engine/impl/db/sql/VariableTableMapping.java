@@ -16,11 +16,12 @@
  */
 package org.operaton.bpm.engine.impl.db.sql;
 
+import org.jspecify.annotations.NullMarked;
 
 /**
  * @author Thorben Lindhauer
  */
-public class VariableTableMapping implements MyBatisTableMapping {
+public @NullMarked class VariableTableMapping implements MyBatisTableMapping {
 
   @Override
   public String getTableName() {

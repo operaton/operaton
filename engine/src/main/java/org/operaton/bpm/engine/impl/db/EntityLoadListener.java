@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
-public interface EntityLoadListener {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked interface EntityLoadListener {
 
   void onEntityLoaded(DbEntity entity);
 

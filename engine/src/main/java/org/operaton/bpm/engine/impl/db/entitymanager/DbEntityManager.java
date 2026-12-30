@@ -21,7 +21,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.OptimisticLockingException;
@@ -56,13 +56,13 @@ import static org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperatio
  *
  */
 @SuppressWarnings({"rawtypes"})
-public class DbEntityManager implements Session, EntityLoadListener {
+public @NullMarked class DbEntityManager implements Session, EntityLoadListener {
 
   protected static final EnginePersistenceLogger LOG = ProcessEngineLogger.PERSISTENCE_LOGGER;
   protected static final String TOGGLE_FOREIGN_KEY_STMT = "toggleForeignKey";
   public static final int BATCH_SIZE = 50;
 
-  protected List<OptimisticLockingListener> optimisticLockingListeners;
+  protected @Nullable List<OptimisticLockingListener> optimisticLockingListeners;
 
   protected IdGenerator idGenerator;
 
@@ -70,7 +70,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
 
   protected DbOperationManager dbOperationManager;
 
-  protected PersistenceSession persistenceSession;
+  protected @Nullable PersistenceSession persistenceSession;
   protected boolean isIgnoreForeignKeysForNextFlush;
 
   public DbEntityManager(IdGenerator idGenerator, @Nullable PersistenceSession persistenceSession) {
@@ -119,11 +119,11 @@ public class DbEntityManager implements Session, EntityLoadListener {
     return selectList(statement, null, 0, Integer.MAX_VALUE);
   }
 
-  public List selectList(String statement, Object parameter) {
+  public List selectList(String statement, @Nullable Object parameter) {
     return selectList(statement, parameter, 0, Integer.MAX_VALUE);
   }
 
-  public List selectList(String statement, Object parameter, @Nullable Page page) {
+  public List selectList(String statement, @Nullable Object parameter, @Nullable Page page) {
     if(page!=null) {
       return selectList(statement, parameter, page.getFirstResult(), page.getMaxResults());
     } else {
@@ -132,11 +132,11 @@ public class DbEntityManager implements Session, EntityLoadListener {
   }
 
   @SuppressWarnings("unused")
-  public List selectList(String statement, ListQueryParameterObject parameter, Page page) {
+  public List selectList(String statement, ListQueryParameterObject parameter, @Nullable Page page) {
     return selectList(statement, parameter);
   }
 
-  public List selectList(String statement, Object parameter, int firstResult, int maxResults) {
+  public List selectList(String statement, @Nullable Object parameter, int firstResult, int maxResults) {
     return selectList(statement, new ListQueryParameterObject(parameter, firstResult, maxResults));
   }
 
@@ -145,11 +145,11 @@ public class DbEntityManager implements Session, EntityLoadListener {
   }
 
   @SuppressWarnings("unchecked")
-  public List selectListWithRawParameter(String statement, Object parameter, int firstResult, int maxResults) {
+  public List selectListWithRawParameter(String statement, @Nullable Object parameter, int firstResult, int maxResults) {
     if(firstResult == -1 ||  maxResults==-1) {
       return Collections.emptyList();
     }
-    List loadedObjects = persistenceSession.selectList(statement, parameter);
+    List loadedObjects = requireNonNull(persistenceSession).selectList(statement, parameter);
     return filterLoadedObjects(loadedObjects);
   }
 
@@ -161,14 +161,14 @@ public class DbEntityManager implements Session, EntityLoadListener {
    * limit consumes locked candidate rows and the result under-fills.
    */
   @SuppressWarnings("unchecked")
-  public List selectListCursorLimited(String statement, Object parameter, int maxResults) {
+  public List selectListCursorLimited(String statement, @Nullable Object parameter, int maxResults) {
     ListQueryParameterObject queryParameter = new ListQueryParameterObject(parameter, 0, maxResults);
-    List loadedObjects = persistenceSession.selectList(statement, queryParameter, maxResults);
+    List loadedObjects = requireNonNull(persistenceSession).selectList(statement, queryParameter, maxResults);
     return filterLoadedObjects(loadedObjects);
   }
 
-  public @Nullable Object selectOne(String statement, Object parameter) {
-    Object result = persistenceSession.selectOne(statement, parameter);
+  public @Nullable Object selectOne(String statement, @Nullable Object parameter) {
+    Object result = requireNonNull(persistenceSession).selectOne(statement, parameter);
     if (result instanceof DbEntity loadedObject) {
       result = cacheFilter(loadedObject);
     }
@@ -176,18 +176,18 @@ public class DbEntityManager implements Session, EntityLoadListener {
   }
 
   @SuppressWarnings("unchecked")
-  public boolean selectBoolean(String statement, Object parameter) {
-    List<Object> result = (List<Object>) persistenceSession.selectList(statement, parameter);
+  public boolean selectBoolean(String statement, @Nullable Object parameter) {
+    List<Object> result = (List<Object>) requireNonNull(persistenceSession).selectList(statement, parameter);
     return result.contains(1);
   }
 
-  public <T extends DbEntity> @Nullable T selectById(Class<T> entityClass, String id) {
+  public <T extends DbEntity> @Nullable T selectById(Class<T> entityClass, @Nullable String id) {
     T persistentObject = dbEntityCache.get(entityClass, id);
     if (persistentObject!=null) {
       return persistentObject;
     }
 
-    persistentObject = persistenceSession.selectById(entityClass, id);
+    persistentObject = requireNonNull(persistenceSession).selectById(entityClass, id);
 
     if (persistentObject==null) {
       return null;
@@ -196,7 +196,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     return persistentObject;
   }
 
-  public <T extends DbEntity> @Nullable T getCachedEntity(Class<T> type, String id) {
+  public <T extends DbEntity> @Nullable T getCachedEntity(Class<T> type, @Nullable String id) {
     return dbEntityCache.get(type, id);
   }
 
@@ -204,7 +204,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     return dbEntityCache.getEntitiesByType(type);
   }
 
-  protected @NonNull List filterLoadedObjects(@NonNull List<Object> loadedObjects) {
+  protected List filterLoadedObjects(List<Object> loadedObjects) {
     if (loadedObjects.isEmpty() || loadedObjects.get(0) == null) {
       return loadedObjects;
     }
@@ -221,7 +221,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
 
   /** returns the object in the cache.  if this object was loaded before,
    * then the original object is returned. */
-  protected @NonNull DbEntity cacheFilter(@NonNull DbEntity persistentObject) {
+  protected DbEntity cacheFilter(DbEntity persistentObject) {
     String id = persistentObject.getId();
     DbEntity cachedPersistentObject = null;
     if (id != null) {
@@ -231,7 +231,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
   }
 
   @Override
-  public void onEntityLoaded(@NonNull DbEntity entity) {
+  public void onEntityLoaded(DbEntity entity) {
     // we get a callback when the persistence session loads an object from the database
     DbEntity cachedPersistentObject = null;
     String id = entity.getId();
@@ -254,8 +254,8 @@ public class DbEntityManager implements Session, EntityLoadListener {
     lock(statement, null);
   }
 
-  public void lock(String statement, Object parameter) {
-    persistenceSession.lock(statement, parameter);
+  public void lock(String statement, @Nullable Object parameter) {
+    requireNonNull(persistenceSession).lock(statement, parameter);
   }
 
   public boolean isDirty(DbEntity dbEntity) {
@@ -295,7 +295,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     // We need to turn the foreign key check off on MySQL and MariaDB.
     // On other databases we have to do nothing, the mapped statement will be empty.
     if (isIgnoreForeignKeysForNextFlush) {
-      persistenceSession.executeNonEmptyUpdateStmt(TOGGLE_FOREIGN_KEY_STMT, false);
+      requireNonNull(persistenceSession).executeNonEmptyUpdateStmt(TOGGLE_FOREIGN_KEY_STMT, false);
       persistenceSession.flushOperations();
     }
 
@@ -306,7 +306,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
       }
     } finally {
       if (isIgnoreForeignKeysForNextFlush) {
-        persistenceSession.executeNonEmptyUpdateStmt(TOGGLE_FOREIGN_KEY_STMT, true);
+        requireNonNull(persistenceSession).executeNonEmptyUpdateStmt(TOGGLE_FOREIGN_KEY_STMT, true);
         persistenceSession.flushOperations();
         isIgnoreForeignKeysForNextFlush = false;
       }
@@ -320,7 +320,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     while (!operationsToFlush.isEmpty()) {
       FlushResult flushResult;
       try {
-        flushResult = persistenceSession.executeDbOperations(operationsToFlush);
+        flushResult = requireNonNull(persistenceSession).executeDbOperations(operationsToFlush);
       } catch (Exception e) {
         // Top level persistence exception
         throw LOG.flushDbOperationUnexpectedException(allOperations, e);
@@ -539,7 +539,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     dbEntityCache.undoDelete(entity);
   }
 
-  public void update(Class<? extends DbEntity> entityType, String statement, Object parameter) {
+  public void update(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter) {
     performBulkOperation(entityType, statement, parameter, UPDATE_BULK);
   }
 
@@ -551,11 +551,11 @@ public class DbEntityManager implements Session, EntityLoadListener {
    * @param statement
    * @param parameter
    */
-  public DbOperation updatePreserveOrder(Class<? extends DbEntity> entityType, String statement, Object parameter) {
+  public DbOperation updatePreserveOrder(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter) {
     return performBulkOperationPreserveOrder(entityType, statement, parameter, UPDATE_BULK);
   }
 
-  public void delete(Class<? extends DbEntity> entityType, String statement, Object parameter) {
+  public void delete(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter) {
     performBulkOperation(entityType, statement, parameter, DELETE_BULK);
   }
 
@@ -568,11 +568,11 @@ public class DbEntityManager implements Session, EntityLoadListener {
    * @param parameter
    * @return delete operation
    */
-  public DbBulkOperation deletePreserveOrder(Class<? extends DbEntity> entityType, String statement, Object parameter) {
+  public DbBulkOperation deletePreserveOrder(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter) {
     return performBulkOperationPreserveOrder(entityType, statement, parameter, DELETE_BULK);
   }
 
-  protected DbBulkOperation performBulkOperation(Class<? extends DbEntity> entityType, String statement, Object parameter, DbOperationType operationType) {
+  protected DbBulkOperation performBulkOperation(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter, DbOperationType operationType) {
     // create operation
     DbBulkOperation bulkOperation = createDbBulkOperation(entityType, statement, parameter, operationType);
 
@@ -581,7 +581,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     return bulkOperation;
   }
 
-  protected DbBulkOperation performBulkOperationPreserveOrder(Class<? extends DbEntity> entityType, String statement, Object parameter, DbOperationType operationType) {
+  protected DbBulkOperation performBulkOperationPreserveOrder(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter, DbOperationType operationType) {
     DbBulkOperation bulkOperation = createDbBulkOperation(entityType, statement, parameter, operationType);
 
     // schedule operation
@@ -589,7 +589,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
     return bulkOperation;
   }
 
-  private DbBulkOperation createDbBulkOperation(Class<? extends DbEntity> entityType, String statement, Object parameter, DbOperationType operationType) {
+  private DbBulkOperation createDbBulkOperation(Class<? extends DbEntity> entityType, String statement, @Nullable Object parameter, DbOperationType operationType) {
     // create operation
     DbBulkOperation bulkOperation = new DbBulkOperation();
 
@@ -725,7 +725,7 @@ public class DbEntityManager implements Session, EntityLoadListener {
   }
 
   public List<String> getTableNamesPresentInDatabase() {
-    return persistenceSession.getTableNamesPresent();
+    return requireNonNull(persistenceSession).getTableNamesPresent();
   }
 
 

@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Tom Baeyens
  */
-public class IdBlock {
+public @NullMarked class IdBlock {
 
   long nextId;
   long lastId;

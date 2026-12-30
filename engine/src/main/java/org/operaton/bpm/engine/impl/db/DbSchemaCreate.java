@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineConfiguration;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 /**
  * @author Tom Baeyens
  */
-public class DbSchemaCreate {
+public @NullMarked class DbSchemaCreate {
 
   public static void main(String[] args) {
     ProcessEngineConfiguration

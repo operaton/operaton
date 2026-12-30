@@ -9,7 +9,11 @@
       <input id="input" label="Input">
         <inputExpression/>
       </input>
-      <output id="output" label="Output" />
+      <output id="output" label="Output">
+        <outputValues id="outputValues">
+          <text>"a","b","c"</text>
+        </outputValues>
+      </output>
       <rule id="rule1">
         <inputEntry id="inputEntry1">
           <text>${input1}</text>

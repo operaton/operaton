@@ -137,6 +137,7 @@ class DmnTransformTest extends DmnEngineTest {
     assertThat(output.getOutputName()).isEqualTo("operaton");
     assertThat(output.getTypeDefinition()).isNotNull();
     assertThat(output.getTypeDefinition().getTypeName()).isEqualTo("string");
+    assertThat(output.getOutputValues()).containsExactly("operaton", "dmn");
 
     output = outputs.get(1);
     assertThat(output.getId()).isEqualTo("output2");
@@ -144,6 +145,7 @@ class DmnTransformTest extends DmnEngineTest {
     assertThat(output.getOutputName()).isEqualTo("out2");
     assertThat(output.getTypeDefinition()).isNotNull();
     assertThat(output.getTypeDefinition()).isEqualTo(new DefaultTypeDefinition());
+    assertThat(output.getOutputValues()).isEmpty();
   }
 
   @Test

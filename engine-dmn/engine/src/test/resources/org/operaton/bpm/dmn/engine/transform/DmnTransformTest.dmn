@@ -17,7 +17,11 @@
           <text/>
         </inputExpression>
       </input>
-      <output id="output1" label="operaton" name="operaton" typeRef="string" />
+      <output id="output1" label="operaton" name="operaton" typeRef="string">
+        <outputValues id="outputValues">
+          <text>"operaton", "dmn"</text>
+        </outputValues>
+      </output>
       <output id="output2" name="out2"/>
       <rule id="rule">
         <inputEntry id="inputEntry" label="operaton" expressionLanguage="operaton">

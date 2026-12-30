@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.dmn.engine.impl;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.operaton.bpm.dmn.engine.impl.spi.type.DmnTypeDefinition;
 
 public class DmnDecisionTableOutputImpl {
@@ -24,6 +27,7 @@ public class DmnDecisionTableOutputImpl {
   protected String name;
   protected String outputName;
   protected DmnTypeDefinition typeDefinition;
+  protected List<String> outputValues = new ArrayList<>();
 
   public String getId() {
     return id;
@@ -57,6 +61,22 @@ public class DmnDecisionTableOutputImpl {
     this.typeDefinition = typeDefinition;
   }
 
+  /**
+   * Returns the output values of the output clause in the order in which the model lists them. The hit policies
+   * {@code PRIORITY} and {@code OUTPUT ORDER} read this order as decreasing priority.
+   *
+   * <p>String literals are held without their quotes, every other literal as it is written in the model.</p>
+   *
+   * @return the output values, empty if the output clause does not define any
+   */
+  public List<String> getOutputValues() {
+    return outputValues;
+  }
+
+  public void setOutputValues(List<String> outputValues) {
+    this.outputValues = outputValues;
+  }
+
   @Override
   public String toString() {
     return "DmnDecisionTableOutputImpl{" +
@@ -64,6 +84,7 @@ public class DmnDecisionTableOutputImpl {
       ", name='" + name + '\'' +
       ", outputName='" + outputName + '\'' +
       ", typeDefinition=" + typeDefinition +
+      ", outputValues=" + outputValues +
       '}';
   }
 

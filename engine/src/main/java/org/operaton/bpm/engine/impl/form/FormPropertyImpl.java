@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.form;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.FormProperty;
 import org.operaton.bpm.engine.form.FormType;
 import org.operaton.bpm.engine.impl.form.handler.FormPropertyHandler;
@@ -24,16 +27,16 @@ import org.operaton.bpm.engine.impl.form.handler.FormPropertyHandler;
 /**
  * @author Tom Baeyens
  */
-public class FormPropertyImpl implements FormProperty {
+public @NullMarked class FormPropertyImpl implements FormProperty {
   
-  protected String id;
-  protected String name;
-  protected FormType type;
+  protected @Nullable String id;
+  protected @Nullable String name;
+  protected @Nullable FormType type;
   protected boolean isRequired;
   protected boolean isReadable;
   protected boolean isWritable;
 
-  protected String value;
+  protected @Nullable String value;
 
   public FormPropertyImpl(FormPropertyHandler formPropertyHandler) {
     this.id = formPropertyHandler.getId();
@@ -45,22 +48,22 @@ public class FormPropertyImpl implements FormProperty {
   }
 
   @Override
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
   @Override
-  public FormType getType() {
+  public @Nullable FormType getType() {
     return type;
   }
 
   @Override
-  public String getValue() {
+  public @Nullable String getValue() {
     return value;
   }
 
@@ -74,7 +77,7 @@ public class FormPropertyImpl implements FormProperty {
     return isReadable;
   }
   
-  public void setValue(String value) {
+  public void setValue(@Nullable String value) {
     this.value = value;
   }
 

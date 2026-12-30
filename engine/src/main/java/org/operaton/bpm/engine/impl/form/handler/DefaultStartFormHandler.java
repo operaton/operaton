@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.form.handler;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.form.StartFormData;
 import org.operaton.bpm.engine.impl.form.FormDefinition;
@@ -25,17 +27,19 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.variable.VariableMap;
 
+import static java.util.Objects.requireNonNull;
+
 
 /**
  * @author Tom Baeyens
  */
-public class DefaultStartFormHandler extends DefaultFormHandler implements StartFormHandler {
+public @NullMarked class DefaultStartFormHandler extends DefaultFormHandler implements StartFormHandler {
 
   @Override
   public StartFormData createStartFormData(ProcessDefinitionEntity processDefinition) {
     StartFormDataImpl startFormData = new StartFormDataImpl();
 
-    FormDefinition startFormDefinition = processDefinition.getStartFormDefinition();
+    FormDefinition startFormDefinition = requireNonNull(processDefinition.getStartFormDefinition());
     Expression formKey = startFormDefinition.getFormKey();
     Expression operatonFormDefinitionKey = startFormDefinition.getOperatonFormDefinitionKey();
     String operatonFormDefinitionBinding = startFormDefinition.getOperatonFormDefinitionBinding();

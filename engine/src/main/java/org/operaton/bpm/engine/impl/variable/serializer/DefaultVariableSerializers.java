@@ -51,7 +51,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * default serialization format} of the engine is used. If there is none, the first match is used. If no serializer
  * matches, the fallback {@link VariableSerializerFactory} is asked. If that does not provide a serializer either,
  * the method throws a {@link ProcessEngineException}. A value of an {@link ValueType#isAbstract() abstract} type
- * is rejected with a {@code ProcessEngineException} before any serializer is asked.</p>
+ * is rejected with a {@link ProcessEngineException} before any serializer is asked.</p>
  *
  * <p>As a consequence, a serializer for a primitive value type takes precedence over the built-in one if it is
  * registered in front of it. A serializer for object values that is registered in front of the built-in Java object

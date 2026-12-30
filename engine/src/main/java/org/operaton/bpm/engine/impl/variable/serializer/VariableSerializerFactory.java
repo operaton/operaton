@@ -31,7 +31,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * </ul>
  *
  * <p>A serializer returned by the factory is used for that variable only. It is not added to the
- * {@code VariableSerializers}, so the factory is invoked again for the next variable. Its
+ * {@link VariableSerializers}, so the factory is invoked again for the next variable. Its
  * {@link TypedValueSerializer#getName() name} is stored with the variable like that of a registered serializer.
  * The factory must therefore be able to provide a serializer for every name under which one of its serializers
  * has written a variable.</p>

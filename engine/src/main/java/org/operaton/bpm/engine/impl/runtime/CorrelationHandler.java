@@ -45,7 +45,7 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
  *   <li>The results are created with {@link CorrelationHandlerResult#matchedExecution} and
  *   {@link CorrelationHandlerResult#matchedProcessDefinition}.</li>
  *   <li>An exception thrown by the handler aborts the correlation and is passed on to the caller of the command.
- *   {@code DefaultCorrelationHandler} throws a
+ *   {@link DefaultCorrelationHandler} throws a
  *   {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException} if
  *   {@link #correlateMessage correlateMessage} finds more than one target.</li>
  * </ul>

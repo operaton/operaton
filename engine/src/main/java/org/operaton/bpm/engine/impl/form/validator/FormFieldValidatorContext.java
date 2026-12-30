@@ -23,7 +23,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.form.handler.FormFieldHandler;
 
 /**
- * Object passed in to a {@code FormFieldValidator} providing access to validation properties.
+ * Object passed in to a {@link FormFieldValidator} providing access to validation properties.
  *
  * <p>The engine creates a new context for every invocation of a {@link FormFieldValidator}.</p>
  *

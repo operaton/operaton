@@ -29,12 +29,12 @@ import static org.operaton.bpm.engine.impl.errorcode.BuiltinExceptionCode.FOREIG
 import static org.operaton.bpm.engine.impl.errorcode.BuiltinExceptionCode.OPTIMISTIC_LOCKING;
 
 /**
- * Provider of the numeric code that the engine assigns to a failed command's {@code ProcessEngineException}.
+ * Provider of the numeric code that the engine assigns to a failed command's {@link ProcessEngineException}.
  *
  * <p>When a command fails with a {@link ProcessEngineException}, the
  * {@link org.operaton.bpm.engine.impl.interceptor.ExceptionCodeInterceptor} asks the providers for a code and sets
  * it with {@link ProcessEngineException#setCode(int)}. On each provider it calls exactly one of the two methods:
- * {@link #provideCode(SQLException)} if the exception was caused by a {@code SQLException} in the persistence layer,
+ * {@link #provideCode(SQLException)} if the exception was caused by a {@link SQLException} in the persistence layer,
  * {@link #provideCode(ProcessEngineException)} otherwise.
  * The default implementation provides the built-in exception codes, see {@link BuiltinExceptionCode}.</p>
  *

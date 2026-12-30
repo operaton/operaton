@@ -37,14 +37,14 @@ public @NullMarked class DelegateTaskFormHandler extends DelegateFormHandler imp
   }
 
   @Override
-  public @Nullable TaskFormData createTaskForm(final TaskEntity task) {
-    return performContextSwitch(() -> {
+  public TaskFormData createTaskForm(final TaskEntity task) {
+    return requireNonNull(performContextSwitch(() -> {
       CreateTaskFormInvocation invocation = new CreateTaskFormInvocation((TaskFormHandler) formHandler, task);
       Context.getProcessEngineConfiguration()
           .getDelegateInterceptor()
           .handleInvocation(invocation);
       return (TaskFormData) invocation.getInvocationResult();
-    });
+    }));
   }
 
   @Override

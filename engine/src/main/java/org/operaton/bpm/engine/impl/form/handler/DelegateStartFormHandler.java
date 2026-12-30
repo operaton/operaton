@@ -17,12 +17,13 @@
 package org.operaton.bpm.engine.impl.form.handler;
 
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.form.StartFormData;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Roman Smirnov
@@ -35,14 +36,14 @@ public @NullMarked class DelegateStartFormHandler extends DelegateFormHandler im
   }
 
   @Override
-  public @Nullable StartFormData createStartFormData(final ProcessDefinitionEntity processDefinition) {
-    return performContextSwitch(() -> {
+  public StartFormData createStartFormData(final ProcessDefinitionEntity processDefinition) {
+    return requireNonNull(performContextSwitch(() -> {
       CreateStartFormInvocation invocation = new CreateStartFormInvocation((StartFormHandler) formHandler, processDefinition);
       Context.getProcessEngineConfiguration()
           .getDelegateInterceptor()
           .handleInvocation(invocation);
       return (StartFormData) invocation.getInvocationResult();
-    });
+    }));
   }
 
   @Override

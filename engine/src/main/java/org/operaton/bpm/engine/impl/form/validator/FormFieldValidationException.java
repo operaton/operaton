@@ -29,6 +29,7 @@ import org.operaton.bpm.engine.impl.form.FormException;
  *
  * @author Thomas Skjolberg
  */
+@SuppressWarnings("java:S110")
 public @NullMarked class FormFieldValidationException extends FormException {
 
   @Serial private static final long serialVersionUID = 1L;

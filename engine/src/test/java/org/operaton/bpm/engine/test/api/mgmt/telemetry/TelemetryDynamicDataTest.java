@@ -170,7 +170,7 @@ class TelemetryDynamicDataTest {
 
     // when
     // execute command as lambda
-    configuration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    configuration.getCommandExecutorTxRequired().execute(commandContext -> {
       System.out.println("Test lambda as command.");
       return null;
     });

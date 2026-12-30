@@ -365,7 +365,7 @@ public @NullMarked class ProcessEngineExtension implements TestWatcher,
     }
 
     for (final Job job: jobs) {
-      ((ProcessEngineConfigurationImpl)processEngine.getProcessEngineConfiguration()).getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+      ((ProcessEngineConfigurationImpl)processEngine.getProcessEngineConfiguration()).getCommandExecutorTxRequired().execute(commandContext -> {
         commandContext.getJobManager().deleteJob((JobEntity) job);
         commandContext.getHistoricJobLogManager().deleteHistoricJobLogByJobId(job.getId());
         return null;

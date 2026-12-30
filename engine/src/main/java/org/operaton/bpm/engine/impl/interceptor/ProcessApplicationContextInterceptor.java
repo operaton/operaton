@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
-import java.util.concurrent.Callable;
 
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.application.impl.ProcessApplicationContextImpl;
@@ -51,7 +50,7 @@ public class ProcessApplicationContextInterceptor extends CommandInterceptor {
 
       try {
         ProcessApplicationReference reference = getPaReference(processApplicationIdentifier);
-        return Context.executeWithinProcessApplication((Callable<T>) () -> next.execute(command),
+        return Context.executeWithinProcessApplication(() -> next.execute(command),
         reference);
 
       }

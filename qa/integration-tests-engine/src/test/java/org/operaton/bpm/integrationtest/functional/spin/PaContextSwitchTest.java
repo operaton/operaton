@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.integrationtest.functional.spin;
 
-import java.util.concurrent.Callable;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -85,7 +84,7 @@ public class PaContextSwitchTest extends AbstractFoxPlatformIntegrationTest {
   @OperateOnDeployment("pa1")
   void testNoContextSwitchOnInnerCommand() throws Exception {
 
-    ProcessInstance pi = withProcessApplicationContext((Callable<ProcessInstance>) () -> runtimeService.startProcessInstanceByKey("process"), "pa2");
+    ProcessInstance pi = withProcessApplicationContext(() -> runtimeService.startProcessInstanceByKey("process"), "pa2");
 
     JsonSerializable expectedJsonSerializable = RuntimeServiceDelegate.createJsonSerializable();
     String expectedJsonString = expectedJsonSerializable.toExpectedJsonString(JsonDataFormatConfigurator.getDateFormat());

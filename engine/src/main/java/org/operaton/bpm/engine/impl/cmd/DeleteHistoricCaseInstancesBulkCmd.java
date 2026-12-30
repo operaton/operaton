@@ -19,12 +19,11 @@ package org.operaton.bpm.engine.impl.cmd;
 import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.NullMarked;
-import org.operaton.bpm.engine.BadUserRequestException;
-
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.history.UserOperationLogEntry;
 import org.operaton.bpm.engine.impl.HistoricCaseInstanceQueryImpl;
 import org.operaton.bpm.engine.impl.interceptor.Command;
@@ -46,7 +45,7 @@ public @NullMarked class DeleteHistoricCaseInstancesBulkCmd implements Command<V
     ensureNotEmpty(BadUserRequestException.class, "caseInstanceIds", caseInstanceIds);
 
     // Check if case instances are all closed
-    commandContext.runWithoutAuthorization((Callable<Void>) () -> {
+    commandContext.runWithoutAuthorization(() -> {
       ensureEquals(BadUserRequestException.class, "ClosedCaseInstanceIds",
           new HistoricCaseInstanceQueryImpl().closed().caseInstanceIds(new HashSet<>(caseInstanceIds)).count(), caseInstanceIds.size());
       return null;

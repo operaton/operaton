@@ -25,7 +25,6 @@ import org.junit.jupiter.api.Test;
 
 import org.operaton.bpm.engine.impl.cmd.HistoryCleanupCmd;
 import org.operaton.bpm.engine.impl.db.sql.DbSqlSessionFactory;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.impl.test.RequiredDatabase;
@@ -48,7 +47,7 @@ class ConcurrentHistoryCleanupTest extends ConcurrencyTestCase {
 
   @AfterEach
   void tearDown() {
-    processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       List<Job> jobs = processEngine.getManagementService().createJobQuery().list();
       if (!jobs.isEmpty()) {

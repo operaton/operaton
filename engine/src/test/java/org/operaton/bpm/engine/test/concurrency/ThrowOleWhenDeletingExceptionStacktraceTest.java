@@ -21,7 +21,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.MessageEntity;
@@ -38,7 +37,7 @@ class ThrowOleWhenDeletingExceptionStacktraceTest extends ConcurrencyTestCase {
   @AfterEach
   void tearDown() {
     if (job.get() != null) {
-      processEngineConfiguration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+      processEngineConfiguration.getCommandExecutorTxRequired().execute(commandContext -> {
         JobEntity jobEntity = job.get();
 
         jobEntity.setRevision(2);
@@ -56,7 +55,7 @@ class ThrowOleWhenDeletingExceptionStacktraceTest extends ConcurrencyTestCase {
   void testThrowOleWhenDeletingExceptionStacktraceTest() {
     // given
     processEngineConfiguration.getCommandExecutorTxRequired()
-      .execute((Command<Void>) commandContext -> {
+      .execute(commandContext -> {
         JobEntity jobEntity = new MessageEntity();
 
         jobEntity.setExceptionStacktrace("foo");

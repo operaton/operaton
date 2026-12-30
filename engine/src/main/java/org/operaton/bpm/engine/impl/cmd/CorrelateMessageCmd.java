@@ -18,9 +18,9 @@ package org.operaton.bpm.engine.impl.cmd;
 
 
 import java.util.List;
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.MismatchingMessageCorrelationException;
 import org.operaton.bpm.engine.impl.MessageCorrelationBuilderImpl;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -33,8 +33,8 @@ import org.operaton.bpm.engine.impl.runtime.CorrelationHandlerResult;
 import org.operaton.bpm.engine.impl.runtime.CorrelationSet;
 import org.operaton.bpm.engine.impl.runtime.MessageCorrelationResultImpl;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureAtLeastOneNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Thorben Lindhauer
@@ -70,7 +70,7 @@ public @NullMarked class CorrelateMessageCmd extends AbstractCorrelateMessageCmd
 
     CorrelationHandlerResult correlationResult;
     if (startMessageOnly) {
-      List<CorrelationHandlerResult> correlationResults = commandContext.runWithoutAuthorization((Callable<List<CorrelationHandlerResult>>) () -> correlationHandler.correlateStartMessages(commandContext, messageName, correlationSet));
+      List<CorrelationHandlerResult> correlationResults = commandContext.runWithoutAuthorization(() -> correlationHandler.correlateStartMessages(commandContext, messageName, correlationSet));
       requireNonNull(correlationResults);
       if (correlationResults.isEmpty()) {
         throw new MismatchingMessageCorrelationException(messageName, "No process definition matches the parameters");
@@ -80,7 +80,7 @@ public @NullMarked class CorrelateMessageCmd extends AbstractCorrelateMessageCmd
         correlationResult = correlationResults.get(0);
       }
     } else {
-      correlationResult = commandContext.runWithoutAuthorization((Callable<CorrelationHandlerResult>) () -> correlationHandler.correlateMessage(commandContext, messageName, correlationSet));
+      correlationResult = commandContext.runWithoutAuthorization(() -> correlationHandler.correlateMessage(commandContext, messageName, correlationSet));
 
       if (correlationResult == null) {
         throw new MismatchingMessageCorrelationException(messageName, "No process definition or execution matches the parameters");

@@ -34,7 +34,6 @@ import org.operaton.bpm.engine.filter.Filter;
 import org.operaton.bpm.engine.history.HistoricProcessInstance;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 import org.operaton.bpm.engine.impl.ProcessInstanceQueryImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.migration.MigrationPlan;
 import org.operaton.bpm.engine.runtime.ProcessInstance;
 import org.operaton.bpm.engine.runtime.ProcessInstanceQuery;
@@ -134,7 +133,7 @@ class BoundedNumberOfMaxResultsTest {
 
     engineRule.getProcessEngineConfiguration()
         .getCommandExecutorTxRequired()
-        .execute((Command<Void>) commandContext -> {
+        .execute(commandContext -> {
       // when
       List<Task> tasks = commandContext.getProcessEngineConfiguration()
           .getTaskService()

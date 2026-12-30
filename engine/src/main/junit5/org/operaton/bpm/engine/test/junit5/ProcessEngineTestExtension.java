@@ -368,7 +368,7 @@ public class ProcessEngineTestExtension
 
       ((ProcessEngineConfigurationImpl) processEngine.getProcessEngineConfiguration())
         .getCommandExecutorTxRequired()
-        .execute((Command<Void>) commandContext -> {
+        .execute(commandContext -> {
           JobManager jobManager = commandContext.getJobManager();
 
           JobEntity jobEntity = jobManager.findJobById(jobId);

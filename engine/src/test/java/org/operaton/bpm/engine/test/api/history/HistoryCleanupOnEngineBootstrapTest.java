@@ -36,7 +36,6 @@ import org.operaton.bpm.engine.ProcessEngines;
 import org.operaton.bpm.engine.history.HistoricJobLog;
 import org.operaton.bpm.engine.impl.cfg.BatchWindowConfiguration;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.jobexecutor.historycleanup.HistoryCleanupJobHandler;
 import org.operaton.bpm.engine.impl.jobexecutor.historycleanup.HistoryCleanupJobHandlerConfiguration;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
@@ -421,7 +420,7 @@ class HistoryCleanupOnEngineBootstrapTest {
   protected void closeProcessEngine(ProcessEngine processEngine) {
     ProcessEngineConfigurationImpl configuration = (ProcessEngineConfigurationImpl) processEngine.getProcessEngineConfiguration();
     final HistoryService historyService = processEngine.getHistoryService();
-    configuration.getCommandExecutorTxRequired().execute((Command<Void>) commandContext -> {
+    configuration.getCommandExecutorTxRequired().execute(commandContext -> {
 
       List<Job> jobs = historyService.findHistoryCleanupJobs();
       for (Job job: jobs) {

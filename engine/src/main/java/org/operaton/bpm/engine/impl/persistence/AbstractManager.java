@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.engine.impl.persistence;
 
-import java.util.concurrent.Callable;
 
 import org.jspecify.annotations.Nullable;
 
@@ -288,7 +287,7 @@ public abstract class AbstractManager implements Session {
 
   public void saveDefaultAuthorizations(AuthorizationEntity @Nullable[] authorizations) {
     if(authorizations != null && authorizations.length > 0) {
-      Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+      Context.getCommandContext().runWithoutAuthorization(() -> {
         AuthorizationManager authorizationManager = getAuthorizationManager();
         for (AuthorizationEntity authorization : authorizations) {
 
@@ -306,7 +305,7 @@ public abstract class AbstractManager implements Session {
 
   public void deleteDefaultAuthorizations(AuthorizationEntity @Nullable[] authorizations) {
     if(authorizations != null && authorizations.length > 0) {
-      Context.getCommandContext().runWithoutAuthorization((Callable<Void>) () -> {
+      Context.getCommandContext().runWithoutAuthorization(() -> {
         AuthorizationManager authorizationManager = getAuthorizationManager();
         for (AuthorizationEntity authorization : authorizations) {
           authorizationManager.delete(authorization);

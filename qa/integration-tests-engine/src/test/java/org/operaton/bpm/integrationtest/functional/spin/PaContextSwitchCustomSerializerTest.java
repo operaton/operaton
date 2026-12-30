@@ -16,7 +16,6 @@
  */
 package org.operaton.bpm.integrationtest.functional.spin;
 
-import java.util.concurrent.Callable;
 
 import org.jboss.arquillian.container.test.api.Deployment;
 import org.jboss.arquillian.container.test.api.OperateOnDeployment;
@@ -89,7 +88,7 @@ public class PaContextSwitchCustomSerializerTest extends AbstractFoxPlatformInte
         .putValueTyped("testObject", Variables.objectValue(variable).serializationDataFormat(DataFormats.JSON_DATAFORMAT_NAME).create()));
     }, "pa3");
 
-    withProcessApplicationContext((Callable<Void>) () -> {
+    withProcessApplicationContext(() -> {
       runtimeService.createProcessInstanceModification(processInstance.getProcessInstanceId()).startTransition("flow2")
         .execute();
       return null;

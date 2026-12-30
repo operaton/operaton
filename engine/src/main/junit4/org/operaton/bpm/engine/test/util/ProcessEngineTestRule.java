@@ -334,7 +334,7 @@ public class ProcessEngineTestRule extends TestWatcher {
       processEngineRule
         .getProcessEngineConfiguration()
         .getCommandExecutorTxRequired()
-        .execute((Command<Void>) commandContext -> {
+        .execute(commandContext -> {
           JobManager jobManager = commandContext.getJobManager();
 
           JobEntity jobEntity = jobManager.findJobById(jobId);

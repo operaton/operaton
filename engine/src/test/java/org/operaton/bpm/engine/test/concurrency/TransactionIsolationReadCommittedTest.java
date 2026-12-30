@@ -28,7 +28,6 @@ import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.entitymanager.DbEntityManager;
 import org.operaton.bpm.engine.impl.db.entitymanager.DbEntityManagerFactory;
 import org.operaton.bpm.engine.impl.history.event.HistoricProcessInstanceEventEntity;
-import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.test.RequiredHistoryLevel;
 
@@ -140,7 +139,7 @@ class TransactionIsolationReadCommittedTest extends ConcurrencyTestCase {
     thread1.waitUntilDone();
 
     processEngineConfiguration.getCommandExecutorTxRequired()
-      .execute((Command<Void>) commandContext -> {
+      .execute(commandContext -> {
         List<HistoricProcessInstance> list = commandContext.getDbEntityManager().createHistoricProcessInstanceQuery().list();
         for (HistoricProcessInstance historicProcessInstance : list) {
           commandContext.getDbEntityManager().delete(HistoricProcessInstanceEventEntity.class, "deleteHistoricProcessInstance", historicProcessInstance.getId());

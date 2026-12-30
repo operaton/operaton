@@ -19,16 +19,14 @@ package org.operaton.bpm.engine.impl.migration;
 
 import java.util.Collection;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.concurrent.Callable;
 import java.util.stream.Collectors;
 
-import org.operaton.bpm.engine.BadUserRequestException;
-
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
@@ -108,7 +106,7 @@ public class MigrateProcessInstanceCmd extends AbstractMigrationCmd implements C
     writeUserOperationLog(commandContext, sourceDefinition, targetDefinition,
         processInstanceIds.size(), migrationPlan.getVariables(), false);
 
-    commandContext.runWithoutAuthorization((Callable<Void>) () -> {
+    commandContext.runWithoutAuthorization(() -> {
       for (String processInstanceId : processInstanceIds) {
         migrateProcessInstance(commandContext, processInstanceId, migrationPlan,
             targetDefinition, skipJavaSerializationFormatCheck);

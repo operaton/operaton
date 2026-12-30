@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.bpmn.behavior;
 
 import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.DelegateExecution;
 import org.operaton.bpm.engine.delegate.ExecutionListener;
 import org.operaton.bpm.engine.delegate.JavaDelegate;
@@ -39,7 +40,7 @@ public @NullMarked class ServiceTaskJavaDelegateActivityBehavior extends TaskAct
 
   @Override
   public void performExecution(ActivityExecution execution) throws Exception {
-    execute((DelegateExecution) execution);
+    execute(execution);
     leave(execution);
   }
 

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-connect-core</artifactId>
   <name>Operaton - Connect - Core</name>
-  <description>${project.name}</description>
+  <description>Core API and SPI of Operaton Connect for implementing and invoking connectors.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-connect-soap-http-client</artifactId>
   <name>Operaton - Connect - SOAP HTTP Client</name>
-  <description>${project.name}</description>
+  <description>SOAP connector for calling web services over HTTP.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.connect</groupId>

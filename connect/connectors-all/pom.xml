@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-connect-connectors-all</artifactId>
   <name>Operaton - Connect - All connectors in one</name>
-  <description>${project.name}</description>
+  <description>Single artifact bundling Connect core and all connectors with relocated dependencies.</description>
   <properties>
     <!-- We shade artifacts into the jar, so we need to generate 
     a dependency BOM for the license book -->

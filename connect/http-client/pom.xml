@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-connect-http-client</artifactId>
   <name>Operaton - Connect - HTTP Client</name>
-  <description>${project.name}</description>
+  <description>HTTP connector for calling REST services, based on Apache HttpClient.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.connect</groupId>

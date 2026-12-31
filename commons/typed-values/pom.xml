@@ -10,7 +10,7 @@
   <groupId>org.operaton.commons</groupId>
   <artifactId>operaton-commons-typed-values</artifactId>
   <name>Operaton - Commons - Typed Values</name>
-  <description>${project.name}</description>
+  <description>API and implementation of typed variable values used to exchange process data with the engine.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

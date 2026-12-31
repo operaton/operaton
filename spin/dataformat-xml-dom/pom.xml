@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-spin-dataformat-xml-dom</artifactId>
   <name>Operaton - Spin - DOM XML data format</name>
-  <description>${project.name}</description>
+  <description>Spin data format for XML, based on the DOM API and JAXB.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

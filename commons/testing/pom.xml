@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-commons-testing</artifactId>
   <name>Operaton - Commons - Testing</name>
-  <description>${project.name}</description>
+  <description>Test helpers for the commons libraries, such as a rule for asserting on log output.</description>
   <dependencies>
     <dependency>
       <groupId>org.slf4j</groupId>

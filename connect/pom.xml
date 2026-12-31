@@ -11,7 +11,7 @@
   <artifactId>operaton-connect-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Connect - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for Operaton Connect, the connector framework for calling external services from processes.</description>
   <properties>
     <connect.version.old>1.0.0-beta-5</connect.version.old>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>

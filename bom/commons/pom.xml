@@ -11,7 +11,7 @@
   <artifactId>operaton-commons-bom</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Commons - BOM</name>
-  <description>${project.name}</description>
+  <description>Bill of materials (BOM) managing the versions of the Operaton Commons libraries.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

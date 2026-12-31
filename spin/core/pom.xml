@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-spin-core</artifactId>
   <name>Operaton - Spin - Core</name>
-  <description>${project.name}</description>
+  <description>Core API and SPI of Operaton Spin for working with structured data formats.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

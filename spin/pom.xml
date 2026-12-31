@@ -11,7 +11,7 @@
   <artifactId>operaton-spin-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spin - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for Operaton Spin, the library for reading and writing XML and JSON data in processes.</description>
   <properties>
     <json-unit.version>5.1.2</json-unit.version>
     <spin.version.old>1.0.0-beta-5</spin.version.old>

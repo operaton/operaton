@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-commons-utils</artifactId>
   <name>Operaton - Commons - Utils</name>
-  <description>${project.name}</description>
+  <description>General-purpose utilities for collections, strings, I/O, argument checks and caching.</description>
   <dependencies>
     <dependency>
       <groupId>org.jspecify</groupId>

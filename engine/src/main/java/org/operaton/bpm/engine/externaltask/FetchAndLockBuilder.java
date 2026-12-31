@@ -17,60 +17,85 @@
 package org.operaton.bpm.engine.externaltask;
 
 /**
- * Fetch And Lock Builder used to enable a Fluent API that exposes all parameters for fetch and Lock operation.
+ * Builder to configure the parameters of a fetch and lock operation that are common to all topics, obtained from
+ * {@link org.operaton.bpm.engine.ExternalTaskService#fetchAndLock()}.
+ *
+ * <p>Compared to {@link org.operaton.bpm.engine.ExternalTaskService#fetchAndLock(int, String, boolean)}, this
+ * builder additionally allows to order the tasks by their create time. {@link #subscribe()} ends the
+ * configuration and returns the builder on which the topics are specified and the operation is executed, see
+ * {@link ExternalTaskQueryBuilder}.</p>
+ *
+ * <p>The following fetches at most 10 tasks of one topic for the worker {@code "invoiceWorker"} and locks them
+ * for 60 seconds. Tasks with a higher priority are fetched first, among tasks of the same priority the oldest
+ * ones:</p>
+ *
+ * <pre>{@code
+ * List<LockedExternalTask> tasks = externalTaskService.fetchAndLock()
+ *   .workerId("invoiceWorker")
+ *   .maxTasks(10)
+ *   .usePriority(true)
+ *   .orderByCreateTime().asc()
+ *   .subscribe()
+ *   .topic("createInvoice", 60000L)
+ *   .execute();
+ * }</pre>
  */
 public interface FetchAndLockBuilder {
 
   /**
-   * Configures the workerId that will be used during the Fetch and Lock operation.
+   * Configures the worker id that will be used during the fetch and lock operation. A worker id is required:
+   * without one, executing the operation fails.
    *
-   * @param workerId the given workerId
-   * @return the builder
+   * @param workerId the id of the worker to lock the tasks for
    */
   FetchAndLockBuilder workerId(String workerId);
 
   /**
-   * Configures the max tasks fetching that will be used during the Fetch and Lock operation.
+   * Configures the maximum number of tasks that the fetch and lock operation returns across all topics.
    *
-   * @param maxTasks the given number of max tasks
-   * @return the builder
+   * @param maxTasks the maximum number of tasks to fetch; not negative
    */
   FetchAndLockBuilder maxTasks(int maxTasks);
 
   /**
-   * Configures fetching to consider (or not) priority during the Fetch and Lock operation.
+   * Configures fetching to consider (or not) priority during the fetch and lock operation. Priority is not
+   * considered by default.
    *
-   * @param usePriority the given usePriority flag. If true, tasks will be fetched in descending order.
-   * @return the builder
+   * @param usePriority if {@code true}, tasks will be fetched in descending order of their priority; this
+   *   order takes precedence over the order by create time
    */
   FetchAndLockBuilder usePriority(boolean usePriority);
 
   /**
-   * Configures the fetching during the Fetch and Lock Operation to include ordering by create time of the external tasks.
-   * This method can be combined by calling asc() or desc() afterwards to define an ascending or descending order respectively.
-   *
-   * @return the builder
+   * Configures the fetching during the fetch and lock operation to include ordering by create time of the
+   * external tasks. This method must be followed by {@link #asc()} or {@link #desc()} to define an ascending
+   * or descending order respectively.
    */
   FetchAndLockBuilder orderByCreateTime();
 
   /**
    * Configures the order to be ascending.
    *
-   * @return the builder
+   * @throws org.operaton.bpm.engine.exception.NotValidException
+   *   if {@link #orderByCreateTime()} was not called before, or if a direction is already defined for it
    */
   FetchAndLockBuilder asc();
 
   /**
    * Configures the order to be descending.
    *
-   * @return the builder
+   * @throws org.operaton.bpm.engine.exception.NotValidException
+   *   if {@link #orderByCreateTime()} was not called before, or if a direction is already defined for it
    */
   FetchAndLockBuilder desc();
 
   /**
    * Returns the {@link ExternalTaskQueryTopicBuilder} to handle all the configuration that applies per topic.
+   * Call {@link ExternalTaskQueryBuilder#topic(String, long)} on it first. The other methods of the returned
+   * builder refine a topic and are only valid after a topic is specified.
    *
-   * @return the builder
+   * @throws org.operaton.bpm.engine.exception.NotValidException
+   *   if {@link #orderByCreateTime()} was not followed by {@link #asc()} or {@link #desc()}
    */
   ExternalTaskQueryTopicBuilder subscribe();
 }

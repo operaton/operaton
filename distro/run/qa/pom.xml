@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-qa</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - QA</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the test modules of Operaton Run.</description>
   <properties>
     <version.httpcomponents>4.5.10</version.httpcomponents>
   </properties>

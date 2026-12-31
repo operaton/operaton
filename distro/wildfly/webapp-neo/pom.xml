@@ -10,7 +10,7 @@
   <artifactId>operaton-webapp-neo-wildfly</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp-Neo - WildFly</name>
-  <description>${project.name}</description>
+  <description>New generation web applications packaged as WAR for WildFly.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

@@ -11,7 +11,7 @@
   <artifactId>operaton-bpm-run-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Root</name>
-  <description>This is the root of Operaton Run</description>
+  <description>Aggregator for Operaton Run, the standalone distribution based on Spring Boot.</description>
   <properties>
     <!-- Server distro assemblies are only repackaging steps, but their
       archives dominate the build cache volume (hundreds of MB per distro);

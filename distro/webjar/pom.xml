@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.webapp</groupId>
   <artifactId>operaton-webapp-webjar</artifactId>
   <name>Operaton - Webapp - Webjar</name>
-  <description>${project.name}</description>
+  <description>WebJar containing the frontend resources of the legacy web applications.</description>
   <properties>
     <skipTests>true</skipTests>
   </properties>

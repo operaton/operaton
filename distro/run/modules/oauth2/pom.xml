@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-modules-oauth2</artifactId>
   <packaging>pom</packaging>
   <name>Operaton Platform - Run - Module Spring Security</name>
-  <description>${project.name}</description>
+  <description>Collects the dependencies that add Spring Security OAuth2 support to Operaton Run.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

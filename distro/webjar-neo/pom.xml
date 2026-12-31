@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.webapp-neo</groupId>
   <artifactId>operaton-webapp-neo-webjar</artifactId>
   <name>Operaton - Webapp-Neo - Webjar</name>
-  <description>${project.name}</description>
+  <description>WebJar containing the frontend resources of the new generation web applications.</description>
   <properties>
     <skipTests>true</skipTests>
   </properties>

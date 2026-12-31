@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-wildfly</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Wildfly Distro</name>
-  <description>${project.name}</description>
+  <description>Packages the WildFly distribution as zip and tar.gz archives.</description>
   <dependencies>
     <dependency>
       <!-- this dependency is to make sure that we are executed after the

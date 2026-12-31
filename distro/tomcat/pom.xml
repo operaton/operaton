@@ -11,7 +11,7 @@
   <artifactId>operaton-tomcat</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Tomcat</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the Apache Tomcat distribution.</description>
   <properties>
     <!-- Server distro assemblies are only repackaging steps, but their
       archives dominate the build cache volume (hundreds of MB per distro);

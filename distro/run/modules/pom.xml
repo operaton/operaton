@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-modules</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Modules</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the optional modules of Operaton Run.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

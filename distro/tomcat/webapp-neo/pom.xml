@@ -10,7 +10,7 @@
   <artifactId>operaton-webapp-neo-tomcat</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp-Neo - Tomcat</name>
-  <description>${project.name}</description>
+  <description>New generation web applications packaged as WAR for Apache Tomcat.</description>
   <properties>
     <skip-third-party-bom>false</skip-third-party-bom>
   </properties>

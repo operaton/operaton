@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-run-qa-integration-tests</artifactId>
   <name>Operaton - Run - QA - Integration Tests</name>
-  <description>${project.name}</description>
+  <description>Integration tests starting the Operaton Run distribution in different configurations.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

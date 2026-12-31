@@ -10,5 +10,5 @@
   <artifactId>license-book</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - License Book</name>
-  <description>${project.name}</description>
+  <description>Generates the license book listing the licenses of all third-party dependencies.</description>
 </project>

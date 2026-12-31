@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-assembly</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Assembly</name>
-  <description>${project.name}</description>
+  <description>Assembles Operaton Run with its start scripts, configuration and optional modules.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

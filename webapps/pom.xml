@@ -11,7 +11,7 @@
   <artifactId>operaton-webapp-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Webapp - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the legacy web applications Cockpit, Tasklist, Admin and Welcome.</description>
   <properties>
     <web.resources.override>src/main/runtime/default/webapp</web.resources.override>
     <history.level>full</history.level>

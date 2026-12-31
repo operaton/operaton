@@ -12,7 +12,7 @@
 
   <packaging>pom</packaging>
   <name>Operaton - Engine - REST - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the REST API of the process engine and its OpenAPI documentation.</description>
 
   <properties>
     <surefire.forkCount>1</surefire.forkCount>

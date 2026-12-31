@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-engine-rest-openapi-generator</artifactId>
   <name>Operaton - Engine - REST - OpenAPI (JSON Generator)</name>
-  <description>${project.name}</description>
+  <description>Build-time generator that assembles the OpenAPI JSON document from FreeMarker templates.</description>
   <properties>
     <version.json-schema-validator>2.0.8</version.json-schema-validator>
   </properties>

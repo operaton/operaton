@@ -9,7 +9,7 @@
   <artifactId>operaton-webapp-neo</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp-Neo - Assembly</name>
-  <description>${project.name}</description>
+  <description>Backend and frontend of the new generation web applications.</description>
   <properties>
     <java.resources.override>src/main/runtime/default/resources</java.resources.override>
     <properties.override>src/main/runtime/default/config.properties</properties.override>

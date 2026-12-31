@@ -11,7 +11,7 @@
   <artifactId>operaton-webapp-neo-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Webapp Neo - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the new generation of the Operaton web applications.</description>
   <properties>
     <web.resources.override>src/main/runtime/default/webapp</web.resources.override>
     <history.level>full</history.level>

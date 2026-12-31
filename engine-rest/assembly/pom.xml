@@ -9,7 +9,7 @@
   <artifactId>operaton-engine-rest</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Engine - REST - Assembly</name>
-  <description>${project.name}</description>
+  <description>Web application (WAR) packaging the REST API for deployment on an application server.</description>
 
   <properties>
     <!-- generate a bom of dependencies for the license book.

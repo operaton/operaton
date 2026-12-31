@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-engine-rest-openapi</artifactId>
   <name>Operaton - Engine - REST - OpenAPI</name>
-  <description>${project.name}</description>
+  <description>OpenAPI specification of the REST API, generated from templates and published as an artifact.</description>
   <properties>
     <generated-directory>${project.build.directory}/generated-sources/openapi-json</generated-directory>
     <generated-file>openapi.json</generated-file>

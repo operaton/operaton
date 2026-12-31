@@ -11,7 +11,7 @@
   <artifactId>operaton-example-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Example - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the example applications shipped with Operaton.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

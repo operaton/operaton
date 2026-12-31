@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-quarkus-engine</artifactId>
   <name>Operaton - Quarkus Extension - Engine - Runtime</name>
-  <description>${project.name}</description>
+  <description>Runtime module of the Quarkus extension that configures and starts the process engine.</description>
   <dependencies>
     <!-- Operaton dependencies -->
     <dependency>

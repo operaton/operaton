@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-engine-rest-core</artifactId>
   <name>Operaton - Engine - REST</name>
-  <description>${project.name}</description>
+  <description>Jakarta REST (JAX-RS) resources and DTOs exposing the process engine services over HTTP.</description>
   <properties>
     <rest.http.port>38080</rest.http.port>
     <surefire.memArgs>-Xmx2g</surefire.memArgs>

@@ -18,24 +18,29 @@ package org.operaton.bpm.engine.repository;
 
 /**
  * Fluent builder to update the suspension state of process definitions.
+ *
+ * <p>The builder is created with
+ * {@link org.operaton.bpm.engine.RepositoryService#updateProcessDefinitionSuspensionState()}. The following
+ * suspends all versions of a process definition that belong to no tenant, together with their process
+ * instances:</p>
+ *
+ * <pre>{@code
+ * repositoryService.updateProcessDefinitionSuspensionState()
+ *   .byProcessDefinitionKey("invoice")
+ *   .processDefinitionWithoutTenantId()
+ *   .includeProcessInstances(true)
+ *   .suspend();
+ * }</pre>
  */
 public interface UpdateProcessDefinitionSuspensionStateSelectBuilder {
 
   /**
    * Selects the process definition with the given id.
-   *
-   * @param processDefinitionId
-   *          id of the process definition
-   * @return the builder
    */
   UpdateProcessDefinitionSuspensionStateBuilder byProcessDefinitionId(String processDefinitionId);
 
   /**
    * Selects the process definitions with the given key.
-   *
-   * @param processDefinitionKey
-   *          key of the process definition
-   * @return the builder
    */
   UpdateProcessDefinitionSuspensionStateTenantBuilder byProcessDefinitionKey(String processDefinitionKey);
 

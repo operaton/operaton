@@ -20,7 +20,8 @@ import java.io.Serial;
 import java.io.Serializable;
 
 /**
- * Represents a diagram node.
+ * Base class of the elements of a {@link DiagramLayout}. An element is either a {@link DiagramNode} or a
+ * {@link DiagramEdge}.
  *
  * @author Falko Menge
  */
@@ -38,7 +39,8 @@ public abstract class DiagramElement implements Serializable {
   }
 
   /**
-   * Id of the diagram element.
+   * Id of the diagram element. In the layout of a process diagram this is the id of the BPMN element that the
+   * diagram element depicts.
    */
   public String getId() {
     return id;

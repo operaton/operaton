@@ -16,18 +16,24 @@
  */
 package org.operaton.bpm.engine.repository;
 
-/** An object structure representing a Operaton Form used to present forms to users
- * either when starting a process instance or when assigned to a User Task.
+/** An object structure representing an Operaton Form used to present forms to users
+ * either when starting a process instance or when assigned to a user task.
  *
  * <p>
- * Operaton Forms are usually composed with the help of tools like the Camunda Modeler
+ * Operaton Forms are usually composed with the help of a form modeling tool
  * and deployed to the engine along with or separate from other resources, like process
  * definitions.
  * </p>
  *
  * <p>
- * On execution of the process instance a referenced Operaton Form (either through Start
- * Events or User Tasks) is represented by an instance of this class.
+ * On execution of the process instance a referenced Operaton Form (either through start
+ * events or user tasks) is represented by an instance of this class.
+ * </p>
+ *
+ * <p>
+ * A form definition has no name, category, diagram resource or history time to live: {@link #getName()},
+ * {@link #getCategory()}, {@link #getDiagramResourceName()} and {@link #getHistoryTimeToLive()} throw an
+ * {@code UnsupportedOperationException}.
  * </p>
  */
 public interface OperatonFormDefinition extends ResourceDefinition {

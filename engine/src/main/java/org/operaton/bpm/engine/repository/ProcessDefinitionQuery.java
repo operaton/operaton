@@ -25,6 +25,26 @@ import org.operaton.bpm.engine.query.Query;
 /**
  * Allows programmatic querying of {@link ProcessDefinition}s.
  *
+ * <p>A query is created with {@link org.operaton.bpm.engine.RepositoryService#createProcessDefinitionQuery()}.
+ * All criteria that are set are combined with a logical AND, and the query is executed by one of the
+ * terminating methods {@code list}, {@code listPage}, {@code singleResult} or {@code count}. The following
+ * selects the latest version of every active process definition whose key starts with {@code invoice}:</p>
+ *
+ * <pre>{@code
+ * List<ProcessDefinition> processDefinitions = repositoryService.createProcessDefinitionQuery()
+ *   .processDefinitionKeyLike("invoice%")
+ *   .latestVersion()
+ *   .active()
+ *   .orderByProcessDefinitionKey().asc()
+ *   .list();
+ * }</pre>
+ *
+ * <p>If authorization is enabled, the result only contains process definitions for which the authenticated
+ * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. If tenant checks apply to the
+ * authenticated user, it only contains process definitions that belong to one of the tenants of that user or
+ * to no tenant.</p>
+ *
  * @author Tom Baeyens
  * @author Joram Barrez
  * @author Daniel Meyer
@@ -35,7 +55,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   /** Only select process definition with the given id.  */
   ProcessDefinitionQuery processDefinitionId(String processDefinitionId);
 
-  /** Only select process definition with the given id.  */
+  /** Only select process definitions with one of the given ids. If no id is given, the result is not restricted. */
   ProcessDefinitionQuery processDefinitionIdIn(String... ids);
 
   /** Only select process definitions with the given category. */
@@ -43,7 +63,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions where the category matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %operaton%
+   * The syntax that should be used is the same as in SQL {@code LIKE}, e.g. {@code %operaton%}.
    */
   ProcessDefinitionQuery processDefinitionCategoryLike(String processDefinitionCategoryLike);
 
@@ -52,7 +72,8 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions where the name matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %operaton%
+   * The syntax that should be used is the same as in SQL {@code LIKE}, e.g. {@code %operaton%}.
+   * Unlike the other pattern criteria of this query, the name is compared case-insensitively.
    */
   ProcessDefinitionQuery processDefinitionNameLike(String processDefinitionNameLike);
 
@@ -68,7 +89,8 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery deployedAfter(Date deployedAfter);
 
   /**
-   * Only select process definitions that were deployed at the given Date.
+   * Only select process definitions that were deployed at the given Date, that is, whose deployment has
+   * exactly this deployment time.
    */
   ProcessDefinitionQuery deployedAt(Date deployedAt);
 
@@ -87,15 +109,14 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   }
 
   /**
-   * Only select process definitions with the given keys.
-   * @param processDefinitionKeys keys to look for during query.
-   * @return query builder.
+   * Only select process definitions with one of the given keys. If no key is given, the result is not
+   * restricted.
    */
   ProcessDefinitionQuery processDefinitionKeyIn(String... processDefinitionKeys);
 
   /**
    * Only select process definitions where the key matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %operaton%
+   * The syntax that should be used is the same as in SQL {@code LIKE}, e.g. {@code %operaton%}.
    */
   ProcessDefinitionQuery processDefinitionKeyLike(String processDefinitionKeyLike);
 
@@ -106,37 +127,38 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery processDefinitionVersion(Integer processDefinitionVersion);
 
   /**
-   * <p>
-   * Only select the process definitions which are the latest deployed (ie.
-   * which have the highest version number for the given key).
-   * </p>
+   * Only select the process definitions which are the latest deployed, that is,
+   * which have the highest version number for their key.
    *
    * <p>
-   * Can only be used in combination with {@link #processDefinitionKey(String)}
-   * of {@link #processDefinitionKeyLike(String)}. Can also be used without any
-   * other criteria (ie. query.latest().list()), which will then give all the
-   * latest versions of all the deployed process definitions.
+   * Used without any other criteria, the query returns the latest versions of all the deployed process
+   * definitions. Other criteria are applied to these latest versions: a process definition whose latest version
+   * does not match them is not selected at all.
    * </p>
    *
    * <p>For multi-tenancy: select the latest deployed process definitions for each
    * tenant. If a process definition is deployed for multiple tenants then all
    * process definitions are selected.</p>
    *
-   * @throws ProcessEngineException
-   *           if used in combination with {@link #groupId(string)},
-   *           {@link #processDefinitionVersion(int)} or
-   *           {@link #deploymentId(String)}
+   * <p>This criterion cannot be combined with {@link #processDefinitionId(String)},
+   * {@link #processDefinitionVersion(Integer)} or {@link #deploymentId(String)}. Executing such a query
+   * throws a {@link ProcessEngineException}.</p>
    */
   ProcessDefinitionQuery latestVersion();
 
   /** Only select process definition with the given resource name. */
   ProcessDefinitionQuery processDefinitionResourceName(String resourceName);
 
-  /** Only select process definition with a resource name like the given . */
+  /**
+   * Only select process definitions with a resource name that matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %invoice.bpmn}.
+   */
   ProcessDefinitionQuery processDefinitionResourceNameLike(String resourceNameLike);
 
   /**
-   * Only selects process definitions which given userId is authorized to start
+   * Only selects process definitions for which the given user is a candidate starter, either directly or
+   * through one of the user's groups. This evaluates the candidate starter users and groups of the process
+   * definition, not the authorizations of the user.
    */
   ProcessDefinitionQuery startableByUser(String userId);
 
@@ -151,7 +173,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery active();
 
   /**
-   * Only selects process definitions with the given incident type.
+   * Only selects process definitions that have an open incident of the given incident type.
    */
   ProcessDefinitionQuery incidentType(String incidentType);
 
@@ -167,6 +189,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only selects process definitions with an incident message like the given.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}.
    */
   ProcessDefinitionQuery incidentMessageLike(String incidentMessageLike);
 
@@ -176,7 +199,8 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery versionTag(String versionTag);
 
   /**
-   * Only selects process definitions with a version tag like the given
+   * Only selects process definitions with a version tag like the given.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code 1.%}.
    */
   ProcessDefinitionQuery versionTagLike(String versionTagLike);
 
@@ -188,7 +212,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   // Support for event subscriptions /////////////////////////////////////
 
   /**
-   * @deprecated Use #messageEventSubscriptionName(String) instead.
+   * @deprecated Use {@link #messageEventSubscriptionName(String)} instead.
    */
   @Deprecated(forRemoval = true, since = "1.0")
   default ProcessDefinitionQuery messageEventSubscription(String messageName) {
@@ -196,7 +220,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   }
 
   /**
-   * Selects the single process definition which has a start message event
+   * Only selects process definitions which have a start message event subscription
    * with the messageName.
    */
   ProcessDefinitionQuery messageEventSubscriptionName(String messageName);
@@ -204,12 +228,15 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   /** Only select process definitions with one of the given tenant ids. */
   ProcessDefinitionQuery tenantIdIn(String... tenantIds);
 
-  /** Only select process definitions which have no tenant id. */
+  /**
+   * Only select process definitions which have no tenant id. This criterion and {@link #tenantIdIn(String...)}
+   * replace each other: the one that is called last applies.
+   */
   ProcessDefinitionQuery withoutTenantId();
 
   /**
-   * Select process definitions which have no tenant id. Can be used in
-   * combination with {@link #tenantIdIn(String...)}.
+   * Select process definitions which have no tenant id in addition to those of the tenants given with
+   * {@link #tenantIdIn(String...)}. Has no effect without {@code tenantIdIn}.
    */
   ProcessDefinitionQuery includeProcessDefinitionsWithoutTenantId();
 
@@ -223,6 +250,12 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
    */
   ProcessDefinitionQuery notStartableInTasklist();
 
+  /**
+   * Only select process definitions for which the authenticated user has
+   * {@link org.operaton.bpm.engine.authorization.Permissions#CREATE_INSTANCE} permission on
+   * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}, in addition to the
+   * {@code READ} permission that the query requires anyway. Has no effect if authorization is disabled.
+   */
   ProcessDefinitionQuery startablePermissionCheck();
 
   // ordering ////////////////////////////////////////////////////////////
@@ -249,7 +282,7 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery orderByDeploymentTime();
 
   /** Order by tenant id (needs to be followed by {@link #asc()} or {@link #desc()}).
-   * Note that the ordering of process instances without tenant id is database-specific. */
+   * Note that the ordering of process definitions without tenant id is database-specific. */
   ProcessDefinitionQuery orderByTenantId();
 
   /**

@@ -26,15 +26,20 @@ import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.model.bpmn.BpmnModelInstance;
 
 /**
- * <p>Builder for a {@link ProcessApplication} deployment</p>
+ * Builder for a {@link ProcessApplication} deployment.
  *
  * <p>A process application deployment is different from a regular deployment.
  * Besides deploying a set of process definitions to the database,
  * this deployment has the additional side effect that the process application
- * is registered for the deployment. This means that the process engine will exeute
+ * is registered for the deployment. This means that the process engine will execute
  * all process definitions contained in the deployment in the context of the process
  * application (by calling the process application's
- * {@link ProcessApplicationInterface#execute(java.util.concurrent.Callable)} method.<p>
+ * {@link ProcessApplicationInterface#execute(java.util.concurrent.Callable)} method).</p>
+ *
+ * <p>The builder is created with
+ * {@link org.operaton.bpm.engine.RepositoryService#createDeployment(org.operaton.bpm.application.ProcessApplicationReference)}.
+ * Unless another {@link #source(String) source} is set, the source of the deployment is
+ * {@value ProcessApplicationDeployment#PROCESS_APPLICATION_DEPLOYMENT_SOURCE}.</p>
  *
  * @author Daniel Meyer
  *
@@ -42,17 +47,20 @@ import org.operaton.bpm.model.bpmn.BpmnModelInstance;
 public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
 
   /**
-   * <p>If this method is called, additional registrations will be created for
-   * previous versions of the deployment.</p>
+   * If this method is called, additional registrations will be created for
+   * previous versions of the deployment. Which deployments count as previous versions is defined by
+   * {@link #resumePreviousVersionsBy(String)}.
    */
   ProcessApplicationDeploymentBuilder resumePreviousVersions();
 
   /**
    * This method defines on what additional registrations will be based.
    * The value will only be recognized if {@link #resumePreviousVersions()} is set.
+   *
+   * @param resumePreviousVersionsBy one of the constants from {@link ResumePreviousBy}; the default is
+   *          {@link ResumePreviousBy#RESUME_BY_PROCESS_DEFINITION_KEY}
    * @see ResumePreviousBy
    * @see #resumePreviousVersions()
-   * @param resumeByProcessDefinitionKey one of the constants from {@link ResumePreviousBy}
    */
   ProcessApplicationDeploymentBuilder resumePreviousVersionsBy(String resumePreviousVersionsBy);
 
@@ -86,7 +94,7 @@ public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
   ProcessApplicationDeploymentBuilder source(String source);
 
   /**
-   * @deprecated use {@link #enableDuplicateFiltering(boolean)} instead.
+   * @deprecated Use {@link #enableDuplicateFiltering(boolean)} instead.
    */
   @Deprecated(forRemoval = true, since = "1.0")
   @Override

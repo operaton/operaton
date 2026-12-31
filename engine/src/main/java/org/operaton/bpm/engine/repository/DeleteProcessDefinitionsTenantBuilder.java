@@ -25,16 +25,11 @@ public interface DeleteProcessDefinitionsTenantBuilder extends DeleteProcessDefi
 
   /**
    * Process definitions which belong to no tenant will be removed.
-   *
-   * @return the builder
    */
   DeleteProcessDefinitionsBuilder withoutTenantId();
 
   /**
    * Process definitions which belong to the given tenant id will be removed.
-   *
-   * @param tenantId id which identifies the tenant
-   * @return the builder
    */
   DeleteProcessDefinitionsBuilder withTenantId(String tenantId);
 

@@ -24,6 +24,26 @@ import org.operaton.bpm.engine.query.Query;
 /**
  * Allows programmatic querying of {@link Deployment}s.
  *
+ * <p>A query is created with {@link RepositoryService#createDeploymentQuery()}. All criteria that are set are
+ * combined with a logical AND, and the query is executed by one of the terminating methods {@code list},
+ * {@code listPage}, {@code singleResult} or {@code count}. The following selects the deployments of the last
+ * day whose name starts with {@code invoice}, newest first:</p>
+ *
+ * <pre>{@code
+ * Date yesterday = new Date(System.currentTimeMillis() - 24 * 60 * 60 * 1000);
+ * List<Deployment> deployments = repositoryService.createDeploymentQuery()
+ *   .deploymentNameLike("invoice%")
+ *   .deploymentAfter(yesterday)
+ *   .orderByDeploymentTime().desc()
+ *   .list();
+ * }</pre>
+ *
+ * <p>If authorization is enabled, the result only contains deployments for which the authenticated user has
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT}. If tenant checks apply to the
+ * authenticated user, it only contains deployments that belong to one of the tenants of that user or to no
+ * tenant.</p>
+ *
  * <p>
  * Note that it is impossible to retrieve the deployment resources through the
  * results of this operation, since that would cause a huge transfer of
@@ -48,32 +68,38 @@ public interface DeploymentQuery extends Query<DeploymentQuery, Deployment>{
   /** Only select deployments with the given name. */
   DeploymentQuery deploymentName(String name);
 
-  /** Only select deployments with a name like the given string. */
+  /**
+   * Only select deployments with a name like the given string.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %invoice%}.
+   */
   DeploymentQuery deploymentNameLike(String nameLike);
 
   /**
-   * If the given <code>source</code> is <code>null</code>,
+   * If the given {@code source} is {@code null},
    * then deployments are returned where source is equal to {@code null}.
    * Otherwise only deployments with the given source are
    * selected.
    */
   DeploymentQuery deploymentSource(String source);
 
-  /** Only select deployments deployed before the given date */
+  /** Only select deployments deployed before the given date (exclusive). */
   DeploymentQuery deploymentBefore(Date before);
 
-  /** Only select deployments deployed after the given date */
+  /** Only select deployments deployed after the given date (exclusive). */
   DeploymentQuery deploymentAfter(Date after);
 
   /** Only select deployments with one of the given tenant ids. */
   DeploymentQuery tenantIdIn(String... tenantIds);
 
-  /** Only select deployments which have no tenant id. */
+  /**
+   * Only select deployments which have no tenant id. This criterion and {@link #tenantIdIn(String...)}
+   * replace each other: the one that is called last applies.
+   */
   DeploymentQuery withoutTenantId();
 
   /**
-   * Select deployments which have no tenant id. Can be used in
-   * combination with {@link #tenantIdIn(String...)}.
+   * Select deployments which have no tenant id in addition to those of the tenants given with
+   * {@link #tenantIdIn(String...)}. Has no effect without {@code tenantIdIn}.
    */
   DeploymentQuery includeDeploymentsWithoutTenantId();
 
@@ -97,7 +123,7 @@ public interface DeploymentQuery extends Query<DeploymentQuery, Deployment>{
   DeploymentQuery orderByDeploymentTime();
 
   /** Order by tenant id (needs to be followed by {@link #asc()} or {@link #desc()}).
-   * Note that the ordering of process instances without tenant id is database-specific. */
+   * Note that the ordering of deployments without tenant id is database-specific. */
   DeploymentQuery orderByTenantId();
 
 }

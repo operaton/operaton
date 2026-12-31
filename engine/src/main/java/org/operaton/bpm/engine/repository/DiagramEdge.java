@@ -23,6 +23,8 @@ import java.util.List;
 /**
  * Stores waypoints of a diagram edge.
  *
+ * <p>The layout the engine creates for a process diagram contains no edges, see {@link DiagramLayout}.</p>
+ *
  * @author Falko Menge
  */
 public class DiagramEdge extends DiagramElement {

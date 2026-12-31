@@ -31,8 +31,6 @@ public interface DeleteProcessDefinitionsBuilder {
 
   /**
    * All process instances of the process definition as well as history data is deleted.
-   *
-   * @return the builder
    */
   DeleteProcessDefinitionsBuilder cascade();
 
@@ -40,15 +38,11 @@ public interface DeleteProcessDefinitionsBuilder {
    * Only the built-in {@link ExecutionListener}s are notified with the
    * {@link ExecutionListener#EVENTNAME_END} event.
    * Is only applied in conjunction with the cascade method.
-   *
-   * @return the builder
    */
   DeleteProcessDefinitionsBuilder skipCustomListeners();
 
   /**
-   * Specifies whether input/output mappings for tasks should be invoked
-   *
-   * @return the builder
+   * Specifies that input/output mappings for tasks should not be invoked.
    */
   DeleteProcessDefinitionsBuilder skipIoMappings();
 

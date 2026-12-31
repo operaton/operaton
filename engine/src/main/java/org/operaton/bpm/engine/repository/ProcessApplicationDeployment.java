@@ -19,15 +19,28 @@ package org.operaton.bpm.engine.repository;
 import org.operaton.bpm.application.ProcessApplicationRegistration;
 
 /**
+ * A deployment made by a process application, together with the registration of the process application for
+ * it.
+ *
+ * <p>It is the result of {@link ProcessApplicationDeploymentBuilder#deploy()}; the builder is created with
+ * {@link org.operaton.bpm.engine.RepositoryService#createDeployment(org.operaton.bpm.application.ProcessApplicationReference)}.
+ * See {@link ProcessApplicationDeploymentBuilder} for how such a deployment differs from a regular one.</p>
+ *
  * @author Daniel Meyer
  *
  */
 public interface ProcessApplicationDeployment extends DeploymentWithDefinitions {
 
+  /**
+   * The {@link Deployment#getSource() source} of a process application deployment, unless another source is set
+   * on the builder. Duplicate filtering also uses it as the source of a deployment for which none is set.
+   */
   String PROCESS_APPLICATION_DEPLOYMENT_SOURCE = "process application";
 
   /**
-   * @return the {@link ProcessApplicationRegistration} performed for this process application deployment.
+   * Returns the registration of the process application that was created with this deployment. Besides this
+   * deployment it covers the previous deployments that were resumed, see
+   * {@link ProcessApplicationDeploymentBuilder#resumePreviousVersions()}.
    */
   ProcessApplicationRegistration getProcessApplicationRegistration();
 

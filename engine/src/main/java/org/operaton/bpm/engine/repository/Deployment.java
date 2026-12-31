@@ -35,8 +35,8 @@ import java.util.Date;
  * </p>
  *
  * <p>
- * To create a Deployment, use the {@link org.operaton.bpm.engine.repository.DeploymentBuilder}.
- * A Deployment on itself is a <b>read-only</b> object and its content cannot be
+ * To create a deployment, use the {@link org.operaton.bpm.engine.repository.DeploymentBuilder}.
+ * A deployment on itself is a <strong>read-only</strong> object and its content cannot be
  * changed after deployment (hence the builder that needs to be used).
  * </p>
  *
@@ -51,10 +51,15 @@ public @NullMarked interface Deployment {
 
   Date getDeploymentTime();
 
+  /**
+   * Returns the source of this deployment as set with {@link DeploymentBuilder#source(String)}. The source of a
+   * process application deployment is
+   * {@value ProcessApplicationDeployment#PROCESS_APPLICATION_DEPLOYMENT_SOURCE} by default.
+   */
   String getSource();
 
   /**
-   * Returns the id of the tenant this deployment belongs to. Can be <code>null</code>
+   * Returns the id of the tenant this deployment belongs to. Can be {@code null}
    * if the deployment belongs to no single tenant.
    */
   @Nullable String getTenantId();

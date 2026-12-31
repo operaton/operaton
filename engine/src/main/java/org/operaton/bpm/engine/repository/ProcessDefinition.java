@@ -43,16 +43,25 @@ public interface ProcessDefinition extends ResourceDefinition {
   /** description of this process **/
   String getDescription();
 
-  /** Does this process definition has a {@link FormService#getStartFormData(String) start form key}. */
+  /**
+   * Returns true if the start event of this process definition defines a
+   * {@link FormService#getStartFormData(String) start form key}.
+   */
   boolean hasStartFormKey();
 
-  /** Returns true if the process definition is in suspended state. */
+  /**
+   * Returns true if the process definition is in suspended state. No process instances can be started from a
+   * suspended process definition.
+   */
   boolean isSuspended();
 
   /** Version tag of the process definition. */
   String getVersionTag();
 
 
-  /** Returns true if the process definition is startable in Tasklist. */
+  /**
+   * Returns true if the process definition is startable in Tasklist. This is the case unless the
+   * {@code isStartableInTasklist} extension attribute of the process is set to {@code false}.
+   */
   boolean isStartableInTasklist();
 }

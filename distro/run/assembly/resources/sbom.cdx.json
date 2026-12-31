@@ -1,10 +1,10 @@
 {
   "bomFormat": "CycloneDX",
   "specVersion": "1.7",
-  "serialNumber": "urn:uuid:9a4c2628-a782-45c6-816e-d6f8a498bdfe",
+  "serialNumber": "urn:uuid:c91be16e-44c7-483b-8ce4-219882f2b179",
   "version": 1,
   "metadata": {
-    "timestamp": "2026-12-27T20:00:52Z",
+    "timestamp": "2026-12-31T08:30:38Z",
     "tools": {
       "components": [
         {
@@ -56,7 +56,7 @@
           },
           "group": "aquasecurity",
           "name": "trivy",
-          "version": "0.77.0-SNAPSHOT-b2f6600b8"
+          "version": "0.77.0-SNAPSHOT-acbef9ad6"
         }
       ]
     },
@@ -563,7 +563,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - Root POM",
+      "description": "Aggregator for the Operaton Commons libraries shared across all Operaton modules.",
       "licenses": [
         {
           "license": {
@@ -594,7 +594,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-logging",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - Logging",
+      "description": "Logging abstraction on top of SLF4J providing typed loggers with unique message codes.",
       "licenses": [
         {
           "license": {
@@ -1514,7 +1514,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-utils",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - Utils",
+      "description": "General-purpose utilities for collections, strings, I/O, argument checks and caching.",
       "licenses": [
         {
           "license": {
@@ -1545,7 +1545,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-archunit",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - ArchUnit",
+      "description": "ArchUnit rules that enforce architecture and coding conventions across the code base.",
       "licenses": [
         {
           "license": {
@@ -1912,7 +1912,7 @@
       "group": "org.operaton.bpm.model",
       "name": "operaton-model-apis",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Model APIs",
+      "description": "Aggregator for the model APIs to read, create and modify BPMN, CMMN and DMN models.",
       "licenses": [
         {
           "license": {
@@ -1943,7 +1943,7 @@
       "group": "org.operaton.bpm.model",
       "name": "operaton-xml-model",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - XML Model API",
+      "description": "Generic, typed XML model API that the BPMN, CMMN and DMN model APIs are built on.",
       "licenses": [
         {
           "license": {
@@ -1974,7 +1974,7 @@
       "group": "org.operaton.bpm.model",
       "name": "operaton-bpmn-model",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - BPMN Model API",
+      "description": "Java API to parse, create, edit and validate BPMN 2.0 models, including a fluent builder.",
       "licenses": [
         {
           "license": {
@@ -2005,7 +2005,7 @@
       "group": "org.operaton.bpm.model",
       "name": "operaton-cmmn-model",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - CMMN Model API",
+      "description": "Java API to parse, create and edit CMMN 1.1 models.",
       "licenses": [
         {
           "license": {
@@ -2036,7 +2036,7 @@
       "group": "org.operaton.bpm.juel",
       "name": "operaton-juel",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - JUEL",
+      "description": "Implementation of the Jakarta Expression Language used to evaluate expressions in the engine.",
       "licenses": [
         {
           "license": {
@@ -2147,7 +2147,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-typed-values",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - Typed Values",
+      "description": "API and implementation of typed variable values used to exchange process data with the engine.",
       "licenses": [
         {
           "license": {
@@ -2450,7 +2450,7 @@
       "group": "org.operaton.bpm.model",
       "name": "operaton-dmn-model",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Model API",
+      "description": "Java API to parse, create and edit DMN models.",
       "licenses": [
         {
           "license": {
@@ -2481,7 +2481,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine - Root",
+      "description": "Aggregator for the DMN decision engine and its FEEL expression language modules.",
       "licenses": [
         {
           "license": {
@@ -2512,7 +2512,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-api",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine - FEEL - API",
+      "description": "API for plugging FEEL (Friendly Enough Expression Language) engines into the DMN engine.",
       "licenses": [
         {
           "license": {
@@ -2543,7 +2543,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-juel",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine - FEEL - JUEL",
+      "description": "Legacy FEEL engine that transforms simple unary tests to JUEL expressions.",
       "licenses": [
         {
           "license": {
@@ -2574,7 +2574,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-feel-scala",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine - FEEL - SCALA",
+      "description": "Integration of the Scala-based FEEL engine, the default FEEL implementation of the DMN engine.",
       "licenses": [
         {
           "license": {
@@ -2856,45 +2856,45 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+      "bom-ref": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
       "publisher": "FasterXML.com",
       "group": "com.fasterxml.uuid",
       "name": "java-uuid-generator",
-      "version": "5.2.1",
+      "version": "5.3.0",
       "description": "Java UUID Generator (JUG) is a Java library for generating Universally Unique IDentifiers, UUIDs (see http://en.wikipedia.org/wiki/UUID). It can be used either as a component in a bigger application, or as a standalone command line tool. JUG generates UUIDs according to the IETF UUID draft specification. JUG supports 3 original official UUID generation methods as well as later additions (v6, v7)",
       "scope": "required",
       "hashes": [
         {
           "alg": "MD5",
-          "content": "252bf85ef5ae8e46ed2cdbac10a91f6f"
+          "content": "fd917c0a18da89ecf6e3533f2cdf44a0"
         },
         {
           "alg": "SHA-1",
-          "content": "d419899bc2d79f4896705b2939c91ca8df8d6037"
+          "content": "1bf346098e4711cdb994eedc7d4195da9d23f0ef"
         },
         {
           "alg": "SHA-256",
-          "content": "96a3b181473499272b35bd01554d1b61376b2b64c7d2382e92b8eb03cf2e6c64"
+          "content": "efd88a7ce72987040cc055b5d4ac8b964f38a44cfd64f5e3d968b8bf5a4f9447"
         },
         {
           "alg": "SHA-512",
-          "content": "7245b678433043757a7f978dc08e7d162193f3376547f02bc12bb367236ebb4897412d3d08cc9a5eeff330523ffad64efe9b4fd67bd48360f51b473f2fe8333d"
+          "content": "3fc2c4c7fdd65f5665d2fa4ed682d7eeb968e97ad0c96186d2e81d9e363ccbc06d1f4f2f6ec77f322a5cb0de91c47c47050ca30ef74cb9d69e5bd62536cd9a4c"
         },
         {
           "alg": "SHA-384",
-          "content": "5e1f93fb380a809d95924370fcbafb5e9369ad3dc01df6c94c7d1e0a3708488418ac472db1bb321a22cd28d3e33bf764"
+          "content": "05d6196c8cb2f316e6df1bf43d5a77c002dde3cb8f51475262fd7afc7a7f2099f468cf63a697f2e85e1b1d076d979d78"
         },
         {
           "alg": "SHA3-384",
-          "content": "5fe75a25bcf29424f212206d75bb52cc2144f6fd2417f5151ff819a2d861610ad588cabd5ff503ed77b352c4d344ba2d"
+          "content": "580f08613e36acc262087705b4458a5d69d1a06d22d2a2f604c30f6d9793ed02edf39a697397bacae54c33ada14c52cc"
         },
         {
           "alg": "SHA3-256",
-          "content": "88034b905d914bde7affeacece6afdee88961d0c48ba67c7371ce65b7bc73cd1"
+          "content": "13f085c4995fc63b2c709746db0da87a3844186093043dbb142a4c7c30bd939e"
         },
         {
           "alg": "SHA3-512",
-          "content": "3575f868dfaca89a9192d1549482ab32a4de16db02ae159c43a04985e47a0c71b665d25fb4f9fe80545f8d55d4ad34734edc961fb6c635af6f16f9df34a816c2"
+          "content": "228d365ba8e4d957dd4e94703cf4ae17d7ca35e8d0902c2e0ce5d3bce77eef1b104e5c997c0e95c1180f8fea45dfd023253fc99d4c5619f9ebdfca71e27c26c7"
         }
       ],
       "licenses": [
@@ -2904,7 +2904,7 @@
           }
         }
       ],
-      "purl": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+      "purl": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
       "externalReferences": [
         {
           "url": "https://github.com/cowtowncoder/java-uuid-generator",
@@ -3335,7 +3335,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine",
+      "description": "Standalone DMN engine evaluating decision tables and decision requirements graphs.",
       "licenses": [
         {
           "license": {
@@ -4520,7 +4520,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-testing",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - Testing",
+      "description": "Test helpers for the commons libraries, such as a rule for asserting on log output.",
       "licenses": [
         {
           "license": {
@@ -4649,7 +4649,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-test-utils-testcontainers",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Test Utils - Testcontainers",
+      "description": "Testcontainers support for running tests against the supported databases.",
       "licenses": [
         {
           "license": {
@@ -5954,7 +5954,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine",
+      "description": "The BPMN 2.0 process engine: public API, process execution, job executor, history and persistence.",
       "licenses": [
         {
           "license": {
@@ -8345,7 +8345,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA",
+      "description": "Aggregator for the integration, upgrade and performance test suites.",
       "licenses": [
         {
           "license": {
@@ -8376,7 +8376,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-ensure-clean-db",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA - Ensure clean DB plugin",
+      "description": "Process engine plugin verifying that tests leave a clean database behind.",
       "licenses": [
         {
           "license": {
@@ -8407,7 +8407,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-arquillian-extensions",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA - Arquillian extensions",
+      "description": "Arquillian extension with lifecycle observers used by the integration tests.",
       "licenses": [
         {
           "license": {
@@ -9928,7 +9928,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - Root",
+      "description": "Aggregator for Operaton Connect, the connector framework for calling external services from processes.",
       "licenses": [
         {
           "license": {
@@ -9959,7 +9959,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - Core",
+      "description": "Core API and SPI of Operaton Connect for implementing and invoking connectors.",
       "licenses": [
         {
           "license": {
@@ -9990,7 +9990,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-http-client",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - HTTP Client",
+      "description": "HTTP connector for calling REST services, based on Apache HttpClient.",
       "licenses": [
         {
           "license": {
@@ -10246,7 +10246,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-soap-http-client",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - SOAP HTTP Client",
+      "description": "SOAP connector for calling web services over HTTP.",
       "licenses": [
         {
           "license": {
@@ -10277,7 +10277,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugins",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine Plugins",
+      "description": "Aggregator for the process engine plugins shipped with Operaton.",
       "licenses": [
         {
           "license": {
@@ -10308,7 +10308,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine",
+      "description": "The BPMN 2.0 process engine: public API, process execution, job executor, history and persistence.",
       "scope": "required",
       "licenses": [
         {
@@ -10340,7 +10340,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugin-connect",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine Plugins - Connect",
+      "description": "Process engine plugin that makes Operaton Connect connectors available in BPMN service tasks.",
       "licenses": [
         {
           "license": {
@@ -10371,7 +10371,7 @@
       "group": "org.operaton.commons",
       "name": "operaton-commons-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Commons - BOM",
+      "description": "Bill of materials (BOM) managing the versions of the Operaton Commons libraries.",
       "licenses": [
         {
           "license": {
@@ -10402,7 +10402,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - Root",
+      "description": "Aggregator for Operaton Spin, the library for reading and writing XML and JSON data in processes.",
       "licenses": [
         {
           "license": {
@@ -10433,7 +10433,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - Core",
+      "description": "Core API and SPI of Operaton Spin for working with structured data formats.",
       "licenses": [
         {
           "license": {
@@ -10724,7 +10724,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-json-jackson",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - Jackson JSON data format",
+      "description": "Spin data format for JSON, based on Jackson.",
       "licenses": [
         {
           "license": {
@@ -10825,7 +10825,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-xml-dom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - DOM XML data format",
+      "description": "Spin data format for XML, based on the DOM API and JAXB.",
       "licenses": [
         {
           "license": {
@@ -11284,7 +11284,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-plugin-spin",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine Plugins - Spin",
+      "description": "Process engine plugin integrating Operaton Spin for XML and JSON variables and object serialization.",
       "licenses": [
         {
           "license": {
@@ -12891,7 +12891,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - BOM",
+      "description": "Bill of materials (BOM) managing the versions of the Operaton Spin modules.",
       "licenses": [
         {
           "license": {
@@ -12922,7 +12922,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - BOM",
+      "description": "Bill of materials (BOM) managing the versions of the Operaton Connect modules.",
       "licenses": [
         {
           "license": {
@@ -12953,7 +12953,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bom-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - BOM Root",
+      "description": "Aggregator for the Operaton bill of materials (BOM) modules.",
       "licenses": [
         {
           "license": {
@@ -12984,7 +12984,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-only-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton Only bill of material",
+      "description": "Bill of materials (BOM) managing the versions of the Operaton artifacts only, without third-party dependencies.",
       "licenses": [
         {
           "license": {
@@ -13015,7 +13015,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton bill of material",
+      "description": "Bill of materials (BOM) managing the versions of all Operaton artifacts and their third-party dependencies.",
       "licenses": [
         {
           "license": {
@@ -13046,7 +13046,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST - Root",
+      "description": "Aggregator for the REST API of the process engine and its OpenAPI documentation.",
       "licenses": [
         {
           "license": {
@@ -13077,7 +13077,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST",
+      "description": "Jakarta REST (JAX-RS) resources and DTOs exposing the process engine services over HTTP.",
       "licenses": [
         {
           "license": {
@@ -17960,7 +17960,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST - Assembly",
+      "description": "Web application (WAR) packaging the REST API for deployment on an application server.",
       "licenses": [
         {
           "license": {
@@ -17991,7 +17991,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST",
+      "description": "Jakarta REST (JAX-RS) resources and DTOs exposing the process engine services over HTTP.",
       "scope": "required",
       "licenses": [
         {
@@ -18023,7 +18023,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST",
+      "description": "Jakarta REST (JAX-RS) resources and DTOs exposing the process engine services over HTTP.",
       "scope": "required",
       "licenses": [
         {
@@ -18055,7 +18055,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-integration-tests-webapps",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA Integration Tests - Webapps ITs",
+      "description": "Integration tests of the web applications and REST API on the supported application servers.",
       "licenses": [
         {
           "license": {
@@ -18503,7 +18503,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine",
+      "description": "The BPMN 2.0 process engine: public API, process execution, job executor, history and persistence.",
       "scope": "required",
       "licenses": [
         {
@@ -18535,7 +18535,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-cdi",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - CDI",
+      "description": "CDI integration: injectable engine services, bean resolution in expressions and business process scoped beans.",
       "licenses": [
         {
           "license": {
@@ -18914,7 +18914,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-spring",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - Spring",
+      "description": "Spring Framework integration: engine configuration, transaction management and bean resolution in expressions.",
       "licenses": [
         {
           "license": {
@@ -19143,7 +19143,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-integration-tests-engine",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA Integration Tests - Engine",
+      "description": "Integration tests of the process engine running inside the supported application servers.",
       "licenses": [
         {
           "license": {
@@ -19276,7 +19276,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-qa-performance-tests-engine",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA Performance Tests Engine",
+      "description": "Performance benchmarks and profiling tests for the process engine.",
       "licenses": [
         {
           "license": {
@@ -19364,7 +19364,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "large-data-tests",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Large Data Tests",
+      "description": "Tests of engine operations against large amounts of data.",
       "licenses": [
         {
           "license": {
@@ -19395,7 +19395,7 @@
       "group": "org.operaton.connect",
       "name": "operaton-connect-connectors-all",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Connect - All connectors in one",
+      "description": "Single artifact bundling Connect core and all connectors with relocated dependencies.",
       "licenses": [
         {
           "license": {
@@ -19426,7 +19426,7 @@
       "group": "org.operaton.spin",
       "name": "operaton-spin-dataformat-all",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Spin - All data formats in one",
+      "description": "Single artifact bundling Spin core and all data formats with relocated dependencies.",
       "licenses": [
         {
           "license": {
@@ -19457,7 +19457,7 @@
       "group": "org.operaton.template-engines",
       "name": "operaton-template-engines-freemarker",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Template Engine - JSR223 Freemarker",
+      "description": "JSR-223 script engine for FreeMarker, enabling templates in scripts and forms.",
       "licenses": [
         {
           "license": {
@@ -19589,7 +19589,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Assert - Root",
+      "description": "Aggregator for Operaton Assert and its tests.",
       "licenses": [
         {
           "license": {
@@ -19620,7 +19620,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Assert",
+      "description": "AssertJ-based assertions and helpers for testing BPMN processes.",
       "licenses": [
         {
           "license": {
@@ -19651,7 +19651,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-bpm-assert-qa",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - QA - Assert",
+      "description": "Tests for the Operaton Assert library.",
       "licenses": [
         {
           "license": {
@@ -19682,7 +19682,7 @@
       "group": "org.operaton.bpm.dmn",
       "name": "operaton-engine-dmn-bom",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - DMN - Engine - BOM",
+      "description": "Bill of materials (BOM) managing the versions of the DMN engine modules.",
       "licenses": [
         {
           "license": {
@@ -19713,7 +19713,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-openapi-generator",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST - OpenAPI (JSON Generator)",
+      "description": "Build-time generator that assembles the OpenAPI JSON document from FreeMarker templates.",
       "licenses": [
         {
           "license": {
@@ -19948,7 +19948,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-engine-rest-openapi",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST - OpenAPI",
+      "description": "OpenAPI specification of the REST API, generated from templates and published as an artifact.",
       "licenses": [
         {
           "license": {
@@ -20050,7 +20050,7 @@
       "group": "org.operaton.bpm",
       "name": "docs",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine - REST - Docs",
+      "description": "Builds the browsable HTML documentation of the REST API from the OpenAPI specification.",
       "licenses": [
         {
           "license": {
@@ -20081,7 +20081,7 @@
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Webapp - Root",
+      "description": "Aggregator for the legacy web applications Cockpit, Tasklist, Admin and Welcome.",
       "licenses": [
         {
           "license": {
@@ -20112,7 +20112,7 @@
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Webapp - Assembly",
+      "description": "Backend, REST resources and AngularJS frontend of the legacy web applications.",
       "licenses": [
         {
           "license": {
@@ -20143,7 +20143,7 @@
       "group": "org.operaton.bpm.webapp-neo",
       "name": "operaton-webapp-neo-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Webapp Neo - Root",
+      "description": "Aggregator for the new generation of the Operaton web applications.",
       "licenses": [
         {
           "license": {
@@ -20174,7 +20174,7 @@
       "group": "org.operaton.bpm.webapp-neo",
       "name": "operaton-webapp-neo",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Webapp-Neo - Assembly",
+      "description": "Backend and frontend of the new generation web applications.",
       "licenses": [
         {
           "license": {
@@ -20205,7 +20205,7 @@
       "group": "org.operaton.bpm.example",
       "name": "operaton-example-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Example - Root",
+      "description": "Aggregator for the example applications shipped with Operaton.",
       "licenses": [
         {
           "license": {
@@ -20236,7 +20236,7 @@
       "group": "org.operaton.bpm.example",
       "name": "operaton-example-invoice",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Example - Invoice",
+      "description": "Invoice receipt example process application showcasing BPMN, DMN and forms.",
       "licenses": [
         {
           "license": {
@@ -20267,7 +20267,7 @@
       "group": "org.operaton.bpm.identity",
       "name": "operaton-identity-ldap",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Engine Plugins - Identity - LDAP",
+      "description": "Process engine plugin providing read-only access to users and groups from an LDAP directory.",
       "licenses": [
         {
           "license": {
@@ -20298,7 +20298,7 @@
       "group": "org.operaton.bpm.distro",
       "name": "operaton-sql-scripts",
       "version": "7.26.0",
-      "description": "Operaton - SQL scripts",
+      "description": "Packages the SQL scripts to create, drop and upgrade the database schema and verifies them.",
       "licenses": [
         {
           "license": {
@@ -20329,7 +20329,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-external-task-client-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Java External Task Client - Root",
+      "description": "Aggregator for the Java external task client and its tests.",
       "licenses": [
         {
           "license": {
@@ -20360,7 +20360,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "operaton-external-task-client-qa",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Java External Task Client - QA",
+      "description": "Aggregator for the test modules of the Java external task client.",
       "licenses": [
         {
           "license": {
@@ -20391,7 +20391,7 @@
       "group": "org.operaton.bpm.qa",
       "name": "engine-variable-test",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Java External Task Client - QA Variable Test",
+      "description": "Test process application used to verify variable handling of the Java external task client.",
       "licenses": [
         {
           "license": {
@@ -20422,7 +20422,7 @@
       "group": "org.operaton.bpm",
       "name": "operaton-external-task-client",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Java External Task Client - Client",
+      "description": "Java client that fetches, locks and completes external tasks through the REST API.",
       "licenses": [
         {
           "license": {
@@ -20523,7 +20523,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-root",
       "version": "2.3.0-SNAPSHOT",
-      "description": "This is the root of Operaton Run",
+      "description": "Aggregator for Operaton Run, the standalone distribution based on Spring Boot.",
       "licenses": [
         {
           "license": {
@@ -20554,7 +20554,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Modules",
+      "description": "Aggregator for the optional modules of Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20585,7 +20585,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules-oauth2",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton Platform - Run - Module Spring Security",
+      "description": "Collects the dependencies that add Spring Security OAuth2 support to Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20648,7 +20648,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules-rest",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Module REST",
+      "description": "Collects the dependencies that add the REST API to Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20679,7 +20679,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules-example-invoice",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Module Example Invoice",
+      "description": "Invoice example application that can be enabled in Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20742,7 +20742,7 @@
       "group": "org.operaton.bpm.example",
       "name": "operaton-example-invoice",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Example - Invoice",
+      "description": "Invoice receipt example process application showcasing BPMN, DMN and forms.",
       "scope": "required",
       "licenses": [
         {
@@ -20774,7 +20774,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules-webapps",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Module Webapps",
+      "description": "Collects the dependencies that add the legacy web applications to Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20871,7 +20871,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-modules-webapps-neo",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Module Webapps Neo",
+      "description": "Collects the dependencies that add the new generation web applications to Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -20934,7 +20934,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-core",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Core",
+      "description": "The Operaton Run application with its configuration properties and auto-configuration.",
       "licenses": [
         {
           "license": {
@@ -22110,7 +22110,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-assembly",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Assembly",
+      "description": "Assembles Operaton Run with its start scripts, configuration and optional modules.",
       "licenses": [
         {
           "license": {
@@ -22351,7 +22351,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Distribution",
+      "description": "Packages the Operaton Run distribution as zip and tar.gz archives.",
       "licenses": [
         {
           "license": {
@@ -22382,7 +22382,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-assembly",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - Assembly",
+      "description": "Assembles Operaton Run with its start scripts, configuration and optional modules.",
       "scope": "required",
       "licenses": [
         {
@@ -22414,7 +22414,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-qa",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - QA",
+      "description": "Aggregator for the test modules of Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -22445,7 +22445,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-example-plugin",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - QA - Example Plugin",
+      "description": "Cockpit plugin used to test plugin loading in Operaton Run.",
       "licenses": [
         {
           "license": {
@@ -22476,7 +22476,7 @@
       "group": "org.operaton.bpm.webapp",
       "name": "operaton-webapp",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Webapp - Assembly",
+      "description": "Backend, REST resources and AngularJS frontend of the legacy web applications.",
       "scope": "required",
       "licenses": [
         {
@@ -22508,7 +22508,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-qa-integration-tests",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - QA - Integration Tests",
+      "description": "Integration tests starting the Operaton Run distribution in different configurations.",
       "licenses": [
         {
           "license": {
@@ -22742,7 +22742,7 @@
       "group": "org.operaton.bpm.run",
       "name": "operaton-bpm-run-qa-runtime",
       "version": "2.3.0-SNAPSHOT",
-      "description": "Operaton - Run - QA - Runtime",
+      "description": "Prepares the Operaton Run distribution that the integration tests run against.",
       "licenses": [
         {
           "license": {
@@ -22799,7 +22799,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "c3ab36e0-0805-4444-9caa-86da396b204b",
+      "bom-ref": "5ed0cb5e-fd38-4b72-8b6b-49d2208dcace",
       "name": "package-lock.json",
       "properties": [
         {
@@ -24984,9 +24984,9 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/core-js@3.51.0",
+      "bom-ref": "pkg:npm/core-js@3.52.0",
       "name": "core-js",
-      "version": "3.51.0",
+      "version": "3.52.0",
       "licenses": [
         {
           "license": {
@@ -24994,11 +24994,11 @@
           }
         }
       ],
-      "purl": "pkg:npm/core-js@3.51.0",
+      "purl": "pkg:npm/core-js@3.52.0",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "core-js@3.51.0"
+          "value": "core-js@3.52.0"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -25673,19 +25673,19 @@
     },
     {
       "type": "library",
-      "bom-ref": "pkg:npm/dompurify@3.5.1",
+      "bom-ref": "pkg:npm/dompurify@3.5.2",
       "name": "dompurify",
-      "version": "3.5.1",
+      "version": "3.5.2",
       "licenses": [
         {
           "expression": "MPL-2.0 OR Apache-2.0"
         }
       ],
-      "purl": "pkg:npm/dompurify@3.5.1",
+      "purl": "pkg:npm/dompurify@3.5.2",
       "properties": [
         {
           "name": "aquasecurity:trivy:PkgID",
-          "value": "dompurify@3.5.1"
+          "value": "dompurify@3.5.2"
         },
         {
           "name": "aquasecurity:trivy:PkgType",
@@ -28055,7 +28055,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "f621a1bc-3497-4fb7-8b48-5f1c78285e3b",
+      "bom-ref": "93fd15e3-16f0-48ec-8bb6-a01d42878b96",
       "name": "/repo/webapps/frontend",
       "properties": [
         {
@@ -28066,7 +28066,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "70822a71-d064-4628-8cdd-b45fc47dcbe6",
+      "bom-ref": "722c22a2-9d78-4da7-b329-7adf2737df3c",
       "name": "package-lock.json",
       "properties": [
         {
@@ -28719,6 +28719,28 @@
     },
     {
       "type": "library",
+      "bom-ref": "pkg:npm/dompurify@3.5.1",
+      "name": "dompurify",
+      "version": "3.5.1",
+      "licenses": [
+        {
+          "expression": "MPL-2.0 OR Apache-2.0"
+        }
+      ],
+      "purl": "pkg:npm/dompurify@3.5.1",
+      "properties": [
+        {
+          "name": "aquasecurity:trivy:PkgID",
+          "value": "dompurify@3.5.1"
+        },
+        {
+          "name": "aquasecurity:trivy:PkgType",
+          "value": "npm"
+        }
+      ]
+    },
+    {
+      "type": "library",
       "bom-ref": "pkg:npm/html-parse-stringify@3.0.1",
       "name": "html-parse-stringify",
       "version": "3.0.1",
@@ -29175,7 +29197,7 @@
     },
     {
       "type": "application",
-      "bom-ref": "ca8e82fe-a8f8-4ef8-a2d6-9465f86ddae8",
+      "bom-ref": "f915cd0a-09b7-4677-9e09-6d21064bddd6",
       "name": "/repo/webapps-neo/frontend",
       "properties": [
         {
@@ -29425,7 +29447,7 @@
         "pkg:maven/org.scala-lang/scala-library@2.13.18?type=jar",
         "pkg:maven/com.lihaoyi/fastparse_2.13@3.1.1?type=jar",
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar",
-        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
         "pkg:maven/com.fasterxml.jackson.module/jackson-module-scala_2.13@2.23.1?type=jar"
       ]
     },
@@ -29454,7 +29476,7 @@
       ]
     },
     {
-      "ref": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+      "ref": "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
       "dependsOn": [
         "pkg:maven/org.slf4j/slf4j-api@2.0.20?type=jar"
       ]
@@ -29705,7 +29727,7 @@
         "pkg:maven/org.junit.jupiter/junit-jupiter-params@6.0.3?type=jar",
         "pkg:maven/org.assertj/assertj-core@3.27.7?type=jar",
         "pkg:maven/org.apache.ant/ant@1.10.18?type=jar",
-        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
         "pkg:maven/jakarta.transaction/jakarta.transaction-api@2.0.1?type=jar",
         "pkg:maven/jakarta.servlet/jakarta.servlet-api@6.1.0?type=jar",
         "pkg:maven/jakarta.ejb/jakarta.ejb-api@4.0.1?type=jar",
@@ -31102,7 +31124,7 @@
         "pkg:maven/org.operaton.bpm/operaton-engine@2.3.0-SNAPSHOT?classifier=junit6&type=jar",
         "pkg:maven/org.apache.tomcat/tomcat-jdbc@11.0.30?type=jar",
         "pkg:maven/org.apache.tomcat/tomcat-juli@11.0.30?type=jar",
-        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.2.1?type=jar",
+        "pkg:maven/com.fasterxml.uuid/java-uuid-generator@5.3.0?type=jar",
         "pkg:maven/ch.qos.logback/logback-classic@1.6.10?type=jar"
       ]
     },
@@ -31990,7 +32012,7 @@
       "dependsOn": []
     },
     {
-      "ref": "c3ab36e0-0805-4444-9caa-86da396b204b",
+      "ref": "5ed0cb5e-fd38-4b72-8b6b-49d2208dcace",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/dmn-migrate@0.8.0",
         "pkg:npm/%40bpmn-io/form-js@1.26.1",
@@ -32015,7 +32037,7 @@
         "pkg:npm/chart.js@4.6.3",
         "pkg:npm/clipboard@2.0.11",
         "pkg:npm/cmmn-js@0.20.0",
-        "pkg:npm/core-js@3.51.0",
+        "pkg:npm/core-js@3.52.0",
         "pkg:npm/dmn-font@0.6.2",
         "pkg:npm/dmn-js-decision-table@17.13.0",
         "pkg:npm/dmn-js-drd@17.13.0",
@@ -32024,7 +32046,7 @@
         "pkg:npm/dmn-js-shared@17.13.0",
         "pkg:npm/dmn-js@17.13.0",
         "pkg:npm/dom4@2.1.6",
-        "pkg:npm/dompurify@3.5.1",
+        "pkg:npm/dompurify@3.5.2",
         "pkg:npm/events@3.3.0",
         "pkg:npm/fast-xml-parser@5.12.1",
         "pkg:npm/jquery-ui@1.14.2",
@@ -32040,9 +32062,9 @@
       ]
     },
     {
-      "ref": "f621a1bc-3497-4fb7-8b48-5f1c78285e3b",
+      "ref": "93fd15e3-16f0-48ec-8bb6-a01d42878b96",
       "dependsOn": [
-        "c3ab36e0-0805-4444-9caa-86da396b204b"
+        "5ed0cb5e-fd38-4b72-8b6b-49d2208dcace"
       ]
     },
     {
@@ -32193,7 +32215,7 @@
         "pkg:npm/classnames@2.5.1",
         "pkg:npm/diagram-js@15.30.0",
         "pkg:npm/didi@11.0.0",
-        "pkg:npm/dompurify@3.5.1",
+        "pkg:npm/dompurify@3.5.2",
         "pkg:npm/feelers@3.1.0",
         "pkg:npm/flatpickr@4.6.13",
         "pkg:npm/ids@3.0.2",
@@ -32675,7 +32697,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/core-js@3.51.0",
+      "ref": "pkg:npm/core-js@3.52.0",
       "dependsOn": []
     },
     {
@@ -32900,7 +32922,7 @@
       "dependsOn": []
     },
     {
-      "ref": "pkg:npm/dompurify@3.5.1",
+      "ref": "pkg:npm/dompurify@3.5.2",
       "dependsOn": [
         "pkg:npm/%40types/trusted-types@2.0.7"
       ]
@@ -33441,7 +33463,7 @@
       "dependsOn": []
     },
     {
-      "ref": "70822a71-d064-4628-8cdd-b45fc47dcbe6",
+      "ref": "722c22a2-9d78-4da7-b329-7adf2737df3c",
       "dependsOn": [
         "pkg:npm/%40bpmn-io/feelin@6.1.0",
         "pkg:npm/%40bpmn-io/form-js-viewer@1.24.0",
@@ -33461,9 +33483,9 @@
       ]
     },
     {
-      "ref": "ca8e82fe-a8f8-4ef8-a2d6-9465f86ddae8",
+      "ref": "f915cd0a-09b7-4677-9e09-6d21064bddd6",
       "dependsOn": [
-        "70822a71-d064-4628-8cdd-b45fc47dcbe6"
+        "722c22a2-9d78-4da7-b329-7adf2737df3c"
       ]
     },
     {
@@ -33749,6 +33771,12 @@
         "pkg:npm/min-dash@5.1.0",
         "pkg:npm/moddle-xml@12.1.0",
         "pkg:npm/moddle@8.2.0"
+      ]
+    },
+    {
+      "ref": "pkg:npm/dompurify@3.5.1",
+      "dependsOn": [
+        "pkg:npm/%40types/trusted-types@2.0.7"
       ]
     },
     {

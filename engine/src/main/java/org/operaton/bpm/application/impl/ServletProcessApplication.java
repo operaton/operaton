@@ -94,7 +94,8 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  *
  * @deprecated Duplicate of {@link JakartaServletProcessApplication}, left over from the
  *   javax/jakarta split. Extend {@link JakartaServletProcessApplication} instead. Subclasses
- *   of this class are still detected by {@link JakartaServletProcessApplicationDeployer}.
+ *   of this class are still detected, in servlet containers by
+ *   {@link JakartaServletProcessApplicationDeployer} and in WildFly by the Operaton subsystem.
  */
 @Deprecated(since = "2.3")
 public class ServletProcessApplication extends AbstractServletProcessApplication implements ServletContextListener {

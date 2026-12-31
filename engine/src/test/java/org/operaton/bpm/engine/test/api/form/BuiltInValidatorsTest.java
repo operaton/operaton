@@ -149,6 +149,26 @@ class BuiltInValidatorsTest {
   }
 
   @Test
+  void testMaxValidatorAcceptsConfiguredMaximum() {
+    MaxValidator validator = new MaxValidator();
+
+    assertThat(validator.validate(10, new TestValidatorContext("10"))).isTrue();
+    assertThat(validator.validate(11, new TestValidatorContext("10"))).isFalse();
+
+    assertThat(validator.validate(10L, new TestValidatorContext("10"))).isTrue();
+    assertThat(validator.validate(11L, new TestValidatorContext("10"))).isFalse();
+
+    assertThat(validator.validate((short) 10, new TestValidatorContext("10"))).isTrue();
+    assertThat(validator.validate((short) 11, new TestValidatorContext("10"))).isFalse();
+
+    assertThat(validator.validate(4.1d, new TestValidatorContext("4.1"))).isTrue();
+    assertThat(validator.validate(4.2d, new TestValidatorContext("4.1"))).isFalse();
+
+    assertThat(validator.validate(4.1f, new TestValidatorContext("4.1"))).isTrue();
+    assertThat(validator.validate(4.2f, new TestValidatorContext("4.1"))).isFalse();
+  }
+
+  @Test
   void testMaxLengthValidator() {
     MaxLengthValidator validator = new MaxLengthValidator();
 

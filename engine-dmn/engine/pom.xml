@@ -10,7 +10,7 @@
 
   <artifactId>operaton-engine-dmn</artifactId>
   <name>Operaton - DMN - Engine</name>
-  <description>${project.name}</description>
+  <description>Standalone DMN engine evaluating decision tables and decision requirements graphs.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-cmmn-model</artifactId>
   <name>Operaton - CMMN Model API</name>
-  <description>${project.name}</description>
+  <description>Java API to parse, create and edit CMMN 1.1 models.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

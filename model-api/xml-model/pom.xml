@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-xml-model</artifactId>
   <name>Operaton - XML Model API</name>
-  <description>${project.name}</description>
+  <description>Generic, typed XML model API that the BPMN, CMMN and DMN model APIs are built on.</description>
   <dependencies>
     <dependency>
       <groupId>org.junit.jupiter</groupId>

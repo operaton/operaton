@@ -12,7 +12,7 @@
   <artifactId>operaton-engine-dmn-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - DMN - Engine - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the DMN decision engine and its FEEL expression language modules.</description>
 
   <properties>
     <version.juel>2.2.7</version.juel>

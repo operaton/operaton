@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-engine-plugin-spin</artifactId>
   <name>Operaton - Engine Plugins - Spin</name>
-  <description>${project.name}</description>
+  <description>Process engine plugin integrating Operaton Spin for XML and JSON variables and object serialization.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

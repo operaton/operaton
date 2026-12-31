@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.identity</groupId>
   <artifactId>operaton-identity-ldap</artifactId>
   <name>Operaton - Engine Plugins - Identity - LDAP</name>
-  <description>${project.name}</description>
+  <description>Process engine plugin providing read-only access to users and groups from an LDAP directory.</description>
   <properties>
     <surefire.forkCount>1</surefire.forkCount>
   </properties>

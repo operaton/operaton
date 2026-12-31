@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-dmn-model</artifactId>
   <name>Operaton - DMN - Model API</name>
-  <description>${project.name}</description>
+  <description>Java API to parse, create and edit DMN models.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

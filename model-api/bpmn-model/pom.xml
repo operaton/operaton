@@ -9,7 +9,7 @@
   </parent>
   <artifactId>operaton-bpmn-model</artifactId>
   <name>Operaton - BPMN Model API</name>
-  <description>${project.name}</description>
+  <description>Java API to parse, create, edit and validate BPMN 2.0 models, including a fluent builder.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.commons</groupId>

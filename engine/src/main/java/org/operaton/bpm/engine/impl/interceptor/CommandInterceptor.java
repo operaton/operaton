@@ -16,16 +16,19 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * @author Tom Baeyens
  */
-public abstract class CommandInterceptor implements CommandExecutor {
+public abstract @NullMarked class CommandInterceptor implements CommandExecutor {
 
   /** will be initialized by the {@link CommandInterceptorChains} */
-  protected CommandExecutor next;
+  protected @Nullable CommandExecutor next;
 
-  public CommandExecutor getNext() {
+  public @Nullable CommandExecutor getNext() {
     return next;
   }
 

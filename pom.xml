@@ -15,9 +15,9 @@
     <spotless.ratchetFrom>NONE</spotless.ratchetFrom>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
     <!-- These properties are used in both the BOM as well as operaton-parent and subprojects -->
-    <version.mybatis>3.5.19</version.mybatis>
-    <version.joda-time>2.15.1</version.joda-time>
-    <version.uuid-generator>5.2.0</version.uuid-generator>
+    <version.mybatis>3.5.20</version.mybatis>
+    <version.joda-time>2.15.2</version.joda-time>
+    <version.uuid-generator>5.2.1</version.uuid-generator>
     <version.feel-scala>1.22.1</version.feel-scala>
     <version.scala>2.13.18</version.scala>
     <!-- Transitive dependencies of the unshaded feel-engine -->
@@ -25,9 +25,10 @@
     <version.geny>1.1.1</version.geny>
     <version.sourcecode>0.4.6</version.sourcecode>
     <version.paranamer>2.8.3</version.paranamer>
-    <version.quarkus>3.40.1.1</version.quarkus>
-    <version.spring>7.0.10</version.spring>
-    <version.spring-boot>4.1.3</version.spring-boot>
+    <version.quarkus>3.40.2.1</version.quarkus>
+    <version.java>17</version.java>
+    <version.spring>7.0.12</version.spring>
+    <version.spring-boot>4.1.4</version.spring-boot>
     <version.liquibase>4.33.0</version.liquibase>
     <maven.compiler.release>17</maven.compiler.release>
     <sonar.organization>operaton</sonar.organization>
@@ -379,7 +380,7 @@
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
           <artifactId>maven-source-plugin</artifactId>
-          <version>3.4.0</version>
+          <version>3.5.0</version>
         </plugin>
         <plugin>
           <groupId>org.apache.maven.plugins</groupId>
@@ -601,9 +602,9 @@
           </configuration>
         </plugin>
         <plugin>
-          <groupId>org.eclipse.jetty</groupId>
-          <artifactId>jetty-maven-plugin</artifactId>
-          <version>11.0.26</version>
+          <groupId>org.eclipse.jetty.ee11</groupId>
+          <artifactId>jetty-ee11-maven-plugin</artifactId>
+          <version>12.1.16</version>
         </plugin>
         <plugin>
           <groupId>org.eclipse.transformer</groupId>
@@ -945,7 +946,39 @@
         <enabled>false</enabled>
       </snapshots>
     </repository>
+    <!--
+      Fallback: Google's official mirror of Maven Central. Repositories are tried in
+      declaration order, and the resolver moves on to the next one not only when an
+      artifact is missing but also on a transfer error (HTTP 429 after retries,
+      timeouts). This keeps CI builds going when Maven Central rate-limits or stalls.
+    -->
+    <repository>
+      <id>google-maven-central</id>
+      <name>Google Maven Central mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
   </repositories>
+  <pluginRepositories>
+    <pluginRepository>
+      <id>central</id>
+      <name>Maven Central</name>
+      <url>https://repo1.maven.org/maven2</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+    <pluginRepository>
+      <id>google-maven-central</id>
+      <name>Google Maven Central mirror</name>
+      <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </pluginRepository>
+  </pluginRepositories>
   <licenses>
     <license>
       <name>The Apache Software License, Version 2.0</name>
@@ -965,9 +998,11 @@
       <organizationUrl>https://operaton.org</organizationUrl>
     </developer>
   </developers>
-  <scm>
+  <scm child.scm.connection.inherit.append.path="false"
+       child.scm.developerConnection.inherit.append.path="false"
+       child.scm.url.inherit.append.path="false">
     <url>https://github.com/operaton/operaton</url>
-    <connection>scm:git:git@github.com:operaton/operaton.git</connection>
+    <connection>scm:git:https://github.com/operaton/operaton.git</connection>
     <developerConnection>scm:git:git@github.com:operaton/operaton.git</developerConnection>
     <tag>HEAD</tag>
   </scm>

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperation;
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperationType;
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperationType;
  * @author Daniel Meyer
  *
  */
-public interface OptimisticLockingListener {
+public @NullMarked interface OptimisticLockingListener {
 
   /**
    * The type of the entity for which this listener should be notified.
@@ -37,7 +40,7 @@ public interface OptimisticLockingListener {
    *
    * @return the entity type for which the listener should be notified.
    */
-  Class<? extends DbEntity> getEntityType();
+  @Nullable Class<? extends DbEntity> getEntityType();
 
   /**
    * Signifies that an operation failed due to optimistic locking.

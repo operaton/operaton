@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.history.HistoryLevel;
@@ -32,7 +34,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingUserTaskInstance implements MigratingInstance {
+public @NullMarked class MigratingUserTaskInstance implements MigratingInstance {
 
   public static final MigrationLogger MIGRATION_LOGGER = ProcessEngineLogger.MIGRATION_LOGGER;
 

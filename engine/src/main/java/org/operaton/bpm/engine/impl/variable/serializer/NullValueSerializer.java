@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.impl.value.NullValueImpl;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.operaton.bpm.engine.variable.type.ValueType;
@@ -27,7 +29,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  * @author Tom Baeyens
  */
-public class NullValueSerializer extends AbstractTypedValueSerializer<NullValueImpl> {
+public @NullMarked class NullValueSerializer extends AbstractTypedValueSerializer<NullValueImpl> {
 
   public NullValueSerializer() {
     super(ValueType.NULL);

@@ -21,6 +21,9 @@ import java.util.List;
 
 import javax.script.Bindings;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 
 
@@ -32,7 +35,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class ScriptBindingsFactory {
+public @NullMarked class ScriptBindingsFactory {
 
   protected List<ResolverFactory> resolverFactories;
 
@@ -40,7 +43,7 @@ public class ScriptBindingsFactory {
     this.resolverFactories = resolverFactories;
   }
 
-  public Bindings createBindings(VariableScope variableScope, Bindings engineBindings) {
+  public Bindings createBindings(@Nullable VariableScope variableScope, Bindings engineBindings) {
     List<Resolver> scriptResolvers = new ArrayList<>();
     for (ResolverFactory scriptResolverFactory: resolverFactories) {
       Resolver resolver = scriptResolverFactory.createResolver(variableScope);

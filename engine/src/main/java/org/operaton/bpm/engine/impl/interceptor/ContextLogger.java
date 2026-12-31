@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.core.instance.CoreExecution;
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.impl.core.operation.CoreAtomicOperation;
  * @author Daniel Meyer
  *
  */
-public class ContextLogger extends ProcessEngineLogger {
+public @NullMarked class ContextLogger extends ProcessEngineLogger {
 
   public void debugExecutingAtomicOperation(CoreAtomicOperation<?> executionOperation, CoreExecution execution) {
     logDebug(

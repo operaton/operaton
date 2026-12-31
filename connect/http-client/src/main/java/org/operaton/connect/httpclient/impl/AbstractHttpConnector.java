@@ -37,6 +37,7 @@ import org.apache.hc.client5.http.config.ConnectionConfig;
 import org.apache.hc.client5.http.config.RequestConfig;
 import org.apache.hc.client5.http.config.RequestConfig.Builder;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
+import org.apache.hc.client5.http.impl.classic.HttpClientBuilder;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
 import org.apache.hc.client5.http.impl.io.BasicHttpClientConnectionManager;
 import org.apache.hc.client5.http.impl.io.PoolingHttpClientConnectionManager;
@@ -71,10 +72,18 @@ public abstract class AbstractHttpConnector<Q extends HttpBaseRequest<Q, R>, R e
   }
 
   protected CloseableHttpClient createClient() {
-    return HttpClients.custom()
-      .useSystemProperties()
-      .setConnectionManager(connectionManager)
-      .build();
+    HttpClientBuilder builder = HttpClients.custom()
+      .setConnectionManager(connectionManager);
+    // httpclient5 5.7 applies proxy, credential and TLS system properties by default,
+    // but no longer reads "http.agent" and "http.keepAlive"
+    String userAgent = System.getProperty("http.agent");
+    if (userAgent != null) {
+      builder.setUserAgent(userAgent);
+    }
+    if (!"true".equalsIgnoreCase(System.getProperty("http.keepAlive", "true"))) {
+      builder.setConnectionReuseStrategy((request, response, context) -> false);
+    }
+    return builder.build();
   }
 
   public CloseableHttpClient getHttpClient() {

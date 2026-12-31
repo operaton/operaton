@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.operaton.bpm.engine.variable.type.ValueType;
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.variable.value.LongValue;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class LongValueSerlializer extends PrimitiveValueSerializer<LongValue> {
+public @NullMarked class LongValueSerlializer extends PrimitiveValueSerializer<LongValue> {
 
   public LongValueSerlializer() {
     super(ValueType.LONG);

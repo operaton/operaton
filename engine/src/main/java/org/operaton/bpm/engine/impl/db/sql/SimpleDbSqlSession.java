@@ -42,7 +42,7 @@ public @NullMarked class SimpleDbSqlSession extends DbSqlSession {
     super(dbSqlSessionFactory);
   }
 
-  public SimpleDbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, String catalog, String schema) {
+  public SimpleDbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, @Nullable String catalog, @Nullable String schema) {
     super(dbSqlSessionFactory, connection, catalog, schema);
   }
 

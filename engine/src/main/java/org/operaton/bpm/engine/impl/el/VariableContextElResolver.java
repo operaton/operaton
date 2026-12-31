@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.el;
 
 import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.variable.context.VariableContext;
@@ -27,12 +29,12 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  *
  */
-public class VariableContextElResolver extends ELResolver {
+public @NullMarked class VariableContextElResolver extends ELResolver {
 
   public static final String VAR_CTX_KEY = "variableContext";
 
   @Override
-  public @Nullable Object getValue(ELContext context, Object base, Object property) {
+  public @Nullable Object getValue(ELContext context, @Nullable Object base, @Nullable Object property) {
     if (base == null) {
       VariableContext variableContext = (VariableContext) context.getContext(VariableContext.class);
       if(variableContext != null) {
@@ -51,27 +53,27 @@ public class VariableContextElResolver extends ELResolver {
   }
 
   @Override
-  public void setValue(ELContext context, Object base, Object property, Object value) {
+  public void setValue(ELContext context, @Nullable Object base, @Nullable Object property, @Nullable Object value) {
     // read only
   }
 
   @Override
-  public boolean isReadOnly(ELContext context, Object base, Object property) {
+  public boolean isReadOnly(ELContext context, @Nullable Object base, @Nullable Object property) {
     // always read only
     return true;
   }
 
   @Override
-  public Class<?> getCommonPropertyType(ELContext arg0, Object arg1) {
+  public Class<?> getCommonPropertyType(ELContext arg0, @Nullable Object arg1) {
     return Object.class;
   }
 
   @Override
-  public Class<?> getType(ELContext arg0, Object arg1, Object arg2) {
+  public Class<?> getType(ELContext arg0, @Nullable Object arg1, @Nullable Object arg2) {
     return Object.class;
   }
 
-  protected Object unpack(TypedValue typedValue) {
+  protected @Nullable Object unpack(@Nullable TypedValue typedValue) {
     if(typedValue != null) {
       return typedValue.getValue();
     }

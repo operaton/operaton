@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.form.handler;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.form.TaskFormData;
 import org.operaton.bpm.engine.impl.form.FormDefinition;
@@ -24,17 +26,19 @@ import org.operaton.bpm.engine.impl.form.TaskFormDataImpl;
 import org.operaton.bpm.engine.impl.persistence.entity.TaskEntity;
 import org.operaton.bpm.engine.impl.task.TaskDefinition;
 
+import static java.util.Objects.requireNonNull;
+
 
 /**
  * @author Tom Baeyens
  */
-public class DefaultTaskFormHandler extends DefaultFormHandler implements TaskFormHandler {
+public @NullMarked class DefaultTaskFormHandler extends DefaultFormHandler implements TaskFormHandler {
 
   @Override
   public TaskFormData createTaskForm(TaskEntity task) {
     TaskFormDataImpl taskFormData = new TaskFormDataImpl();
 
-    TaskDefinition taskDefinition = task.getTaskDefinition();
+    TaskDefinition taskDefinition = requireNonNull(task.getTaskDefinition());
 
     FormDefinition formDefinition = taskDefinition.getFormDefinition();
     Expression formKey = formDefinition.getFormKey();

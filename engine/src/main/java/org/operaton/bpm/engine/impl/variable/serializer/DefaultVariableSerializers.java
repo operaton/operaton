@@ -21,9 +21,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import org.operaton.bpm.engine.ProcessEngineException;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.variable.type.ValueType;
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -32,7 +33,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class DefaultVariableSerializers implements VariableSerializers {
+public @NullMarked class DefaultVariableSerializers implements VariableSerializers {
 
   protected List<TypedValueSerializer<?>> serializerList = new ArrayList<>();
   protected Map<String, TypedValueSerializer<?>> serializerMap = new HashMap<>();
@@ -51,7 +52,7 @@ public class DefaultVariableSerializers implements VariableSerializers {
   }
 
   @Override
-  public TypedValueSerializer<?> findSerializerForValue(TypedValue value, VariableSerializerFactory fallBackSerializerFactory) {
+  public TypedValueSerializer<?> findSerializerForValue(TypedValue value, @Nullable VariableSerializerFactory fallBackSerializerFactory) {
     assertValueTypeNotNull(value);
     List<TypedValueSerializer<?>> matchedSerializers = findMatchingSerializers(value);
 
@@ -89,7 +90,7 @@ public class DefaultVariableSerializers implements VariableSerializers {
     return matchedSerializers;
   }
 
-  private TypedValueSerializer<?> handleNoMatchingSerializers(TypedValue value, VariableSerializerFactory fallBackSerializerFactory) {
+  private TypedValueSerializer<?> handleNoMatchingSerializers(TypedValue value, @Nullable VariableSerializerFactory fallBackSerializerFactory) {
     if (fallBackSerializerFactory != null) {
       TypedValueSerializer<?> serializer = fallBackSerializerFactory.getSerializer(value);
       if (serializer != null) {

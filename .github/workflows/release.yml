@@ -290,7 +290,9 @@ jobs:
           NEEDS_RELEASE_BUILD_OUTPUTS_IS_PRERELEASE: ${{ needs.release_build.outputs.is_prerelease }}
         run: |
           # set prerelease flag
-          perl -0777 -pe 's/(prerelease:\s*\n\s*enabled:\s*)(true|false)/$1${NEEDS_RELEASE_BUILD_OUTPUTS_IS_PRERELEASE}/' -i jreleaser.yml
+          perl -0777 -pe 's/(prerelease:\s*\n\s*enabled:\s*)(true|false)/$1$ENV{NEEDS_RELEASE_BUILD_OUTPUTS_IS_PRERELEASE}/' -i jreleaser.yml
+          grep -Pzq "prerelease:\s*\n\s*enabled: ${NEEDS_RELEASE_BUILD_OUTPUTS_IS_PRERELEASE}\n" jreleaser.yml \
+            || { echo "::error::Could not set prerelease.enabled=${NEEDS_RELEASE_BUILD_OUTPUTS_IS_PRERELEASE} in jreleaser.yml"; exit 1; }
 
       - name: Release with JReleaser
         uses: jreleaser/release-action@90ac653bb9c79d11179e65d81499f3f34527dcd5 # 2.5.0

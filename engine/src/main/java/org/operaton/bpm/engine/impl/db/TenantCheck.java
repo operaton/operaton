@@ -19,7 +19,10 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.ArrayList;
 import java.util.List;
 
-public class TenantCheck {
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
+public @NullMarked class TenantCheck {
 
   /**
    * If <code>true</code> then the process engine performs tenant checks to
@@ -29,7 +32,7 @@ public class TenantCheck {
   protected boolean isTenantCheckEnabled = true;
 
   /** the ids of the authenticated tenants */
-  protected List<String> authTenantIds = new ArrayList<>();
+  protected @Nullable List<String> authTenantIds = new ArrayList<>();
 
   public boolean isTenantCheckEnabled() {
     return isTenantCheckEnabled;
@@ -44,11 +47,11 @@ public class TenantCheck {
     this.isTenantCheckEnabled = isTenantCheckEnabled;
   }
 
-  public List<String> getAuthTenantIds() {
+  public @Nullable List<String> getAuthTenantIds() {
     return authTenantIds;
   }
 
-  public void setAuthTenantIds(List<String> tenantIds) {
+  public void setAuthTenantIds(@Nullable List<String> tenantIds) {
     this.authTenantIds = tenantIds;
   }
 

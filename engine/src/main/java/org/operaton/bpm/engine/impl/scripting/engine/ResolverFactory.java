@@ -16,13 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.scripting.engine;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 
 
 /**
  * @author Tom Baeyens
  */
-public interface ResolverFactory {
+public @NullMarked interface ResolverFactory {
 
-  Resolver createResolver(VariableScope variableScope);
+  @Nullable Resolver createResolver(@Nullable VariableScope variableScope);
 }

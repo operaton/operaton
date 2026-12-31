@@ -36,7 +36,7 @@ public interface GroupQuery extends Query<GroupQuery, Group> {
   GroupQuery groupName(String groupName);
 
   /** Only select {@link Group}s where the name matches the given parameter.
-   *  The syntax to use is that of SQL, eg. %activiti%. */
+   *  The syntax to use is that of SQL, eg. %operaton%. */
   GroupQuery groupNameLike(String groupNameLike);
 
   /** Only select {@link Group}s which have the given type. */

@@ -11,6 +11,13 @@ Drives `.github/workflows/release.yml` (which invokes JReleaser). **Only on an e
    then dry-run again. If the bump landed after PREPARE, re-run the Docker smoke tests on the new SNAPSHOT images or on
    the released `VER` images, and add the bump to the release notes' *Dependency Upgrades*.
 4. Working state: nothing to commit that would interfere; you are not pushing manually — the workflow does the version bump/commit.
+5. **Branch builds green on the head commit.** If a bump was merged after PREPARE, `build.yml` and
+   `integration-build.yml` must be green for the new head — see prepare-checklist.md → 2 (auto-merged PRs do not
+   trigger them; dispatch them by hand).
+6. **Maven Central publishing limits.** One Operaton release is ~1,600 files / ~113 MB. Sonatype enforces monthly
+   per-organization limits; when they are exceeded, the release fails late (see "Recovering from a failed Maven
+   Central publish"). If a recent release hit the limits, ask the user to check the Central Portal *Usage Center*
+   (`https://central.sonatype.com/publishing/usage?org=operaton`) before the real run.
 
 ## release.yml inputs (workflow_dispatch)
 | Input | Meaning | Value |
@@ -38,7 +45,11 @@ The released version = the branch's pom version minus `-SNAPSHOT` (+ qualifier).
    start, until each one has a PR URL or is recorded as "no change needed".
 
 ## Verification (after real run)
-- [ ] GitHub Release created with the tag (`gh release view vX.Y.Z --repo operaton/operaton`). For `-Mx`/`-RCx`, it should be a prerelease.
+- [ ] GitHub Release created with the tag (`gh release view vX.Y.Z --repo operaton/operaton --json isPrerelease`).
+  For `-Mx`/`-RCx` it must be a prerelease, and `gh api repos/operaton/operaton/releases/latest -q .tag_name` must
+  still name the highest **final** release. If not (2.3.0-M1 was published as final and "latest" before the
+  `release.yml` fix): `gh release edit vVER --prerelease --latest=false`, then
+  `gh release edit vFINAL --latest`. A wrong "latest" also misleads `update_versions.py` and the website.
 - [ ] GitHub release body cleaned up (contributors) and documentation PRs raised — see "Documentation follow-ups".
 - [ ] Artifacts on **Maven Central** (e.g. check `https://repo1.maven.org/maven2/org/operaton/bpm/operaton-engine/X.Y.Z/`).
 - [ ] **SQL scripts** (final releases): the release log ("Maven Build" step) prints either
@@ -85,8 +96,46 @@ Run all three right after the release, without waiting to be asked. Each ends wi
    after PREPARE (typically the Spring bump on release day) must be added under *Dependency Upgrades*. PR on
    `operaton/documentation` (label `documentation:release-notes`).
 
+## Failed dry runs and release runs before publishing
+
+- Transient failures (Maven Central 429, known flaky tests — prepare-checklist.md → 2 *Troubleshooting*) in
+  `Release Build`: `gh run rerun <id> --repo operaton/operaton --failed`.
+- A **dry run** whose `Release` job fails after a rerun with `Failed to restore cache entry … documentation-artifacts`
+  (`fail-on-cache-miss`): a partial rerun does not recreate the documentation cache. Dispatch a fresh dry run instead.
+- Never re-dispatch a **real** run before checking what the failed run already did (release commit pushed? tag?
+  GitHub release? Maven Central?) — see the next section.
+
+## Recovering from a failed Maven Central publish
+
+Symptom: the real run fails in `Release` → *Release with JReleaser* with
+`[mavenCentral] Publishing deployment <id>` followed immediately by `Could not publish deployment for <id>`.
+The `NoSuchFileException` warnings for `*.jar` files before it are normal (they also appear in successful runs).
+
+State after such a failure: `release_build` has already pushed `chore(release) Releasing version VER` to `BRANCH`, so
+the branch pom is `VER` (not `-SNAPSHOT`); there is **no** tag, GitHub release, `[releng] Bump version` commit, or
+Maven Central artifact. Check: `git log origin/BRANCH -3`, `gh release view vVER`, and
+`https://repo1.maven.org/maven2/org/operaton/bpm/operaton-engine/VER/` (404).
+
+Likely cause: the organization exceeded the Maven Central publishing limits (seen on 2.3.0-M1, December 2026). The
+user checks the Central Portal (*Usage Center* and the deployment on the *Deployments* tab); only an org admin can
+change limits or ask Sonatype for an exemption. Report and stop — do not retry until the cause is fixed.
+
+Recovery once publishing is possible again:
+1. **Revert the release commit via PR** (`git revert <release-commit>` on a branch from `origin/BRANCH`; verify
+   `git diff <commit-before-release> HEAD` is empty and the pom is `-SNAPSHOT` again). The user merges it. Ask the
+   user to drop the failed deployment in the Central Portal.
+2. Dispatch a fresh dry run, then the real run, with the **same** inputs (qualifier included).
+
+**Never retry without reverting first:** `prepare-release-version.sh` strips only `-SNAPSHOT`. With the pom at
+`2.3.0-M1`, `-f preliminary_release_qualifier=M1` fails ("only be used for .0 versions"), and a run **without** the
+qualifier would publish `2.3.0-M1` as a *final* release — finalizing the QA db fixture, deploying the one-time
+`operaton-sql-scripts` schema artifact, and setting the next version to `2.4.0-M1-SNAPSHOT`.
+
 ## Recovering from post-release failures
 
+- **Docker smoke tests fail locally with `No space left on device`** → the local Docker VM disk is full, not a
+  release problem. Check `docker system df`; free space only in a way that loses nothing (`docker builder prune`,
+  `docker image prune` for dangling images) and ask before removing volumes or tagged images.
 - **`operaton-docker` build failed** in some matrix jobs with `status code: 429, reason phrase: Too Many Requests`
   (Maven Central rate limit) → transient: `gh run rerun <id> --repo operaton/operaton-docker --failed`. That re-runs
   the failed jobs and the skipped `publish` job. Other errors → investigate, ask the user.

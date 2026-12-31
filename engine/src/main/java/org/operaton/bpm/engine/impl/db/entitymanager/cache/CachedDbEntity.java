@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.db.entitymanager.cache;
 import java.util.Collections;
 import java.util.Set;
 
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.db.HasDbReferences;
 import org.operaton.bpm.engine.impl.db.entitymanager.Recyclable;
@@ -29,18 +32,18 @@ import org.operaton.bpm.engine.impl.db.entitymanager.Recyclable;
  * @author Daniel Meyer
  *
  */
-public class CachedDbEntity implements Recyclable {
+public @NullUnmarked class CachedDbEntity implements Recyclable {
 
   protected DbEntity dbEntity;
 
-  protected Object copy;
+  protected @Nullable Object copy;
 
   protected DbEntityState entityState;
 
   /**
    * Ids of referenced entities of the same entity type
    */
-  protected Set<String> flushRelevantEntityReferences;
+  protected @Nullable Set<String> flushRelevantEntityReferences;
 
   @Override
   public void recycle() {
@@ -85,7 +88,7 @@ public class CachedDbEntity implements Recyclable {
     return flushRelevantEntityReferences != null;
   }
 
-  public Set<String> getFlushRelevantEntityReferences() {
+  public @Nullable Set<String> getFlushRelevantEntityReferences() {
     return flushRelevantEntityReferences;
   }
 

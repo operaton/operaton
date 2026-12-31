@@ -16,11 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.diagnostics.DiagnosticsRegistry;
 import org.operaton.bpm.engine.impl.util.ClassNameUtil;
 
-public class CommandCounterInterceptor extends CommandInterceptor {
+import static java.util.Objects.requireNonNull;
+
+public @NullMarked class CommandCounterInterceptor extends CommandInterceptor {
 
   protected ProcessEngineConfigurationImpl processEngineConfiguration;
 
@@ -29,9 +34,9 @@ public class CommandCounterInterceptor extends CommandInterceptor {
   }
 
   @Override
-  public <T> T execute(Command<T> command) {
+  public <T> @Nullable T execute(Command<T> command) {
     try {
-      return next.execute(command);
+      return requireNonNull(next).execute(command);
     } finally {
       DiagnosticsRegistry diagnosticsRegistry = processEngineConfiguration.getDiagnosticsRegistry();
       if (diagnosticsRegistry != null) {

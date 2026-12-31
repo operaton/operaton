@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.batch.history;
 import java.io.Serial;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.history.HistoricBatch;
 import org.operaton.bpm.engine.batch.history.HistoricBatchQuery;
 import org.operaton.bpm.engine.impl.AbstractQuery;
@@ -29,15 +32,15 @@ import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class HistoricBatchQueryImpl extends AbstractQuery<HistoricBatchQuery, HistoricBatch> implements HistoricBatchQuery {
+public @NullMarked class HistoricBatchQueryImpl extends AbstractQuery<HistoricBatchQuery, HistoricBatch> implements HistoricBatchQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String batchId;
-  protected String type;
-  protected Boolean completed;
+  protected @Nullable String batchId;
+  protected @Nullable String type;
+  protected @Nullable Boolean completed;
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
 
   public HistoricBatchQueryImpl(CommandExecutor commandExecutor) {
     super(commandExecutor);
@@ -50,7 +53,7 @@ public class HistoricBatchQueryImpl extends AbstractQuery<HistoricBatchQuery, Hi
     return this;
   }
 
-  public String getBatchId() {
+  public @Nullable String getBatchId() {
     return batchId;
   }
 
@@ -75,7 +78,7 @@ public class HistoricBatchQueryImpl extends AbstractQuery<HistoricBatchQuery, Hi
     return this;
   }
 
-  public String[] getTenantIds() {
+  public String @Nullable[] getTenantIds() {
     return tenantIds;
   }
 
@@ -90,7 +93,7 @@ public class HistoricBatchQueryImpl extends AbstractQuery<HistoricBatchQuery, Hi
     return this;
   }
 
-  public String getType() {
+  public @Nullable String getType() {
     return type;
   }
 

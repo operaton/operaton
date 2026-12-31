@@ -16,7 +16,12 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.TransactionContextFactory;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * <p>This {@link CommandContextFactory} allows to explicitly pass in a {@link TransactionContextFactory}.</p>
@@ -24,16 +29,16 @@ import org.operaton.bpm.engine.impl.cfg.TransactionContextFactory;
  * @author Daniel Meyer
  *
  */
-public class TxContextCommandContextFactory extends CommandContextFactory {
+public @NullMarked class TxContextCommandContextFactory extends CommandContextFactory {
 
-  protected TransactionContextFactory transactionContextFactory;
+  protected @Nullable TransactionContextFactory transactionContextFactory;
 
   @Override
   public CommandContext createCommandContext() {
-    return new CommandContext(processEngineConfiguration, transactionContextFactory);
+    return new CommandContext(requireNonNull(processEngineConfiguration), requireNonNull(transactionContextFactory));
   }
 
-  public TransactionContextFactory getTransactionContextFactory() {
+  public @Nullable TransactionContextFactory getTransactionContextFactory() {
     return transactionContextFactory;
   }
 

@@ -86,7 +86,7 @@ import org.operaton.bpm.engine.identity.User;
  *   used for adding permissions to a user or group that the global authorization does not grant.</li>
  *   <li><strong>Revoke Authorizations</strong> ({@link #AUTH_TYPE_REVOKE}) range over
  *   users and groups and revoke a set of permissions. Revoke authorizations are commonly
- *   used for revoking permissions to a user or group the the global authorization grants.</li>
+ *   used for revoking permissions to a user or group the global authorization grants.</li>
  * </ul>
  *
  * <h2>Authorization Precedence</h2>

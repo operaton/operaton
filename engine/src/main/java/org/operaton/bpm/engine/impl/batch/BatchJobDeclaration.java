@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ConstantValueProvider;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ParameterValueProvider;
@@ -25,14 +28,14 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.MessageEntity;
 
 
-public class BatchJobDeclaration extends JobDeclaration<BatchJobContext, MessageEntity> {
+public @NullMarked class BatchJobDeclaration extends JobDeclaration<BatchJobContext, MessageEntity> {
 
   public BatchJobDeclaration(String jobHandlerType) {
     super(jobHandlerType);
   }
 
   @Override
-  protected ExecutionEntity resolveExecution(BatchJobContext context) {
+  protected @Nullable ExecutionEntity resolveExecution(BatchJobContext context) {
     return null;
   }
 
@@ -47,7 +50,7 @@ public class BatchJobDeclaration extends JobDeclaration<BatchJobContext, Message
   }
 
   @Override
-  protected String resolveJobDefinitionId(BatchJobContext context) {
+  protected @Nullable String resolveJobDefinitionId(BatchJobContext context) {
     return context.getBatch().getBatchJobDefinitionId();
   }
 

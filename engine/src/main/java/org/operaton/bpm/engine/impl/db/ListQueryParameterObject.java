@@ -19,12 +19,15 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.QueryOrderingProperty;
 
 /**
  * @author Daniel Meyer
  */
-public class ListQueryParameterObject {
+public @NullMarked class ListQueryParameterObject {
 
   protected AuthorizationCheck authCheck = new AuthorizationCheck();
 
@@ -33,13 +36,13 @@ public class ListQueryParameterObject {
 
   protected int maxResults = Integer.MAX_VALUE;
   protected int firstResult;
-  protected Object parameter;
-  protected String databaseType;
+  protected @Nullable Object parameter;
+  protected @Nullable String databaseType;
 
   public ListQueryParameterObject() {
   }
 
-  public ListQueryParameterObject(Object parameter, int firstResult, int maxResults) {
+  public ListQueryParameterObject(@Nullable Object parameter, int firstResult, int maxResults) {
     this.parameter = parameter;
     this.firstResult = firstResult;
     this.maxResults = maxResults;
@@ -64,7 +67,7 @@ public class ListQueryParameterObject {
     return maxResults;
   }
 
-  public Object getParameter() {
+  public @Nullable Object getParameter() {
     return parameter;
   }
 
@@ -76,15 +79,15 @@ public class ListQueryParameterObject {
     this.maxResults = maxResults;
   }
 
-  public void setParameter(Object parameter) {
+  public void setParameter(@Nullable Object parameter) {
     this.parameter = parameter;
   }
 
-  public void setDatabaseType(String databaseType) {
+  public void setDatabaseType(@Nullable String databaseType) {
     this.databaseType = databaseType;
   }
 
-  public String getDatabaseType() {
+  public @Nullable String getDatabaseType() {
     return databaseType;
   }
 

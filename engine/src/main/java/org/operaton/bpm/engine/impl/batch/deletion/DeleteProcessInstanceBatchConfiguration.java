@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.batch.deletion;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchConfiguration;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 
@@ -31,9 +34,9 @@ import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
  * @author Askar Akhmerov
  * @see org.operaton.bpm.engine.impl.batch.deletion.DeleteProcessInstanceBatchConfigurationJsonConverter
  */
-public class DeleteProcessInstanceBatchConfiguration extends BatchConfiguration {
+public @NullMarked class DeleteProcessInstanceBatchConfiguration extends BatchConfiguration {
 
-  protected String deleteReason;
+  protected @Nullable String deleteReason;
   protected boolean skipCustomListeners;
   protected boolean skipSubprocesses;
   protected boolean skipIoMappings;
@@ -46,7 +49,7 @@ public class DeleteProcessInstanceBatchConfiguration extends BatchConfiguration 
     this(ids, mappings, deleteReason, skipCustomListeners, true, true, false);
   }
 
-  public DeleteProcessInstanceBatchConfiguration(List<String> ids, DeploymentMappings mappings, String deleteReason, boolean skipCustomListeners,
+  public DeleteProcessInstanceBatchConfiguration(List<String> ids, @Nullable DeploymentMappings mappings, @Nullable String deleteReason, boolean skipCustomListeners,
                                                  boolean skipSubprocesses, boolean failIfNotExists, boolean skipIoMappings) {
     super(ids, mappings);
     this.deleteReason = deleteReason;
@@ -56,7 +59,7 @@ public class DeleteProcessInstanceBatchConfiguration extends BatchConfiguration 
     this.skipIoMappings = skipIoMappings;
   }
 
-  public String getDeleteReason() {
+  public @Nullable String getDeleteReason() {
     return deleteReason;
   }
 

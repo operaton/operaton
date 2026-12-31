@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.variable.serializer;
 
 import java.util.Arrays;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.FileValueImpl;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
@@ -29,7 +32,7 @@ import org.operaton.bpm.engine.variable.value.builder.FileValueBuilder;
 /**
  * @author Ronny Bräunlich
  */
-public class FileValueSerializer extends AbstractTypedValueSerializer<FileValue> {
+public @NullMarked class FileValueSerializer extends AbstractTypedValueSerializer<FileValue> {
 
   /**
    * The numbers values we encoded in textfield two.
@@ -93,7 +96,7 @@ public class FileValueSerializer extends AbstractTypedValueSerializer<FileValue>
     return builder.create();
   }
 
-  protected String returnNullIfEmptyString(String s) {
+  protected @Nullable String returnNullIfEmptyString(String s) {
     if (s.isEmpty()) {
       return null;
     }

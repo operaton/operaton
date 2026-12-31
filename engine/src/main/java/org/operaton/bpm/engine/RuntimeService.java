@@ -40,8 +40,9 @@ import org.operaton.bpm.engine.variable.VariableMap;
 import org.operaton.bpm.engine.variable.value.SerializableValue;
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
-/** Service which provides access to {@link Deployment}s,
- * {@link ProcessDefinition}s and {@link ProcessInstance}s.
+/** Service to start, inspect and control {@link ProcessInstance}s.
+ * A process instance is started from a {@link ProcessDefinition}, which is created by a
+ * {@link Deployment} made through the {@link RepositoryService}.
  *
  * @author Tom Baeyens
  * @author Joram Barrez
@@ -1047,16 +1048,16 @@ public @NullMarked interface RuntimeService {
    * in the same subprocess) will have their activity instances at the same level in the tree.
    *
    * <h2>Examples:</h2>
-   * <p><ul>
+   * <ul>
    *  <li>Process with two parallel user tasks after parallel Gateway: in the activity instance tree you
    *  will see two activity instances below the root instance, one for each user task.</li>
    *  <li>Process with two parallel Multi Instance user tasks after parallel Gateway: in the activity instance
    *  tree, all instances of both user tasks will be listed below the root activity instance. Reason: all
    *  activity instances are at the same level of subprocess.</li>
-   *  <li>Usertask inside embedded subprocess: the activity instance three will have 3 levels: the root instance
+   *  <li>Usertask inside embedded subprocess: the activity instance tree will have 3 levels: the root instance
    *  representing the process instance itself, below it an activity instance representing the instance of the embedded
    *  subprocess, and below this one, the activity instance representing the usertask.</li>
-   * </ul></p>
+   * </ul>
    *
    * <h2>Identity & Uniqueness:</h2>
    * <p>
@@ -2468,7 +2469,7 @@ public @NullMarked interface RuntimeService {
    *
    * @param incidentType the type of incident, cannot be {@code null}
    * @param executionId execution id, cannot be {@code null}
-   * @param configuration
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
    *
    * @return a new incident
    *
@@ -2483,8 +2484,8 @@ public @NullMarked interface RuntimeService {
    *
    * @param incidentType the type of incident, cannot be {@code null}
    * @param executionId execution id, cannot be {@code null}
-   * @param configuration
-   * @param message
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
+   * @param message the incident message, see {@link Incident#getIncidentMessage()}
    *
    * @return a new incident
    *

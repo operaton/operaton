@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.migration.instance.parser;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.migration.instance.MigratingProcessElementInstance;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingVariableInstance;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
@@ -27,7 +29,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.VariableInstanceEntity;
  * @author Thorben Lindhauer
  *
  */
-public class VariableInstanceHandler implements MigratingDependentInstanceParseHandler<MigratingProcessElementInstance, List<VariableInstanceEntity>> {
+public @NullMarked class VariableInstanceHandler implements MigratingDependentInstanceParseHandler<MigratingProcessElementInstance, List<VariableInstanceEntity>> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, MigratingProcessElementInstance owningInstance, List<VariableInstanceEntity> variables) {

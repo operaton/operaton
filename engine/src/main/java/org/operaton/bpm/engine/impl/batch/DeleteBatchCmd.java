@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.BadUserRequestException;
@@ -31,12 +32,12 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Thorben Lindhauer
  *
  */
-public class DeleteBatchCmd implements Command<Void> {
+public @NullMarked class DeleteBatchCmd implements Command<Void> {
 
   protected boolean cascadeToHistory;
-  protected String batchId;
+  protected @Nullable String batchId;
 
-  public DeleteBatchCmd(String batchId, boolean cascadeToHistory) {
+  public DeleteBatchCmd(@Nullable String batchId, boolean cascadeToHistory) {
     this.batchId = batchId;
     this.cascadeToHistory = cascadeToHistory;
   }

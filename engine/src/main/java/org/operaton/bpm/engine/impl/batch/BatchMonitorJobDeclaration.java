@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.batch;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.BatchMonitorJobHandler.BatchMonitorJobConfiguration;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ConstantValueProvider;
@@ -31,7 +34,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.MessageEntity;
  * Job declaration for batch monitor jobs. The batch monitor job
  * polls for the completion of the batch.
  */
-public class BatchMonitorJobDeclaration extends JobDeclaration<BatchEntity, MessageEntity> {
+public @NullMarked class BatchMonitorJobDeclaration extends JobDeclaration<BatchEntity, MessageEntity> {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -39,7 +42,7 @@ public class BatchMonitorJobDeclaration extends JobDeclaration<BatchEntity, Mess
     super(BatchMonitorJobHandler.TYPE);
   }
 
-  protected ExecutionEntity resolveExecution(BatchEntity batch) {
+  protected @Nullable ExecutionEntity resolveExecution(BatchEntity batch) {
     return null;
   }
 
@@ -53,7 +56,7 @@ public class BatchMonitorJobDeclaration extends JobDeclaration<BatchEntity, Mess
   }
 
   @Override
-  protected String resolveJobDefinitionId(BatchEntity batch) {
+  protected @Nullable String resolveJobDefinitionId(BatchEntity batch) {
     return batch.getMonitorJobDefinitionId();
   }
 

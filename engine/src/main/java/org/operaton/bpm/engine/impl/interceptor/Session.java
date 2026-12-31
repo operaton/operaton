@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.interceptor;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * @author Tom Baeyens
  */
-public interface Session {
+public @NullMarked interface Session {
 
   default void flush() {}
 

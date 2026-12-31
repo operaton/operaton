@@ -22,6 +22,9 @@ import jakarta.el.MethodNotFoundException;
 import jakarta.el.PropertyNotFoundException;
 import jakarta.el.ValueExpression;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.BaseDelegateExecution;
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -36,7 +39,7 @@ import org.operaton.bpm.engine.impl.delegate.ExpressionSetInvocation;
  * @author Frederik Heremans
  * @author Joram Barrez
  */
-public class JuelExpression implements Expression {
+public @NullMarked class JuelExpression implements Expression {
 
   protected String expressionText;
   protected ValueExpression valueExpression;
@@ -49,12 +52,12 @@ public class JuelExpression implements Expression {
   }
 
   @Override
-  public Object getValue(VariableScope variableScope) {
+  public @Nullable Object getValue(@Nullable VariableScope variableScope) {
     return getValue(variableScope, null);
   }
 
   @Override
-  public Object getValue(VariableScope variableScope, BaseDelegateExecution contextExecution) {
+  public @Nullable Object getValue(@Nullable VariableScope variableScope, @Nullable BaseDelegateExecution contextExecution) {
     ELContext elContext = expressionManager.getElContext(variableScope);
     try {
       ExpressionGetInvocation invocation = new ExpressionGetInvocation(valueExpression, elContext, contextExecution);
@@ -81,12 +84,12 @@ public class JuelExpression implements Expression {
   }
 
   @Override
-  public void setValue(Object value, VariableScope variableScope) {
+  public void setValue(@Nullable Object value, @Nullable VariableScope variableScope) {
     setValue(value, variableScope, null);
   }
 
   @Override
-  public void setValue(Object value, VariableScope variableScope, BaseDelegateExecution contextExecution) {
+  public void setValue(@Nullable Object value, @Nullable VariableScope variableScope, @Nullable BaseDelegateExecution contextExecution) {
     ELContext elContext = expressionManager.getElContext(variableScope);
     try {
       ExpressionSetInvocation invocation = new ExpressionSetInvocation(valueExpression, elContext, value, contextExecution);

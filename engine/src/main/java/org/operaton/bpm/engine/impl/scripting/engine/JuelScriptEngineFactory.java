@@ -21,6 +21,7 @@ import java.util.List;
 import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -28,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Frederik Heremans
  */
-public class JuelScriptEngineFactory implements ScriptEngineFactory {
+public @NullMarked class JuelScriptEngineFactory implements ScriptEngineFactory {
 
   private static final List<String> names = List.of("juel");
   private static final List<String> extensions = names;

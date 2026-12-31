@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.scripting.engine;
 
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.impl.pvm.runtime.ExecutionImpl;
 
@@ -30,7 +33,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public class VariableScopeResolver implements Resolver {
+public @NullMarked class VariableScopeResolver implements Resolver {
 
   protected VariableScope variableScope;
   protected String variableScopeKey;
@@ -47,7 +50,7 @@ public class VariableScopeResolver implements Resolver {
   }
 
   @Override
-  public Object get(Object key) {
+  public @Nullable Object get(Object key) {
     if (variableScopeKey.equals(key)) {
       return variableScope;
     }

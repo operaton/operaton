@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator;
 
 import java.util.Comparator;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbBulkOperation;
 
 /**
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbBulkOperation;
  * @author Daniel Meyer
  *
  */
-public class DbBulkOperationComparator implements Comparator<DbBulkOperation> {
+public @NullMarked class DbBulkOperationComparator implements Comparator<DbBulkOperation> {
 
   @Override
   public int compare(DbBulkOperation firstOperation, DbBulkOperation secondOperation) {

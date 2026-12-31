@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.form.handler;
 
 import java.util.concurrent.Callable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -33,7 +36,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  * @author Roman Smirnov
  *
  */
-public abstract class DelegateFormHandler {
+public abstract @NullMarked class DelegateFormHandler {
 
   protected String deploymentId;
   protected FormHandler formHandler;
@@ -43,11 +46,11 @@ public abstract class DelegateFormHandler {
     this.deploymentId = deploymentId;
   }
 
-  public void parseConfiguration(Element activityElement, DeploymentEntity deployment, ProcessDefinitionEntity processDefinition, BpmnParse bpmnParse) {
+  public void parseConfiguration(Element activityElement, @Nullable DeploymentEntity deployment, ProcessDefinitionEntity processDefinition, BpmnParse bpmnParse) {
     // should not be called!
   }
 
-  protected <T> T performContextSwitch(final Callable<T> callable) {
+  protected <T extends @Nullable Object> @Nullable T performContextSwitch(final Callable<T> callable) {
 
     ProcessApplicationReference targetProcessApplication = ProcessApplicationContextUtil.getTargetProcessApplication(deploymentId);
 
@@ -60,7 +63,7 @@ public abstract class DelegateFormHandler {
     }
   }
 
-  protected <T> T doCall(Callable<T> callable) {
+  protected <T extends @Nullable Object> T doCall(Callable<T> callable) {
     try {
       return callable.call();
     } catch (RuntimeException e) {

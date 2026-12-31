@@ -25,6 +25,7 @@ import java.util.Map;
 import javax.script.Bindings;
 import javax.script.ScriptEngine;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.application.AbstractProcessApplication;
 import org.operaton.bpm.application.ProcessApplicationInterface;
@@ -53,7 +54,7 @@ import static org.operaton.bpm.engine.impl.ProcessEngineLogger.SCRIPT_LOGGER;
  * @author Daniel Meyer
  *
  */
-public class ScriptingEnvironment {
+public @NullMarked class ScriptingEnvironment {
 
   /** the cached environment scripts per script language */
   protected Map<String, List<ExecutableScript>> env = new HashMap<>();
@@ -80,7 +81,7 @@ public class ScriptingEnvironment {
    * @param scope the scope in which to execute the script
    * @return the result of the script evaluation
    */
-  public Object execute(ExecutableScript script, @Nullable VariableScope scope) {
+  public @Nullable Object execute(ExecutableScript script, @Nullable VariableScope scope) {
 
     // get script engine
     ScriptEngine scriptEngine = scriptingEngines.getScriptEngineForLanguage(script.getLanguage());
@@ -95,7 +96,7 @@ public class ScriptingEnvironment {
     }
   }
 
-  public Object execute(ExecutableScript script, VariableScope scope, Bindings bindings, ScriptEngine scriptEngine) {
+  public @Nullable Object execute(ExecutableScript script, @Nullable VariableScope scope, Bindings bindings, ScriptEngine scriptEngine) {
 
     // first, evaluate the env scripts (if any)
     List<ExecutableScript> envScripts = getEnvScripts(script, scriptEngine);

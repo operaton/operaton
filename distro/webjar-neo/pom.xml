@@ -19,6 +19,7 @@
       <groupId>org.operaton.bpm.webapp-neo</groupId>
       <artifactId>operaton-webapp-neo</artifactId>
       <type>war</type>
+      <scope>provided</scope>
     </dependency>
   </dependencies>
   <dependencyManagement>

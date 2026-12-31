@@ -19,13 +19,14 @@ package org.operaton.bpm.engine.impl.batch.update;
 import java.util.List;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 
 import org.operaton.bpm.engine.impl.batch.AbstractBatchConfigurationObjectConverter;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappingJsonConverter;
 import org.operaton.bpm.engine.impl.batch.DeploymentMappings;
 import org.operaton.bpm.engine.impl.util.JsonUtil;
 
-public class UpdateProcessInstancesSuspendStateBatchConfigurationJsonConverter
+public @NullMarked class UpdateProcessInstancesSuspendStateBatchConfigurationJsonConverter
   extends AbstractBatchConfigurationObjectConverter<UpdateProcessInstancesSuspendStateBatchConfiguration> {
 
   public static final String PROCESS_INSTANCE_IDS = "processInstanceIds";

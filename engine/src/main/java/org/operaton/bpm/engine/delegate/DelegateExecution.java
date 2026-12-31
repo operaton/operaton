@@ -47,7 +47,7 @@ public @NullMarked interface DelegateExecution extends BaseDelegateExecution, Bp
   void setProcessBusinessKey(@Nullable String businessKey);
 
   /**
-   * The process definition key for the process instance this execution is
+   * The id of the process definition of the process instance this execution is
    * associated with.
    */
   String getProcessDefinitionId();
@@ -123,7 +123,7 @@ public @NullMarked interface DelegateExecution extends BaseDelegateExecution, Bp
    * Create an incident associated with this execution
    *
    * @param incidentType the type of incident
-   * @param configuration the configuration of the incident
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
    * @return a new incident
    */
   Incident createIncident(String incidentType, String configuration);
@@ -132,8 +132,8 @@ public @NullMarked interface DelegateExecution extends BaseDelegateExecution, Bp
    * Create an incident associated with this execution
    *
    * @param incidentType the type of incident
-   * @param configuration the configuration of the incident
-   * @param message the message of the incident
+   * @param configuration the payload of the incident, see {@link Incident#getConfiguration()}
+   * @param message the incident message, see {@link Incident#getIncidentMessage()}
    * @return a new incident
    */
   Incident createIncident(String incidentType, String configuration, String message);

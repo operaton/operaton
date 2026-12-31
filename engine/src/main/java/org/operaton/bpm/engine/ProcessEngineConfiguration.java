@@ -37,44 +37,43 @@ import org.operaton.commons.utils.ServiceLoaderUtil;
 
 /** Configuration information from which a process engine can be build.
  *
- * <p>Most common is to create a process engine based on the default configuration file:
+ * <p>Most common is to create a process engine based on the default configuration file:</p>
  * <pre>ProcessEngine processEngine = ProcessEngineConfiguration
  *   .createProcessEngineConfigurationFromResourceDefault()
  *   .buildProcessEngine();
  * </pre>
- * </p>
  *
  * <p>To create a process engine programmatic, without a configuration file,
- * the first option is {@link #createStandaloneProcessEngineConfiguration()}
+ * the first option is {@link #createStandaloneProcessEngineConfiguration()}</p>
  * <pre>ProcessEngine processEngine = ProcessEngineConfiguration
  *   .createStandaloneProcessEngineConfiguration()
  *   .buildProcessEngine();
  * </pre>
- * This creates a new process engine with all the defaults to connect to
- * a remote h2 database (jdbc:h2:tcp://localhost/activiti) in standalone
- * mode.  Standalone mode means that Activiti will manage the transactions
+ * <p>This creates a new process engine with all the defaults to connect to
+ * a remote h2 database ({@code jdbc:h2:tcp://localhost/activiti}) in standalone
+ * mode.  Standalone mode means that the process engine will manage the transactions
  * on the JDBC connections that it creates.  One transaction per
  * service method.
  * For a description of how to write the configuration files, see the
- * userguide.
+ * documentation at <a href="https://docs.operaton.org/">docs.operaton.org</a>.
  * </p>
  *
- * <p>The second option is great for testing: {@link #createStandaloneInMemProcessEngineConfiguration()}
+ * <p>The second option is great for testing: {@link #createStandaloneInMemProcessEngineConfiguration()}</p>
  * <pre>ProcessEngine processEngine = ProcessEngineConfiguration
  *   .createStandaloneInMemProcessEngineConfiguration()
  *   .buildProcessEngine();
  * </pre>
- * This creates a new process engine with all the defaults to connect to
- * an memory h2 database (jdbc:h2:tcp://localhost/activiti) in standalone
+ * <p>This creates a new process engine with all the defaults to connect to
+ * an in-memory h2 database ({@code jdbc:h2:mem:operaton}) in standalone
  * mode.  The DB schema strategy default is in this case <code>create-drop</code>.
- * Standalone mode means that Activiti will manage the transactions
+ * Standalone mode means that the process engine will manage the transactions
  * on the JDBC connections that it creates.  One transaction per
  * service method.
  * </p>
  *
  * <p>On all forms of creating a process engine, you can first customize the configuration
  * before calling the {@link #buildProcessEngine()} method by calling any of the
- * setters like this:
+ * setters like this:</p>
  * <pre>ProcessEngine processEngine = ProcessEngineConfiguration
  *   .createProcessEngineConfigurationFromResourceDefault()
  *   .setMailServerHost("gmail.com")
@@ -82,7 +81,6 @@ import org.operaton.commons.utils.ServiceLoaderUtil;
  *   .setJdbcPassword("mouse")
  *   .buildProcessEngine();
  * </pre>
- * </p>
  *
  * @see ProcessEngines
  * @author Tom Baeyens

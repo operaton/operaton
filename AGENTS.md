@@ -319,6 +319,16 @@ public class MyProcessEngineTest {
 .devenv/scripts/maintenance/code-cleanup.sh
 ```
 
+### Javadoc
+
+Follow `docs/api/javadoc-guidelines.md` when writing or changing Javadoc. In short:
+
+- Document public API and extension points completely; document engine internals (`impl`) only where there is
+  something non-obvious to explain (design, invariants, the *why*). QA, example and test code is not a target.
+- Never write comments or tags that only restate the name or signature, and never leave a tag empty.
+- Verify every statement against the implementation and tests. Do not change code in documentation PRs.
+- HTML Javadoc with `{@code}` and `<pre>{@code … }</pre>` for examples; no Markdown, no new `@author` tags.
+
 ### License Headers
 
 All new files must include the Apache 2.0 license header:

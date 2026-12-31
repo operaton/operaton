@@ -35,20 +35,23 @@ import org.operaton.bpm.application.ProcessApplication;
  * <p><strong>NOTE:</strong> Only works with Servlet 3.0 or better.</p>
  *
  * @author Daniel Meyer
- * @deprecated Replaced by {@link JakartaServletProcessApplicationDeployer}
+ *
+ * @deprecated Not registered as {@link ServletContainerInitializer}. Use
+ *   {@link JakartaServletProcessApplicationDeployer}, which handles subclasses of
+ *   both {@link JakartaServletProcessApplication} and {@link ServletProcessApplication}.
  */
+@Deprecated(since = "2.3", forRemoval = true)
 @HandlesTypes(ProcessApplication.class)
-@Deprecated(forRemoval = true, since = "2.2")
 public class ServletProcessApplicationDeployer extends AbstractServletProcessApplicationDeployer implements ServletContainerInitializer {
 
   @Override
   public void onStartup(Set<Class<?>> c, ServletContext ctx) throws ServletException {
     try {
       onStartUp(c, ctx.getContextPath(), ServletProcessApplication.class, ctx::addListener);
+    } catch (ServletException e) {
+      throw e;
     } catch (Exception e) {
-      if (e instanceof ServletException servletException) {
-        throw servletException;
-      }
+      throw new ServletException(LOG.exceptionWhileDetectingPa(ctx.getContextPath(), e), e);
     }
   }
 

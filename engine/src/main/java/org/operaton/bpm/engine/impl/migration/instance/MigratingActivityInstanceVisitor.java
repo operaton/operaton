@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.migration.instance;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.pvm.PvmActivity;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
@@ -28,7 +30,7 @@ import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
  * @author Thorben Lindhauer
  *
  */
-public class MigratingActivityInstanceVisitor extends MigratingProcessElementInstanceVisitor {
+public @NullMarked class MigratingActivityInstanceVisitor extends MigratingProcessElementInstanceVisitor {
 
   protected boolean skipCustomListeners;
   protected boolean skipIoMappings;

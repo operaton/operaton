@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.form.validator;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author Daniel Meyer
@@ -25,7 +26,7 @@ import org.jspecify.annotations.NullMarked;
 public @NullMarked class MaxLengthValidator extends AbstractTextValueValidator {
 
   @Override
-  protected boolean validate(String submittedValue, String configuration) {
+  protected boolean validate(String submittedValue, @Nullable String configuration) {
     Integer maxLength;
     try {
       maxLength = Integer.parseInt(configuration);

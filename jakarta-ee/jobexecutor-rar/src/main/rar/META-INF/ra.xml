@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<connector xmlns="http://java.sun.com/xml/ns/javaee"
+<connector xmlns="https://jakarta.ee/xml/ns/jakartaee"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-  xsi:schemaLocation="http://java.sun.com/xml/ns/javaee
-           http://java.sun.com/xml/ns/j2ee/connector_1_6.xsd"
-  version="1.6" metadata-complete="false">
+  xsi:schemaLocation="https://jakarta.ee/xml/ns/jakartaee
+           https://jakarta.ee/xml/ns/jakartaee/connector_2_1.xsd"
+  version="2.1" metadata-complete="false">
 
   <module-name>operaton-jobexecutor-rar</module-name>
   <display-name>Operaton jobexecutor resource adapter</display-name>

@@ -145,7 +145,7 @@ public interface FilterService {
    *  Expression evaluation can be activated by setting the process engine configuration properties
    *  <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *  <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
-   *  <li>When {@param maxResults} exceeds the maximum results limit. A maximum results limit can
+   *  <li>When {@code maxResults} exceeds the maximum results limit. A maximum results limit can
    *  be specified with the process engine configuration property <code>queryMaxResultsLimit</code>
    *  (default {@link Integer#MAX_VALUE}).
    */
@@ -166,7 +166,7 @@ public interface FilterService {
    *  Expression evaluation can be activated by setting the process engine configuration properties
    *  <code>enableExpressionsInAdhocQueries</code> (default <code>false</code>) and
    *  <code>enableExpressionsInStoredQueries</code> (default <code>true</code>) to <code>true</code>.
-   *  <li>When {@param maxResults} exceeds the maximum results limit. A maximum results limit can
+   *  <li>When {@code maxResults} exceeds the maximum results limit. A maximum results limit can
    *  be specified with the process engine configuration property <code>queryMaxResultsLimit</code>
    *  (default {@link Integer#MAX_VALUE}).
    */

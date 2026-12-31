@@ -35,8 +35,8 @@ package org.operaton.bpm.engine.externaltask;
  *   .maxTasks(10)
  *   .usePriority(true)
  *   .orderByCreateTime().asc()
- *   .subscribe()
  *   .topic("createInvoice", 60000L)
+ *   .subscribe()
  *   .execute();
  * }</pre>
  */

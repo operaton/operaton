@@ -92,13 +92,13 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   ExternalTaskQuery topicName(String topicName);
 
   /**
-   * Only select external tasks that are currently locked, that is tasks that have a lock expiration
+   * Only select external tasks that are currently locked, i.e. that have a lock expiration
    * time that is in the future
    */
   ExternalTaskQuery locked();
 
   /**
-   * Only select external tasks that are not currently locked, that is tasks that have no
+   * Only select external tasks that are not currently locked, i.e. that have no
    * lock expiration time or one that is overdue
    */
   ExternalTaskQuery notLocked();

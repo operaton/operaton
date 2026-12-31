@@ -33,6 +33,9 @@ import org.operaton.bpm.engine.variable.VariableMap;
  */
 public interface LockedExternalTask {
 
+  /**
+   * @return the id of the task
+   */
   String getId();
 
   /**

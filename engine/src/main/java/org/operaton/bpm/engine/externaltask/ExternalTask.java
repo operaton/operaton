@@ -23,7 +23,7 @@ import org.operaton.bpm.engine.ExternalTaskService;
 
 /**
  * Represents an instance of an external task that is created when
- * a service-task like activity (for example a service task or a send task) with
+ * a service-task like activity (i.e. service task, send task, ...) with
  * attribute {@code operaton:type="external"} is executed.
  *
  * <p>Instances are returned by an {@link ExternalTaskQuery}, see
@@ -34,6 +34,9 @@ import org.operaton.bpm.engine.ExternalTaskService;
  */
 public interface ExternalTask {
 
+  /**
+   * @return the id of the task
+   */
   String getId();
 
   /**

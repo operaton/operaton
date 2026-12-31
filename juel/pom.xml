@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.juel</groupId>
   <artifactId>operaton-juel</artifactId>
   <name>Operaton - JUEL</name>
-  <description>${project.name}</description>
+  <description>Implementation of the Jakarta Expression Language used to evaluate expressions in the engine.</description>
   <properties>
     <!-- We only wrap and maintain external code in here that has
     its own license header already -->

@@ -11,7 +11,7 @@
   <artifactId>operaton-model-apis</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Model APIs</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the model APIs to read, create and modify BPMN, CMMN and DMN models.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

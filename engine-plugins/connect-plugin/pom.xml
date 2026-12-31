@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-engine-plugin-connect</artifactId>
   <name>Operaton - Engine Plugins - Connect</name>
-  <description>${project.name}</description>
+  <description>Process engine plugin that makes Operaton Connect connectors available in BPMN service tasks.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.connect</groupId>

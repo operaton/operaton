@@ -10,7 +10,7 @@
   <artifactId>operaton-engine-plugins</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Engine Plugins</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the process engine plugins shipped with Operaton.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

@@ -11,7 +11,7 @@
 
   <artifactId>operaton-engine</artifactId>
   <name>Operaton - Engine</name>
-  <description>${project.name}</description>
+  <description>The BPMN 2.0 process engine: public API, process execution, job executor, history and persistence.</description>
 
   <properties>
     <history.level>full</history.level>

@@ -11,7 +11,7 @@
   <artifactId>operaton-engine-dmn-bom</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - DMN - Engine - BOM</name>
-  <description>${project.name}</description>
+  <description>Bill of materials (BOM) managing the versions of the DMN engine modules.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

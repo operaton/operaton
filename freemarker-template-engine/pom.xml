@@ -10,7 +10,7 @@
   <groupId>org.operaton.template-engines</groupId>
   <artifactId>operaton-template-engines-freemarker</artifactId>
   <name>Operaton - Template Engine - JSR223 Freemarker</name>
-  <description>${project.name}</description>
+  <description>JSR-223 script engine for FreeMarker, enabling templates in scripts and forms.</description>
   <properties>
     <license.includeTransitiveDependencies>false</license.includeTransitiveDependencies>
   </properties>

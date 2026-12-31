@@ -9,7 +9,7 @@
 
   <artifactId>operaton-engine-feel-scala</artifactId>
   <name>Operaton - DMN - Engine - FEEL - SCALA</name>
-  <description>${project.name}</description>
+  <description>Integration of the Scala-based FEEL engine, the default FEEL implementation of the DMN engine.</description>
   <properties>
     <operaton.artifact>org.operaton.bpm.dmn.feel.impl.scala</operaton.artifact>
   </properties>

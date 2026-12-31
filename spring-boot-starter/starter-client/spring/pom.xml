@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm</groupId>
   <artifactId>operaton-external-task-client-spring</artifactId>
   <name>Operaton - Spring Boot Starter - Client - Spring</name>
-  <description>${project.name}</description>
+  <description>Spring Framework integration of the external task client with annotation-based topic subscriptions.</description>
   <dependencies>
     <dependency>
       <groupId>org.springframework</groupId>

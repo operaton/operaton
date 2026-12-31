@@ -9,7 +9,7 @@
   <artifactId>qa-webapp</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spring Boot Starter - QA - Webapps</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the integration tests of the web application starters.</description>
   <modules>
     <module>invoice-example</module>
     <module>runtime</module>

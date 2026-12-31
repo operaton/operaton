@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-webapp</artifactId>
   <name>Operaton - Spring Boot Starter - Webapps</name>
-  <description>${project.name}</description>
+  <description>Spring Boot starter for the legacy web applications Cockpit, Tasklist and Admin.</description>
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>

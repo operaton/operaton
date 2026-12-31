@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-liquibase</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Liquibase</name>
-  <description>${project.name}</description>
+  <description>Integration test of the starter in an application that uses Liquibase.</description>
   <dependencies>
     <dependency>
       <groupId>com.h2database</groupId>

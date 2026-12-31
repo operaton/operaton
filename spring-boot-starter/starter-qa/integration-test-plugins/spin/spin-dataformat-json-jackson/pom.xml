@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-plugins-spin-dataformat-json-jackson</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Plugins - Spin JSON Jackson</name>
-  <description>${project.name}</description>
+  <description>Integration test of the Spin plugin with the Jackson JSON data format.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.springboot</groupId>

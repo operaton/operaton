@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-simple</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Simple</name>
-  <description>${project.name}</description>
+  <description>Integration test of a minimal Spring Boot application with the REST API.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.springboot</groupId>

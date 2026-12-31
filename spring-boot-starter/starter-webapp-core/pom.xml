@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-webapp-core</artifactId>
   <name>Operaton - Spring Boot Starter - Webapps Core</name>
-  <description>${project.name}</description>
+  <description>Auto-configuration shared by the Spring Boot starters for the legacy web applications.</description>
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>

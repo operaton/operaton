@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-test</artifactId>
   <name>Operaton - Spring Boot Starter - Test</name>
-  <description>${project.name}</description>
+  <description>Test support for Spring Boot applications that use the process engine.</description>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>

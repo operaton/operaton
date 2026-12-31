@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-plugins-spin-dataformat-all</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Plugins - Spin All</name>
-  <description>${project.name}</description>
+  <description>Integration test of the Spin plugin with the bundled data formats artifact.</description>
   <properties>
     <install.skip>true</install.skip>
   </properties>

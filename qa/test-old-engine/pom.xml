@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-old-engine</artifactId>
   <name>Operaton - QA - test new schema with old engine</name>
-  <description>${project.name}</description>
+  <description>Runs the test suite of the previous engine version against the current database schema.</description>
   <properties>
     <operaton.old.engine.version>7.23.1</operaton.old.engine.version>
     <surefire.memArgs>-Xmx2g -XX:MetaspaceSize=128m</surefire.memArgs>

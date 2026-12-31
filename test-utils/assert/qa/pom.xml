@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-assert-qa</artifactId>
   <name>Operaton - QA - Assert</name>
-  <description>${project.name}</description>
+  <description>Tests for the Operaton Assert library.</description>
   <properties>
     <install.skip>true</install.skip>
   </properties>

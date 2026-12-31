@@ -9,7 +9,7 @@
   <artifactId>operaton-qa-tomcat-runtime</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - QA Tomcat Test Runtime</name>
-  <description>${project.name}</description>
+  <description>Prepares the Apache Tomcat server that the integration tests run against.</description>
   <properties>
     <version.asm>9.11.1</version.asm>
   </properties>

@@ -10,7 +10,7 @@
   <artifactId>operaton-bpm-assert-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Assert - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for Operaton Assert and its tests.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

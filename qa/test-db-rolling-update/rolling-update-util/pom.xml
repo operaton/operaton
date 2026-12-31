@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-db-rolling-update-util</artifactId>
   <name>Operaton - QA - upgrade - rolling update util</name>
-  <description>${project.name}</description>
+  <description>Shared scenarios and utilities for the rolling update tests.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

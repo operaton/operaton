@@ -10,7 +10,7 @@
   <artifactId>operaton-qa-db-rolling-update</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - QA - upgrade - rolling update</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the rolling update tests with old and new engine versions on one database.</description>
   <modules>
     <module>rolling-update-util</module>
     <module>create-old-engine</module>

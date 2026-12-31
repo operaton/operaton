@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-db-test-old-engine</artifactId>
   <name>Operaton - QA - upgrade - rolling update - test old engine</name>
-  <description>${project.name}</description>
+  <description>Runs the previous engine version against the upgraded database schema.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-db-create-new-engine</artifactId>
   <name>Operaton - QA - upgrade - rolling update - create new engine</name>
-  <description>${project.name}</description>
+  <description>Creates the rolling update test scenarios with the current engine version.</description>
   <dependencies>
     <!-- NOTE: this pulls transitive dependencies of version ${project.version} in unless
       you declare them to be ${operaton.version.current} here -->

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>large-data-tests</artifactId>
   <name>Large Data Tests</name>
-  <description>${project.name}</description>
+  <description>Tests of engine operations against large amounts of data.</description>
   <properties>
     <skipTests>true</skipTests>
     <jdbcBatchProcessing>true</jdbcBatchProcessing>

@@ -9,7 +9,7 @@
   </parent>
   <artifactId>operaton-bpm-archunit</artifactId>
   <name>Operaton - ArchUnit</name>
-  <description>${project.name}</description>
+  <description>ArchUnit rules that enforce architecture and coding conventions across the code base.</description>
   <dependencies>
     <dependency>
       <groupId>com.tngtech.archunit</groupId>

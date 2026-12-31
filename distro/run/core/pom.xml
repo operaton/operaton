@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-run-core</artifactId>
   <name>Operaton - Run - Core</name>
-  <description>${project.name}</description>
+  <description>The Operaton Run application with its configuration properties and auto-configuration.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

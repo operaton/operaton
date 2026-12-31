@@ -10,7 +10,7 @@
   <artifactId>operaton-webapp-tomcat</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp - Tomcat</name>
-  <description>${project.name}</description>
+  <description>Legacy web applications packaged as WAR for Apache Tomcat.</description>
   <properties>
     <skip-third-party-bom>false</skip-third-party-bom>
   </properties>

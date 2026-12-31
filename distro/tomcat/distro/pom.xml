@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-tomcat</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Tomcat - Distro</name>
-  <description>${project.name}</description>
+  <description>Packages the Apache Tomcat distribution as zip and tar.gz archives.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.distro</groupId>

@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-modules-webapps-neo</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Module Webapps Neo</name>
-  <description>${project.name}</description>
+  <description>Collects the dependencies that add the new generation web applications to Operaton Run.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run-modules-rest</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Module REST</name>
-  <description>${project.name}</description>
+  <description>Collects the dependencies that add the REST API to Operaton Run.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

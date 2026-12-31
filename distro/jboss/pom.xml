@@ -11,7 +11,7 @@
   <artifactId>operaton-jboss</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - JBoss</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the legacy web application packaging for JBoss EAP and WildFly.</description>
   <properties>
     <!-- Server distro assemblies are only repackaging steps, but their
       archives dominate the build cache volume (hundreds of MB per distro);

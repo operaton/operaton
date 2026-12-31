@@ -9,10 +9,7 @@
   <artifactId>operaton-tomcat-assembly</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Tomcat - Assembly</name>
-  <description>
-    Assembles the Operaton and makes it ready for qa.
-    The assembly is installed to maven later in the reactor, if the integration tests pass sucessfully
-  </description>
+  <description>Assembles a preconfigured Apache Tomcat server with the shared process engine.</description>
   <properties>
     <skip-third-party-bom>false</skip-third-party-bom>
   </properties>

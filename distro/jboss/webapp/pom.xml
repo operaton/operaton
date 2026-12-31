@@ -10,7 +10,7 @@
   <artifactId>operaton-webapp-jboss</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp - JBoss</name>
-  <description>${project.name}</description>
+  <description>Legacy web applications packaged as WAR for JBoss EAP and WildFly.</description>
   <properties>
     <!-- generate a bom of compile time dependencies for the license book.
     Note: Every compile time dependency will end up in the license book. Please

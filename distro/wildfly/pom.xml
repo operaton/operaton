@@ -11,7 +11,7 @@
   <artifactId>operaton-wildfly</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Wildfly</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the WildFly distribution.</description>
   <properties>
     <version.accessors-smart>2.6.1</version.accessors-smart>
     <!-- Server distro assemblies are only repackaging steps, but their

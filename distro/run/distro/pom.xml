@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-run</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Run - Distribution</name>
-  <description>${project.name}</description>
+  <description>Packages the Operaton Run distribution as zip and tar.gz archives.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.run</groupId>

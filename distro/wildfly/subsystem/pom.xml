@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-wildfly-subsystem</artifactId>
   <name>Operaton - Wildfly Subsystem</name>
-  <description>${project.name}</description>
+  <description>WildFly subsystem that manages process engines and the job executor as server services.</description>
   <properties>
     <surefire.memArgs>-Xmx512m</surefire.memArgs>
   </properties>

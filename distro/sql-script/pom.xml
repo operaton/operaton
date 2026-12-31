@@ -11,7 +11,7 @@
   <artifactId>operaton-sql-scripts</artifactId>
   <version>7.26.0</version>
   <name>Operaton - SQL scripts</name>
-  <description>${project.name}</description>
+  <description>Packages the SQL scripts to create, drop and upgrade the database schema and verifies them.</description>
   <properties>
     <!-- exclude tests by default, only run in check-sql profile -->
     <skipTests>true</skipTests>

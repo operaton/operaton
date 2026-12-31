@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-run-qa-runtime</artifactId>
   <name>Operaton - Run - QA - Runtime</name>
-  <description>${project.name}</description>
+  <description>Prepares the Operaton Run distribution that the integration tests run against.</description>
   <properties>
     <run-home>${project.build.directory}/run/operaton-bpm-run-distro</run-home>
     <example-plugin-home>${project.build.directory}/run/example-plugin</example-plugin-home>

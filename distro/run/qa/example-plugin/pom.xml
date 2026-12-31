@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-run-example-plugin</artifactId>
   <name>Operaton - Run - QA - Example Plugin</name>
-  <description>${project.name}</description>
+  <description>Cockpit plugin used to test plugin loading in Operaton Run.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.webapp</groupId>

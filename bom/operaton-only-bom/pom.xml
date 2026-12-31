@@ -9,7 +9,7 @@
   <artifactId>operaton-only-bom</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Only BOM</name>
-  <description>Operaton Only bill of material</description>
+  <description>Bill of materials (BOM) managing the versions of the Operaton artifacts only, without third-party dependencies.</description>
   <dependencyManagement>
     <dependencies>
       <!-- Operaton public artifacts -->

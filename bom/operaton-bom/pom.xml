@@ -9,7 +9,7 @@
   <artifactId>operaton-bom</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - BOM</name>
-  <description>Operaton bill of material</description>
+  <description>Bill of materials (BOM) managing the versions of all Operaton artifacts and their third-party dependencies.</description>
   <dependencyManagement>
     <dependencies>
       <!-- external dependencies -->

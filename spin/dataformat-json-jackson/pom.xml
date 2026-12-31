@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-spin-dataformat-json-jackson</artifactId>
   <name>Operaton - Spin - Jackson JSON data format</name>
-  <description>${project.name}</description>
+  <description>Spin data format for JSON, based on Jackson.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

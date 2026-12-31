@@ -9,7 +9,7 @@
   <artifactId>operaton-bom-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - BOM Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the Operaton bill of materials (BOM) modules.</description>
   <modules>
     <module>operaton-only-bom</module>
     <module>operaton-bom</module>

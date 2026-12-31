@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-commons-logging</artifactId>
   <name>Operaton - Commons - Logging</name>
-  <description>${project.name}</description>
+  <description>Logging abstraction on top of SLF4J providing typed loggers with unique message codes.</description>
   <dependencies>
     <dependency>
       <groupId>org.jspecify</groupId>

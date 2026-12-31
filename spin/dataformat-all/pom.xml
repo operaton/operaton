@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-spin-dataformat-all</artifactId>
   <name>Operaton - Spin - All data formats in one</name>
-  <description>${project.name}</description>
+  <description>Single artifact bundling Spin core and all data formats with relocated dependencies.</description>
   <properties>
     <!-- We shade artifacts into the jar, so we need to generate 
     a dependency BOM for the license book -->

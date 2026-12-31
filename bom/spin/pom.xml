@@ -11,7 +11,7 @@
   <artifactId>operaton-spin-bom</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spin - BOM</name>
-  <description>${project.name}</description>
+  <description>Bill of materials (BOM) managing the versions of the Operaton Spin modules.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

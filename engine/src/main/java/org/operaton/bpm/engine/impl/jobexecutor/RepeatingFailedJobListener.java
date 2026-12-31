@@ -35,9 +35,9 @@ import org.operaton.bpm.engine.impl.persistence.entity.TimerEntity;
 public @NullMarked class RepeatingFailedJobListener implements TransactionListener {
 
   protected CommandExecutor commandExecutor;
-  protected @Nullable String jobId;
+  protected String jobId;
 
-  public RepeatingFailedJobListener(CommandExecutor commandExecutor, @Nullable String jobId) {
+  public RepeatingFailedJobListener(CommandExecutor commandExecutor, String jobId) {
     this.commandExecutor = commandExecutor;
     this.jobId = jobId;
   }
@@ -50,9 +50,9 @@ public @NullMarked class RepeatingFailedJobListener implements TransactionListen
 
   protected class CreateNewTimerJobCommand implements Command<Void> {
 
-    protected @Nullable String jobId;
+    protected String jobId;
 
-    public CreateNewTimerJobCommand(@Nullable String jobId) {
+    public CreateNewTimerJobCommand(String jobId) {
       this.jobId = jobId;
     }
 

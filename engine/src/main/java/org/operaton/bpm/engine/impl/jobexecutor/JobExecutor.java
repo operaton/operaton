@@ -77,7 +77,7 @@ public abstract @NullMarked class JobExecutor {
    */
   protected int backoffDecreaseThreshold = 100;
 
-  protected @Nullable String lockOwner = UUID.randomUUID().toString();
+  protected String lockOwner = UUID.randomUUID().toString();
   protected int lockTimeInMillis = 5 * 60 * 1000;
 
   public void start() {
@@ -185,7 +185,7 @@ public abstract @NullMarked class JobExecutor {
     }
   }
 
-  public void logJobExecutionInfo(@Nullable ProcessEngineImpl engine,
+  public void logJobExecutionInfo(ProcessEngineImpl engine,
                                   int executionQueueSize,
                                   int executionQueueCapacity,
                                   int maxExecutionThreads,
@@ -280,11 +280,11 @@ public abstract @NullMarked class JobExecutor {
     this.lockTimeInMillis = lockTimeInMillis;
   }
 
-  public @Nullable String getLockOwner() {
+  public String getLockOwner() {
     return lockOwner;
   }
 
-  public void setLockOwner(@Nullable String lockOwner) {
+  public void setLockOwner(String lockOwner) {
     this.lockOwner = lockOwner;
   }
 

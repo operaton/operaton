@@ -39,6 +39,8 @@ import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 import org.operaton.bpm.engine.impl.util.ParseUtil;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Roman Smirnov
  */
@@ -107,7 +109,7 @@ public @NullMarked class DefaultJobRetryCmd extends JobRetryCmd {
         initializeRetries(job, retryConfiguration.getRetries());
 
       } else {
-        LOG.debugDecrementingRetriesForJob(job.getId());
+        LOG.debugDecrementingRetriesForJob(requireNonNull(job.getId()));
       }
 
       List<String> intervals = retryConfiguration.getRetryIntervals();
@@ -205,7 +207,7 @@ public @NullMarked class DefaultJobRetryCmd extends JobRetryCmd {
   }
 
   protected void initializeRetries(JobEntity job, int retries) {
-    LOG.debugInitiallyAppyingRetryCycleForJob(job.getId(), retries);
+    LOG.debugInitiallyAppyingRetryCycleForJob(requireNonNull(job.getId()), retries);
     job.setRetries(retries);
   }
 

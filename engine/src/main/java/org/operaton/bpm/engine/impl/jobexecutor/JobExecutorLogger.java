@@ -50,12 +50,12 @@ public @NullMarked class JobExecutorLogger extends ProcessEngineLogger {
         "003", "Falling back to default retry strategy");
   }
 
-  public void debugDecrementingRetriesForJob(@Nullable String id) {
+  public void debugDecrementingRetriesForJob(String id) {
     logDebug(
         "004", "Decrementing retries of job {}", id);
   }
 
-  public void debugInitiallyAppyingRetryCycleForJob(@Nullable String id, int times) {
+  public void debugInitiallyAppyingRetryCycleForJob(String id, int times) {
     logDebug(
         "005", "Applying job retry time cycle for the first time for job {}, retires {}", id, times);
   }

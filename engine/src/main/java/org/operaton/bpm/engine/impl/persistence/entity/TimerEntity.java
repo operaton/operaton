@@ -188,7 +188,7 @@ public @NullMarked class TimerEntity extends JobEntity {
   }
 
   protected RepeatingFailedJobListener createRepeatingFailedJobListener(CommandExecutor commandExecutor) {
-    return new RepeatingFailedJobListener(commandExecutor, getId());
+    return new RepeatingFailedJobListener(commandExecutor, requireNonNull(getId()));
   }
 
   public void createNewTimerJob(Date dueDate) {

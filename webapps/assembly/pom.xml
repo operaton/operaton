@@ -9,7 +9,7 @@
   <artifactId>operaton-webapp</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Webapp - Assembly</name>
-  <description>${project.name}</description>
+  <description>Backend, REST resources and AngularJS frontend of the legacy web applications.</description>
   <properties>
     <java.resources.override>src/main/runtime/default/resources</java.resources.override>
     <properties.override>src/main/runtime/default/config.properties</properties.override>

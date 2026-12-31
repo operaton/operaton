@@ -11,7 +11,7 @@
 
   <artifactId>operaton-engine-cdi</artifactId>
   <name>Operaton - Engine - CDI</name>
-  <description>${project.name}</description>
+  <description>CDI integration: injectable engine services, bean resolution in expressions and business process scoped beans.</description>
 
   <properties>
     <arquillian.container.version>4.0.1.Final</arquillian.container.version>

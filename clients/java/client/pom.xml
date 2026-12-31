@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-external-task-client</artifactId>
   <name>Operaton - Java External Task Client - Client</name>
-  <description>${project.name}</description>
+  <description>Java client that fetches, locks and completes external tasks through the REST API.</description>
   <properties>
     <engine.runtime>${project.build.directory}/operaton-tomcat</engine.runtime>
     <tomcat.runtime>${engine.runtime}/server/apache-tomcat-${version.tomcat}</tomcat.runtime>

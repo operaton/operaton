@@ -9,7 +9,7 @@
   <artifactId>operaton-example-invoice</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Example - Invoice</name>
-  <description>${project.name}</description>
+  <description>Invoice receipt example process application showcasing BPMN, DMN and forms.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

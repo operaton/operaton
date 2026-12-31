@@ -11,7 +11,7 @@
   <artifactId>operaton-ejb-service</artifactId>
   <packaging>ejb</packaging>
   <name>Operaton - EJB Service</name>
-  <description>${project.name}</description>
+  <description>EJB module that bootstraps the shared process engine and exposes its services on Jakarta EE servers.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

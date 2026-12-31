@@ -10,7 +10,7 @@
   <artifactId>operaton-external-task-client-qa</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Java External Task Client - QA</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the test modules of the Java external task client.</description>
   <properties>
     <deploy.skip>true</deploy.skip>
   </properties>

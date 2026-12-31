@@ -9,7 +9,7 @@
   <artifactId>docs</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Engine - REST - Docs</name>
-  <description>${project.name}</description>
+  <description>Builds the browsable HTML documentation of the REST API from the OpenAPI specification.</description>
   <properties>
     <skip-third-party-bom>true</skip-third-party-bom>
   </properties>

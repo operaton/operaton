@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.jakartaee</groupId>
   <artifactId>operaton-jobexecutor-ra</artifactId>
   <name>Operaton - Job Executor RA</name>
-  <description>${project.name}</description>
+  <description>JCA resource adapter running the job executor on container-managed threads.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.jakartaee</groupId>
   <artifactId>operaton-ejb-client</artifactId>
   <name>Operaton - Client</name>
-  <description>${project.name}</description>
+  <description>EJB process application support for deploying processes from Jakarta EE applications.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

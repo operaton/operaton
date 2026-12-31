@@ -9,7 +9,7 @@
   <artifactId>engine-variable-test</artifactId>
   <packaging>war</packaging>
   <name>Operaton - Java External Task Client - QA Variable Test</name>
-  <description>${project.name}</description>
+  <description>Test process application used to verify variable handling of the Java external task client.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

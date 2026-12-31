@@ -11,7 +11,7 @@
   <artifactId>operaton-bpm-quarkus-parent</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Quarkus Extension - Parent</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the Operaton Quarkus extensions.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

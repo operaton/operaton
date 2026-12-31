@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-quarkus-engine-qa</artifactId>
   <name>Operaton - Quarkus Extension - Engine - CDI QA</name>
-  <description>${project.name}</description>
+  <description>Runs the engine CDI test suite against the Quarkus extension.</description>
   <properties>
     <deploy.skip>true</deploy.skip>
     <install.skip>true</install.skip>

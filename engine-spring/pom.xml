@@ -9,7 +9,7 @@
   </parent>
   <artifactId>operaton-engine-spring</artifactId>
   <name>Operaton - Engine - Spring</name>
-  <description>${project.name}</description>
+  <description>Spring Framework integration: engine configuration, transaction management and bean resolution in expressions.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

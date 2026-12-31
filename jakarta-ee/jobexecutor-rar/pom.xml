@@ -11,7 +11,7 @@
   <artifactId>operaton-jobexecutor-rar</artifactId>
   <packaging>rar</packaging>
   <name>Operaton - Job Executor RAR</name>
-  <description>${project.name}</description>
+  <description>Resource adapter archive (RAR) packaging the job executor resource adapter.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

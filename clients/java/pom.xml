@@ -10,7 +10,7 @@
   <artifactId>operaton-external-task-client-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Java External Task Client - Root</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the Java external task client and its tests.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

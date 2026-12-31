@@ -38,8 +38,6 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *          the list of process instance ids
    *
    * @see ManagementService#setJobRetriesAsync(List, ProcessInstanceQuery, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesByProcessAsyncBuilder processInstanceIds(List<String> processInstanceIds);
 
@@ -52,8 +50,6 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *          the process instance query
    *
    * @see ManagementService#setJobRetriesAsync(List, ProcessInstanceQuery, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesByProcessAsyncBuilder processInstanceQuery(ProcessInstanceQuery query);
 
@@ -67,8 +63,6 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *          the historic process instance
    *
    * @see ManagementService#setJobRetriesAsync(List, ProcessInstanceQuery, HistoricProcessInstanceQuery, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesByProcessAsyncBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery query);
 }

@@ -19,42 +19,33 @@ package org.operaton.bpm.engine.management;
 import java.util.Date;
 
 /**
- * Represents a metric which contains a name, reporter like the node,
- * timestamp and corresponding value.
+ * The value of one metric, summed up over one time interval, as returned by {@link MetricsQuery#interval()}
+ * and {@link MetricsQuery#interval(long)}. It consists of the name of the metric, the reporter (the engine
+ * that collected the metric), the timestamp of the interval and the value.
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
 public interface MetricIntervalValue {
 
   /**
-   * Returns the name of the metric.
-   *
-   * @see constants in {@link Metrics} for a list of names which can be returned here
-   *
-   * @return the name of the metric
+   * Returns the name of the metric, one of the constants in {@link Metrics}.
    */
   String getName();
 
   /**
    * Returns
    *        the reporter name of the metric, identifies the node which generates this metric.
-   *        'null' when the metrics are aggregated by reporter.
-   *
-   * @return the reporter name
+   *        {@code null} when the metrics are aggregated by reporter, see {@link MetricsQuery#aggregateByReporter()}.
    */
   String getReporter();
 
   /**
-   * Returns the timestamp as date object, on which the metric was created.
-   *
-   * @return the timestamp
+   * Returns the start of the time interval over which the metric is summed up.
    */
   Date getTimestamp();
 
   /**
-   * Returns the value of the metric.
-   *
-   * @return the value
+   * Returns the value of the metric, summed up over the time interval.
    */
   long getValue();
 }

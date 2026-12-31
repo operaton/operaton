@@ -18,20 +18,56 @@ package org.operaton.bpm.engine.management;
 
 import org.operaton.bpm.engine.query.Query;
 
+/**
+ * A query for runtime statistics aggregated by deployment, created with
+ * {@link org.operaton.bpm.engine.ManagementService#createDeploymentStatisticsQuery()}.
+ *
+ * <p>The result contains one {@link DeploymentStatistics} for every deployment, including deployments without
+ * running process instances. By default only the running process instances are counted. Failed jobs and
+ * incidents are counted only if requested with {@link #includeFailedJobs()}, {@link #includeIncidents()} or
+ * {@link #includeIncidentsForType(String)}; otherwise {@link DeploymentStatistics#getFailedJobs()} is {@code 0}
+ * and {@link DeploymentStatistics#getIncidentStatistics()} is empty. The query offers no ordering criteria.</p>
+ *
+ * <p>The following returns, for each deployment, the number of running process instances, failed jobs and
+ * incidents:</p>
+ *
+ * <pre>{@code
+ * List<DeploymentStatistics> statistics = managementService
+ *   .createDeploymentStatisticsQuery()
+ *   .includeFailedJobs()
+ *   .includeIncidents()
+ *   .list();
+ * }</pre>
+ *
+ * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException} if both
+ * {@code includeIncidents()} and {@code includeIncidentsForType(String)} were called.</p>
+ *
+ * <p>If authorization is enabled, the result only contains the deployments for which the user has
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT}. Process instances, failed jobs and
+ * incidents are only counted for the process instances for which the user has {@code READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE} or
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. The query does not throw an
+ * {@link org.operaton.bpm.engine.AuthorizationException}.</p>
+ */
 public interface DeploymentStatisticsQuery extends Query<DeploymentStatisticsQuery, DeploymentStatistics> {
 
   /**
-   * Include an aggregation of failed jobs in the result.
+   * Includes the number of failed jobs of each deployment in the result, that is jobs that have no retries left.
    */
   DeploymentStatisticsQuery includeFailedJobs();
 
   /**
-   * Include an aggregation of incidents in the result.
+   * Includes the number of incidents of each deployment in the result, grouped by incident type. Cannot be
+   * combined with {@link #includeIncidentsForType(String)}.
    */
   DeploymentStatisticsQuery includeIncidents();
 
   /**
-   * Include an aggregation of incidents of the assigned incidentType in the result.
+   * Includes the number of incidents of each deployment in the result, restricted to incidents whose type equals
+   * the given incident type, for example {@link org.operaton.bpm.engine.runtime.Incident#FAILED_JOB_HANDLER_TYPE}.
+   * Cannot be combined with {@link #includeIncidents()}.
    */
   DeploymentStatisticsQuery includeIncidentsForType(String incidentType);
 }

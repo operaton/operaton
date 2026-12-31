@@ -23,8 +23,6 @@ public interface UpdateJobSuspensionStateTenantBuilder extends UpdateJobSuspensi
 
   /**
    * Specify that the process definition belongs to no tenant.
-   *
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder processDefinitionWithoutTenantId();
 
@@ -33,7 +31,6 @@ public interface UpdateJobSuspensionStateTenantBuilder extends UpdateJobSuspensi
    *
    * @param tenantId
    *          the id of the tenant
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder processDefinitionTenantId(String tenantId);
 

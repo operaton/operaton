@@ -17,8 +17,8 @@
 package org.operaton.bpm.engine.management;
 
 /**
- * Represents a statistic which the aggregate number of incidents to
- * the corresponding incident type.
+ * The number of incidents of one incident type, as part of the {@link ActivityStatistics},
+ * {@link DeploymentStatistics} or {@link ProcessDefinitionStatistics} of a statistics query.
  *
  * @author roman.smirnov
  *
@@ -31,8 +31,7 @@ public interface IncidentStatistics {
   String getIncidentType();
 
   /**
-   * Returns the number of incidents to the corresponding
-   * incidentType.
+   * Returns the number of incidents of the {@link #getIncidentType() incident type}.
    */
   int getIncidentCount();
 

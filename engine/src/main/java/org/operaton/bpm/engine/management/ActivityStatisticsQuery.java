@@ -18,20 +18,58 @@ package org.operaton.bpm.engine.management;
 
 import org.operaton.bpm.engine.query.Query;
 
+/**
+ * A query for runtime statistics of the activities of a single process definition, created with
+ * {@link org.operaton.bpm.engine.ManagementService#createActivityStatisticsQuery(String)}.
+ *
+ * <p>The result contains one {@link ActivityStatistics} for every activity of the process definition that
+ * currently has runtime data: at least one active execution or, if requested, at least one failed job or
+ * incident. Activities without such data are not part of the result, so the result is empty if there is no such
+ * data for the process definition. By default only the active executions are counted. Failed jobs and incidents
+ * are counted only if requested with {@link #includeFailedJobs()}, {@link #includeIncidents()} or
+ * {@link #includeIncidentsForType(String)}; otherwise {@link ActivityStatistics#getFailedJobs()} is {@code 0}
+ * and {@link ActivityStatistics#getIncidentStatistics()} is empty. The query offers no ordering criteria.</p>
+ *
+ * <p>The following returns, for each activity, the number of active executions, failed jobs and incidents:</p>
+ *
+ * <pre>{@code
+ * List<ActivityStatistics> statistics = managementService
+ *   .createActivityStatisticsQuery(processDefinitionId)
+ *   .includeFailedJobs()
+ *   .includeIncidents()
+ *   .list();
+ * }</pre>
+ *
+ * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException} if the process
+ * definition id is {@code null}, or if both {@code includeIncidents()} and {@code includeIncidentsForType(String)}
+ * were called.</p>
+ *
+ * <p>If authorization is enabled, executing the query throws an
+ * {@link org.operaton.bpm.engine.AuthorizationException} if the user has no
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. Executions, failed jobs and
+ * incidents are only counted for the process instances for which the user has {@code READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE} or
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE} permission on
+ * {@code PROCESS_DEFINITION}.</p>
+ */
 public interface ActivityStatisticsQuery extends Query<ActivityStatisticsQuery, ActivityStatistics> {
 
   /**
-   * Include an aggregation of failed jobs in the result.
+   * Includes the number of failed jobs of each activity in the result, that is jobs that have no retries left.
    */
   ActivityStatisticsQuery includeFailedJobs();
 
   /**
-   * Include an aggregation of incidents in the result.
+   * Includes the number of incidents of each activity in the result, grouped by incident type. Cannot be
+   * combined with {@link #includeIncidentsForType(String)}.
    */
   ActivityStatisticsQuery includeIncidents();
 
   /**
-   * Include an aggregation of incidents of the assigned incidentType in the result.
+   * Includes the number of incidents of each activity in the result, restricted to incidents whose type equals
+   * the given incident type, for example {@link org.operaton.bpm.engine.runtime.Incident#FAILED_JOB_HANDLER_TYPE}.
+   * Cannot be combined with {@link #includeIncidents()}.
    */
   ActivityStatisticsQuery includeIncidentsForType(String incidentType);
 }

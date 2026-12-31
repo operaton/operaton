@@ -18,6 +18,13 @@ package org.operaton.bpm.engine.management;
 
 import java.util.List;
 
+/**
+ * Runtime statistics of one activity of a process definition, as returned by an {@link ActivityStatisticsQuery}.
+ *
+ * <p>The numbers aggregate the current runtime state of all process instances of the process definition. If
+ * authorization is enabled, they only cover the process instances the user is allowed to read, see
+ * {@link ActivityStatisticsQuery}.</p>
+ */
 public interface ActivityStatistics {
 
   /**
@@ -26,17 +33,22 @@ public interface ActivityStatistics {
   String getId();
 
   /**
-   * The number of all instances of the activity.
+   * The number of executions that are currently active in this activity. Every instance of a multi-instance
+   * activity is counted. The number is {@code 0} if this activity is only part of the result because of its
+   * failed jobs or incidents.
    */
   int getInstances();
 
   /**
-   * The number of all failed jobs for the activity.
+   * The number of failed jobs of this activity, that is jobs that have no retries left. Always {@code 0} unless
+   * {@link ActivityStatisticsQuery#includeFailedJobs()} was called on the query.
    */
   int getFailedJobs();
 
   /**
-   * Returns a list of incident statistics.
+   * Returns the number of incidents of this activity, one element per incident type. The list is empty if this
+   * activity has no incidents, and always empty unless {@link ActivityStatisticsQuery#includeIncidents()} or
+   * {@link ActivityStatisticsQuery#includeIncidentsForType(String)} was called on the query.
    */
   List<IncidentStatistics> getIncidentStatistics();
 }

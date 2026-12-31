@@ -22,7 +22,11 @@ import java.util.List;
 
 /**
  * Structure containing meta data (column names, column types, etc.)
- * about a certain database table.
+ * about a certain database table, as returned by
+ * {@link org.operaton.bpm.engine.ManagementService#getTableMetaData(String)}.
+ *
+ * <p>The column names and the column types are parallel lists: the type at an index belongs to the column name
+ * at the same index.</p>
  *
  * @author Joram Barrez
  */

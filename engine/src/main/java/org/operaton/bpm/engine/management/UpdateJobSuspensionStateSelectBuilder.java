@@ -26,7 +26,6 @@ public interface UpdateJobSuspensionStateSelectBuilder {
    *
    * @param jobId
    *          id of the job
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder byJobId(String jobId);
 
@@ -35,7 +34,6 @@ public interface UpdateJobSuspensionStateSelectBuilder {
    *
    * @param jobDefinitionId
    *          id of the job definition
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder byJobDefinitionId(String jobDefinitionId);
 
@@ -44,7 +42,6 @@ public interface UpdateJobSuspensionStateSelectBuilder {
    *
    * @param processInstanceId
    *          id of the process instance
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder byProcessInstanceId(String processInstanceId);
 
@@ -53,7 +50,6 @@ public interface UpdateJobSuspensionStateSelectBuilder {
    *
    * @param processDefinitionId
    *          id of the process definition
-   * @return the builder
    */
   UpdateJobSuspensionStateBuilder byProcessDefinitionId(String processDefinitionId);
 
@@ -62,7 +58,6 @@ public interface UpdateJobSuspensionStateSelectBuilder {
    *
    * @param processDefinitionKey
    *          key of the process definition
-   * @return the builder
    */
   UpdateJobSuspensionStateTenantBuilder byProcessDefinitionKey(String processDefinitionKey);
 

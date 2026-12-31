@@ -56,11 +56,11 @@ public final class Metrics {
   public static final String JOB_ACQUISITION_ATTEMPT = "job-acquisition-attempt";
 
   /**
-   * Number of jobs successfully acquired (selected and locked)
+   * Number of jobs successfully acquired (i.e. selected + locked)
    */
   public static final String JOB_ACQUIRED_SUCCESS = "job-acquired-success";
   /**
-   * Number of jobs attempted to acquire but with failure (selected, but locking failed)
+   * Number of jobs attempted to acquire but with failure (i.e. selected + lock failed)
    */
   public static final String JOB_ACQUIRED_FAILURE = "job-acquired-failure";
 

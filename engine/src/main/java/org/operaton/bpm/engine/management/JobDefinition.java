@@ -35,6 +35,9 @@ import org.operaton.bpm.engine.repository.ProcessDefinition;
  */
 public interface JobDefinition {
 
+  /**
+   * @return the Id of the job definition.
+   */
   String getId();
 
   /**

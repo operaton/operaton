@@ -132,7 +132,7 @@ public interface ProcessApplicationInterface {
 
   /**
    * Since {@link #getReference()} may return a proxy object, this method returns the actual, unproxied object and is
-   * meant to be called from the {@link #execute(Callable)} method (that is, from a {@code Callable} implementation
+   * meant to be called from the {@link #execute(Callable)} method (i.e. from a {@code Callable} implementation
    * passed to the method).
    */
   ProcessApplicationInterface getRawObject();

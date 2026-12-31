@@ -140,9 +140,9 @@ These follow Oracle's conventions for doc comments.
 - **First sentence is the summary.** It appears alone in overview tables, so it must be complete, concise and end at
   the first period followed by whitespace. Keep it short and to the point. A type that can be resolved is linked
   with `{@link}` even in the first sentence, see [Section 7.6](#76-see-and-link).
-- **Latin abbreviations.** "e.g." is an accepted abbreviation, especially in parentheses, and is not rewritten.
-  Do not use it in the first sentence, where its period ends the summary early. Write "for example" and
-  "that is" instead of "i.e." and in running text where it reads better.
+- **Latin abbreviations.** "e.g." and "i.e." are accepted abbreviations, especially in parentheses, and are not
+  rewritten in existing comments. In a new first sentence write "for example" or "that is" instead, because the
+  period of the abbreviation ends the summary early.
 - **Methods: start with a verb in third person.** "Starts a new process instance …", "Returns the …", "Deletes …".
   Not "Start a …", not "This method starts …".
 - **Types and fields: start with a noun phrase.** "Service for …", "Builder to …", "A fluent query for …".

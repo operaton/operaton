@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-wildfly-runtime</artifactId>
   <name>Operaton - QA Wildfly Test Runtime</name>
-  <description>${project.name}</description>
+  <description>Prepares the WildFly server that the integration tests run against.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

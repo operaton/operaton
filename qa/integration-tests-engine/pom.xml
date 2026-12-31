@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-integration-tests-engine</artifactId>
   <name>Operaton - QA Integration Tests - Engine</name>
-  <description>${project.name}</description>
+  <description>Integration tests of the process engine running inside the supported application servers.</description>
   <properties>
     <redirect.test.output>true</redirect.test.output>
     <install.skip>true</install.skip>

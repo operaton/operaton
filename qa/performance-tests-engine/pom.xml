@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-performance-tests-engine</artifactId>
   <name>Operaton - QA Performance Tests Engine</name>
-  <description>${project.name}</description>
+  <description>Performance benchmarks and profiling tests for the process engine.</description>
   <properties>
     <historyLevel>full</historyLevel>
     <jdbcBatchProcessing>true</jdbcBatchProcessing>

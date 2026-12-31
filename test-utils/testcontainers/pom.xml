@@ -9,7 +9,7 @@
   </parent>
   <artifactId>operaton-test-utils-testcontainers</artifactId>
   <name>Operaton - Test Utils - Testcontainers</name>
-  <description>${project.name}</description>
+  <description>Testcontainers support for running tests against the supported databases.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

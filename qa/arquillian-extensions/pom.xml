@@ -10,7 +10,7 @@
     </parent>
     <artifactId>operaton-qa-arquillian-extensions</artifactId>
     <name>Operaton - QA - Arquillian extensions</name>
-    <description>${project.name}</description>
+    <description>Arquillian extension with lifecycle observers used by the integration tests.</description>
 
     <dependencies>
         <dependency>

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-db-create-old-engine</artifactId>
   <name>Operaton - QA - upgrade - rolling update - create old engine</name>
-  <description>${project.name}</description>
+  <description>Creates the rolling update test scenarios with the previous engine version.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

@@ -11,7 +11,7 @@
   <artifactId>operaton-qa</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - QA</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the integration, upgrade and performance test suites.</description>
   <properties>
     <!--
       all maven properties used in QA/CI

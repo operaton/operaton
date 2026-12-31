@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-bpm-assert</artifactId>
   <name>Operaton - Assert</name>
-  <description>${project.name}</description>
+  <description>AssertJ-based assertions and helpers for testing BPMN processes.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

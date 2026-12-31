@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.qa.upgrade</groupId>
   <artifactId>operaton-qa-upgrade-scenario-util</artifactId>
   <name>Operaton - QA - upgrade - scenario util</name>
-  <description>${project.name}</description>
+  <description>Utilities to define and run scenarios in the database upgrade tests.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

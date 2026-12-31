@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-integration-tests-webapps</artifactId>
   <name>Operaton - QA Integration Tests - Webapps ITs</name>
-  <description>${project.name}</description>
+  <description>Integration tests of the web applications and REST API on the supported application servers.</description>
 
   <properties>
     <redirect.test.output>true</redirect.test.output>

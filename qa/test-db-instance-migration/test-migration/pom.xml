@@ -8,7 +8,7 @@
   </parent>
   <artifactId>operaton-qa-upgrade-test-migration</artifactId>
   <name>Operaton - QA - upgrade - instance migration - test</name>
-  <description>${project.name}</description>
+  <description>Verifies that process instances created by the test fixtures continue correctly after the schema upgrade.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

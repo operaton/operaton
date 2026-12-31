@@ -48,8 +48,7 @@ public interface ExternalTask {
   String getWorkerId();
 
   /**
-   * @return the absolute time at which the lock expires; {@code null} if the task was never locked or was
-   *   unlocked
+   * @return the absolute time at which the lock expires; {@code null} if the task was never locked or unlocked
    */
   Date getLockExpirationTime();
 
@@ -95,8 +94,8 @@ public interface ExternalTask {
 
   /**
    * @return the number of retries left. The number of retries is provided by
-   *   a task client, therefore the initial value is {@code null}. A task with the value {@code null} is
-   *   treated as having retries left.
+   *   a task client, therefore the initial value is <code>null</code>.
+   *   A task with the value {@code null} is treated as having retries left.
    */
   Integer getRetries();
 

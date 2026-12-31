@@ -92,13 +92,13 @@ public interface LockedExternalTask {
 
   /**
    * @return the number of retries left. The number of retries is provided by
-   *   a task client, therefore the initial value is {@code null}.
+   *   a task client, therefore the initial value is <code>null</code>.
    */
   Integer getRetries();
 
   /**
    * @return the short error message submitted with the latest reported failure executing this task;
-   *   {@code null} if no failure was reported previously or if no error message
+   *   <code>null</code> if no failure was reported previously or if no error message
    *   was submitted
    *
    * @see ExternalTaskService#handleFailure(String, String, String, int, long)

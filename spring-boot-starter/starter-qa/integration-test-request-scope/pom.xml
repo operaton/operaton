@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-request-scope</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Request Scope</name>
-  <description>${project.name}</description>
+  <description>Integration test for using request scoped beans from processes.</description>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>

@@ -8,7 +8,7 @@
   </parent>
   <artifactId>qa-webapp-invoice-example</artifactId>
   <name>Operaton - Spring Boot Starter - QA - Webapps Invoice Example</name>
-  <description>${project.name}</description>
+  <description>Invoice example application used as test subject for the web application starter.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm.springboot</groupId>

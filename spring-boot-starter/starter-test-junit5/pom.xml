@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-test-junit5</artifactId>
   <name>Operaton - Spring Boot Starter - Test - JUnit 5</name>
-  <description>${project.name}</description>
+  <description>JUnit 5 test support for Spring Boot applications that use the process engine.</description>
   <dependencies>
     <dependency>
       <groupId>org.springframework.boot</groupId>

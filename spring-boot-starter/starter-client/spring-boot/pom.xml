@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-external-task-client</artifactId>
   <name>Operaton - Spring Boot Starter - Client - Spring Boot</name>
-  <description>${project.name}</description>
+  <description>Spring Boot starter that auto-configures the external task client.</description>
   <dependencies>
     <dependency>
       <groupId>org.operaton.bpm</groupId>

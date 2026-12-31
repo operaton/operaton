@@ -9,7 +9,7 @@
   <artifactId>qa-plugins-spin</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spring Boot Starter - QA - Plugins - Spin</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the integration tests of the Spin plugin with the Spring Boot starter.</description>
   <modules>
     <module>spin-dataformat-json-jackson</module>
     <module>spin-dataformat-all</module>

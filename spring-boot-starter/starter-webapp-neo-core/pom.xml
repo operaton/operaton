@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-webapp-neo-core</artifactId>
   <name>Operaton - Spring Boot Starter - Webapps-Neo Core</name>
-  <description>${project.name}</description>
+  <description>Auto-configuration for the new generation web applications.</description>
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>

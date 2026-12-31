@@ -9,7 +9,7 @@
   <artifactId>qa-plugins</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spring Boot Starter - QA - Plugins</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the integration tests of engine plugins with the Spring Boot starter.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

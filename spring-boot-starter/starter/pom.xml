@@ -10,7 +10,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter</artifactId>
   <name>Operaton - Spring Boot Starter</name>
-  <description>${project.name}</description>
+  <description>Spring Boot starter that auto-configures and runs the process engine.</description>
   <dependencyManagement>
     <dependencies>
       <dependency>

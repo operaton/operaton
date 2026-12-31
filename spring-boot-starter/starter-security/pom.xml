@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-security</artifactId>
   <name>Operaton Platform - Spring Boot Starter - Spring Security</name>
-  <description>${project.name}</description>
+  <description>Spring Boot starter that integrates Spring Security and OAuth2 login with the web applications and REST API.</description>
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>

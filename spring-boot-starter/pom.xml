@@ -11,7 +11,7 @@
   <artifactId>operaton-bpm-spring-boot-starter-root</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spring Boot Starter - Root POM</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the Operaton Spring Boot starters.</description>
   <properties>
     <surefire.forkCount>1</surefire.forkCount>
   </properties>

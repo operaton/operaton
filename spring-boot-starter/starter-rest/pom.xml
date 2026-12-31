@@ -9,7 +9,7 @@
   <groupId>org.operaton.bpm.springboot</groupId>
   <artifactId>operaton-bpm-spring-boot-starter-rest</artifactId>
   <name>Operaton - Spring Boot Starter - Rest</name>
-  <description>${project.name}</description>
+  <description>Spring Boot starter that exposes the REST API of the process engine.</description>
   <dependencies>
     <dependency>
       <groupId>${project.groupId}</groupId>

@@ -9,7 +9,7 @@
   <artifactId>operaton-bpm-spring-boot-starter-qa</artifactId>
   <packaging>pom</packaging>
   <name>Operaton - Spring Boot Starter - QA - Root POM</name>
-  <description>${project.name}</description>
+  <description>Aggregator for the integration tests of the Spring Boot starters.</description>
   <properties>
     <deploy.skip>true</deploy.skip>
   </properties>

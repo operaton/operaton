@@ -93,8 +93,8 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
   CaseDefinitionQuery caseDefinitionVersion(Integer caseDefinitionVersion);
 
   /**
-   * Only select the case definitions which are the latest deployed, that is,
-   * which have the highest version number for their key.
+   * Only select the case definitions which are the latest deployed (i.e.
+   * which have the highest version number for their key).
    *
    * <p>
    * Used without any other criteria, the query returns the latest versions of all deployed case definitions.

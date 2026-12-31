@@ -18,7 +18,7 @@ package org.operaton.bpm.engine.repository;
 
 /**
  * Container of {@link DecisionDefinition}s which belong to the same decision
- * requirements graph, that is, to the same DMN resource.
+ * requirements graph (i.e. DMN resource).
  *
  * <p>A decision requirements definition is only created for a DMN resource that contains more than one
  * decision. Decision requirements definitions are found with a {@link DecisionRequirementsDefinitionQuery} or

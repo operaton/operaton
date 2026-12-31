@@ -127,8 +127,8 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
   ProcessDefinitionQuery processDefinitionVersion(Integer processDefinitionVersion);
 
   /**
-   * Only select the process definitions which are the latest deployed, that is,
-   * which have the highest version number for their key.
+   * Only select the process definitions which are the latest deployed (i.e.
+   * which have the highest version number for their key).
    *
    * <p>
    * Used without any other criteria, the query returns the latest versions of all the deployed process

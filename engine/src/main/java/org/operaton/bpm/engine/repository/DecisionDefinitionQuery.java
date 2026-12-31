@@ -109,8 +109,8 @@ public interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, 
   DecisionDefinitionQuery decisionDefinitionVersion(Integer decisionDefinitionVersion);
 
   /**
-   * Only select the decision definitions which are the latest deployed, that is,
-   * which have the highest version number for their key.
+   * Only select the decision definitions which are the latest deployed (i.e.
+   * which have the highest version number for their key).
    *
    * <p>
    * Used without any other criteria, the query returns the latest versions of all deployed decision

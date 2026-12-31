@@ -33,7 +33,7 @@ import org.operaton.bpm.engine.repository.Deployment;
 public interface ProcessApplicationRegistration {
 
   /**
-   * @return the id of the {@link Deployment} for which the registration was created
+   * @return the ids of the {@link Deployment deployments} for which the registration was created
    */
   Set<String> getDeploymentIds();
 

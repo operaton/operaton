@@ -28,6 +28,15 @@ import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
 
+/**
+ * Common base of the process applications that are deployed as a session bean. Extend
+ * {@link JakartaEjbProcessApplication} instead of this class.
+ *
+ * <p>The {@link #getReference() reference} of such a process application wraps a proxy of the session bean, so
+ * that the process engine enters the process application through the EJB container. Without a name in the
+ * {@link org.operaton.bpm.application.ProcessApplication} annotation, the name is the application name from
+ * JNDI, followed by a slash and the module name if the two differ.</p>
+ */
 public abstract class AbstractEjbProcessApplication extends AbstractProcessApplication {
 
   private static final ProcessApplicationLogger LOG = ProcessEngineLogger.PROCESS_APPLICATION_LOGGER;

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.core.instance.CoreExecution;
 import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
 
@@ -23,7 +26,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.DeploymentEntity;
  * @author Roman Smirnov
  * @author Daniel Meyer
  */
-public abstract class CoreExecutionContext<T extends CoreExecution> {
+public abstract @NullMarked class CoreExecutionContext<T extends CoreExecution> {
 
   protected T execution;
 
@@ -35,9 +38,9 @@ public abstract class CoreExecutionContext<T extends CoreExecution> {
     return execution;
   }
 
-  protected abstract String getDeploymentId();
+  protected abstract @Nullable String getDeploymentId();
 
-  public DeploymentEntity getDeployment() {
+  public @Nullable DeploymentEntity getDeployment() {
     return Context
       .getCommandContext()
       .getDeploymentManager()

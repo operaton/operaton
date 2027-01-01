@@ -18,13 +18,16 @@ package org.operaton.bpm.engine.impl.management;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Represents an interface for the purge reporting.
  * Contains all information of the data which is deleted during the purge.
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface PurgeReporting<T> {
+public @NullMarked interface PurgeReporting<T> {
 
   /**
    * Adds the key value pair as report information to the current purge report.
@@ -54,7 +57,7 @@ public interface PurgeReporting<T> {
    * @param key the key which exist in the current report
    * @return the corresponding value
    */
-  T getReportValue(String key);
+  @Nullable T getReportValue(String key);
 
   /**
    * Returns true if the key is present in the current report.

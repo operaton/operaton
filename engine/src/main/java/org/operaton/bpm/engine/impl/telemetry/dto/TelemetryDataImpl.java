@@ -16,15 +16,18 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.util.JsonUtil;
 import org.operaton.bpm.engine.telemetry.TelemetryData;
 
-public class TelemetryDataImpl implements TelemetryData {
+public @NullMarked class TelemetryDataImpl implements TelemetryData {
 
-  protected String installation;
+  protected @Nullable String installation;
   protected ProductImpl product;
 
-  public TelemetryDataImpl(String installation, ProductImpl product) {
+  public TelemetryDataImpl(@Nullable String installation, ProductImpl product) {
     this.installation = installation;
     this.product = product;
   }
@@ -34,11 +37,11 @@ public class TelemetryDataImpl implements TelemetryData {
   }
 
   @Override
-  public String getInstallation() {
+  public @Nullable String getInstallation() {
     return installation;
   }
 
-  public void setInstallation(String installation) {
+  public void setInstallation(@Nullable String installation) {
     this.installation = installation;
   }
 

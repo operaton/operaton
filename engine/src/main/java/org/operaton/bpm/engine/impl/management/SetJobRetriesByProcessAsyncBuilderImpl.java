@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.management;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -30,17 +33,17 @@ import org.operaton.bpm.engine.runtime.ProcessInstanceQuery;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class SetJobRetriesByProcessAsyncBuilderImpl implements SetJobRetriesByProcessAsyncBuilder {
+public @NullMarked class SetJobRetriesByProcessAsyncBuilderImpl implements SetJobRetriesByProcessAsyncBuilder {
 
   protected static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
   protected final CommandExecutor commandExecutor;
 
-  protected List<String> processInstanceIds;
-  protected ProcessInstanceQuery processInstanceQuery;
-  protected HistoricProcessInstanceQuery historicProcessInstanceQuery;
+  protected @Nullable List<String> processInstanceIds;
+  protected @Nullable ProcessInstanceQuery processInstanceQuery;
+  protected @Nullable HistoricProcessInstanceQuery historicProcessInstanceQuery;
   protected Integer retries;
-  protected Date dueDate;
+  protected @Nullable Date dueDate;
   protected boolean isDueDateSet;
 
   public SetJobRetriesByProcessAsyncBuilderImpl(CommandExecutor commandExecutor, int retries) {
@@ -49,25 +52,25 @@ public class SetJobRetriesByProcessAsyncBuilderImpl implements SetJobRetriesByPr
   }
 
   @Override
-  public SetJobRetriesByProcessAsyncBuilder processInstanceIds(List<String> processInstanceIds) {
+  public SetJobRetriesByProcessAsyncBuilder processInstanceIds(@Nullable List<String> processInstanceIds) {
     this.processInstanceIds = processInstanceIds;
     return this;
   }
 
   @Override
-  public SetJobRetriesByProcessAsyncBuilder processInstanceQuery(ProcessInstanceQuery query) {
+  public SetJobRetriesByProcessAsyncBuilder processInstanceQuery(@Nullable ProcessInstanceQuery query) {
     this.processInstanceQuery = query;
     return this;
   }
 
   @Override
-  public SetJobRetriesByProcessAsyncBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery query) {
+  public SetJobRetriesByProcessAsyncBuilder historicProcessInstanceQuery(@Nullable HistoricProcessInstanceQuery query) {
     this.historicProcessInstanceQuery = query;
     return this;
   }
 
   @Override
-  public SetJobRetriesByProcessAsyncBuilder dueDate(Date dueDate) {
+  public SetJobRetriesByProcessAsyncBuilder dueDate(@Nullable Date dueDate) {
     this.dueDate = dueDate;
     isDueDateSet = true;
     return this;

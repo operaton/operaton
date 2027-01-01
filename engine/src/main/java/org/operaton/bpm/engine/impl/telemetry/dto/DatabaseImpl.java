@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.telemetry.Database;
 
-public class DatabaseImpl implements Database {
+public @NullUnmarked class DatabaseImpl implements Database {
 
   protected String vendor;
   protected String version;

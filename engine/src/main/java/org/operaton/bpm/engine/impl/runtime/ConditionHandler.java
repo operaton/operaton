@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.impl.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 
 /**
  * @author Yana.Vasileva
  *
  */
-public interface ConditionHandler {
+public @NullMarked interface ConditionHandler {
 
   /**
    * Evaluates conditions of process definition with a conditional start event

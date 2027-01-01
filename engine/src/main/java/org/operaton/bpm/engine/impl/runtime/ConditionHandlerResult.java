@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.impl.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 
-public class ConditionHandlerResult {
+public @NullMarked class ConditionHandlerResult {
   private ProcessDefinitionEntity processDefinition;
   private ActivityImpl activity;
 

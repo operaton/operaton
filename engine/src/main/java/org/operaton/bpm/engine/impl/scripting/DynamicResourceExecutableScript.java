@@ -45,7 +45,7 @@ public @NullMarked class DynamicResourceExecutableScript extends DynamicExecutab
     return ResourceUtil.loadResourceContent(scriptPath, getDeployment());
   }
 
-  protected DeploymentEntity getDeployment() {
+  protected @Nullable DeploymentEntity getDeployment() {
     BpmnExecutionContext executionContext = Context.getBpmnExecutionContext();
     requireNonNull(executionContext);
     return executionContext.getDeployment();

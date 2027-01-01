@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.context;
 
 import java.util.concurrent.Callable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
 
 /**
@@ -29,7 +32,7 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  * @author Daniel Meyer
  *
  */
-public class ProcessApplicationClassloaderInterceptor<T> implements Callable<T> {
+public @NullMarked class ProcessApplicationClassloaderInterceptor<T extends @Nullable Object> implements Callable<T> {
 
   private static final ThreadLocal<ClassLoader> PA_CLASSLOADER = new ThreadLocal<>();
 
@@ -54,7 +57,7 @@ public class ProcessApplicationClassloaderInterceptor<T> implements Callable<T> 
     }
   }
 
-  public static ClassLoader getProcessApplicationClassLoader() {
+  public static @Nullable ClassLoader getProcessApplicationClassLoader() {
     return PA_CLASSLOADER.get();
   }
 

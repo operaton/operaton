@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.telemetry.Jdk;
 
-public class JdkImpl implements Jdk {
+public @NullUnmarked class JdkImpl implements Jdk {
 
   protected String version;
   protected String vendor;

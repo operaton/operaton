@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.management;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.cmd.CommandLogger;
@@ -30,16 +33,16 @@ import org.operaton.bpm.engine.runtime.JobQuery;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
-public class SetJobRetriesByJobsAsyncBuilderImpl implements SetJobRetriesByJobsAsyncBuilder {
+public @NullMarked class SetJobRetriesByJobsAsyncBuilderImpl implements SetJobRetriesByJobsAsyncBuilder {
 
   protected static final CommandLogger LOG = ProcessEngineLogger.CMD_LOGGER;
 
   protected final CommandExecutor commandExecutor;
 
-  protected List<String> jobIds;
-  protected JobQuery jobQuery;
+  protected @Nullable List<String> jobIds;
+  protected @Nullable JobQuery jobQuery;
   protected Integer retries;
-  protected Date dueDate;
+  protected @Nullable Date dueDate;
   protected boolean isDueDateSet;
 
   public SetJobRetriesByJobsAsyncBuilderImpl(CommandExecutor commandExecutor, int retries) {
@@ -48,19 +51,19 @@ public class SetJobRetriesByJobsAsyncBuilderImpl implements SetJobRetriesByJobsA
   }
 
   @Override
-  public SetJobRetriesByJobsAsyncBuilder jobQuery(JobQuery query) {
+  public SetJobRetriesByJobsAsyncBuilder jobQuery(@Nullable JobQuery query) {
     this.jobQuery = query;
     return this;
   }
 
   @Override
-  public SetJobRetriesByJobsAsyncBuilder jobIds(List<String> jobIds) {
+  public SetJobRetriesByJobsAsyncBuilder jobIds(@Nullable List<String> jobIds) {
     this.jobIds = jobIds;
     return this;
   }
 
   @Override
-  public SetJobRetriesAsyncBuilder dueDate(Date dueDate) {
+  public SetJobRetriesAsyncBuilder dueDate(@Nullable Date dueDate) {
     this.dueDate = dueDate;
     isDueDateSet = true;
     return this;

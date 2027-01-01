@@ -242,7 +242,7 @@ public @NullMarked class DeploymentManager extends AbstractManager {
     return null;
   }
 
-  public @Nullable DeploymentEntity findDeploymentById(String deploymentId) {
+  public @Nullable DeploymentEntity findDeploymentById(@Nullable String deploymentId) {
     return getDbEntityManager().selectById(DeploymentEntity.class, deploymentId);
   }
 

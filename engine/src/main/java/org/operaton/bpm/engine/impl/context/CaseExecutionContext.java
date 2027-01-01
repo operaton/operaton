@@ -16,30 +16,35 @@
  */
 package org.operaton.bpm.engine.impl.context;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.entity.repository.CaseDefinitionEntity;
 import org.operaton.bpm.engine.impl.cmmn.entity.runtime.CaseExecutionEntity;
+
+import static java.util.Objects.requireNonNull;
 
 /**
  * @author Roman Smirnov
  * @author Daniel Meyer
  */
-public class CaseExecutionContext extends CoreExecutionContext<CaseExecutionEntity>{
+public @NullMarked class CaseExecutionContext extends CoreExecutionContext<CaseExecutionEntity>{
 
   public CaseExecutionContext(CaseExecutionEntity execution) {
     super(execution);
   }
 
-  public CaseExecutionEntity getCaseInstance() {
+  public @Nullable CaseExecutionEntity getCaseInstance() {
     return execution.getCaseInstance();
   }
 
-  public CaseDefinitionEntity getCaseDefinition() {
+  public @Nullable CaseDefinitionEntity getCaseDefinition() {
     return (CaseDefinitionEntity) execution.getCaseDefinition();
   }
 
   @Override
-  protected String getDeploymentId() {
-    return getCaseDefinition().getDeploymentId();
+  protected @Nullable String getDeploymentId() {
+    return requireNonNull(getCaseDefinition()).getDeploymentId();
   }
 
 }

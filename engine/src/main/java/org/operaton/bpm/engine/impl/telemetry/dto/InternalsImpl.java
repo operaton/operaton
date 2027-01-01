@@ -23,12 +23,14 @@ import java.util.Map;
 import java.util.Set;
 
 import com.google.gson.annotations.SerializedName;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.telemetry.Command;
 import org.operaton.bpm.engine.telemetry.Internals;
 import org.operaton.bpm.engine.telemetry.Metric;
 
-public class InternalsImpl implements Internals {
+public @NullUnmarked class InternalsImpl implements Internals {
 
   public static final String SERIALIZED_APPLICATION_SERVER = "application-server";
   public static final String SERIALIZED_OPERATON_INTEGRATION = "operaton-integration";
@@ -60,7 +62,7 @@ public class InternalsImpl implements Internals {
     this.operatonIntegration = new HashSet<>();
   }
 
-  public InternalsImpl(InternalsImpl internals) {
+  public InternalsImpl(@NonNull InternalsImpl internals) {
     this(internals.database, internals.applicationServer, internals.jdk);
     this.operatonIntegration = internals.operatonIntegration == null ? null : new HashSet<>(internals.getOperatonIntegration());
     this.commands = new HashMap<>(internals.getCommands());
@@ -105,7 +107,7 @@ public class InternalsImpl implements Internals {
     this.commands = commands;
   }
 
-  public void putCommand(String commandName, int count) {
+  public void putCommand(@NonNull String commandName, int count) {
     if (commands == null) {
       commands = new HashMap<>();
     }
@@ -122,7 +124,7 @@ public class InternalsImpl implements Internals {
     this.metrics = metrics;
   }
 
-  public void putMetric(String metricName, int count) {
+  public void putMetric(@NonNull String metricName, int count) {
     if (metrics == null) {
       metrics = new HashMap<>();
     }
@@ -130,7 +132,7 @@ public class InternalsImpl implements Internals {
     metrics.put(metricName, new MetricImpl(count));
   }
 
-  public void mergeDynamicData(InternalsImpl other) {
+  public void mergeDynamicData(@NonNull InternalsImpl other) {
     this.commands = other.commands;
     this.metrics = other.metrics;
   }

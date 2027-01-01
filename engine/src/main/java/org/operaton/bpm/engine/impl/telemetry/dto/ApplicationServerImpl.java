@@ -16,11 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.telemetry.ApplicationServer;
 
 import static org.operaton.bpm.engine.impl.util.ParseUtil.parseServerVendor;
 
-public class ApplicationServerImpl implements ApplicationServer {
+public @NullUnmarked class ApplicationServerImpl implements ApplicationServer {
 
   protected String vendor;
   protected String version;
@@ -30,7 +33,7 @@ public class ApplicationServerImpl implements ApplicationServer {
     this.version = version;
   }
 
-  public ApplicationServerImpl(String version) {
+  public ApplicationServerImpl(@NonNull String version) {
     this.vendor = parseServerVendor(version);
     this.version = version;
   }

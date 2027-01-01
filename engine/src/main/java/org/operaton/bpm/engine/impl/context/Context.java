@@ -21,10 +21,10 @@ import java.util.Deque;
 import java.util.Optional;
 import java.util.concurrent.Callable;
 
-import org.jspecify.annotations.NonNull;
-import org.operaton.bpm.application.InvocationContext;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.application.InvocationContext;
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.application.ProcessApplicationUnavailableException;
@@ -45,7 +45,7 @@ import org.operaton.bpm.engine.impl.util.EnsureUtil;
  * @author Daniel Meyer
  * @author Thorben Lindhauer
  */
-public final class Context {
+public final @NullMarked class Context {
   private static final ThreadLocal<Deque<CommandContext>> commandContextThreadLocal = new ThreadLocal<>();
 
   private static final ThreadLocal<Deque<CommandInvocationContext>> commandInvocationContextThreadLocal = new ThreadLocal<>();
@@ -92,12 +92,12 @@ public final class Context {
    * @return the current command context
    * @throws IllegalStateException if no command context is active
    */
-  public static @NonNull CommandContext getCommandContext() {
+  public static CommandContext getCommandContext() {
     return EnsureUtil.ensureActiveCommandContext(findCommandContext().orElse(null));
   }
 
 
-  public static void setCommandContext(@NonNull CommandContext commandContext) {
+  public static void setCommandContext(CommandContext commandContext) {
     getStack(commandContextThreadLocal).push(commandContext);
   }
 
@@ -168,7 +168,7 @@ public final class Context {
    * @return the current process engine configuration
    * @throws IllegalStateException if no process engine configuration is active
    */
-  public static @NonNull ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
+  public static ProcessEngineConfigurationImpl getProcessEngineConfiguration() {
     Optional<ProcessEngineConfigurationImpl> processEngineConfiguration = findProcessEngineConfiguration();
     if (processEngineConfiguration.isEmpty()) {
       throw new IllegalStateException("No process engine configuration active on thread " + Thread.currentThread());
@@ -265,11 +265,11 @@ public final class Context {
    * Use {@link #executeWithinProcessApplication(Callable, ProcessApplicationReference, InvocationContext)}
    * instead if an {@link InvocationContext} is available.
    */
-  public static <T> @Nullable T executeWithinProcessApplication(Callable<T> callback, ProcessApplicationReference processApplicationReference) {
+  public static <T extends @Nullable Object> @Nullable T executeWithinProcessApplication(Callable<T> callback, ProcessApplicationReference processApplicationReference) {
     return executeWithinProcessApplication(callback, processApplicationReference, null);
   }
 
-  public static <T> @Nullable T executeWithinProcessApplication(Callable<T> callback, ProcessApplicationReference processApplicationReference, InvocationContext invocationContext) {
+  public static <T extends @Nullable Object> @Nullable T executeWithinProcessApplication(Callable<T> callback, ProcessApplicationReference processApplicationReference, @Nullable InvocationContext invocationContext) {
     String paName = processApplicationReference.getName();
     try {
       ProcessApplicationInterface processApplication = processApplicationReference.getProcessApplication();
@@ -281,7 +281,7 @@ public final class Context {
     }
   }
 
-  private static <T> @Nullable T executeWrappedCallback(Callable<T> callback, InvocationContext invocationContext,
+  private static <T extends @Nullable Object> @Nullable T executeWrappedCallback(Callable<T> callback, @Nullable InvocationContext invocationContext,
       ProcessApplicationInterface processApplication) {
     try {
       // wrap callback

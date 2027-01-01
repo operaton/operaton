@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.telemetry.dto;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.telemetry.Metric;
 
-public class MetricImpl implements Metric {
+public @NullMarked class MetricImpl implements Metric {
 
   protected long count;
 

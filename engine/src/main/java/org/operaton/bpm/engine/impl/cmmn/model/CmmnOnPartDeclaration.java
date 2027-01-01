@@ -19,42 +19,42 @@ package org.operaton.bpm.engine.impl.cmmn.model;
 import java.io.Serial;
 import java.io.Serializable;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 /**
  * @author Roman Smirnov
  *
  */
-public @NullMarked class CmmnOnPartDeclaration implements Serializable {
+public @NullUnmarked class CmmnOnPartDeclaration implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected @Nullable String standardEvent;
-  protected @Nullable CmmnActivity source;
-  protected @Nullable CmmnSentryDeclaration sentry;
+  protected String standardEvent;
+  protected CmmnActivity source;
+  protected CmmnSentryDeclaration sentry;
 
-  public @Nullable String getStandardEvent() {
+  public String getStandardEvent() {
     return standardEvent;
   }
 
-  public void setStandardEvent(String standardEvent) {
+  public void setStandardEvent(@NonNull String standardEvent) {
     this.standardEvent = standardEvent;
   }
 
-  public @Nullable CmmnActivity getSource() {
+  public CmmnActivity getSource() {
     return source;
   }
 
-  public void setSource(CmmnActivity source) {
+  public void setSource(@NonNull CmmnActivity source) {
     this.source = source;
   }
 
-  public @Nullable CmmnSentryDeclaration getSentry() {
+  public CmmnSentryDeclaration getSentry() {
     return sentry;
   }
 
-  public void setSentry(@Nullable CmmnSentryDeclaration sentry) {
+  public void setSentry(CmmnSentryDeclaration sentry) {
     this.sentry = sentry;
   }
 

@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.migration.instance.parser;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.jobexecutor.AsyncContinuationJobHandler;
 import org.operaton.bpm.engine.impl.migration.instance.MigratingActivityInstance;
@@ -34,7 +36,7 @@ import org.operaton.bpm.engine.runtime.TransitionInstance;
  * @author Thorben Lindhauer
  *
  */
-public class TransitionInstanceHandler implements MigratingInstanceParseHandler<TransitionInstance> {
+public @NullMarked class TransitionInstanceHandler implements MigratingInstanceParseHandler<TransitionInstance> {
 
   @Override
   public void handle(MigratingInstanceParseContext parseContext, TransitionInstance transitionInstance) {

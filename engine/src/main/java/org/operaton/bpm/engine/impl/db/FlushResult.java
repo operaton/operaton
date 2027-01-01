@@ -19,9 +19,11 @@ package org.operaton.bpm.engine.impl.db;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.db.entitymanager.operation.DbOperation;
 
-public class FlushResult {
+public @NullMarked class FlushResult {
 
   protected List<DbOperation> failedOperations;
   protected List<DbOperation> remainingOperations;

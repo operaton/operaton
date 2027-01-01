@@ -32,7 +32,7 @@ import org.joda.time.DateTime;
 
 import org.operaton.bpm.application.PostDeploy;
 import org.operaton.bpm.application.ProcessApplication;
-import org.operaton.bpm.application.impl.ServletProcessApplication;
+import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
 import org.operaton.bpm.engine.AuthorizationService;
 import org.operaton.bpm.engine.CaseService;
 import org.operaton.bpm.engine.ExternalTaskService;
@@ -70,7 +70,7 @@ import static org.operaton.bpm.engine.variable.Variables.fileValue;
  * @author nico.rehwaldt
  */
 @ProcessApplication("operaton-test-processes")
-public class DevProcessApplication extends ServletProcessApplication {
+public class DevProcessApplication extends JakartaServletProcessApplication {
 
   private static final Logger LOGGER = Logger.getLogger(DevProcessApplication.class.getName());
 

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.bpmn.parser.EventSubscriptionDeclaration;
 import org.operaton.bpm.engine.impl.migration.MigrationLogger;
@@ -24,21 +27,21 @@ import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
-public class MigratingEventSubscriptionInstance implements MigratingInstance, RemovingInstance, EmergingInstance {
+public @NullMarked class MigratingEventSubscriptionInstance implements MigratingInstance, RemovingInstance, EmergingInstance {
 
   public static final MigrationLogger MIGRATION_LOGGER = ProcessEngineLogger.MIGRATION_LOGGER;
 
-  protected EventSubscriptionEntity eventSubscriptionEntity;
-  protected ScopeImpl targetScope;
+  protected @Nullable EventSubscriptionEntity eventSubscriptionEntity;
+  protected @Nullable ScopeImpl targetScope;
   protected boolean updateEvent;
-  protected EventSubscriptionDeclaration targetDeclaration;
+  protected @Nullable EventSubscriptionDeclaration targetDeclaration;
 
-  protected EventSubscriptionDeclaration eventSubscriptionDeclaration;
+  protected @Nullable EventSubscriptionDeclaration eventSubscriptionDeclaration;
 
   public MigratingEventSubscriptionInstance(EventSubscriptionEntity eventSubscriptionEntity,
-      ScopeImpl targetScope,
+      @Nullable ScopeImpl targetScope,
       boolean updateEvent,
-      EventSubscriptionDeclaration targetDeclaration) {
+      @Nullable EventSubscriptionDeclaration targetDeclaration) {
     this.eventSubscriptionEntity = eventSubscriptionEntity;
     this.targetScope = targetScope;
     this.updateEvent = updateEvent;

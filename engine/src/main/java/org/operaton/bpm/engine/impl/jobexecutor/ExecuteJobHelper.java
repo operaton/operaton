@@ -16,7 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.OptimisticLockingException;
@@ -29,7 +29,7 @@ import org.operaton.bpm.engine.impl.interceptor.ProcessDataContext;
 
 import static java.util.Objects.requireNonNull;
 
-public final class ExecuteJobHelper {
+public final @NullMarked class ExecuteJobHelper {
 
   private static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 
@@ -43,7 +43,7 @@ public final class ExecuteJobHelper {
     return loggingHandler;
   }
 
-  public static void setLoggingHandler(@NonNull ExceptionLoggingHandler loggingHandler) {
+  public static void setLoggingHandler(ExceptionLoggingHandler loggingHandler) {
     ExecuteJobHelper.loggingHandler = requireNonNull(loggingHandler);
   }
 

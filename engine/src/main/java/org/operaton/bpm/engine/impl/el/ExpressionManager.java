@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.el;
 
 import java.lang.reflect.Method;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * <p>
  * Central manager for all expressions.
@@ -31,7 +33,7 @@ import java.lang.reflect.Method;
  * expressions.
  * </p>
  */
-public interface ExpressionManager {
+public @NullMarked interface ExpressionManager {
 
   /**
    * @param expression

@@ -20,9 +20,10 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParse;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParse;
 import org.operaton.bpm.engine.impl.form.handler.DefaultFormHandler;
 import org.operaton.bpm.engine.impl.util.xml.Element;
 
@@ -30,7 +31,7 @@ import org.operaton.bpm.engine.impl.util.xml.Element;
 /**
  * @author Tom Baeyens
  */
-public class FormTypes {
+public @NullMarked class FormTypes {
 
   protected Map<String, AbstractFormFieldType> formTypes = new HashMap<>();
 
@@ -38,7 +39,7 @@ public class FormTypes {
     formTypes.put(formType.getName(), formType);
   }
 
-  public AbstractFormFieldType parseFormPropertyType(Element formFieldElement, BpmnParse bpmnParse) {
+  public @Nullable AbstractFormFieldType parseFormPropertyType(Element formFieldElement, BpmnParse bpmnParse) {
     AbstractFormFieldType formType = null;
 
     String typeText = formFieldElement.attribute("type");
@@ -53,7 +54,7 @@ public class FormTypes {
 
     } else if ("enum".equals(typeText)) {
       // ACT-1023: Using linked hashmap to preserve the order in which the entries are defined
-      Map<String, String> values = new LinkedHashMap<>();
+      Map<@Nullable String, @Nullable String> values = new LinkedHashMap<>();
       for (Element valueElement: formFieldElement.elementsNS(BpmnParse.OPERATON_BPMN_EXTENSIONS_NS,"value")) {
         String valueId = valueElement.attribute("id");
         String valueName = valueElement.attribute("name");

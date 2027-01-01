@@ -20,6 +20,8 @@ import jakarta.el.ELContext;
 import jakarta.el.ELResolver;
 import jakarta.el.FunctionMapper;
 import jakarta.el.VariableMapper;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 
@@ -29,29 +31,29 @@ import org.jspecify.annotations.Nullable;
  * @author Joram Barrez
  * @author Daniel Meyer
  */
-public class ProcessEngineElContext extends ELContext {
+public @NullMarked class ProcessEngineElContext extends ELContext {
 
-  protected ELResolver elResolver;
+  protected @Nullable ELResolver elResolver;
 
-  protected FunctionMapper functionMapper;
+  protected @Nullable FunctionMapper functionMapper;
 
-  public ProcessEngineElContext(FunctionMapper functionMapper, ELResolver elResolver) {
+  public ProcessEngineElContext(@Nullable FunctionMapper functionMapper, @Nullable ELResolver elResolver) {
     this(functionMapper);
     this.elResolver = elResolver;
   }
 
 
-  public ProcessEngineElContext(FunctionMapper functionMapper) {
+  public ProcessEngineElContext(@Nullable FunctionMapper functionMapper) {
     this.functionMapper = functionMapper;
   }
 
   @Override
-  public ELResolver getELResolver() {
+  public @Nullable ELResolver getELResolver() {
     return elResolver;
   }
 
   @Override
-  public FunctionMapper getFunctionMapper() {
+  public @Nullable FunctionMapper getFunctionMapper() {
     return functionMapper;
   }
 

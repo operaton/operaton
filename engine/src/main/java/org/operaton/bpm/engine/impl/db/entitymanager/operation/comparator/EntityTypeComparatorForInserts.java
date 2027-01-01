@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.db.entitymanager.operation.comparator;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Daniel Meyer
  *
  */
-public class EntityTypeComparatorForInserts extends EntityTypeComparatorForModifications {
+public @NullMarked class EntityTypeComparatorForInserts extends EntityTypeComparatorForModifications {
 
   @Override
   public int compare(Class<?> firstEntityType, Class<?> secondEntityType) {

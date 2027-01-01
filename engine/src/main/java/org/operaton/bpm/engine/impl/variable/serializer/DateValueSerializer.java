@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.variable.serializer;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.operaton.bpm.engine.variable.type.ValueType;
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.variable.value.DateValue;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class DateValueSerializer extends PrimitiveValueSerializer<DateValue> {
+public @NullMarked class DateValueSerializer extends PrimitiveValueSerializer<DateValue> {
 
   public DateValueSerializer() {
     super(ValueType.DATE);

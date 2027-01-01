@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.db;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngines;
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 /**
  * @author Tom Baeyens
  */
-public class DbSchemaPrune {
+public @NullMarked class DbSchemaPrune {
 
   public static void main(String[] args) {
     ProcessEngineImpl processEngine = (ProcessEngineImpl) ProcessEngines.getDefaultProcessEngine();

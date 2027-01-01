@@ -64,16 +64,16 @@
           </configuration>
         </plugin>
         <plugin>
-          <groupId>org.eclipse.jetty</groupId>
-          <artifactId>jetty-maven-plugin</artifactId>
+          <groupId>org.eclipse.jetty.ee11</groupId>
+          <artifactId>jetty-ee11-maven-plugin</artifactId>
           <configuration>
-            <webAppConfig>
+            <webApp>
               <contextPath>/operaton</contextPath>
               <resourceBases>
                 <resourceBase>${project.basedir}/src/main/webapp</resourceBase>
                 <resourceBase>${project.basedir}/src/develop/webapp</resourceBase>
               </resourceBases>
-            </webAppConfig>
+            </webApp>
           </configuration>
         </plugin>
       </plugins>

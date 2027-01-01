@@ -16,25 +16,28 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ByteArrayEntity;
 
 /**
  * @author Askar Akhmerov
  */
-public class BatchJobContext {
-  public BatchJobContext(BatchEntity batchEntity, ByteArrayEntity configuration) {
+public @NullMarked class BatchJobContext {
+  public BatchJobContext(@Nullable BatchEntity batchEntity, ByteArrayEntity configuration) {
     this.batch = batchEntity;
     this.configuration = configuration;
   }
 
-  protected BatchEntity batch;
+  protected @Nullable BatchEntity batch;
   protected ByteArrayEntity configuration;
 
-  public BatchEntity getBatch() {
+  public @Nullable BatchEntity getBatch() {
     return batch;
   }
 
-  public void setBatch(BatchEntity batch) {
+  public void setBatch(@Nullable BatchEntity batch) {
     this.batch = batch;
   }
 

@@ -16,15 +16,18 @@
  */
 package org.operaton.bpm.engine.impl.el;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.BaseDelegateExecution;
 import org.operaton.bpm.engine.delegate.VariableScope;
 
 /**
  * @author Frederik Heremans
  */
-public interface Expression extends org.operaton.bpm.engine.delegate.Expression {
+public @NullMarked interface Expression extends org.operaton.bpm.engine.delegate.Expression {
 
-  Object getValue(VariableScope variableScope, BaseDelegateExecution contextExecution);
+  @Nullable Object getValue(@Nullable VariableScope variableScope, @Nullable BaseDelegateExecution contextExecution);
 
-  void setValue(Object value, VariableScope variableScope, BaseDelegateExecution contextExecution);
+  void setValue(@Nullable Object value, @Nullable VariableScope variableScope, @Nullable BaseDelegateExecution contextExecution);
 }

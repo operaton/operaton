@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.scripting;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.ScriptEvaluationException;
 import org.operaton.bpm.engine.delegate.DelegateExecution;
@@ -33,7 +35,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  *
  * @author Sebastian Menski
  */
-public class ScriptCondition implements Condition {
+public @NullMarked class ScriptCondition implements Condition {
 
   protected final ExecutableScript script;
 

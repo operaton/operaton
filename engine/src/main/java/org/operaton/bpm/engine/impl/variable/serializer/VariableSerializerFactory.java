@@ -16,15 +16,18 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface VariableSerializerFactory {
+public @NullMarked interface VariableSerializerFactory {
 
-  TypedValueSerializer<?> getSerializer(String serializerName);
+  @Nullable TypedValueSerializer<?> getSerializer(String serializerName);
 
-  TypedValueSerializer<?> getSerializer(TypedValue value);
+  @Nullable TypedValueSerializer<?> getSerializer(TypedValue value);
 }

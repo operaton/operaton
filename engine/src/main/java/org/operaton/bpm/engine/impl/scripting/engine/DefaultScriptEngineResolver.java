@@ -24,12 +24,13 @@ import javax.script.ScriptEngine;
 import javax.script.ScriptEngineFactory;
 import javax.script.ScriptEngineManager;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 
-public class DefaultScriptEngineResolver implements ScriptEngineResolver {
+public @NullMarked class DefaultScriptEngineResolver implements ScriptEngineResolver {
 
   protected final ScriptEngineManager scriptEngineManager;
 
@@ -78,7 +79,7 @@ public class DefaultScriptEngineResolver implements ScriptEngineResolver {
     return scriptEngine;
   }
 
-  protected ScriptEngine getScriptEngine(String language) {
+  protected @Nullable ScriptEngine getScriptEngine(String language) {
     ScriptEngine scriptEngine;
     if (ScriptingEngines.JAVASCRIPT_SCRIPTING_LANGUAGE.equalsIgnoreCase(language) ||
         ScriptingEngines.ECMASCRIPT_SCRIPTING_LANGUAGE.equalsIgnoreCase(language)) {
@@ -93,7 +94,7 @@ public class DefaultScriptEngineResolver implements ScriptEngineResolver {
     return scriptEngine;
   }
 
-  protected ScriptEngine getJavaScriptScriptEngine(String language) {
+  protected @Nullable ScriptEngine getJavaScriptScriptEngine(String language) {
     ScriptEngine scriptEngine;
     ProcessEngineConfigurationImpl config = Context.getProcessEngineConfiguration();
     if (config != null && config.getScriptEngineNameJavaScript() != null) {

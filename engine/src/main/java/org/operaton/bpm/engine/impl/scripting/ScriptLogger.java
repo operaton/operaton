@@ -16,13 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.scripting;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
 /**
  * @author Daniel Meyer
  *
  */
-public class ScriptLogger extends ProcessEngineLogger {
+public @NullMarked class ScriptLogger extends ProcessEngineLogger {
 
   public void debugEvaluatingCompiledScript(String language) {
     logDebug(
@@ -34,7 +37,7 @@ public class ScriptLogger extends ProcessEngineLogger {
         "002", "Compiled script using {} script language", language);
   }
 
-  public void debugEvaluatingNonCompiledScript(String scriptSource) {
+  public void debugEvaluatingNonCompiledScript(@Nullable String scriptSource) {
     logDebug(
         "001", "Evaluating non-compiled script {}", scriptSource);
   }

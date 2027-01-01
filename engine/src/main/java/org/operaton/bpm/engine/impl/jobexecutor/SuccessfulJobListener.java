@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.interceptor.Command;
@@ -26,7 +27,7 @@ import org.operaton.bpm.engine.management.Metrics;
  * @author Thorben Lindhauer
  *
  */
-public class SuccessfulJobListener implements Command<Void> {
+public @NullMarked class SuccessfulJobListener implements Command<Void> {
 
   @Override
   public @Nullable Void execute(CommandContext commandContext) {

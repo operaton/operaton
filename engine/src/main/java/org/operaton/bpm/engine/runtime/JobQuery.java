@@ -82,7 +82,7 @@ public interface JobQuery extends Query<JobQuery, Job> {
   JobQuery duedateHigherThan(Date date);
 
   /** Only select jobs where the duedate is lower then the given date.
-   * @deprecated
+   * @deprecated Use {@link #duedateLowerThan(Date)} instead.
    */
   @Deprecated(since = "1.0")
   JobQuery duedateLowerThen(Date date);
@@ -94,7 +94,7 @@ public interface JobQuery extends Query<JobQuery, Job> {
   JobQuery duedateLowerThenOrEquals(Date date);
 
   /** Only select jobs where the duedate is higher then the given date.
-   * @deprecated
+   * @deprecated Use {@link #duedateHigherThan(Date)} instead.
    */
   @Deprecated(since = "1.0")
   JobQuery duedateHigherThen(Date date);

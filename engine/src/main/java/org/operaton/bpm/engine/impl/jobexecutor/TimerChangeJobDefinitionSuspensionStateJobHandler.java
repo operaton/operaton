@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.jobexecutor;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -30,7 +31,7 @@ import org.operaton.bpm.engine.impl.util.JsonUtil;
 /**
  * @author roman.smirnov
  */
-public abstract class TimerChangeJobDefinitionSuspensionStateJobHandler implements JobHandler<JobDefinitionSuspensionStateConfiguration> {
+public abstract @NullMarked class TimerChangeJobDefinitionSuspensionStateJobHandler implements JobHandler<JobDefinitionSuspensionStateConfiguration> {
 
   protected static final String JOB_HANDLER_CFG_BY = "by";
   protected static final String JOB_HANDLER_CFG_JOB_DEFINITION_ID = "jobDefinitionId";
@@ -41,7 +42,7 @@ public abstract class TimerChangeJobDefinitionSuspensionStateJobHandler implemen
   protected static final String JOB_HANDLER_CFG_INCLUDE_JOBS = "includeJobs";
 
   @Override
-  public void execute(JobDefinitionSuspensionStateConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(JobDefinitionSuspensionStateConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
     AbstractSetJobDefinitionStateCmd cmd = getCommand(configuration);
     cmd.disableLogUserOperation();
     cmd.execute(commandContext);
@@ -50,7 +51,7 @@ public abstract class TimerChangeJobDefinitionSuspensionStateJobHandler implemen
   protected abstract AbstractSetJobDefinitionStateCmd getCommand(JobDefinitionSuspensionStateConfiguration configuration);
 
   @Override
-  public JobDefinitionSuspensionStateConfiguration newConfiguration(String canonicalString) {
+  public JobDefinitionSuspensionStateConfiguration newConfiguration(@Nullable String canonicalString) {
     JsonObject jsonObject = JsonUtil.asObject(canonicalString);
 
     return JobDefinitionSuspensionStateConfiguration.fromJson(jsonObject);
@@ -58,13 +59,13 @@ public abstract class TimerChangeJobDefinitionSuspensionStateJobHandler implemen
 
   public static class JobDefinitionSuspensionStateConfiguration implements JobHandlerConfiguration {
 
-    protected String jobDefinitionId;
-    protected String processDefinitionKey;
-    protected String processDefinitionId;
+    protected @Nullable String jobDefinitionId;
+    protected @Nullable String processDefinitionKey;
+    protected @Nullable String processDefinitionId;
     protected boolean includeJobs;
     protected @Nullable String tenantId;
     protected boolean isTenantIdSet;
-    protected String by;
+    protected @Nullable String by;
 
     @Override
     public String toCanonicalString() {

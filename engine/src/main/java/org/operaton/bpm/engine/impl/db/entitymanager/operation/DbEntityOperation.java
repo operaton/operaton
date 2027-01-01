@@ -18,6 +18,10 @@ package org.operaton.bpm.engine.impl.db.entitymanager.operation;
 
 import java.util.Set;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.db.DbEntity;
 import org.operaton.bpm.engine.impl.util.ClassNameUtil;
 
@@ -27,16 +31,16 @@ import org.operaton.bpm.engine.impl.util.ClassNameUtil;
  * @author Daniel Meyer
  *
  */
-public class DbEntityOperation extends DbOperation {
+public @NullUnmarked class DbEntityOperation extends DbOperation {
 
   /**
    * The entity the operation is performed on.
    */
   protected DbEntity entity;
 
-  protected Set<String> flushRelevantEntityReferences;
+  protected @Nullable Set<String> flushRelevantEntityReferences;
 
-  protected DbOperation dependentOperation;
+  protected @Nullable DbOperation dependentOperation;
 
   @Override
   public void recycle() {
@@ -48,16 +52,16 @@ public class DbEntityOperation extends DbOperation {
     return entity;
   }
 
-  public void setEntity(DbEntity dbEntity) {
+  public void setEntity(@NonNull DbEntity dbEntity) {
     this.entityType = dbEntity.getClass();
     this.entity = dbEntity;
   }
 
-  public void setFlushRelevantEntityReferences(Set<String> flushRelevantEntityReferences) {
+  public void setFlushRelevantEntityReferences(@Nullable Set<String> flushRelevantEntityReferences) {
     this.flushRelevantEntityReferences = flushRelevantEntityReferences;
   }
 
-  public Set<String> getFlushRelevantEntityReferences() {
+  public @Nullable Set<String> getFlushRelevantEntityReferences() {
     return flushRelevantEntityReferences;
   }
 
@@ -70,7 +74,7 @@ public class DbEntityOperation extends DbOperation {
     dependentOperation = owner;
   }
 
-  public DbOperation getDependentOperation() {
+  public @Nullable DbOperation getDependentOperation() {
     return dependentOperation;
   }
 
@@ -83,7 +87,7 @@ public class DbEntityOperation extends DbOperation {
   }
 
   @Override
-  public boolean equals(Object obj) {
+  public boolean equals(@Nullable Object obj) {
     if (this == obj) {
       return true;
     }

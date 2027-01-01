@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.Page;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.interceptor.Command;
@@ -30,12 +33,12 @@ import org.operaton.bpm.engine.impl.persistence.entity.TimerEntity;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public class GetUnlockedTimersByDuedateCmd implements Command<List<TimerEntity>> {
+public @NullMarked class GetUnlockedTimersByDuedateCmd implements Command<List<TimerEntity>> {
 
   protected Date duedate;
-  protected Page page;
+  protected @Nullable Page page;
 
-  public GetUnlockedTimersByDuedateCmd(Date duedate, Page page) {
+  public GetUnlockedTimersByDuedateCmd(Date duedate, @Nullable Page page) {
 	  this.duedate = duedate;
 	  this.page = page;
   }

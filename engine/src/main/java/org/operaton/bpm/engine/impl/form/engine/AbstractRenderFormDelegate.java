@@ -21,6 +21,7 @@ import java.util.Map;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.FormData;
 import org.operaton.bpm.engine.form.FormField;
 import org.operaton.bpm.engine.form.FormFieldValidationConstraint;
@@ -323,9 +324,9 @@ public abstract @NullMarked class AbstractRenderFormDelegate {
 
   protected void renderSelectOptions(FormField formField, HtmlDocumentBuilder documentBuilder) {
     EnumFormType enumFormType = (EnumFormType) formField.getType();
-    Map<String, String> values = enumFormType.getValues();
+    Map<@Nullable String, @Nullable String> values = enumFormType.getValues();
 
-    for (Map.Entry<String, String> value : values.entrySet()) {
+    for (Map.Entry<@Nullable String, @Nullable String> value : values.entrySet()) {
       // <option>
       HtmlElementWriter option = new HtmlElementWriter(OPTION_ELEMENT, false)
           .attribute(VALUE_ATTRIBUTE, value.getKey())

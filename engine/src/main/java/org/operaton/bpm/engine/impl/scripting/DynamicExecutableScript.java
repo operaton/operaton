@@ -20,6 +20,9 @@ import javax.script.Bindings;
 import javax.script.ScriptEngine;
 import javax.script.ScriptException;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ScriptEvaluationException;
 import org.operaton.bpm.engine.delegate.Expression;
 import org.operaton.bpm.engine.delegate.VariableScope;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.delegate.VariableScope;
  *
  * @author Sebastian Menski
  */
-public abstract class DynamicExecutableScript extends ExecutableScript {
+public abstract @NullMarked class DynamicExecutableScript extends ExecutableScript {
 
   protected final Expression scriptExpression;
 
@@ -40,7 +43,7 @@ public abstract class DynamicExecutableScript extends ExecutableScript {
   }
 
   @Override
-  public Object evaluate(ScriptEngine scriptEngine, VariableScope variableScope, Bindings bindings) {
+  public @Nullable Object evaluate(ScriptEngine scriptEngine, @Nullable VariableScope variableScope, Bindings bindings) {
     String source = getScriptSource(variableScope);
     try {
       return scriptEngine.eval(source, bindings);
@@ -51,10 +54,10 @@ public abstract class DynamicExecutableScript extends ExecutableScript {
     }
   }
 
-  protected String evaluateExpression(VariableScope variableScope) {
+  protected @Nullable String evaluateExpression(@Nullable VariableScope variableScope) {
     return (String) scriptExpression.getValue(variableScope);
   }
 
-  public abstract String getScriptSource(VariableScope variableScope);
+  public abstract @Nullable String getScriptSource(@Nullable VariableScope variableScope);
 
 }

@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.migration.instance.parser;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface MigratingDependentInstanceParseHandler<S, T> {
+public @NullMarked interface MigratingDependentInstanceParseHandler<S, T> {
 
   void handle(MigratingInstanceParseContext parseContext, S owningInstance, T element);
 }

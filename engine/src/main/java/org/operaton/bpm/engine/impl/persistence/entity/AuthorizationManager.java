@@ -297,7 +297,7 @@ public @NullMarked class AuthorizationManager extends AbstractManager {
     return getDbEntityManager().selectBoolean("isUserAuthorizedForResource", authCheck);
   }
 
-  protected boolean isRevokeAuthCheckEnabled(@Nullable String userId, List<String> groupIds) {
+  protected boolean isRevokeAuthCheckEnabled(@Nullable String userId, @Nullable List<String> groupIds) {
     Boolean isRevokeAuthCheckEnabled = this.isRevokeAuthCheckUsed;
 
     if(isRevokeAuthCheckEnabled == null) {

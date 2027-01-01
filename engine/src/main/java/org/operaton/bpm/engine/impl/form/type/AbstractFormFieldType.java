@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.form.type;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.form.FormType;
@@ -26,7 +27,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public abstract class AbstractFormFieldType implements FormType {
+public abstract @NullMarked class AbstractFormFieldType implements FormType {
 
   public abstract TypedValue convertToFormValue(TypedValue propertyValue);
 
@@ -37,14 +38,14 @@ public abstract class AbstractFormFieldType implements FormType {
    *             which provides type-safe conversion.
    */
   @Deprecated(since = "1.0")
-  public abstract Object convertFormValueToModelValue(Object propertyValue);
+  public abstract @Nullable Object convertFormValueToModelValue(Object propertyValue);
 
   /**
    * @deprecated since 1.0, use {@link #convertToFormValue(TypedValue)} instead,
    *             which provides type-safe conversion.
    */
   @Deprecated(since = "1.0")
-  public abstract String convertModelValueToFormValue(Object modelValue);
+  public abstract @Nullable String convertModelValueToFormValue(@Nullable Object modelValue);
 
   @Override
   public @Nullable Object getInformation(String key) {

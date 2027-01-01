@@ -50,9 +50,9 @@ public @NullMarked class MigratingTransitionInstance extends MigratingProcessEle
 
   public MigratingTransitionInstance(
       TransitionInstance transitionInstance,
-      MigrationInstruction migrationInstruction,
+      @Nullable MigrationInstruction migrationInstruction,
       ScopeImpl sourceScope,
-      ScopeImpl targetScope,
+      @Nullable ScopeImpl targetScope,
       ExecutionEntity asyncExecution) {
     this.transitionInstance = transitionInstance;
     this.migrationInstruction = migrationInstruction;

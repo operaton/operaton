@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.variable.serializer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.Variables;
 import org.operaton.bpm.engine.variable.impl.value.UntypedValueImpl;
 import org.operaton.bpm.engine.variable.type.ValueType;
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.variable.value.StringValue;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class StringValueSerializer extends PrimitiveValueSerializer<StringValue> {
+public @NullMarked class StringValueSerializer extends PrimitiveValueSerializer<StringValue> {
 
   public static final String EMPTY_STRING = "!emptyString!";
 

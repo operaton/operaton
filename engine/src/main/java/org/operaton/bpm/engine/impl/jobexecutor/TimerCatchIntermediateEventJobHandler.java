@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -23,10 +24,11 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 
+import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
 
-public class TimerCatchIntermediateEventJobHandler extends TimerEventJobHandler {
+public @NullMarked class TimerCatchIntermediateEventJobHandler extends TimerEventJobHandler {
 
   public static final String TYPE = "timer-intermediate-transition";
 
@@ -38,7 +40,7 @@ public class TimerCatchIntermediateEventJobHandler extends TimerEventJobHandler 
   @Override
   public void execute(TimerJobConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
     String activityId = configuration.getTimerElementKey();
-    ActivityImpl intermediateEventActivity = execution.getProcessDefinition().findActivity(activityId);
+    ActivityImpl intermediateEventActivity = requireNonNull(execution.getProcessDefinition()).findActivity(activityId);
 
     ensureNotNull("Error while firing timer: intermediate event activity %s not found".formatted(configuration), "intermediateEventActivity", intermediateEventActivity);
 

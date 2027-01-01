@@ -21,6 +21,8 @@ import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.ibatis.session.SqlSessionFactory;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.cfg.IdGenerator;
 import org.operaton.bpm.engine.impl.db.DbEntity;
@@ -33,7 +35,7 @@ import org.operaton.bpm.engine.impl.util.ClassNameUtil;
  * @author Tom Baeyens
  */
 @SuppressWarnings("java:S1192")
-public class DbSqlSessionFactory implements SessionFactory {
+public @NullMarked class DbSqlSessionFactory implements SessionFactory {
 
   public static final String MSSQL = "mssql";
   public static final String DB2 = "db2";
@@ -850,18 +852,18 @@ public class DbSqlSessionFactory implements SessionFactory {
     dbSpecificConstants.put(MSSQL, constants);
   }
 
-  protected String databaseType;
-  protected String databaseTablePrefix = "";
+  protected @Nullable String databaseType;
+  protected @Nullable String databaseTablePrefix = "";
   /**
    * In some situations you want to set the schema to use for table checks /
    * generation if the database metadata doesn't return that correctly, see
    * https://jira.codehaus.org/browse/ACT-1220,
    * https://jira.codehaus.org/browse/ACT-1062
    */
-  protected String databaseSchema;
-  protected SqlSessionFactory sqlSessionFactory;
-  protected IdGenerator idGenerator;
-  protected Map<String, String> statementMappings;
+  protected @Nullable String databaseSchema;
+  protected @Nullable SqlSessionFactory sqlSessionFactory;
+  protected @Nullable IdGenerator idGenerator;
+  protected @Nullable Map<String, String> statementMappings;
   protected Map<Class<?>,String>  insertStatements = new ConcurrentHashMap<>();
   protected Map<Class<?>,String>  updateStatements = new ConcurrentHashMap<>();
   protected Map<Class<?>,String>  deleteStatements = new ConcurrentHashMap<>();
@@ -1057,7 +1059,7 @@ public class DbSqlSessionFactory implements SessionFactory {
     return jdbcBatchProcessing ? new BatchDbSqlSession(this) : new SimpleDbSqlSession(this);
   }
 
-  public DbSqlSession openSession(Connection connection, String catalog, String schema) {
+  public DbSqlSession openSession(Connection connection, @Nullable String catalog, @Nullable String schema) {
     return jdbcBatchProcessing ?
         new BatchDbSqlSession(this, connection, catalog, schema) :
         new SimpleDbSqlSession(this, connection, catalog, schema);
@@ -1110,41 +1112,41 @@ public class DbSqlSessionFactory implements SessionFactory {
 
   // customized getters and setters ///////////////////////////////////////////
 
-  public void setDatabaseType(String databaseType) {
+  public void setDatabaseType(@Nullable String databaseType) {
     this.databaseType = databaseType;
     this.statementMappings = databaseSpecificStatements.get(databaseType);
   }
 
   // getters and setters //////////////////////////////////////////////////////
 
-  public SqlSessionFactory getSqlSessionFactory() {
+  public @Nullable SqlSessionFactory getSqlSessionFactory() {
     return sqlSessionFactory;
   }
 
-  public void setSqlSessionFactory(SqlSessionFactory sqlSessionFactory) {
+  public void setSqlSessionFactory(@Nullable SqlSessionFactory sqlSessionFactory) {
     this.sqlSessionFactory = sqlSessionFactory;
   }
 
-  public IdGenerator getIdGenerator() {
+  public @Nullable IdGenerator getIdGenerator() {
     return idGenerator;
   }
 
-  public void setIdGenerator(IdGenerator idGenerator) {
+  public void setIdGenerator(@Nullable IdGenerator idGenerator) {
     this.idGenerator = idGenerator;
   }
 
 
-  public String getDatabaseType() {
+  public @Nullable String getDatabaseType() {
     return databaseType;
   }
 
 
-  public Map<String, String> getStatementMappings() {
+  public @Nullable Map<String, String> getStatementMappings() {
     return statementMappings;
   }
 
 
-  public void setStatementMappings(Map<String, String> statementMappings) {
+  public void setStatementMappings(@Nullable Map<String, String> statementMappings) {
     this.statementMappings = statementMappings;
   }
 
@@ -1220,19 +1222,19 @@ public class DbSqlSessionFactory implements SessionFactory {
     this.dmnEnabled = dmnEnabled;
   }
 
-  public void setDatabaseTablePrefix(String databaseTablePrefix) {
+  public void setDatabaseTablePrefix(@Nullable String databaseTablePrefix) {
     this.databaseTablePrefix = databaseTablePrefix;
   }
 
-  public String getDatabaseTablePrefix() {
+  public @Nullable String getDatabaseTablePrefix() {
     return databaseTablePrefix;
   }
 
-  public String getDatabaseSchema() {
+  public @Nullable String getDatabaseSchema() {
     return databaseSchema;
   }
 
-  public void setDatabaseSchema(String databaseSchema) {
+  public void setDatabaseSchema(@Nullable String databaseSchema) {
     this.databaseSchema = databaseSchema;
   }
 

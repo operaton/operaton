@@ -51,7 +51,7 @@ public @NullMarked class BatchDbSqlSession extends DbSqlSession {
     super(dbSqlSessionFactory);
   }
 
-  public BatchDbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, String catalog, String schema) {
+  public BatchDbSqlSession(DbSqlSessionFactory dbSqlSessionFactory, Connection connection, @Nullable String catalog, @Nullable String schema) {
     super(dbSqlSessionFactory, connection, catalog, schema);
   }
 

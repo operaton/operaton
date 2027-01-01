@@ -20,18 +20,21 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.commons.utils.CollectionUtil;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public class JobAcquisitionContext {
+public @NullMarked class JobAcquisitionContext {
 
   protected Map<String, List<List<String>>> rejectedJobBatchesByEngine;
   protected Map<String, AcquiredJobs> acquiredJobsByEngine;
   protected Map<String, List<List<String>>> additionalJobBatchesByEngine;
-  protected Exception acquisitionException;
+  protected @Nullable Exception acquisitionException;
   protected long acquisitionTime;
   protected boolean isJobAdded;
 
@@ -135,7 +138,7 @@ public class JobAcquisitionContext {
     this.acquisitionException = e;
   }
 
-  public Exception getAcquisitionException() {
+  public @Nullable Exception getAcquisitionException() {
     return acquisitionException;
   }
 

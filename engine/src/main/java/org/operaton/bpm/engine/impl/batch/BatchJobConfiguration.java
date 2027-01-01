@@ -16,26 +16,29 @@
  */
 package org.operaton.bpm.engine.impl.batch;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.jobexecutor.JobHandlerConfiguration;
 
 /**
  * @author Thorben Lindhauer
  *
  */
-public class BatchJobConfiguration implements JobHandlerConfiguration {
+public @NullMarked class BatchJobConfiguration implements JobHandlerConfiguration {
 
-  protected String configurationByteArrayId;
+  protected @Nullable String configurationByteArrayId;
 
-  public BatchJobConfiguration(String configurationByteArrayId) {
+  public BatchJobConfiguration(@Nullable String configurationByteArrayId) {
     this.configurationByteArrayId = configurationByteArrayId;
   }
 
-  public String getConfigurationByteArrayId() {
+  public @Nullable String getConfigurationByteArrayId() {
     return configurationByteArrayId;
   }
 
   @Override
-  public String toCanonicalString() {
+  public @Nullable String toCanonicalString() {
     return configurationByteArrayId;
   }
 

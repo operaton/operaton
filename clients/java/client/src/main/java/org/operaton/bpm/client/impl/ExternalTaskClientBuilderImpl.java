@@ -108,8 +108,24 @@ public class ExternalTaskClientBuilderImpl implements ExternalTaskClientBuilder 
     this.isAutoFetchingEnabled = true;
     this.backoffStrategy = new ExponentialBackoffStrategy();
     this.isBackoffStrategyDisabled = false;
-    this.httpClientBuilder = HttpClients.custom().useSystemProperties();
+    this.httpClientBuilder = createDefaultHttpClientBuilder();
     this.urlResolver = new PermanentUrlResolver(null);
+  }
+
+  /**
+   * httpclient5 5.7 applies proxy, credential and TLS system properties by default,
+   * but no longer reads "http.agent" and "http.keepAlive".
+   */
+  static HttpClientBuilder createDefaultHttpClientBuilder() {
+    HttpClientBuilder builder = HttpClients.custom();
+    String userAgent = System.getProperty("http.agent");
+    if (userAgent != null) {
+      builder.setUserAgent(userAgent);
+    }
+    if (!"true".equalsIgnoreCase(System.getProperty("http.keepAlive", "true"))) {
+      builder.setConnectionReuseStrategy((request, response, context) -> false);
+    }
+    return builder;
   }
 
   @Override

@@ -253,7 +253,7 @@
       <dependency>
         <groupId>org.wiremock</groupId>
         <artifactId>wiremock-standalone</artifactId>
-        <version>3.13.2</version>
+        <version>3.13.3</version>
         <scope>test</scope>
       </dependency>
 
@@ -275,7 +275,7 @@
       <dependency>
         <groupId>org.awaitility</groupId>
         <artifactId>awaitility</artifactId>
-        <version>4.4.0</version>
+        <version>4.4.1</version>
         <scope>test</scope>
       </dependency>
 
@@ -402,17 +402,15 @@
       <dependency>
         <groupId>org.xmlunit</groupId>
         <artifactId>xmlunit-core</artifactId>
-        <version>2.14.0</version>
+        <version>2.14.1</version>
         <scope>test</scope>
       </dependency>
 
-      <!-- Wildfly -->
-      <!-- version 6 depends on jakarta.enterprise.cdi.api version 4.1.0, which is newer than 4.0.1 defined by
-      JakartaEE 10.0.0 BOM -->
+      <!-- Weld 6.x implements CDI 4.1 (Jakarta EE 11), matching weld-servlet-shaded and WildFly -->
       <dependency>
         <groupId>org.jboss.weld</groupId>
         <artifactId>weld-core-bom</artifactId>
-        <version>5.1.7.Final</version>
+        <version>6.0.5.Final</version>
         <type>pom</type>
         <scope>import</scope>
       </dependency>

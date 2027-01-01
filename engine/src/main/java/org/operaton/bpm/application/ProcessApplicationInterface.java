@@ -27,7 +27,7 @@ import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.ProcessApplicationService;
 import org.operaton.bpm.application.impl.EjbProcessApplication;
 import org.operaton.bpm.application.impl.EmbeddedProcessApplication;
-import org.operaton.bpm.application.impl.ServletProcessApplication;
+import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
 import org.operaton.bpm.engine.delegate.ExecutionListener;
 import org.operaton.bpm.engine.delegate.TaskListener;
 import org.operaton.bpm.engine.repository.DeploymentBuilder;
@@ -38,7 +38,7 @@ import org.operaton.bpm.engine.repository.DeploymentBuilder;
  * a process engine provided by the runtime container), deploy some BPMN 2.0 process definitions and
  * interact with process instances derived from these process definitions. Since most process applications
  * perform very similar bootstrapping, deployment and runtime tasks, we generalized this functionality.
- * The concept is similar to the javax.ws.rs.core.Application class in JAX-RS: adding the process
+ * The concept is similar to the jakarta.ws.rs.core.Application class in Jakarta RESTful Web Services: adding the process
  * application class allows you to bootstrap and configure the provided services.
  *
  * <p>
@@ -71,8 +71,7 @@ import org.operaton.bpm.engine.repository.DeploymentBuilder;
  * your application and the process engine. There are different base classes you can extend to reflect
  * different environments (e.g. Servlet vs. EJB Container):
  * <ul>
- *  <li> {@link ServletProcessApplication}: To be used for Process Applications in a Servlet Container like Apache Tomcat.
- *  Use the JakartaServletProcessApplication in a Jakarta Servlet 5+ Container.</li>
+ *  <li> {@link JakartaServletProcessApplication}: To be used for Process Applications in a Jakarta Servlet 5+ Container like Apache Tomcat.</li>
  *  <li> {@link EjbProcessApplication}: To be used in a Java EE application server like WildFly, Glassfish or WebSphere Application Server.
  *  Use the JakartaEjbProcessApplication in a Jakarta EE 9+ application server.</li>
  *  <li> {@link EmbeddedProcessApplication}: To be used when embedding the process engine is an ordinary Java SE application.</li>

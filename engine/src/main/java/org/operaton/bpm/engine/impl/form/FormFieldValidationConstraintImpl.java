@@ -19,42 +19,45 @@ package org.operaton.bpm.engine.impl.form;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.form.FormFieldValidationConstraint;
 
 /**
  * @author Daniel Meyer
  *
  */
-public class FormFieldValidationConstraintImpl implements FormFieldValidationConstraint, Serializable {
+public @NullMarked class FormFieldValidationConstraintImpl implements FormFieldValidationConstraint, Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String name;
-  protected String configuration;
+  protected @Nullable String name;
+  protected @Nullable String configuration;
 
   public FormFieldValidationConstraintImpl() {
   }
 
-  public FormFieldValidationConstraintImpl(String name, String configuration) {
+  public FormFieldValidationConstraintImpl(@Nullable String name, @Nullable String configuration) {
     this.name = name;
     this.configuration = configuration;
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
   @Override
-  public Object getConfiguration() {
+  public @Nullable Object getConfiguration() {
     return configuration;
   }
 
-  public void setConfiguration(String configuration) {
+  public void setConfiguration(@Nullable String configuration) {
     this.configuration = configuration;
   }
 
-  public void setName(String name) {
+  public void setName(@Nullable String name) {
     this.name = name;
   }
 

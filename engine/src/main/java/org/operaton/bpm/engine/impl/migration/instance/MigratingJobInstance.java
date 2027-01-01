@@ -19,22 +19,25 @@ package org.operaton.bpm.engine.impl.migration.instance;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.JobDefinitionEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
-public abstract class MigratingJobInstance implements MigratingInstance, RemovingInstance {
+public abstract @NullMarked class MigratingJobInstance implements MigratingInstance, RemovingInstance {
 
   protected JobEntity jobEntity;
-  protected JobDefinitionEntity targetJobDefinitionEntity;
-  protected ScopeImpl targetScope;
+  protected @Nullable JobDefinitionEntity targetJobDefinitionEntity;
+  protected @Nullable ScopeImpl targetScope;
 
   protected List<MigratingInstance> migratingDependentInstances = new ArrayList<>();
 
-  protected MigratingJobInstance(JobEntity jobEntity, JobDefinitionEntity jobDefinitionEntity,
-      ScopeImpl targetScope) {
+  protected MigratingJobInstance(JobEntity jobEntity, @Nullable JobDefinitionEntity jobDefinitionEntity,
+      @Nullable ScopeImpl targetScope) {
     this.jobEntity = jobEntity;
     this.targetJobDefinitionEntity = jobDefinitionEntity;
     this.targetScope = targetScope;
@@ -84,7 +87,7 @@ public abstract class MigratingJobInstance implements MigratingInstance, Removin
     }
   }
 
-  protected void attachTo(ExecutionEntity execution) {
+  protected void attachTo(@Nullable ExecutionEntity execution) {
     jobEntity.setExecution(execution);
   }
 
@@ -124,11 +127,11 @@ public abstract class MigratingJobInstance implements MigratingInstance, Removin
     return targetScope != null;
   }
 
-  public ScopeImpl getTargetScope() {
+  public @Nullable ScopeImpl getTargetScope() {
     return targetScope;
   }
 
-  public JobDefinitionEntity getTargetJobDefinitionEntity() {
+  public @Nullable JobDefinitionEntity getTargetJobDefinitionEntity() {
     return targetJobDefinitionEntity;
   }
 

@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.incident;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.persistence.entity.IncidentEntity;
 import org.operaton.bpm.engine.runtime.Incident;
@@ -42,7 +45,7 @@ import org.operaton.bpm.engine.runtime.Incident;
  * @author Falko Menge
  * @author Thorben Lindhauer
  */
-public class DefaultIncidentHandler implements IncidentHandler {
+public @NullMarked class DefaultIncidentHandler implements IncidentHandler {
 
   protected String type;
 
@@ -56,11 +59,11 @@ public class DefaultIncidentHandler implements IncidentHandler {
   }
 
   @Override
-  public Incident handleIncident(IncidentContext context, String message) {
+  public Incident handleIncident(IncidentContext context, @Nullable String message) {
     return createIncident(context, message);
   }
 
-  public Incident createIncident(IncidentContext context, String message) {
+  public Incident createIncident(IncidentContext context, @Nullable String message) {
     IncidentEntity newIncident = IncidentEntity.createAndInsertIncident(type, context, message);
 
     if(context.getExecutionId() != null) {

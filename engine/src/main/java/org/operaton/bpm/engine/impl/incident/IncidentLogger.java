@@ -16,9 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.incident;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 
-public class IncidentLogger extends ProcessEngineLogger {
+public @NullMarked class IncidentLogger extends ProcessEngineLogger {
 
   public void executionNotFound(String executionId) {
     logWarn(

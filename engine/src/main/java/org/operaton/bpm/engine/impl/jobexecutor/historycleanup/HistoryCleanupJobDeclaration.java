@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ConstantValueProvider;
@@ -32,14 +35,14 @@ import org.operaton.bpm.engine.impl.util.ClockUtil;
  * Job declaration for history cleanup.
  * @author Svetlana Dorokhova
  */
-public class HistoryCleanupJobDeclaration extends JobDeclaration<HistoryCleanupContext, EverLivingJobEntity> {
+public @NullMarked class HistoryCleanupJobDeclaration extends JobDeclaration<HistoryCleanupContext, EverLivingJobEntity> {
 
   public HistoryCleanupJobDeclaration() {
     super(HistoryCleanupJobHandler.TYPE);
   }
 
   @Override
-  protected ExecutionEntity resolveExecution(HistoryCleanupContext context) {
+  protected @Nullable ExecutionEntity resolveExecution(HistoryCleanupContext context) {
     return null;
   }
 
@@ -70,11 +73,11 @@ public class HistoryCleanupJobDeclaration extends JobDeclaration<HistoryCleanupC
   }
 
   @Override
-  public Date resolveDueDate(HistoryCleanupContext context) {
+  public @Nullable Date resolveDueDate(HistoryCleanupContext context) {
     return resolveDueDate(context.isImmediatelyDue());
   }
 
-  private Date resolveDueDate(boolean isImmediatelyDue) {
+  private @Nullable Date resolveDueDate(boolean isImmediatelyDue) {
     CommandContext commandContext = Context.getCommandContext();
     if (isImmediatelyDue) {
       return ClockUtil.getCurrentTime();

@@ -27,15 +27,20 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.util.ClockUtil;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Svetlana Dorokhova.
  */
-public final class HistoryCleanupHelper {
+public final @NullMarked class HistoryCleanupHelper {
 
   private static final DateTimeFormatter TIME_FORMAT_WITHOUT_SECONDS = DateTimeFormatter.ofPattern("yyyy-MM-ddHH:mm");
 
@@ -80,7 +85,7 @@ public final class HistoryCleanupHelper {
     }
   }
 
-  public static Date parseTimeConfiguration(String time) throws ParseException {
+  public static Date parseTimeConfiguration(@Nullable String time) throws ParseException {
     LocalDate today = ClockUtil.getCurrentTime().toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
     String todayString = DATE_FORMAT_WITHOUT_TIME.format(today);
     try {
@@ -111,7 +116,7 @@ public final class HistoryCleanupHelper {
    * @return
    */
   public static void prepareNextBatch(HistoryCleanupBatch historyCleanupBatch, CommandContext commandContext) {
-    final HistoryCleanupJobHandlerConfiguration configuration = historyCleanupBatch.getConfiguration();
+    final HistoryCleanupJobHandlerConfiguration configuration = requireNonNull(historyCleanupBatch.getConfiguration());
     final Integer batchSize = getHistoryCleanupBatchSize(commandContext);
 
     //add process instance ids

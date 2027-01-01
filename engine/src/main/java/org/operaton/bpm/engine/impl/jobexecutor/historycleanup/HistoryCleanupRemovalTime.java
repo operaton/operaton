@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.batch.history.HistoricBatchEntity;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.db.DbEntity;
@@ -29,10 +32,12 @@ import org.operaton.bpm.engine.impl.persistence.entity.TaskMeterLogEntity;
 import org.operaton.bpm.engine.impl.util.ClockUtil;
 import org.operaton.bpm.engine.management.Metrics;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Tassilo Weidner
  */
-public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
+public @NullMarked class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
 
   protected Map<Class<? extends DbEntity>, DbOperation> deleteOperations = new HashMap<>();
 
@@ -58,7 +63,7 @@ public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
         .getCommandContext()
         .getHistoricDecisionInstanceManager()
         .deleteHistoricDecisionsByRemovalTime(ClockUtil.getCurrentTime(),
-            configuration.getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
+            requireNonNull(configuration).getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
   }
 
   protected Map<Class<? extends DbEntity>, DbOperation> performProcessCleanup() {
@@ -66,7 +71,7 @@ public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
         .getCommandContext()
         .getHistoricProcessInstanceManager()
         .deleteHistoricProcessInstancesByRemovalTime(ClockUtil.getCurrentTime(),
-            configuration.getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
+            requireNonNull(configuration).getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
   }
 
   protected DbOperation performBatchCleanup() {
@@ -74,7 +79,7 @@ public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
         .getCommandContext()
         .getHistoricBatchManager()
         .deleteHistoricBatchesByRemovalTime(ClockUtil.getCurrentTime(),
-            configuration.getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
+            requireNonNull(configuration).getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
   }
 
   protected DbOperation performTaskMetricsCleanup() {
@@ -82,7 +87,7 @@ public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
         .getCommandContext()
         .getMeterLogManager()
         .deleteTaskMetricsByRemovalTime(ClockUtil.getCurrentTime(), getTaskMetricsTimeToLive(),
-            configuration.getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
+            requireNonNull(configuration).getMinuteFrom(), configuration.getMinuteTo(), getBatchSize());
   }
 
   @Override
@@ -118,7 +123,7 @@ public class HistoryCleanupRemovalTime extends HistoryCleanupHandler {
         .isDmnEnabled();
   }
 
-  protected Integer getTaskMetricsTimeToLive() {
+  protected @Nullable Integer getTaskMetricsTimeToLive() {
     return Context
         .getProcessEngineConfiguration()
         .getParsedTaskMetricsTimeToLive();

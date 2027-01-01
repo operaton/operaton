@@ -19,13 +19,15 @@ package org.operaton.bpm.engine.impl.tree;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
 
 /**
  * @author Daniel Meyer
  *
  */
-public class ScopeCollector implements TreeVisitor<ScopeImpl> {
+public @NullMarked class ScopeCollector implements TreeVisitor<ScopeImpl> {
 
   protected List<ScopeImpl> scopes = new ArrayList<>();
 

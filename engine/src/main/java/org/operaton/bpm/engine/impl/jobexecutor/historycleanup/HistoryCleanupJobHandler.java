@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 
 import com.google.gson.JsonObject;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.cfg.TransactionState;
@@ -28,17 +29,18 @@ import org.operaton.bpm.engine.impl.util.ClockUtil;
 import org.operaton.bpm.engine.impl.util.JsonUtil;
 
 import static org.operaton.bpm.engine.ProcessEngineConfiguration.HISTORY_CLEANUP_STRATEGY_REMOVAL_TIME_BASED;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Job handler for history cleanup job.
  * @author Svetlana Dorokhova
  */
-public class HistoryCleanupJobHandler implements JobHandler<HistoryCleanupJobHandlerConfiguration> {
+public @NullMarked class HistoryCleanupJobHandler implements JobHandler<HistoryCleanupJobHandlerConfiguration> {
 
   public static final String TYPE = "history-cleanup";
 
   @Override
-  public void execute(HistoryCleanupJobHandlerConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
+  public void execute(HistoryCleanupJobHandlerConfiguration configuration, @Nullable ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
 
     HistoryCleanupHandler cleanupHandler = initCleanupHandler(configuration, commandContext);
 
@@ -67,7 +69,7 @@ public class HistoryCleanupJobHandler implements JobHandler<HistoryCleanupJobHan
     CommandExecutor commandExecutor = commandContext.getProcessEngineConfiguration()
       .getCommandExecutorTxRequiresNew();
 
-    String jobId = commandContext.getCurrentJob().getId();
+    String jobId = requireNonNull(commandContext.getCurrentJob()).getId();
 
     return cleanupHandler
       .setConfiguration(configuration)
@@ -87,7 +89,7 @@ public class HistoryCleanupJobHandler implements JobHandler<HistoryCleanupJobHan
   }
 
   @Override
-  public HistoryCleanupJobHandlerConfiguration newConfiguration(String canonicalString) {
+  public HistoryCleanupJobHandlerConfiguration newConfiguration(@Nullable String canonicalString) {
     JsonObject jsonObject = JsonUtil.asObject(canonicalString);
     return HistoryCleanupJobHandlerConfiguration.fromJson(jsonObject);
   }

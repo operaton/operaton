@@ -16,15 +16,16 @@
  */
 package org.operaton.bpm.engine.impl.tree;
 
-import org.jspecify.annotations.Nullable;
-
 import java.util.Collection;
 import java.util.Collections;
+
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * @author Thorben Lindhauer
  */
-public abstract class SingleReferenceWalker<T> extends ReferenceWalker<T> {
+public abstract @NullMarked class SingleReferenceWalker<T> extends ReferenceWalker<T> {
 
   protected SingleReferenceWalker(T initialElement) {
     super(initialElement);

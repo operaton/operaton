@@ -18,16 +18,19 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 
 /**
  * @author Svetlana Dorokhova.
  */
-public interface BatchWindowManager {
+public @NullMarked interface BatchWindowManager {
 
-  BatchWindow getCurrentOrNextBatchWindow(Date date, ProcessEngineConfigurationImpl configuration);
+  @Nullable BatchWindow getCurrentOrNextBatchWindow(Date date, ProcessEngineConfigurationImpl configuration);
 
-  BatchWindow getNextBatchWindow(Date date, ProcessEngineConfigurationImpl configuration);
+  @Nullable BatchWindow getNextBatchWindow(Date date, ProcessEngineConfigurationImpl configuration);
 
   /**
    * When true, then for each date, it's possible to determine next batch window.

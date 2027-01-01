@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.incident;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.runtime.Incident;
 
 /**
@@ -33,7 +36,7 @@ import org.operaton.bpm.engine.runtime.Incident;
  *
  * @author roman.smirnov
  */
-public interface IncidentHandler {
+public @NullMarked interface IncidentHandler {
 
   /**
    * Returns the incident type this handler activates for.
@@ -43,7 +46,7 @@ public interface IncidentHandler {
   /**
    * Handle an incident that arose in the context of an execution.
    */
-  Incident handleIncident(IncidentContext context, String message);
+  @Nullable Incident handleIncident(IncidentContext context, @Nullable String message);
 
   /**
    * Called in situations in which an incident handler may wish to resolve existing incidents

@@ -18,13 +18,16 @@ package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Svetlana Dorokhova.
  */
-public class BatchWindow {
+public @NullMarked class BatchWindow {
 
-  private Date start;
-  private Date end;
+  private @Nullable Date start;
+  private @Nullable Date end;
 
   public BatchWindow() {
   }
@@ -34,7 +37,7 @@ public class BatchWindow {
     this.end = end;
   }
 
-  public Date getStart() {
+  public @Nullable Date getStart() {
     return start;
   }
 
@@ -42,7 +45,7 @@ public class BatchWindow {
     this.start = start;
   }
 
-  public Date getEnd() {
+  public @Nullable Date getEnd() {
     return end;
   }
 

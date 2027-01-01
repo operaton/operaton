@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.tree;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.pvm.runtime.LegacyBehavior;
 import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
 
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
  * @author Thorben Lindhauer
  *
  */
-public class LeafActivityInstanceExecutionCollector implements TreeVisitor<PvmExecutionImpl> {
+public @NullMarked class LeafActivityInstanceExecutionCollector implements TreeVisitor<PvmExecutionImpl> {
 
   protected List<PvmExecutionImpl> leaves = new ArrayList<>();
 

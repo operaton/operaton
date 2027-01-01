@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.oplog;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * <p>Provides information about user operations.</p>
  *
@@ -31,29 +34,29 @@ import java.util.List;
  * @author Roman Smirnov
  * @author Thorben Lindhauer
  */
-public class UserOperationLogContext {
+public @NullMarked class UserOperationLogContext {
 
-  protected String operationId;
-  protected String userId;
+  protected @Nullable String operationId;
+  protected @Nullable String userId;
   protected List<UserOperationLogContextEntry> entries;
 
   public UserOperationLogContext() {
     this.entries = new ArrayList<>();
   }
 
-  public String getUserId() {
+  public @Nullable String getUserId() {
     return userId;
   }
 
-  public void setUserId(String userId) {
+  public void setUserId(@Nullable String userId) {
     this.userId = userId;
   }
 
-  public String getOperationId() {
+  public @Nullable String getOperationId() {
     return operationId;
   }
 
-  public void setOperationId(String operationId) {
+  public void setOperationId(@Nullable String operationId) {
     this.operationId = operationId;
   }
 

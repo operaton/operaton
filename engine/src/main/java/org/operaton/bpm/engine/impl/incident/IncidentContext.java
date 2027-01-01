@@ -16,20 +16,20 @@
  */
 package org.operaton.bpm.engine.impl.incident;
 
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.runtime.Incident;
 
 /**
  * The context of an {@link Incident}.
  */
-public class IncidentContext {
+public @NullUnmarked class IncidentContext {
 
   protected String processDefinitionId;
   protected String activityId;
   protected String executionId;
   protected String configuration;
-  protected @Nullable String tenantId;
+  protected String tenantId;
   protected String jobDefinitionId;
   protected String historyConfiguration;
   protected String failedActivityId;
@@ -77,11 +77,11 @@ public class IncidentContext {
     this.configuration = configuration;
   }
 
-  public @Nullable String getTenantId() {
+  public String getTenantId() {
     return tenantId;
   }
 
-  public void setTenantId(@Nullable String tenantId) {
+  public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
   }
 

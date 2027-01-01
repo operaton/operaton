@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor.historycleanup;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Svetlana Dorokhova.
  */
-public class HistoryCleanupContext {
+public @NullMarked class HistoryCleanupContext {
 
   private boolean immediatelyDue;
   private int minuteFrom;

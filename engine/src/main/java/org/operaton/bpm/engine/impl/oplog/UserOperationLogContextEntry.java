@@ -18,7 +18,8 @@ package org.operaton.bpm.engine.impl.oplog;
 
 import java.util.List;
 
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
  *
  * @author Thorben Lindhauer
  */
-public class UserOperationLogContextEntry {
+public @NullUnmarked class UserOperationLogContextEntry {
 
   protected String deploymentId;
   protected String processDefinitionId;
@@ -40,7 +41,7 @@ public class UserOperationLogContextEntry {
   protected String caseExecutionId;
   protected String taskId;
   protected String operationType;
-  protected String entityType;
+  protected @NonNull String entityType;
   protected List<PropertyChange> propertyChanges;
   protected String jobDefinitionId;
   protected String jobId;
@@ -49,9 +50,9 @@ public class UserOperationLogContextEntry {
   protected String rootProcessInstanceId;
   protected String externalTaskId;
   protected String annotation;
-  protected @Nullable String tenantId;
+  protected String tenantId;
 
-  public UserOperationLogContextEntry(String operationType, String entityType) {
+  public UserOperationLogContextEntry(String operationType, @NonNull String entityType) {
     this.operationType = operationType;
     this.entityType = entityType;
   }
@@ -128,11 +129,11 @@ public class UserOperationLogContextEntry {
     this.operationType = operationType;
   }
 
-  public String getEntityType() {
+  public @NonNull String getEntityType() {
     return entityType;
   }
 
-  public void setEntityType(String entityType) {
+  public void setEntityType(@NonNull String entityType) {
     this.entityType = entityType;
   }
 
@@ -208,11 +209,11 @@ public class UserOperationLogContextEntry {
     this.annotation = annotation;
   }
 
-  public @Nullable String getTenantId() {
+  public String getTenantId() {
     return tenantId;
   }
 
-  public void setTenantId(@Nullable String tenantId) {
+  public void setTenantId(String tenantId) {
     this.tenantId = tenantId;
   }
 }

@@ -21,6 +21,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.management.Metrics;
@@ -29,7 +31,7 @@ import org.operaton.bpm.engine.management.Metrics;
  * Batch of work for history cleanup.
  * @author Svetlana Dorokhova.
  */
-public class HistoryCleanupBatch extends HistoryCleanupHandler {
+public @NullMarked class HistoryCleanupBatch extends HistoryCleanupHandler {
 
   protected List<String> historicProcessInstanceIds = Collections.emptyList();
   protected List<String> historicDecisionInstanceIds = Collections.emptyList();

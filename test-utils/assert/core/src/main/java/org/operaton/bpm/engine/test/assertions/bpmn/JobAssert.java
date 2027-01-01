@@ -21,6 +21,7 @@ import java.util.Date;
 import org.assertj.core.api.Assertions;
 
 import org.operaton.bpm.engine.ProcessEngine;
+import org.operaton.bpm.engine.management.JobDefinition;
 import org.operaton.bpm.engine.runtime.Execution;
 import org.operaton.bpm.engine.runtime.ExecutionQuery;
 import org.operaton.bpm.engine.runtime.Job;
@@ -182,17 +183,36 @@ public class JobAssert extends AbstractProcessAssert<JobAssert, Job> {
     return this;
   }
 
+  /**
+   * Verifies the activity that defines the job. For a boundary timer this is
+   * the boundary event, even though the execution waits at the attached activity.
+   *
+   * @param activityId the expected BPMN activity id
+   * @return this {@link JobAssert}
+   */
   public JobAssert hasActivityId(final String activityId) {
-    Execution execution = executionQuery().activityId(activityId).active().singleResult();
     Assertions.assertThat(activityId).isNotNull();
+    Job current = getExistingCurrent();
     String failureMessage = "Expecting %s to correspond to activity with id '%s', " +
       "but did not find that to be true";
+    if (current.getJobDefinitionId() != null) {
+      JobDefinition definition = managementService().createJobDefinitionQuery()
+        .jobDefinitionId(current.getJobDefinitionId()).singleResult();
+      if (definition != null) {
+        Assertions.assertThat(definition.getActivityId())
+          .overridingErrorMessage(failureMessage, toString(current), activityId)
+          .isEqualTo(activityId);
+        return this;
+      }
+    }
+
+    Execution execution = executionQuery().activityId(activityId).active().singleResult();
     Assertions.assertThat(execution)
-      .overridingErrorMessage(failureMessage, toString(getExistingCurrent()), activityId)
+      .overridingErrorMessage(failureMessage, toString(current), activityId)
       .isNotNull();
     Assertions.assertThat(execution.getId())
-      .overridingErrorMessage(failureMessage, toString(getExistingCurrent()), activityId)
-      .isEqualTo(actual.getExecutionId());
+      .overridingErrorMessage(failureMessage, toString(current), activityId)
+      .isEqualTo(current.getExecutionId());
     return this;
   }
 

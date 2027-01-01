@@ -16,24 +16,27 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.el.Expression;
 
-public class OperatonErrorEventDefinition extends ErrorEventDefinition {
+public @NullMarked class OperatonErrorEventDefinition extends ErrorEventDefinition {
 
   private Expression expression;
 
-  public OperatonErrorEventDefinition(String handlerActivityId, Expression expression) {
+  public OperatonErrorEventDefinition(@Nullable String handlerActivityId, Expression expression) {
     super(handlerActivityId);
     this.expression = expression;
   }
 
   @Override
-  public String getErrorCode() {
+  public @Nullable String getErrorCode() {
     return errorCode;
   }
 
   @Override
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@Nullable String errorCode) {
     this.errorCode = errorCode;
   }
 

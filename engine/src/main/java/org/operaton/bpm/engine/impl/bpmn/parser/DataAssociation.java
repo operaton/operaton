@@ -16,12 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.delegate.Expression;
 
 /**
  * A data association (Input or Output) between a source and a target
  */
-public class DataAssociation {
+public @NullUnmarked class DataAssociation {
 
   protected String source;
 
@@ -33,21 +36,21 @@ public class DataAssociation {
 
   protected Expression businessKeyExpression;
 
-  protected DataAssociation(String source, String target) {
+  protected DataAssociation(@NonNull String source, @NonNull String target) {
     this.source = source;
     this.target = target;
   }
 
-  protected DataAssociation(Expression sourceExpression, String target) {
+  protected DataAssociation(@NonNull Expression sourceExpression, @NonNull String target) {
     this.sourceExpression = sourceExpression;
     this.target = target;
   }
 
-  protected DataAssociation(String variables) {
+  protected DataAssociation(@NonNull String variables) {
     this.variables = variables;
   }
 
-  protected DataAssociation(Expression businessKeyExpression) {
+  protected DataAssociation(@NonNull Expression businessKeyExpression) {
     this.businessKeyExpression = businessKeyExpression;
   }
 

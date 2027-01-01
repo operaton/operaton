@@ -18,6 +18,10 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
 
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.impl.core.variable.mapping.IoMapping;
 import org.operaton.bpm.engine.impl.persistence.entity.ProcessDefinitionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
@@ -36,11 +40,12 @@ import org.operaton.bpm.engine.impl.variable.VariableDeclaration;
  * @author Falko Menge
  * @author Joram Barrez
  */
-public interface BpmnParseListener {
+public @NullMarked interface BpmnParseListener {
 
   default void parseProcess(Element processElement, ProcessDefinitionEntity processDefinition) {
   }
-  default void parseStartEvent(Element startEventElement, ScopeImpl scope, ActivityImpl startEventActivity) {
+  @NullUnmarked
+  default void parseStartEvent(@NonNull Element startEventElement, @NonNull ScopeImpl scope, ActivityImpl startEventActivity) {
   }
   default void parseExclusiveGateway(Element exclusiveGwElement, ScopeImpl scope, ActivityImpl activity) {
   }

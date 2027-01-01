@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.impl.el.Expression;
 
 /**
@@ -23,7 +26,7 @@ import org.operaton.bpm.engine.impl.el.Expression;
  *
  * @author Daniel Meyer
  */
-public class SignalDefinition {
+public @NullUnmarked class SignalDefinition {
 
   protected String id;
   protected Expression name;
@@ -32,7 +35,7 @@ public class SignalDefinition {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@NonNull String id) {
     this.id = id;
   }
 
@@ -44,7 +47,7 @@ public class SignalDefinition {
     return name;
   }
 
-  public void setExpression(Expression name) {
+  public void setExpression(@NonNull Expression name) {
     this.name = name;
   }
 

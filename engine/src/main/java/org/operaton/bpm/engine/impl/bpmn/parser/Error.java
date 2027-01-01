@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 import org.operaton.bpm.engine.delegate.BpmnError;
 import org.operaton.bpm.engine.impl.core.variable.mapping.value.ParameterValueProvider;
 
@@ -26,7 +29,7 @@ import org.operaton.bpm.engine.impl.core.variable.mapping.value.ParameterValuePr
  *
  * @author Joram Barrez
  */
-public class Error {
+public @NullUnmarked class Error {
 
   protected String id;
   protected String errorCode;
@@ -44,7 +47,7 @@ public class Error {
     return errorCode;
   }
 
-  public void setErrorCode(String errorCode) {
+  public void setErrorCode(@NonNull String errorCode) {
     this.errorCode = errorCode;
   }
 
@@ -52,7 +55,7 @@ public class Error {
     return errorMessageExpression;
   }
 
-  public void setErrorMessageExpression(ParameterValueProvider errorMessageExpression) {
+  public void setErrorMessageExpression(@NonNull ParameterValueProvider errorMessageExpression) {
     this.errorMessageExpression = errorMessageExpression;
   }
 }

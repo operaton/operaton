@@ -18,13 +18,18 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.el.Expression;
 
-public class FailedJobRetryConfiguration {
+import static java.util.Collections.emptyList;
+
+public @NullMarked class FailedJobRetryConfiguration {
 
   protected int retries;
-  protected List<String> retryIntervals;
-  protected Expression expression;
+  protected List<String> retryIntervals = emptyList();
+  protected @Nullable Expression expression;
 
   public FailedJobRetryConfiguration(Expression expression) {
     this.expression = expression;
@@ -43,7 +48,7 @@ public class FailedJobRetryConfiguration {
     return retryIntervals;
   }
 
-  public Expression getExpression() {
+  public @Nullable Expression getExpression() {
     return expression;
   }
 }

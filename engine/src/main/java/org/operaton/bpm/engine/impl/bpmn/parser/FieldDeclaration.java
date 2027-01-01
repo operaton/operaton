@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 
 /**
@@ -28,13 +30,13 @@ package org.operaton.bpm.engine.impl.bpmn.parser;
  * @author Joram Barrez
  * @author Frederik Heremans
  */
-public class FieldDeclaration {
+public @NullUnmarked class FieldDeclaration {
 
   protected String name;
   protected String type;
   protected Object value;
 
-  public FieldDeclaration(String name, String type, Object value) {
+  public FieldDeclaration(String name, @NonNull String type, Object value) {
     this.name = name;
     this.type = type;
     this.value = value;
@@ -53,7 +55,7 @@ public class FieldDeclaration {
   public String getType() {
     return type;
   }
-  public void setType(String type) {
+  public void setType(@NonNull String type) {
     this.type = type;
   }
   public Object getValue() {

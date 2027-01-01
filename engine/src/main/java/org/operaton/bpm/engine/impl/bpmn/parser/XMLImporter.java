@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.util.xml.Element;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.util.xml.Element;
  *
  * @author Esteban Robles Luna
  */
-public interface XMLImporter {
+public @NullMarked interface XMLImporter {
 
   /**
    * Imports the definitions in the XML declared in element

@@ -16,10 +16,11 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
+import org.jspecify.annotations.NullUnmarked;
 /**
  * @author Daniel Meyer
  */
-public class CompensateEventDefinition {
+public @NullUnmarked class CompensateEventDefinition {
 
   protected String activityRef;
   protected boolean waitForCompletion;

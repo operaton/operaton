@@ -19,8 +19,8 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 /**
 * A single lane in a BPMN 2.0 LaneSet, currently only used internally for rendering the
@@ -28,31 +28,31 @@ import org.jspecify.annotations.Nullable;
 *
 * @author Frederik Heremans
 */
-public @NullMarked class Lane implements HasDIBounds {
+public @NullUnmarked class Lane implements HasDIBounds {
 
-  protected @Nullable String id;
-  protected @Nullable String name;
-  protected @Nullable List<String> flowNodeIds;
+  protected String id;
+  protected String name;
+  protected List<String> flowNodeIds;
 
   protected int x = -1;
   protected int y = -1;
   protected int width = -1;
   protected int height = -1;
 
-  public void setId(@Nullable String id) {
+  public void setId(String id) {
     this.id = id;
   }
 
-  public @Nullable String getId() {
+  public String getId() {
     return id;
   }
 
 
-  public @Nullable String getName() {
+  public String getName() {
     return name;
   }
 
-  public void setName(@Nullable String name) {
+  public void setName(String name) {
     this.name = name;
   }
 
@@ -97,7 +97,7 @@ public @NullMarked class Lane implements HasDIBounds {
   }
 
 
-  public List<String> getFlowNodeIds() {
+  public @NonNull List<String> getFlowNodeIds() {
     if(flowNodeIds == null) {
       flowNodeIds = new ArrayList<>();
     }

@@ -17,8 +17,6 @@
 package org.operaton.bpm.engine.impl.pvm.runtime;
 
 import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
-
 import org.operaton.bpm.engine.impl.core.operation.CoreAtomicOperation;
 import org.operaton.bpm.engine.impl.pvm.runtime.operation.PvmAtomicOperation;
 
@@ -27,16 +25,16 @@ import org.operaton.bpm.engine.impl.pvm.runtime.operation.PvmAtomicOperation;
 
 /**
  * @deprecated since 1.0, this interface is deprecated. Use {@link PvmAtomicOperation} directly instead.
- * 
+ *
  * @author Tom Baeyens
  * @author Daniel Meyer
  * @author Thorben Lindhauer
  */
-@Deprecated(since = "1.0")
+@Deprecated(since = "1.0", forRemoval = true)
 public @NullMarked interface AtomicOperation extends CoreAtomicOperation<PvmExecutionImpl> {
 
   AtomicOperation PROCESS_START = PvmAtomicOperation.PROCESS_START;
-  @Nullable AtomicOperation PROCESS_START_INITIAL = AtomicOperation.PROCESS_START_INITIAL;
+  AtomicOperation PROCESS_START_INITIAL = AtomicOperation.PROCESS_START_INITIAL;
   AtomicOperation PROCESS_END = PvmAtomicOperation.PROCESS_END;
 
   AtomicOperation ACTIVITY_START = PvmAtomicOperation.ACTIVITY_START;

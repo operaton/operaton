@@ -42,7 +42,9 @@ import org.operaton.bpm.engine.*;
 import org.operaton.bpm.engine.exception.NotFoundException;
 import org.operaton.bpm.engine.form.StartFormData;
 import org.operaton.bpm.engine.impl.calendar.DateTimeUtil;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldConfigurationException;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidationException;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorException;
 import org.operaton.bpm.engine.impl.repository.CalledProcessDefinitionImpl;
 import org.operaton.bpm.engine.impl.util.IoUtil;
 import org.operaton.bpm.engine.impl.util.ReflectUtil;
@@ -834,6 +836,40 @@ public class ProcessDefinitionRestServiceInteractionTest extends AbstractRestSer
       .body(EMPTY_JSON_OBJECT)
     .then().expect()
       .statusCode(Status.BAD_REQUEST.getStatusCode()).contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_URL);
+  }
+
+  @Test
+  void testSubmitFormByIdThrowsFormFieldValidatorException() {
+    String message = "expected exception";
+    doThrow(new FormFieldValidatorException("deposit", "min", "1", 0, message)).when(formServiceMock).submitStartForm(any(String.class), any());
+
+    given()
+      .pathParam("id", MockProvider.EXAMPLE_PROCESS_DEFINITION_ID)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.BAD_REQUEST.getStatusCode()).contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_URL);
+  }
+
+  @Test
+  void testSubmitFormByIdThrowsFormFieldConfigurationException() {
+    String message = "expected exception";
+    doThrow(new FormFieldConfigurationException("abc", message)).when(formServiceMock).submitStartForm(any(String.class), any());
+
+    given()
+      .pathParam("id", MockProvider.EXAMPLE_PROCESS_DEFINITION_ID)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.INTERNAL_SERVER_ERROR.getStatusCode()).contentType(ContentType.JSON)
       .body("type", equalTo(RestException.class.getSimpleName()))
       .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
     .when()
@@ -3094,6 +3130,40 @@ public class ProcessDefinitionRestServiceInteractionTest extends AbstractRestSer
       .body(EMPTY_JSON_OBJECT)
     .then().expect()
       .statusCode(Status.BAD_REQUEST.getStatusCode()).contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_BY_KEY_URL);
+  }
+
+  @Test
+  void testSubmitFormByKeyThrowsFormFieldValidatorException() {
+    String message = "expected exception";
+    doThrow(new FormFieldValidatorException("deposit", "min", "1", 0, message)).when(formServiceMock).submitStartForm(any(String.class), any());
+
+    given()
+      .pathParam("key", MockProvider.EXAMPLE_PROCESS_DEFINITION_KEY)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.BAD_REQUEST.getStatusCode()).contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_BY_KEY_URL);
+  }
+
+  @Test
+  void testSubmitFormByKeyThrowsFormFieldConfigurationException() {
+    String message = "expected exception";
+    doThrow(new FormFieldConfigurationException("abc", message)).when(formServiceMock).submitStartForm(any(String.class), any());
+
+    given()
+      .pathParam("key", MockProvider.EXAMPLE_PROCESS_DEFINITION_KEY)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.INTERNAL_SERVER_ERROR.getStatusCode()).contentType(ContentType.JSON)
       .body("type", equalTo(RestException.class.getSimpleName()))
       .body("message", equalTo("Cannot instantiate process definition " + MockProvider.EXAMPLE_PROCESS_DEFINITION_ID + ": " + message))
     .when()

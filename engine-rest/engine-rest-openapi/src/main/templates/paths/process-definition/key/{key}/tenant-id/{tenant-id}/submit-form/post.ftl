@@ -84,7 +84,8 @@
         dto = "ExceptionDto"
         desc = "The instance could not be created due to an invalid variable value,
                 for example if the value could not be parsed to an `Integer` value or
-                the passed variable type is not supported.
+                the passed variable type is not supported, or if a submitted value violates
+                a form field validation constraint such as `required` or `min`.
                 See the [Introduction](${docsUrl}/reference/rest/overview/#error-handling)
                 for the error response format." />
 

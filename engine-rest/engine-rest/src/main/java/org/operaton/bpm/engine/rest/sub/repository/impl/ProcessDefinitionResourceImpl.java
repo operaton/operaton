@@ -37,6 +37,7 @@ import org.operaton.bpm.engine.exception.NullValueException;
 import org.operaton.bpm.engine.form.OperatonFormRef;
 import org.operaton.bpm.engine.form.StartFormData;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidationException;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorException;
 import org.operaton.bpm.engine.impl.util.IoUtil;
 import org.operaton.bpm.engine.management.ActivityStatistics;
 import org.operaton.bpm.engine.management.ActivityStatisticsQuery;
@@ -182,7 +183,7 @@ public class ProcessDefinitionResourceImpl implements ProcessDefinitionResource 
       }
     } catch (AuthorizationException e) {
       throw e;
-    } catch (FormFieldValidationException e) {
+    } catch (FormFieldValidationException | FormFieldValidatorException e) {
       String errorMessage = MSG_CANNOT_INSTANTIATE_PROCESS_DEF.formatted(processDefinitionId, e.getMessage());
       throw new RestException(Status.BAD_REQUEST, e, errorMessage);
     } catch (ProcessEngineException e) {

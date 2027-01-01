@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -23,6 +24,7 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.ExecutionEntity;
 import org.operaton.bpm.engine.impl.pvm.process.ActivityImpl;
 
+import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 
 
@@ -30,7 +32,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Tom Baeyens
  * @author Joram Barrez
  */
-public class TimerExecuteNestedActivityJobHandler extends TimerEventJobHandler {
+public @NullMarked class TimerExecuteNestedActivityJobHandler extends TimerEventJobHandler {
 
   public static final String TYPE = "timer-transition";
 
@@ -42,7 +44,7 @@ public class TimerExecuteNestedActivityJobHandler extends TimerEventJobHandler {
   @Override
   public void execute(TimerJobConfiguration configuration, ExecutionEntity execution, CommandContext commandContext, @Nullable String tenantId) {
     String activityId = configuration.getTimerElementKey();
-    ActivityImpl activity = execution.getProcessDefinition().findActivity(activityId);
+    ActivityImpl activity = requireNonNull(execution.getProcessDefinition()).findActivity(activityId);
 
     ensureNotNull("Error while firing timer: boundary event activity %s not found".formatted(configuration), "boundary event activity", activity);
 

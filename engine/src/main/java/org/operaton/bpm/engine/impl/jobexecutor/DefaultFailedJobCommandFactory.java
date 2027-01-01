@@ -16,14 +16,17 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmd.DefaultJobRetryCmd;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 
 
-public class DefaultFailedJobCommandFactory implements FailedJobCommandFactory {
+public @NullMarked class DefaultFailedJobCommandFactory implements FailedJobCommandFactory {
 
   @Override
-  public Command<Object> getCommand(String jobId, Throwable exception) {
+  public Command<Object> getCommand(String jobId, @Nullable Throwable exception) {
     return new DefaultJobRetryCmd(jobId, exception);
   }
 

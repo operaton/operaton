@@ -22,6 +22,7 @@ import java.util.List;
 
 import org.operaton.bpm.engine.impl.bpmn.parser.BpmnParse;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 import org.operaton.bpm.engine.impl.bpmn.parser.EventSubscriptionDeclaration;
 import org.operaton.bpm.engine.impl.jobexecutor.ProcessEventJobHandler.EventSubscriptionJobConfiguration;
@@ -38,7 +39,7 @@ import org.operaton.commons.utils.EnsureUtil;
  *
  * @author Thorben Lindhauer
  */
-public class EventSubscriptionJobDeclaration extends JobDeclaration<EventSubscriptionEntity, MessageEntity> {
+public @NullMarked class EventSubscriptionJobDeclaration extends JobDeclaration<EventSubscriptionEntity, MessageEntity> {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -80,12 +81,12 @@ public class EventSubscriptionJobDeclaration extends JobDeclaration<EventSubscri
   }
 
   @Override
-  public String getActivityId() {
+  public @Nullable String getActivityId() {
     return eventSubscriptionDeclaration.getActivityId();
   }
 
   @Override
-  protected ExecutionEntity resolveExecution(EventSubscriptionEntity context) {
+  protected @Nullable ExecutionEntity resolveExecution(EventSubscriptionEntity context) {
     return context.getExecution();
   }
 

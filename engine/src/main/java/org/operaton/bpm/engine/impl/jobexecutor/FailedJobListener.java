@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.impl.jobexecutor;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -27,11 +28,13 @@ import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 import org.operaton.bpm.engine.impl.persistence.entity.JobEntity;
 import org.operaton.bpm.engine.management.Metrics;
 
+import static java.util.Objects.requireNonNull;
+
 /**
  * @author Frederik Heremans
  * @author Bernd Ruecker
  */
-public class FailedJobListener implements Command<Void> {
+public @NullMarked class FailedJobListener implements Command<Void> {
 
   private static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 
@@ -73,7 +76,7 @@ public class FailedJobListener implements Command<Void> {
     if (persistedJob == null || persistedJob.getLockExpirationTime() == null) {
       return false;
     }
-    return !persistedJob.getLockExpirationTime().equals(job.getLockExpirationTime());
+    return !persistedJob.getLockExpirationTime().equals(requireNonNull(job).getLockExpirationTime());
   }
 
   private void initTotalRetries(CommandContext commandContext) {

@@ -184,6 +184,10 @@ JSpecify annotations are type-use annotations. They belong to the type, after al
 
 Further conventions:
 
+- Do not annotate local variables. Their nullness is inferred from the value assigned, and JSpecify does not
+  recognize `@Nullable` or `@NonNull` on the type of a local variable. Write `String lockOwner = getLockOwner();`,
+  not `@Nullable String lockOwner = getLockOwner();`. Type arguments inside a local declaration are still annotated
+  where needed (`List<@Nullable String> names = ...`).
 - Imports of `org.jspecify.annotations.*` follow the regular import order; run
   `.devenv/scripts/maintenance/code-cleanup.sh --cleanups=imports` before committing.
 - A varargs parameter is `@Nullable` only if callers pass a `null` array on purpose, usually because a REST DTO field
@@ -221,7 +225,10 @@ three ways to deal with it, in this order of preference:
 Rules for hard checks:
 
 - Never add a check where `null` did not fail before. A check in front of a call that merely *passes the value on*
-  is a behavior change, because the callee may have handled `null`.
+  is a behavior change, because the callee may have handled `null`. The exception is a value that is `@Nullable`
+  only by declaration and cannot be `null` on that path, such as the id of an entity that was loaded from the
+  database or has already been inserted. Pass it to a non-null parameter as `requireNonNull(job.getId())` instead of
+  widening the parameter to `@Nullable`.
 - A getter that returns a nullable field may check it with `ensureNotNull` and declare a non-null return type, but
   only when all of the following hold: the field is non-null whenever the getter can be reached, every caller needs
   a non-null value, the class is not one that engine plugins call before initialization
@@ -360,4 +367,5 @@ behavior far from the changed line; the unit tests of the engine are the only pl
       tightened contracts are listed in the description.
 - [ ] Types used by engine plugins were checked against plugin usage.
 - [ ] `annotation-only-diff.py` reports nothing that is not explained in the description.
+- [ ] No local variable is annotated.
 - [ ] Imports are ordered, and the tests of all affected modules pass.

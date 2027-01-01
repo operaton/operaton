@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.jobexecutor;
 import java.util.Iterator;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineImpl;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
@@ -43,7 +45,7 @@ import org.operaton.bpm.engine.impl.util.ClassLoaderUtil;
  *
  * @author Daniel Meyer
  */
-public class SequentialJobAcquisitionRunnable extends AcquireJobsRunnable {
+public @NullMarked class SequentialJobAcquisitionRunnable extends AcquireJobsRunnable {
 
   protected static final JobExecutorLogger LOG = ProcessEngineLogger.JOB_EXECUTOR_LOGGER;
 

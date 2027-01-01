@@ -16,8 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 import org.operaton.bpm.engine.impl.el.Expression;
 
@@ -26,28 +26,28 @@ import org.operaton.bpm.engine.impl.el.Expression;
  *
  * @author Daniel Meyer
  */
-public @NullMarked class SignalDefinition {
+public @NullUnmarked class SignalDefinition {
 
-  protected @Nullable String id;
-  protected @Nullable Expression name;
+  protected String id;
+  protected Expression name;
 
-  public @Nullable String getId() {
+  public String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@NonNull String id) {
     this.id = id;
   }
 
-  public @Nullable String getName() {
+  public String getName() {
     return name.getExpressionText();
   }
 
-  public @Nullable Expression getExpression() {
+  public Expression getExpression() {
     return name;
   }
 
-  public void setExpression(Expression name) {
+  public void setExpression(@NonNull Expression name) {
     this.name = name;
   }
 

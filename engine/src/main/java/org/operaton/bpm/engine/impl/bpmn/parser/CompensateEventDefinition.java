@@ -16,21 +16,20 @@
  */
 package org.operaton.bpm.engine.impl.bpmn.parser;
 
-import org.jspecify.annotations.NullMarked;
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NullUnmarked;
 /**
  * @author Daniel Meyer
  */
-public @NullMarked class CompensateEventDefinition {
+public @NullUnmarked class CompensateEventDefinition {
 
-  protected @Nullable String activityRef;
+  protected String activityRef;
   protected boolean waitForCompletion;
 
-  public @Nullable String getActivityRef() {
+  public String getActivityRef() {
     return activityRef;
   }
 
-  public void setActivityRef(@Nullable String activityRef) {
+  public void setActivityRef(String activityRef) {
     this.activityRef = activityRef;
   }
 

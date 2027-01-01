@@ -50,6 +50,7 @@ import org.operaton.bpm.engine.identity.UserQuery;
 import org.operaton.bpm.engine.impl.calendar.DateTimeUtil;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.impl.form.OperatonFormRefImpl;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldConfigurationException;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidationException;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorException;
 import org.operaton.bpm.engine.impl.util.IoUtil;
@@ -1207,6 +1208,25 @@ public class TaskRestServiceInteractionTest extends
       .body(EMPTY_JSON_OBJECT)
     .then().expect()
       .statusCode(Status.BAD_REQUEST.getStatusCode())
+      .contentType(ContentType.JSON)
+      .body("type", equalTo(RestException.class.getSimpleName()))
+      .body("message", equalTo("Cannot submit task form " + EXAMPLE_TASK_ID + ": " + message))
+    .when()
+      .post(SUBMIT_FORM_URL);
+  }
+
+  @Test
+  void testSubmitTaskFormThrowsFormFieldConfigurationException() {
+    String message = "expected exception";
+    doThrow(new FormFieldConfigurationException("abc", message)).when(formServiceMock).submitTaskForm(anyString(), any());
+
+    given()
+      .pathParam("id", EXAMPLE_TASK_ID)
+      .header("accept", MediaType.APPLICATION_JSON)
+      .contentType(POST_JSON_CONTENT_TYPE)
+      .body(EMPTY_JSON_OBJECT)
+    .then().expect()
+      .statusCode(Status.INTERNAL_SERVER_ERROR.getStatusCode())
       .contentType(ContentType.JSON)
       .body("type", equalTo(RestException.class.getSimpleName()))
       .body("message", equalTo("Cannot submit task form " + EXAMPLE_TASK_ID + ": " + message))

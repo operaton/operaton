@@ -113,7 +113,8 @@
         code = "400"
         dto = "ExceptionDto"
         desc = "The variable value or type is invalid, for example if the value could not be parsed to an Integer value
-                or the passed variable type is not supported.
+                or the passed variable type is not supported, or if a submitted value violates a form field validation
+                constraint such as `required` or `min`.
 
                 See the [Introduction](${docsUrl}/reference/rest/overview/#error-handling) for
                 the error response format." />

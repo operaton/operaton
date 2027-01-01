@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.impl.pvm;
 
 import java.io.Serial;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 
 /**
  * @author Tom Baeyens
  */
-public class PvmException extends ProcessEngineException {
+public @NullMarked class PvmException extends ProcessEngineException {
 
   @Serial private static final long serialVersionUID = 1L;
 

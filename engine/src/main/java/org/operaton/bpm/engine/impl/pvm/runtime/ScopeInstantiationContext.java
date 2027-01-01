@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.pvm.runtime;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.core.instance.CoreExecution;
 
 /**
@@ -32,19 +35,19 @@ import org.operaton.bpm.engine.impl.core.instance.CoreExecution;
  *
  * @author Sebastian Menski
  */
-public class ScopeInstantiationContext {
+public @NullMarked class ScopeInstantiationContext {
 
 
-  protected InstantiationStack instantiationStack;
-  protected Map<String, Object> variables;
-  protected Map<String, Object> variablesLocal;
+  protected @Nullable InstantiationStack instantiationStack;
+  protected @Nullable Map<String, Object> variables;
+  protected @Nullable Map<String, Object> variablesLocal;
 
   public void applyVariables(CoreExecution execution) {
     execution.setVariables(variables);
     execution.setVariablesLocal(variablesLocal);
   }
 
-  public InstantiationStack getInstantiationStack() {
+  public @Nullable InstantiationStack getInstantiationStack() {
     return instantiationStack;
   }
 

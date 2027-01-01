@@ -22,6 +22,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.delegate.BaseDelegateExecution;
@@ -39,17 +40,17 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefinition {
+public @NullMarked class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefinition {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String description;
-  private ActivityImpl initial;
-  private final Map<ActivityImpl, List<ActivityImpl>> initialActivityStacks = new HashMap<>();
-  private transient List<LaneSet> laneSets;
-  private transient ParticipantProcess participantProcess;
+  protected @Nullable String description;
+  private @Nullable ActivityImpl initial;
+  private final Map<@Nullable ActivityImpl, List<ActivityImpl>> initialActivityStacks = new HashMap<>();
+  private transient @Nullable List<LaneSet> laneSets;
+  private transient @Nullable ParticipantProcess participantProcess;
 
-  public ProcessDefinitionImpl(String id) {
+  public ProcessDefinitionImpl(@Nullable String id) {
     super(id, null);
     processDefinition = this;
     // the process definition is always "a sub process scope"
@@ -78,7 +79,7 @@ public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefini
     return createProcessInstance(businessKey, caseInstanceId, this.initial);
   }
 
-  public PvmProcessInstance createProcessInstance(String businessKey, @Nullable ActivityImpl initial) {
+  public PvmProcessInstance createProcessInstance(@Nullable String businessKey, @Nullable ActivityImpl initial) {
     return createProcessInstance(businessKey, null, initial);
   }
 
@@ -120,7 +121,7 @@ public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefini
   }
 
   @SuppressWarnings("java:S3824")
-  public synchronized List<ActivityImpl> getInitialActivityStack(ActivityImpl startActivity) {
+  public synchronized List<ActivityImpl> getInitialActivityStack(@Nullable ActivityImpl startActivity) {
     List<ActivityImpl> initialActivityStack = initialActivityStacks.get(startActivity);
     if(initialActivityStack == null) {
       initialActivityStack = new ArrayList<>();
@@ -170,11 +171,11 @@ public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefini
   // getters and setters //////////////////////////////////////////////////////
 
   @Override
-  public ActivityImpl getInitial() {
+  public @Nullable ActivityImpl getInitial() {
     return initial;
   }
 
-  public void setInitial(ActivityImpl initial) {
+  public void setInitial(@Nullable ActivityImpl initial) {
     this.initial = initial;
   }
 
@@ -184,7 +185,7 @@ public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefini
   }
 
   @Override
-  public String getDescription() {
+  public @Nullable String getDescription() {
     return (String) getProperty("documentation");
   }
 
@@ -203,7 +204,7 @@ public class ProcessDefinitionImpl extends ScopeImpl implements PvmProcessDefini
     this.participantProcess = participantProcess;
   }
 
-  public ParticipantProcess getParticipantProcess() {
+  public @Nullable ParticipantProcess getParticipantProcess() {
     return participantProcess;
   }
 

@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.pvm.delegate;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * When a (scope) activity behavior implements this behavior,
  * its scope execution is notified in case of an external modification about the following:
@@ -30,7 +32,7 @@ import java.util.List;
  *
  * @author Thorben Lindhauer
  */
-public interface ModificationObserverBehavior extends ActivityBehavior {
+public @NullMarked interface ModificationObserverBehavior extends ActivityBehavior {
 
   /**
    * Implement to customize initialization of the scope. Called with the

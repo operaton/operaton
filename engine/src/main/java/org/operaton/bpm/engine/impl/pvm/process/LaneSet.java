@@ -19,7 +19,8 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.jspecify.annotations.Nullable;
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
 
 
 /**
@@ -28,7 +29,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Frederik Heremans
  */
-public class LaneSet {
+public @NullUnmarked class LaneSet {
 
   protected String id;
   protected List<Lane> lanes;
@@ -52,18 +53,18 @@ public class LaneSet {
   }
 
 
-  public List<Lane> getLanes() {
+  public @NonNull List<Lane> getLanes() {
     if(lanes == null) {
       lanes = new ArrayList<>();
     }
     return lanes;
   }
 
-  public void addLane(Lane laneToAdd) {
+  public void addLane(@NonNull Lane laneToAdd) {
     getLanes().add(laneToAdd);
   }
 
-  public @Nullable Lane getLaneForId(String id) {
+  public Lane getLaneForId(@NonNull String id) {
     if(lanes != null && !lanes.isEmpty()) {
       for(Lane lane : lanes) {
         if(id.equals(lane.getId())) {

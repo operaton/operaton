@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.impl.pvm.delegate;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.delegate.DelegateExecution;
@@ -35,14 +36,14 @@ import org.operaton.bpm.engine.impl.pvm.runtime.PvmExecutionImpl;
  * @author Daniel Meyer
  * @author Falko Menge
  */
-public interface ActivityExecution extends DelegateExecution {
+public @NullMarked interface ActivityExecution extends DelegateExecution {
 
   /* Process instance/activity/transition retrieval */
 
   /**
    * returns the current {@link PvmActivity} of the execution.
    */
-  PvmActivity getActivity();
+  @Nullable PvmActivity getActivity();
 
   /** invoked to notify the execution that a new activity instance is started */
   void enterActivityInstance();
@@ -82,7 +83,7 @@ public interface ActivityExecution extends DelegateExecution {
    * @param processDefinition The {@link PvmProcessDefinition} of the subprocess.
    * @param businessKey the business key of the process instance
    */
-  PvmProcessInstance createSubProcessInstance(PvmProcessDefinition processDefinition, String businessKey);
+  PvmProcessInstance createSubProcessInstance(PvmProcessDefinition processDefinition, @Nullable String businessKey);
 
   /**
    * @see #createSubProcessInstance(PvmProcessDefinition)
@@ -91,7 +92,7 @@ public interface ActivityExecution extends DelegateExecution {
    * @param businessKey the business key of the process instance
    * @param caseInstanceId the case instance id of the process instance
    */
-  PvmProcessInstance createSubProcessInstance(PvmProcessDefinition processDefinition, String businessKey, String caseInstanceId);
+  PvmProcessInstance createSubProcessInstance(PvmProcessDefinition processDefinition, @Nullable String businessKey, @Nullable String caseInstanceId);
 
   /**
    * <p>Creates a new sub case instance.</p>
@@ -113,7 +114,7 @@ public interface ActivityExecution extends DelegateExecution {
    * @param caseDefinition The {@link CmmnCaseDefinition} of the sub case instance.
    * @param businessKey The businessKey to be set on sub case instance.
    */
-  CmmnCaseInstance createSubCaseInstance(CmmnCaseDefinition caseDefinition, String businessKey);
+  CmmnCaseInstance createSubCaseInstance(CmmnCaseDefinition caseDefinition, @Nullable String businessKey);
 
   /**
    * returns the parent of this execution, or {@code null} if there is no parent.
@@ -236,13 +237,13 @@ public interface ActivityExecution extends DelegateExecution {
 
   void signal(@Nullable String string, @Nullable Object signalData);
 
-  void setActivity(PvmActivity activity);
+  void setActivity(@Nullable PvmActivity activity);
 
   boolean tryPruneLastConcurrentChild();
 
   void forceUpdate();
 
-  TransitionImpl getTransition();
+  @Nullable TransitionImpl getTransition();
 
   /**
    * Assumption: the current execution is active and executing an activity ({@link #getActivity()} is not {@code null}).

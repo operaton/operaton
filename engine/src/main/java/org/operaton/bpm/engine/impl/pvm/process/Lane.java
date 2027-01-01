@@ -19,13 +19,16 @@ package org.operaton.bpm.engine.impl.pvm.process;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 /**
 * A single lane in a BPMN 2.0 LaneSet, currently only used internally for rendering the
 * diagram. The PVM doesn't actually use the laneSets/lanes.
 *
 * @author Frederik Heremans
 */
-public class Lane implements HasDIBounds {
+public @NullUnmarked class Lane implements HasDIBounds {
 
   protected String id;
   protected String name;
@@ -94,7 +97,7 @@ public class Lane implements HasDIBounds {
   }
 
 
-  public List<String> getFlowNodeIds() {
+  public @NonNull List<String> getFlowNodeIds() {
     if(flowNodeIds == null) {
       flowNodeIds = new ArrayList<>();
     }

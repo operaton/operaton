@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 /**
  * An {@link ActivityBehavior} for a wait state: the execution stays in the activity when
@@ -27,7 +30,7 @@ package org.operaton.bpm.engine.impl.pvm.delegate;
  *
  * @author Tom Baeyens
  */
-public interface SignallableActivityBehavior extends ActivityBehavior {
+public @NullMarked interface SignallableActivityBehavior extends ActivityBehavior {
 
   /**
    * Invoked when the execution that waits in the activity is signalled. The implementation
@@ -45,6 +48,6 @@ public interface SignallableActivityBehavior extends ActivityBehavior {
    * @throws Exception if the behavior fails; handled as described for
    *   {@link ActivityBehavior#execute(ActivityExecution)}
    */
-  void signal(ActivityExecution execution, String signalEvent, Object signalData) throws Exception;
+  void signal(ActivityExecution execution, @Nullable String signalEvent, @Nullable Object signalData) throws Exception;
 
 }

@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.pvm.PvmLogger;
 import org.operaton.bpm.engine.impl.pvm.PvmTransition;
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.impl.pvm.PvmTransition;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public class OutgoingExecution {
+public @NullMarked class OutgoingExecution {
 
   private static final PvmLogger LOG = ProcessEngineLogger.PVM_LOGGER;
 

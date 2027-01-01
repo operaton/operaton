@@ -19,13 +19,16 @@ package org.operaton.bpm.engine.impl.pvm.runtime;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Contains a predefined set of states activity instances may be in
  * during the execution of a process instance.
  *
  * @author nico.rehwaldt
  */
-public interface ActivityInstanceState extends Serializable {
+public @NullMarked interface ActivityInstanceState extends Serializable {
 
   ActivityInstanceState DEFAULT = new ActivityInstanceStateImpl(0, "default");
   ActivityInstanceState SCOPE_COMPLETE = new ActivityInstanceStateImpl(1, "scopeComplete");
@@ -61,7 +64,7 @@ public interface ActivityInstanceState extends Serializable {
     }
 
     @Override
-    public boolean equals(Object obj) {
+    public boolean equals(@Nullable Object obj) {
       if (this == obj) {
         return true;
       }

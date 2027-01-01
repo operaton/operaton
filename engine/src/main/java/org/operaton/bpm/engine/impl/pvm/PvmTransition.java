@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.pvm;
 
+import org.jspecify.annotations.NullMarked;
+
 
 
 /**
  * @author Tom Baeyens
  */
-public interface PvmTransition extends PvmProcessElement {
+public @NullMarked interface PvmTransition extends PvmProcessElement {
 
   PvmActivity getSource();
 

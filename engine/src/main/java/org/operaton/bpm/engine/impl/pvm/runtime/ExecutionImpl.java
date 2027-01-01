@@ -218,7 +218,7 @@ public @NullMarked class ExecutionImpl extends PvmExecutionImpl implements Seria
   }
 
   @Override
-  public CaseExecutionImpl createSubCaseInstance(CmmnCaseDefinition caseDefinition, String businessKey) {
+  public CaseExecutionImpl createSubCaseInstance(CmmnCaseDefinition caseDefinition, @Nullable String businessKey) {
     CaseExecutionImpl caseInstance = (CaseExecutionImpl) caseDefinition.createCaseInstance(businessKey);
 
     // manage bidirectional super-process-sub-case-instances relation

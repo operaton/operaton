@@ -20,6 +20,9 @@ import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.ExecutionListener;
 import org.operaton.bpm.engine.impl.core.model.CoreModelElement;
 import org.operaton.bpm.engine.impl.pvm.PvmActivity;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.impl.pvm.PvmTransition;
 /**
  * @author Tom Baeyens
  */
-public class TransitionImpl extends CoreModelElement implements PvmTransition {
+public @NullMarked class TransitionImpl extends CoreModelElement implements PvmTransition {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -43,7 +46,7 @@ public class TransitionImpl extends CoreModelElement implements PvmTransition {
   private List<Integer> waypoints = new ArrayList<>();
 
 
-  public TransitionImpl(String id, ProcessDefinitionImpl processDefinition) {
+  public TransitionImpl(@Nullable String id, ProcessDefinitionImpl processDefinition) {
     super(id);
     this.processDefinition = processDefinition;
   }

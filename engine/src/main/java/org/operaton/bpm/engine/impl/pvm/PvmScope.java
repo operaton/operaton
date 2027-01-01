@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.impl.pvm;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.impl.pvm.process.ScopeImpl;
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.impl.pvm.process.TransitionImpl;
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
-public interface PvmScope extends PvmProcessElement {
+public @NullMarked interface PvmScope extends PvmProcessElement {
 
   /**
    * Indicates whether this is a local scope for variables and events
@@ -63,7 +64,7 @@ public interface PvmScope extends PvmProcessElement {
    *
    * @return the event scope of the activity
    */
-  PvmScope getEventScope();
+  @Nullable PvmScope getEventScope();
 
   /**
    * The flow scope of the activity. The scope in which the activity itself is executed.
@@ -72,7 +73,7 @@ public interface PvmScope extends PvmProcessElement {
    * a {@link #isScope() a scope}. Example: event sub processes.
    * </p>
    */
-  ScopeImpl getFlowScope();
+  @Nullable ScopeImpl getFlowScope();
 
   /**
    * The "level of subprocess scope" as defined in bpmn: this is the subprocess
@@ -83,7 +84,7 @@ public interface PvmScope extends PvmProcessElement {
    *
    * @return the level of subprocess scope as defined in bpmn
    */
-  PvmScope getLevelOfSubprocessScope();
+  @Nullable PvmScope getLevelOfSubprocessScope();
 
   /**
    * Returns the flow activities of this scope. This is the list of activities for which this scope is
@@ -99,7 +100,7 @@ public interface PvmScope extends PvmProcessElement {
    * @param activityId the id of the activity to find.
    * @return the activity or {@code null}
    */
-  @Nullable PvmActivity findActivity(String activityId);
+  @Nullable PvmActivity findActivity(@Nullable String activityId);
 
   /**
    * Finds an activity at the same level of subprocess.
@@ -107,7 +108,7 @@ public interface PvmScope extends PvmProcessElement {
    * @param activityId the id of the activity to find.
    * @return the activity or {@code null}
    */
-  @Nullable PvmActivity findActivityAtLevelOfSubprocess(String activityId);
+  @Nullable PvmActivity findActivityAtLevelOfSubprocess(@Nullable String activityId);
 
   /**
    * Recursively finds a transition.

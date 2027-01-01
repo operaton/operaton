@@ -105,6 +105,12 @@ The typical case is a value holder that mirrors nullable database columns, such 
 sparingly: a type with a handful of nullable members among non-null ones is `@NullMarked` with `@Nullable` where
 needed.
 
+Count only members of reference type. Fields, parameters and return types of a primitive type (`int`, `long`,
+`boolean`, ...) can never be `null`, and `@NullMarked` says nothing about them. A type whose reference-typed members
+are almost all nullable stays `@NullUnmarked`, however many primitive members it has. For example, `Lane` holds a
+nullable id and name next to four `int` bounds: it is `@NullUnmarked`, with `@NonNull` only on the lazily created
+`getFlowNodeIds()`.
+
 This applies to internal API (`impl` packages) only. Public API types stay `@NullMarked` however many of their
 members are `@Nullable`: for Kotlin callers the nullability of each getter is real information, and `@NullUnmarked`
 would turn it into platform types ([Section 8](#8-public-api)).
@@ -354,8 +360,8 @@ behavior far from the changed line; the unit tests of the engine are the only pl
 - [ ] `null` with a meaning ("all", "none", "not set") is still accepted where it was accepted before.
 - [ ] Internal API parameters that no caller passes as `null` are non-null, not `@Nullable` because `null` happens
       to be tolerated.
-- [ ] Internal types in which almost every member is nullable stay `@NullUnmarked` instead of `@NullMarked` with
-      `@Nullable` everywhere; public API types stay `@NullMarked`.
+- [ ] Internal types in which almost every member of reference type is nullable stay `@NullUnmarked` instead of
+      `@NullMarked` with `@Nullable` everywhere; primitive members do not count; public API types stay `@NullMarked`.
 - [ ] `@NullMarked` is at type level; no `package-info.java` was changed by a coding agent.
 - [ ] Overrides and implementations in all modules are consistent with the annotated supertype.
 - [ ] Every added check sits directly in front of an unconditional dereference; no check was removed, and no

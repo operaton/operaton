@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 
 
 /**
  * @author Tom Baeyens
  */
-public interface CompositeActivityBehavior extends ActivityBehavior {
+public @NullMarked interface CompositeActivityBehavior extends ActivityBehavior {
 
   /**
    * Invoked when an execution is ended within the scope of the composite

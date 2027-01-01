@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.pvm.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.pvm.PvmActivity;
 import org.operaton.bpm.engine.impl.pvm.PvmTransition;
 import org.operaton.bpm.engine.impl.util.EnsureUtil;
@@ -29,17 +32,17 @@ import org.operaton.bpm.engine.impl.util.EnsureUtil;
  * @author Thorben Lindhauer
  *
  */
-public class InstantiationStack {
+public @NullMarked class InstantiationStack {
 
   protected List<PvmActivity> activities;
-  protected PvmActivity targetActivity;
-  protected PvmTransition targetTransition;
+  protected @Nullable PvmActivity targetActivity;
+  protected @Nullable PvmTransition targetTransition;
 
   public InstantiationStack(List<PvmActivity> activities) {
     this.activities = activities;
   }
 
-  public InstantiationStack(List<PvmActivity> activities, PvmActivity targetActivity, PvmTransition targetTransition) {
+  public InstantiationStack(List<PvmActivity> activities, @Nullable PvmActivity targetActivity, @Nullable PvmTransition targetTransition) {
     EnsureUtil.ensureOnlyOneNotNull("target must be either a transition or an activity", targetActivity, targetTransition);
     this.activities = activities;
     this.targetActivity = targetActivity;
@@ -50,11 +53,11 @@ public class InstantiationStack {
     return activities;
   }
 
-  public PvmTransition getTargetTransition() {
+  public @Nullable PvmTransition getTargetTransition() {
     return targetTransition;
   }
 
-  public PvmActivity getTargetActivity() {
+  public @Nullable PvmActivity getTargetActivity() {
     return targetActivity;
   }
 }

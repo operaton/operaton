@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.process;
 
+import org.jspecify.annotations.NullUnmarked;
+
 
 /**
  * Object indicating that a {@link ProcessDefinitionImpl} is a participant in a collaboration (pool).
@@ -23,7 +25,7 @@ package org.operaton.bpm.engine.impl.pvm.process;
  *
  * @author Frederik Heremans
  */
-public class ParticipantProcess implements HasDIBounds {
+public @NullUnmarked class ParticipantProcess implements HasDIBounds {
 
   protected String id;
   protected String name;

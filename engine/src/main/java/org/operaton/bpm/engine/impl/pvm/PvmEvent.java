@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.pvm;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * @author Tom Baeyens
  */
-public final class PvmEvent {
+public final @NullMarked class PvmEvent {
 
   public static final String EVENTNAME_START = "start";
   public static final String EVENTNAME_END = "end";

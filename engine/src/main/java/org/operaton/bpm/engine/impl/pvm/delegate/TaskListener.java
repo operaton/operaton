@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.pvm.delegate;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.DelegateTask;
 
 
@@ -26,7 +28,7 @@ import org.operaton.bpm.engine.delegate.DelegateTask;
  * @author Tom Baeyens
  */
 @Deprecated(forRemoval = true, since = "1.0")
-public interface TaskListener {
+public @NullMarked interface TaskListener {
 
   String EVENTNAME_CREATE = "create";
   String EVENTNAME_ASSIGNMENT = "assignment";

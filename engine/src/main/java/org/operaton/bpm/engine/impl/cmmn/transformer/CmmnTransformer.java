@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.cmmn.transformer;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmmn.handler.DefaultCmmnElementHandlerRegistry;
 import org.operaton.bpm.engine.impl.core.transformer.Transformer;
 import org.operaton.bpm.engine.impl.el.ExpressionManager;
@@ -27,7 +29,7 @@ import org.operaton.bpm.engine.impl.el.ExpressionManager;
  * @author Roman Smirnov
  *
  */
-public class CmmnTransformer implements Transformer<CmmnTransform> {
+public @NullMarked class CmmnTransformer implements Transformer<CmmnTransform> {
 
   protected ExpressionManager expressionManager;
   protected CmmnTransformFactory factory;

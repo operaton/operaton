@@ -19,9 +19,10 @@ package org.operaton.bpm.engine.impl.cmmn.entity.runtime;
 import java.io.Serial;
 import java.util.List;
 
-import org.operaton.bpm.engine.exception.NotValidException;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractVariableQueryImpl;
 import org.operaton.bpm.engine.impl.Page;
 import org.operaton.bpm.engine.impl.QueryOrderingProperty;
@@ -37,28 +38,28 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Roman Smirnov
  *
  */
-public class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanceQuery, CaseInstance> implements CaseInstanceQuery {
+public @NullMarked class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanceQuery, CaseInstance> implements CaseInstanceQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String caseExecutionId;
-  protected String businessKey;
-  protected String caseDefinitionId;
-  protected String caseDefinitionKey;
-  protected String deploymentId;
-  protected transient CaseExecutionState state;
-  protected String superProcessInstanceId;
-  protected String subProcessInstanceId;
-  protected String superCaseInstanceId;
-  protected String subCaseInstanceId;
+  protected @Nullable String caseExecutionId;
+  protected @Nullable String businessKey;
+  protected @Nullable String caseDefinitionId;
+  protected @Nullable String caseDefinitionKey;
+  protected @Nullable String deploymentId;
+  protected transient @Nullable CaseExecutionState state;
+  protected @Nullable String superProcessInstanceId;
+  protected @Nullable String subProcessInstanceId;
+  protected @Nullable String superCaseInstanceId;
+  protected @Nullable String subCaseInstanceId;
 
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
 
   // Not used by end-users, but needed for dynamic ibatis query
-  protected Boolean required;
-  protected Boolean repeatable;
-  protected Boolean repetition;
+  protected @Nullable Boolean required;
+  protected @Nullable Boolean repeatable;
+  protected @Nullable Boolean repetition;
 
 
   public CaseInstanceQueryImpl() {
@@ -203,7 +204,7 @@ public class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanc
   }
 
   @Override
-  public List<CaseInstance> executeList(CommandContext commandContext, Page page) {
+  public List<CaseInstance> executeList(CommandContext commandContext, @Nullable Page page) {
     checkQueryOk();
     ensureVariablesInitialized();
     return commandContext
@@ -213,11 +214,11 @@ public class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanc
 
   //getters /////////////////////////////////////////////////////////////////
 
-  public String getCaseInstanceId() {
+  public @Nullable String getCaseInstanceId() {
     return caseExecutionId;
   }
 
-  public String getCaseExecutionId() {
+  public @Nullable String getCaseExecutionId() {
     return caseExecutionId;
   }
 
@@ -225,23 +226,23 @@ public class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanc
     return null;
   }
 
-  public String getBusinessKey() {
+  public @Nullable String getBusinessKey() {
     return businessKey;
   }
 
-  public String getCaseDefinitionId() {
+  public @Nullable String getCaseDefinitionId() {
     return caseDefinitionId;
   }
 
-  public String getCaseDefinitionKey() {
+  public @Nullable String getCaseDefinitionKey() {
     return caseDefinitionKey;
   }
 
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
-  public CaseExecutionState getState() {
+  public @Nullable CaseExecutionState getState() {
     return state;
   }
 
@@ -249,31 +250,31 @@ public class CaseInstanceQueryImpl extends AbstractVariableQueryImpl<CaseInstanc
     return true;
   }
 
-  public String getSuperProcessInstanceId() {
+  public @Nullable String getSuperProcessInstanceId() {
     return superProcessInstanceId;
   }
 
-  public String getSubProcessInstanceId() {
+  public @Nullable String getSubProcessInstanceId() {
     return subProcessInstanceId;
   }
 
-  public String getSuperCaseInstanceId() {
+  public @Nullable String getSuperCaseInstanceId() {
     return superCaseInstanceId;
   }
 
-  public String getSubCaseInstanceId() {
+  public @Nullable String getSubCaseInstanceId() {
     return subCaseInstanceId;
   }
 
-  public Boolean isRequired() {
+  public @Nullable Boolean isRequired() {
     return required;
   }
 
-  public Boolean isRepeatable() {
+  public @Nullable Boolean isRepeatable() {
     return repeatable;
   }
 
-  public Boolean isRepetition() {
+  public @Nullable Boolean isRepetition() {
     return repetition;
   }
 

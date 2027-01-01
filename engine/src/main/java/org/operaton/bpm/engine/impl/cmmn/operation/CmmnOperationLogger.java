@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.operation;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.impl.cmmn.execution.CmmnExecution;
 /**
  * @author Stefan Hentschel.
  */
-public class CmmnOperationLogger extends ProcessEngineLogger {
+public @NullMarked class CmmnOperationLogger extends ProcessEngineLogger {
 
   public void completingSubCaseError(CmmnExecution execution, Throwable cause) {
     logError(

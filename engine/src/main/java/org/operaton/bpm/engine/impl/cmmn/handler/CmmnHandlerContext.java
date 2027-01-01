@@ -16,6 +16,10 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.handler;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnCaseDefinition;
 import org.operaton.bpm.engine.impl.core.handler.HandlerContext;
@@ -30,7 +34,7 @@ import org.operaton.bpm.model.cmmn.CmmnModelInstance;
  * @author Roman Smirnov
  *
  */
-public class CmmnHandlerContext implements HandlerContext {
+public @NullUnmarked class CmmnHandlerContext implements HandlerContext {
 
   protected ExpressionManager expressionManager;
   protected CmmnCaseDefinition caseDefinition;
@@ -55,7 +59,7 @@ public class CmmnHandlerContext implements HandlerContext {
   }
 
   @Override
-  public CmmnActivity getParent() {
+  public @Nullable CmmnActivity getParent() {
     return parent;
   }
 
@@ -75,7 +79,7 @@ public class CmmnHandlerContext implements HandlerContext {
     return expressionManager;
   }
 
-  public void setExpressionManager(ExpressionManager expressionManager) {
+  public void setExpressionManager(@NonNull ExpressionManager expressionManager) {
     this.expressionManager = expressionManager;
   }
 

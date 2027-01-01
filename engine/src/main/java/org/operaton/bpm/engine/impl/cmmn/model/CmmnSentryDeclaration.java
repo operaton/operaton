@@ -23,13 +23,14 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
  * @author Roman Smirnov
  *
  */
-public class CmmnSentryDeclaration implements Serializable {
+public @NullMarked class CmmnSentryDeclaration implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -37,25 +38,25 @@ public class CmmnSentryDeclaration implements Serializable {
   public static final String IF_PART = "ifPart";
   public static final String VARIABLE_ON_PART = "variableOnPart";
 
-  private String id;
+  private @Nullable String id;
 
   private final Map<String, List<CmmnOnPartDeclaration>> onPartMap = new HashMap<>();
   private final List<CmmnOnPartDeclaration> onParts = new ArrayList<>();
   private final List<CmmnVariableOnPartDeclaration> variableOnParts = new ArrayList<>();
 
-  private CmmnIfPartDeclaration ifPart;
+  private @Nullable CmmnIfPartDeclaration ifPart;
 
-  public CmmnSentryDeclaration(String id) {
+  public CmmnSentryDeclaration(@Nullable String id) {
     this.id = id;
   }
 
   // id //////////////////////////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public void setId(String id) {
+  public void setId(@Nullable String id) {
     this.id = id;
   }
 
@@ -126,7 +127,7 @@ public class CmmnSentryDeclaration implements Serializable {
 
   // ifPart //////////////////////////////////////////////////////////////////
 
-  public CmmnIfPartDeclaration getIfPart() {
+  public @Nullable CmmnIfPartDeclaration getIfPart() {
     return ifPart;
   }
 

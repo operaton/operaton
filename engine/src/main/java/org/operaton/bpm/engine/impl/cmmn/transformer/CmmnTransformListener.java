@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.cmmn.transformer;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnCaseDefinition;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnSentryDeclaration;
@@ -44,7 +47,7 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * @author Sebastian Menski
  *
  */
-public interface CmmnTransformListener {
+public @NullMarked interface CmmnTransformListener {
 
   default void transformRootElement(Definitions definitions, List<? extends CmmnCaseDefinition> caseDefinitions) {
   }
@@ -63,7 +66,7 @@ public interface CmmnTransformListener {
   default void transformCasePlanModel(CasePlanModel casePlanModel, CmmnActivity caseActivity) {
   }
 
-  default void transformHumanTask(PlanItem planItem, HumanTask humanTask, CmmnActivity caseActivity) {
+  default void transformHumanTask(PlanItem planItem, HumanTask humanTask, @Nullable CmmnActivity caseActivity) {
   }
 
   default void transformProcessTask(PlanItem planItem, ProcessTask processTask, CmmnActivity caseActivity) {
@@ -87,7 +90,7 @@ public interface CmmnTransformListener {
   default void transformEventListener(PlanItem planItem, EventListener eventListener, CmmnActivity caseActivity) {
   }
 
-  default void transformSentry(Sentry sentry, CmmnSentryDeclaration sentryDeclaration) {
+  default void transformSentry(Sentry sentry, @Nullable CmmnSentryDeclaration sentryDeclaration) {
   }
 
 }

@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.cmmn.model;
 import java.util.ArrayDeque;
 import java.util.Deque;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.CaseExecutionListener;
 import org.operaton.bpm.engine.impl.cmmn.behavior.CmmnActivityBehavior;
 import org.operaton.bpm.engine.impl.cmmn.behavior.StageActivityBehavior;
@@ -28,18 +31,18 @@ import org.operaton.bpm.engine.impl.core.model.CoreModelElement;
  * @author Roman Smirnov
  *
  */
-public class CaseDefinitionBuilder {
+public @NullMarked class CaseDefinitionBuilder {
 
   protected CmmnCaseDefinition caseDefinition;
-  protected CmmnActivity casePlanModel;
+  protected @Nullable CmmnActivity casePlanModel;
   protected Deque<CmmnActivity> activityStack = new ArrayDeque<>();
-  protected CoreModelElement processElement = caseDefinition;
+  protected @Nullable CoreModelElement processElement = caseDefinition;
 
   public CaseDefinitionBuilder() {
     this(null);
   }
 
-  public CaseDefinitionBuilder(String caseDefinitionId) {
+  public CaseDefinitionBuilder(@Nullable String caseDefinitionId) {
     // instantiate case definition
     caseDefinition = new CmmnCaseDefinition(caseDefinitionId);
     activityStack.push(caseDefinition);
@@ -49,7 +52,7 @@ public class CaseDefinitionBuilder {
     behavior(new StageActivityBehavior());
   }
 
-  public CaseDefinitionBuilder createActivity(String id) {
+  public CaseDefinitionBuilder createActivity(@Nullable String id) {
     CmmnActivity activity = activityStack.peek().createActivity(id);
     activityStack.push(activity);
     processElement = activity;
@@ -74,7 +77,7 @@ public class CaseDefinitionBuilder {
     return this;
   }
 
-  protected CmmnActivity getActivity() {
+  protected @Nullable CmmnActivity getActivity() {
     return activityStack.peek();
   }
 
@@ -87,7 +90,7 @@ public class CaseDefinitionBuilder {
     return this;
   }
 
-  public CaseDefinitionBuilder property(String name, Object value) {
+  public CaseDefinitionBuilder property(String name, @Nullable Object value) {
     activityStack.peek().setProperty(name, value);
     return this;
   }

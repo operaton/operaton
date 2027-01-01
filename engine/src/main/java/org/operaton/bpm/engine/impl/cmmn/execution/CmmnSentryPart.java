@@ -19,11 +19,14 @@ package org.operaton.bpm.engine.impl.cmmn.execution;
 import java.io.Serial;
 import java.io.Serializable;
 
+import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullUnmarked;
+
 /**
  * @author Roman Smirnov
  *
  */
-public abstract class CmmnSentryPart implements Serializable {
+public abstract @NullUnmarked class CmmnSentryPart implements Serializable {
 
   @Serial private static final long serialVersionUID = 1L;
 
@@ -41,7 +44,7 @@ public abstract class CmmnSentryPart implements Serializable {
 
   public abstract CmmnExecution getCaseExecution();
 
-  public abstract void setCaseExecution(CmmnExecution caseExecution);
+  public abstract void setCaseExecution(@NonNull CmmnExecution caseExecution);
 
   public String getSentryId() {
     return sentryId;
@@ -55,7 +58,7 @@ public abstract class CmmnSentryPart implements Serializable {
     return type;
   }
 
-  public void setType(String type) {
+  public void setType(@NonNull String type) {
     this.type = type;
   }
 

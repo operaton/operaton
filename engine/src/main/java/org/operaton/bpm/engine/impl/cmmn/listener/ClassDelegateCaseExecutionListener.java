@@ -18,7 +18,8 @@ package org.operaton.bpm.engine.impl.cmmn.listener;
 
 import java.util.List;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.delegate.CaseExecutionListener;
 import org.operaton.bpm.engine.delegate.DelegateCaseExecution;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -34,7 +35,7 @@ import static org.operaton.bpm.engine.impl.util.ClassDelegateUtil.instantiateDel
  * @author Roman Smirnov
  *
  */
-public class ClassDelegateCaseExecutionListener extends ClassDelegate implements CaseExecutionListener {
+public @NullMarked class ClassDelegateCaseExecutionListener extends ClassDelegate implements CaseExecutionListener {
 
   protected static final CmmnBehaviorLogger LOG = ProcessEngineLogger.CMNN_BEHAVIOR_LOGGER;
 
@@ -47,7 +48,7 @@ public class ClassDelegateCaseExecutionListener extends ClassDelegate implements
   }
 
   @Override
-  public void notify(@NonNull DelegateCaseExecution caseExecution) throws Exception {
+  public void notify(DelegateCaseExecution caseExecution) throws Exception {
     CaseExecutionListener listenerInstance = getListenerInstance();
 
     Context

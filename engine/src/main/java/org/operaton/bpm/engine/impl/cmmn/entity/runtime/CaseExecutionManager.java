@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.cmmn.entity.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.impl.AbstractQuery;
 import org.operaton.bpm.engine.impl.Page;
@@ -33,7 +36,7 @@ import static java.util.Objects.requireNonNull;
  * @author Roman Smirnov
  *
  */
-public class CaseExecutionManager extends AbstractManager {
+public @NullMarked class CaseExecutionManager extends AbstractManager {
 
   public void insertCaseExecution(CaseExecutionEntity caseExecution) {
     getDbEntityManager().insert(caseExecution);
@@ -44,7 +47,7 @@ public class CaseExecutionManager extends AbstractManager {
   }
 
   @SuppressWarnings("unchecked")
-  public void deleteCaseInstancesByCaseDefinition(String caseDefinitionId, String deleteReason, boolean cascade) {
+  public void deleteCaseInstancesByCaseDefinition(String caseDefinitionId, @Nullable String deleteReason, boolean cascade) {
     List<String> caseInstanceIds = getDbEntityManager()
         .selectList("selectCaseInstanceIdsByCaseDefinitionId", caseDefinitionId);
 
@@ -61,11 +64,11 @@ public class CaseExecutionManager extends AbstractManager {
 
   }
 
-  public void deleteCaseInstance(String caseInstanceId, String deleteReason) {
+  public void deleteCaseInstance(String caseInstanceId, @Nullable String deleteReason) {
     deleteCaseInstance(caseInstanceId, deleteReason, false);
   }
 
-  public void deleteCaseInstance(String caseInstanceId, String deleteReason, boolean cascade) {
+  public void deleteCaseInstance(String caseInstanceId, @Nullable String deleteReason, boolean cascade) {
     CaseExecutionEntity execution = findCaseExecutionById(caseInstanceId);
 
     if(execution == null) {
@@ -87,15 +90,15 @@ public class CaseExecutionManager extends AbstractManager {
     }
   }
 
-  public CaseExecutionEntity findCaseExecutionById(String caseExecutionId) {
+  public @Nullable CaseExecutionEntity findCaseExecutionById(String caseExecutionId) {
     return getDbEntityManager().selectById(CaseExecutionEntity.class, caseExecutionId);
   }
 
-  public CaseExecutionEntity findSubCaseInstanceBySuperCaseExecutionId(String superCaseExecutionId) {
+  public @Nullable CaseExecutionEntity findSubCaseInstanceBySuperCaseExecutionId(String superCaseExecutionId) {
     return (CaseExecutionEntity) getDbEntityManager().selectOne("selectSubCaseInstanceBySuperCaseExecutionId", superCaseExecutionId);
   }
 
-  public CaseExecutionEntity findSubCaseInstanceBySuperExecutionId(String superExecutionId) {
+  public @Nullable CaseExecutionEntity findSubCaseInstanceBySuperExecutionId(String superExecutionId) {
     return (CaseExecutionEntity) getDbEntityManager().selectOne("selectSubCaseInstanceBySuperExecutionId", superExecutionId);
   }
 
@@ -106,7 +109,7 @@ public class CaseExecutionManager extends AbstractManager {
   }
 
   @SuppressWarnings("unchecked")
-  public List<CaseExecution> findCaseExecutionsByQueryCriteria(CaseExecutionQueryImpl caseExecutionQuery, Page page) {
+  public List<CaseExecution> findCaseExecutionsByQueryCriteria(CaseExecutionQueryImpl caseExecutionQuery, @Nullable Page page) {
     configureTenantCheck(caseExecutionQuery);
     return getDbEntityManager().selectList("selectCaseExecutionsByQueryCriteria", caseExecutionQuery, page);
   }
@@ -118,7 +121,7 @@ public class CaseExecutionManager extends AbstractManager {
   }
 
   @SuppressWarnings("unchecked")
-  public List<CaseInstance> findCaseInstanceByQueryCriteria(CaseInstanceQueryImpl caseInstanceQuery, Page page) {
+  public List<CaseInstance> findCaseInstanceByQueryCriteria(CaseInstanceQueryImpl caseInstanceQuery, @Nullable Page page) {
     configureTenantCheck(caseInstanceQuery);
     return getDbEntityManager().selectList("selectCaseInstanceByQueryCriteria", caseInstanceQuery, page);
   }

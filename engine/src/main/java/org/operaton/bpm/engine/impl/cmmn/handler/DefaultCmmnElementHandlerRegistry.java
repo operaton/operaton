@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.impl.cmmn.handler;
 import java.util.HashMap;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
 import org.operaton.bpm.model.cmmn.instance.Case;
 import org.operaton.bpm.model.cmmn.instance.CasePlanModel;
@@ -36,7 +38,7 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * @author Roman Smirnov
  *
  */
-public class DefaultCmmnElementHandlerRegistry {
+public @NullMarked class DefaultCmmnElementHandlerRegistry {
 
   protected Map<Class<? extends CmmnElement>, CmmnElementHandler<? extends CmmnElement, ? extends CmmnActivity>> definitionElementHandlers;
   protected Map<Class<? extends PlanItemDefinition>, ItemHandler> planItemElementHandlers;

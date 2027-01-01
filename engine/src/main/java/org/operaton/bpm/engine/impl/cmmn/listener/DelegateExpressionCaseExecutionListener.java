@@ -18,7 +18,8 @@ package org.operaton.bpm.engine.impl.cmmn.listener;
 
 import java.util.List;
 
-import org.jspecify.annotations.NonNull;
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.delegate.CaseExecutionListener;
 import org.operaton.bpm.engine.delegate.DelegateCaseExecution;
@@ -33,7 +34,7 @@ import static org.operaton.bpm.engine.impl.util.ClassDelegateUtil.applyFieldDecl
 /**
  * @author Roman Smirnov
  */
-public class DelegateExpressionCaseExecutionListener implements CaseExecutionListener {
+public @NullMarked class DelegateExpressionCaseExecutionListener implements CaseExecutionListener {
 
   protected Expression expression;
   private final List<FieldDeclaration> fieldDeclarations;
@@ -44,7 +45,7 @@ public class DelegateExpressionCaseExecutionListener implements CaseExecutionLis
   }
 
   @Override
-  public void notify(@NonNull DelegateCaseExecution caseExecution) throws Exception {
+  public void notify(DelegateCaseExecution caseExecution) throws Exception {
     // Note: we can't cache the result of the expression, because the
     // caseExecution can change: eg. delegateExpression='${mySpringBeanFactory.randomSpringBean()}'
     Object delegate = expression.getValue(caseExecution);

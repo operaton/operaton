@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.cmmn.entity.runtime;
 import java.io.Serial;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractVariableQueryImpl;
 import org.operaton.bpm.engine.impl.Page;
@@ -36,28 +39,28 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Roman Smirnov
  *
  */
-public class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecutionQuery, CaseExecution> implements CaseExecutionQuery {
+public @NullMarked class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecutionQuery, CaseExecution> implements CaseExecutionQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String caseDefinitionId;
-  protected String caseDefinitionKey;
-  protected String activityId;
-  protected String caseExecutionId;
-  protected String caseInstanceId;
-  protected String businessKey;
-  protected transient CaseExecutionState state;
+  protected @Nullable String caseDefinitionId;
+  protected @Nullable String caseDefinitionKey;
+  protected @Nullable String activityId;
+  protected @Nullable String caseExecutionId;
+  protected @Nullable String caseInstanceId;
+  protected @Nullable String businessKey;
+  protected transient @Nullable CaseExecutionState state;
   protected Boolean required = false;
 
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
 
   // Not used by end-users, but needed for dynamic ibatis query
-  protected String superProcessInstanceId;
-  protected String subProcessInstanceId;
-  protected String superCaseInstanceId;
-  protected String subCaseInstanceId;
-  protected String deploymentId;
+  protected @Nullable String superProcessInstanceId;
+  protected @Nullable String subProcessInstanceId;
+  protected @Nullable String superCaseInstanceId;
+  protected @Nullable String subCaseInstanceId;
+  protected @Nullable String deploymentId;
 
   public CaseExecutionQueryImpl() {
   }
@@ -154,13 +157,13 @@ public class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecut
   }
 
   @Override
-  public CaseExecutionQuery caseInstanceVariableValueEquals(String name, Object value) {
+  public CaseExecutionQuery caseInstanceVariableValueEquals(String name, @Nullable Object value) {
     addVariable(name, value, QueryOperator.EQUALS, false);
     return this;
   }
 
   @Override
-  public CaseExecutionQuery caseInstanceVariableValueNotEquals(String name, Object value) {
+  public CaseExecutionQuery caseInstanceVariableValueNotEquals(String name, @Nullable Object value) {
     addVariable(name, value, QueryOperator.NOT_EQUALS, false);
     return this;
   }
@@ -234,7 +237,7 @@ public class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecut
   }
 
   @Override
-  public List<CaseExecution> executeList(CommandContext commandContext, Page page) {
+  public List<CaseExecution> executeList(CommandContext commandContext, @Nullable Page page) {
     checkQueryOk();
     ensureVariablesInitialized();
     List<CaseExecution> result = commandContext
@@ -253,31 +256,31 @@ public class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecut
 
   // getters /////////////////////////////////////////////
 
-  public String getCaseDefinitionId() {
+  public @Nullable String getCaseDefinitionId() {
     return caseDefinitionId;
   }
 
-  public String getCaseDefinitionKey() {
+  public @Nullable String getCaseDefinitionKey() {
     return caseDefinitionKey;
   }
 
-  public String getActivityId() {
+  public @Nullable String getActivityId() {
     return activityId;
   }
 
-  public String getCaseExecutionId() {
+  public @Nullable String getCaseExecutionId() {
     return caseExecutionId;
   }
 
-  public String getCaseInstanceId() {
+  public @Nullable String getCaseInstanceId() {
     return caseInstanceId;
   }
 
-  public String getBusinessKey() {
+  public @Nullable String getBusinessKey() {
     return businessKey;
   }
 
-  public CaseExecutionState getState() {
+  public @Nullable CaseExecutionState getState() {
     return state;
   }
 
@@ -285,23 +288,23 @@ public class CaseExecutionQueryImpl extends AbstractVariableQueryImpl<CaseExecut
     return false;
   }
 
-  public String getSuperProcessInstanceId() {
+  public @Nullable String getSuperProcessInstanceId() {
     return superProcessInstanceId;
   }
 
-  public String getSubProcessInstanceId() {
+  public @Nullable String getSubProcessInstanceId() {
     return subProcessInstanceId;
   }
 
-  public String getSuperCaseInstanceId() {
+  public @Nullable String getSuperCaseInstanceId() {
     return superCaseInstanceId;
   }
 
-  public String getSubCaseInstanceId() {
+  public @Nullable String getSubCaseInstanceId() {
     return subCaseInstanceId;
   }
 
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 

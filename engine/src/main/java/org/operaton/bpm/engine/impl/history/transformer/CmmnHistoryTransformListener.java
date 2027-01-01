@@ -80,7 +80,7 @@ public @NullMarked class CmmnHistoryTransformListener implements CmmnTransformLi
   }
 
   @Override
-  public void transformHumanTask(PlanItem planItem, HumanTask humanTask, CmmnActivity caseActivity) {
+  public void transformHumanTask(PlanItem planItem, HumanTask humanTask, @Nullable CmmnActivity caseActivity) {
     addTaskOrStageHandlers(caseActivity);
   }
 

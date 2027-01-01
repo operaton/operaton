@@ -18,6 +18,8 @@ package org.operaton.bpm.engine.impl.cmmn.handler;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cmmn.behavior.CmmnActivityBehavior;
 import org.operaton.bpm.engine.impl.cmmn.behavior.TaskActivityBehavior;
 import org.operaton.bpm.engine.impl.cmmn.model.CmmnActivity;
@@ -28,7 +30,7 @@ import org.operaton.bpm.model.cmmn.instance.Task;
  * @author Roman Smirnov
  *
  */
-public class TaskItemHandler extends ItemHandler {
+public @NullMarked class TaskItemHandler extends ItemHandler {
 
   @Override
   protected void initializeActivity(CmmnElement element, CmmnActivity activity, CmmnHandlerContext context) {

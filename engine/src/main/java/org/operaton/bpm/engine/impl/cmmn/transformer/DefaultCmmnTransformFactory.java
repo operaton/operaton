@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.impl.cmmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Roman Smirnov
  *
  */
-public class DefaultCmmnTransformFactory implements CmmnTransformFactory {
+public @NullMarked class DefaultCmmnTransformFactory implements CmmnTransformFactory {
 
   @Override
   public CmmnTransform createTransform(CmmnTransformer cmmnTransformer) {

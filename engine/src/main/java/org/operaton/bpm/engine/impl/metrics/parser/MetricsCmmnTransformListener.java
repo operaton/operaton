@@ -48,7 +48,7 @@ public @NullMarked class MetricsCmmnTransformListener implements CmmnTransformLi
   }
 
   @Override
-  public void transformHumanTask(PlanItem planItem, HumanTask humanTask, CmmnActivity activity) {
+  public void transformHumanTask(PlanItem planItem, HumanTask humanTask, @Nullable CmmnActivity activity) {
     addListeners(activity);
   }
 

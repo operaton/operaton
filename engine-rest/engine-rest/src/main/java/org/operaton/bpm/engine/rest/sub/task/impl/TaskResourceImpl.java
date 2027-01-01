@@ -35,6 +35,7 @@ import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.exception.NullValueException;
 import org.operaton.bpm.engine.form.FormData;
 import org.operaton.bpm.engine.impl.form.validator.FormFieldValidationException;
+import org.operaton.bpm.engine.impl.form.validator.FormFieldValidatorException;
 import org.operaton.bpm.engine.impl.identity.Authentication;
 import org.operaton.bpm.engine.rest.dto.VariableValueDto;
 import org.operaton.bpm.engine.rest.dto.converter.StringListConverter;
@@ -159,7 +160,7 @@ public class TaskResourceImpl implements TaskResource {
     } catch (AuthorizationException e) {
       throw e;
 
-    } catch (FormFieldValidationException e) {
+    } catch (FormFieldValidationException | FormFieldValidatorException e) {
       String errorMessage = "Cannot submit task form %s: %s".formatted(taskId, e.getMessage());
       throw new RestException(Status.BAD_REQUEST, e, errorMessage);
 

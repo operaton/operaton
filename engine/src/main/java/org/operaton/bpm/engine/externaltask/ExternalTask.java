@@ -24,7 +24,11 @@ import org.operaton.bpm.engine.ExternalTaskService;
 /**
  * Represents an instance of an external task that is created when
  * a service-task like activity (i.e. service task, send task, ...) with
- * attribute <code>operaton:type="external"</code> is executed.
+ * attribute {@code operaton:type="external"} is executed.
+ *
+ * <p>Instances are returned by an {@link ExternalTaskQuery}, see
+ * {@link ExternalTaskService#createExternalTaskQuery()}. They are snapshots of the task at the time of the
+ * query.</p>
  *
  * @author Thorben Lindhauer
  */
@@ -41,12 +45,13 @@ public interface ExternalTask {
   String getTopicName();
 
   /**
-   * @return the id of the worker that has locked the task
+   * @return the id of the worker that has most recently locked the task, also if the lock has expired in the
+   *   meantime; {@code null} if the task was never locked or was unlocked
    */
   String getWorkerId();
 
   /**
-   * @return the absolute time at which the lock expires
+   * @return the absolute time at which the lock expires; {@code null} if the task was never locked or unlocked
    */
   Date getLockExpirationTime();
 
@@ -93,29 +98,28 @@ public interface ExternalTask {
   /**
    * @return the number of retries left. The number of retries is provided by
    *   a task client, therefore the initial value is <code>null</code>.
+   *   A task with the value {@code null} is treated as having retries left.
    */
   Integer getRetries();
 
   /**
-   * @return short error message submitted with the latest reported failure executing this task;
-   *   <code>null</code> if no failure was reported previously or if no error message
+   * Returns the short error message submitted with the latest reported failure executing this task.
+   * To get the full error details, use {@link ExternalTaskService#getExternalTaskErrorDetails(String)}.
+   *
+   * @return the error message; {@code null} if no failure was reported previously or if no error message
    *   was submitted
-   *
-   * @see ExternalTaskService#handleFailure(String, String,String, String, int, long)
-   *
-   * To get the full error details,
-   * use {@link ExternalTaskService#getExternalTaskErrorDetails(String)}
+   * @see ExternalTaskService#handleFailure(String, String, String, String, int, long)
    */
   String getErrorMessage();
 
   /**
-   * @return true if the external task is suspended; a suspended external task
+   * @return {@code true} if the external task is suspended; a suspended external task
    * cannot be completed, thereby preventing process continuation
    */
   boolean isSuspended();
 
   /**
-   * @return the id of the tenant the task belongs to. Can be <code>null</code>
+   * @return the id of the tenant the task belongs to. Can be {@code null}
    * if the task belongs to no single tenant.
    */
   String getTenantId();
@@ -128,16 +132,20 @@ public interface ExternalTask {
   long getPriority();
 
   /**
-   * Returns a map containing all custom extension properties of the external task.
+   * Returns the custom extension properties of the external task, if they were loaded.
    *
-   * @return the properties, never <code>null</code>
+   * <p>Extension properties are only loaded when tasks are fetched with
+   * {@link ExternalTaskQueryTopicBuilder#includeExtensionProperties()}, and are then available with
+   * {@link LockedExternalTask#getExtensionProperties()}. An {@link ExternalTaskQuery} does not load them.</p>
+   *
+   * @return the properties; {@code null} for a task returned by an {@code ExternalTaskQuery}
    */
   Map<String, String> getExtensionProperties();
 
   /**
-   * Returns the business key of the process instance the external task belongs to
+   * Returns the business key of the process instance the external task belongs to.
    *
-   * @return the business key
+   * @return the business key; {@code null} if the process instance has no business key
    */
   String getBusinessKey();
 

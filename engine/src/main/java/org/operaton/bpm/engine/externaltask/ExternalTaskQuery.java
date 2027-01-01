@@ -24,6 +24,35 @@ import java.util.Set;
 import org.operaton.bpm.engine.query.Query;
 
 /**
+ * A fluent query for {@link ExternalTask external tasks}, created with
+ * {@link org.operaton.bpm.engine.ExternalTaskService#createExternalTaskQuery()}.
+ *
+ * <p>All criteria are combined with AND: an external task is returned only if it matches every criterion that
+ * was set. The query only reads. It does not lock tasks, and it also returns tasks that are locked, suspended
+ * or have no retries left unless a criterion excludes them. A worker that wants to process tasks uses
+ * {@link org.operaton.bpm.engine.ExternalTaskService#fetchAndLock()} instead.</p>
+ *
+ * <p>The following returns the tasks of one topic that a worker could fetch, the most urgent ones first:</p>
+ *
+ * <pre>{@code
+ * List<ExternalTask> tasks = externalTaskService.createExternalTaskQuery()
+ *   .topicName("createInvoice")
+ *   .notLocked()
+ *   .active()
+ *   .withRetriesLeft()
+ *   .orderByPriority().desc()
+ *   .list();
+ * }</pre>
+ *
+ * <p>The {@code processVariableValue} criteria consider every variable of the process instance the external task
+ * belongs to, regardless of the execution it is set on. Several of them are combined with AND as well.</p>
+ *
+ * <p>If authorization checks are enabled, the result contains only the tasks for which the authenticated user has
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE} or
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}.</p>
+ *
  * @author Thorben Lindhauer
  * @author Christopher Zell
  */
@@ -40,17 +69,20 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   ExternalTaskQuery externalTaskIdIn(Set<String> externalTaskIds);
 
   /**
-   * Only select external tasks that was most recently locked by the given worker
+   * Only select external tasks that were most recently locked by the given worker. This includes tasks whose
+   * lock has expired in the meantime, but not tasks that were unlocked.
    */
   ExternalTaskQuery workerId(String workerId);
 
   /**
-   * Only select external tasks that have a lock expiring before the given date
+   * Only select external tasks that have a lock expiring before the given date (exclusive). Tasks without a
+   * lock expiration time do not match.
    */
   ExternalTaskQuery lockExpirationBefore(Date lockExpirationDate);
 
   /**
-   * Only select external tasks that have a lock expiring after the given date
+   * Only select external tasks that have a lock expiring after the given date (exclusive). Tasks without a
+   * lock expiration time do not match.
    */
   ExternalTaskQuery lockExpirationAfter(Date lockExpirationDate);
 
@@ -82,7 +114,7 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   ExternalTaskQuery processInstanceId(String processInstanceId);
 
   /**
-   * Only select external tasks created in the context of the given process instances
+   * Only select external tasks created in the context of any of the given process instances
    */
   ExternalTaskQuery processInstanceIdIn(String... processInstanceIdIn);
 
@@ -111,8 +143,8 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
 
   /**
    * Only select tasks which are part of a process instance which process definition
-   * name  is like the given parameter.
-   * The syntax is that of SQL: for example usage: nameLike(%processDefinitionName%)
+   * name is like the given parameter.
+   * The syntax is that of SQL {@code LIKE}, for example {@code processDefinitionNameLike("%invoice%")}.
    */
   ExternalTaskQuery processDefinitionNameLike(String processDefinitionName);
 
@@ -122,34 +154,32 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   ExternalTaskQuery activityId(String activityId);
 
   /**
-   * Only select external tasks that belong to an instances of the given activities.
+   * Only select external tasks that belong to an instance of any of the given activities.
    */
   ExternalTaskQuery activityIdIn(String... activityIdIn);
 
   /**
    * Only select external tasks with a priority that is higher than or equal to the given priority.
-   *
-   * @param priority the priority which is used for the query
-   * @return the builded external task query
+   * The query returns no tasks if this bound is higher than the one set with
+   * {@link #priorityLowerThanOrEquals(long)}.
    */
   ExternalTaskQuery priorityHigherThanOrEquals(long priority);
 
   /**
    * Only select external tasks with a priority that is lower than or equal to the given priority.
-   *
-   * @param priority the priority which is used for the query
-   * @return the builded external task query
+   * The query returns no tasks if this bound is lower than the one set with
+   * {@link #priorityHigherThanOrEquals(long)}.
    */
   ExternalTaskQuery priorityLowerThanOrEquals(long priority);
 
   /**
-   * Only select tasks which have are part of a process that have a variable
+   * Only select tasks which are part of a process that have a variable
    * with the given name set to the given value.
    */
   ExternalTaskQuery processVariableValueEquals(String variableName, Object variableValue);
 
   /**
-   * Only select tasks which have a variable with the given name, but
+   * Only select tasks which are part of a process that have a variable with the given name, but
    * with a different value than the passed value.
    * Byte-arrays and {@link Serializable} objects (which are not primitive type wrappers)
    * are not supported.
@@ -159,14 +189,16 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   /**
    * Only select tasks which are part of a process that have a variable
    * with the given name and matching the given value.
-   * The syntax is that of SQL: for example usage: valueLike(%value%)
+   * The syntax is that of SQL {@code LIKE}, for example
+   * {@code processVariableValueLike("customer", "%Smith%")}.
    */
   ExternalTaskQuery processVariableValueLike(String variableName, String variableValue);
 
   /**
    * Only select tasks which are part of a process that have a variable
    * with the given name and not matching the given value.
-   * The syntax is that of SQL: for example usage: valueNotLike(%value%)
+   * The syntax is that of SQL {@code LIKE}, for example
+   * {@code processVariableValueNotLike("customer", "%Smith%")}.
    */
   ExternalTaskQuery processVariableValueNotLike(String variableName, String variableValue);
 
@@ -190,17 +222,19 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
 
   /**
    * Only select tasks which are part of a process that have a variable
-   * with the given name and a value greater than or equal to the given one.
+   * with the given name and a value less than or equal to the given one.
    */
   ExternalTaskQuery processVariableValueLessThanOrEquals(String variableName, Object variableValue);
 
   /**
-   * All queries for task-, process- and case-variables will match the variable names in a case-insensitive way.
+   * Matches the variable names of all {@code processVariableValue} criteria of this query in a case-insensitive
+   * way, whether they are added before or after this call.
    */
   ExternalTaskQuery matchVariableNamesIgnoreCase();
 
   /**
-   * All queries for task-, process- and case-variables will match the variable values in a case-insensitive way.
+   * Matches the variable values of all {@code processVariableValue} criteria of this query in a case-insensitive
+   * way.
    */
   ExternalTaskQuery matchVariableValuesIgnoreCase();
 
@@ -215,7 +249,8 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
   ExternalTaskQuery active();
 
   /**
-   * Only select external tasks that have retries > 0
+   * Only select external tasks that have retries left, that is tasks with retries > 0 and tasks whose retries
+   * have not been set yet
    */
   ExternalTaskQuery withRetriesLeft();
 

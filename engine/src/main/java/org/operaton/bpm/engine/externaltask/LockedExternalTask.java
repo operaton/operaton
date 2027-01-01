@@ -25,6 +25,10 @@ import org.operaton.bpm.engine.variable.VariableMap;
 /**
  * Represents an external task that was fetched and locked.
  *
+ * <p>Instances are returned by {@link ExternalTaskQueryBuilder#execute()}. They are snapshots of the task at the
+ * time of fetching and carry the variables and extension properties that were requested for the topic of the
+ * task, see {@link ExternalTaskQueryTopicBuilder}.</p>
+ *
  * @author Thorben Lindhauer
  */
 public interface LockedExternalTask {
@@ -96,7 +100,7 @@ public interface LockedExternalTask {
   Integer getRetries();
 
   /**
-   * @return the full error message submitted with the latest reported failure executing this task;
+   * @return the short error message submitted with the latest reported failure executing this task;
    *   <code>null</code> if no failure was reported previously or if no error message
    *   was submitted
    *
@@ -106,7 +110,7 @@ public interface LockedExternalTask {
 
   /**
    * @return error details submitted with the latest reported failure executing this task;
-   *   <code>null</code> if no failure was reported previously or if no error details
+   *   {@code null} if no failure was reported previously or if no error details
    *   was submitted
    *
    * @see ExternalTaskService#handleFailure(String, String, String, String, int, long)
@@ -116,12 +120,14 @@ public interface LockedExternalTask {
   /**
    * @return a map of variables that contains an entry for every variable
    *   that was specified at fetching time, if such a variable exists in the tasks
-   *   ancestor execution hierarchy.
+   *   ancestor execution hierarchy. If no variables were specified, it contains all variables of that
+   *   hierarchy. If fetching was restricted with {@link ExternalTaskQueryTopicBuilder#localVariables()}, only
+   *   variables of the execution of the task itself are considered. Never {@code null}.
    */
   VariableMap getVariables();
 
   /**
-   * @return the id of the tenant the task belongs to. Can be <code>null</code>
+   * @return the id of the tenant the task belongs to. Can be {@code null}
    * if the task belongs to no single tenant.
    */
   String getTenantId();
@@ -134,9 +140,9 @@ public interface LockedExternalTask {
   long getPriority();
 
   /**
-   * Returns the business key of the process instance the external task belongs to
+   * Returns the business key of the process instance the external task belongs to.
    *
-   * @return the business key
+   * @return the business key; {@code null} if the process instance has no business key
    */
   String getBusinessKey();
 
@@ -152,7 +158,7 @@ public interface LockedExternalTask {
    * </p>
    *
    * @return a map with all defined custom extension properties, never
-   *         <code>null</code>
+   *         {@code null}
    */
   Map<String, String> getExtensionProperties();
 

@@ -23,33 +23,57 @@ import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.batch.Batch;
 
+/**
+ * Builder to set the retries of the selected external tasks, returned by the selection methods of
+ * {@link UpdateExternalTaskRetriesSelectBuilder}.
+ *
+ * <p>The selection can be extended with the inherited methods, see {@code UpdateExternalTaskRetriesSelectBuilder}
+ * for how they combine and for an example. The operation is then executed in one of two ways:</p>
+ *
+ * <ul>
+ *   <li>{@link #set(int)} sets the retries of all selected tasks synchronously, within the calling command.</li>
+ *   <li>{@link #setAsync(int)} creates a {@link Batch} and returns immediately. The retries are set later by the
+ *   jobs of the batch.</li>
+ * </ul>
+ *
+ * <p>The number of retries determines whether a task can be fetched and whether it has an incident. A task with
+ * 0 retries is not fetched by workers anymore. When the retries of a task that has retries left are set to 0, an
+ * incident is created for it. When the retries of a task without retries left are set to a value greater than 0,
+ * its incident is resolved and the task can be fetched again.</p>
+ */
 public interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetriesSelectBuilder {
 
   /**
    * Sets the retries for external tasks.
    *
    * <p>
-   * If the new value is 0, a new incident with a <code>null</code> message is created.
+   * If the new value is 0 and the task has retries left, a new incident is created. Its message is the error
+   * message of the latest failure reported for the task, or {@code null} if there is none.
    * If the old value is 0 and the new value is greater than 0, an existing incident
    * is resolved.
    * </p>
    *
-   * @param retries the new number of retries
+   * @param retries the new number of retries; not negative
    *
-   * @throws org.operaton.bpm.engine.BadUserRequestException
-   *           If no external tasks are found
-   *           If a external task id is set to {@code null}
-   *
+   * @throws org.operaton.bpm.engine.exception.NotFoundException
+   *   if no external task exists for one of the given external task ids
+   * @throws BadUserRequestException
+   *   <ul>
+   *     <li>If no external tasks are found</li>
+   *     <li>If a external task id is set to {@code null}</li>
+   *     <li>If {@code retries} is negative</li>
+   *     <li>
+   *       When the affected instances count exceeds the maximum results limit. A maximum results
+   *       limit can be specified with the process engine configuration property
+   *       {@code queryMaxResultsLimit} (default {@link Integer#MAX_VALUE}).
+   *       Please use the batch operation {@link #setAsync} instead.
+   *     </li>
+   *   </ul>
    * @throws AuthorizationException thrown if the current user does not possess any of the following permissions:
    *   <ul>
    *     <li>{@link Permissions#UPDATE} on {@link Resources#PROCESS_INSTANCE}</li>
    *     <li>{@link Permissions#UPDATE_INSTANCE} on {@link Resources#PROCESS_DEFINITION}</li>
    *   </ul>
-   * @throws BadUserRequestException
-   *   When the affected instances count exceeds the maximum results limit. A maximum results
-   *   limit can be specified with the process engine configuration property
-   *   <code>queryMaxResultsLimit</code> (default {@link Integer#MAX_VALUE}).
-   *   Please the batch operation {@link #setAsync} instead.
    */
   void set(int retries);
 
@@ -58,14 +82,18 @@ public interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetr
    * can be used to track the progress.
    *
    * <p>
-   * If the new value is 0, a new incident with a <code>null</code> message is created.
+   * If the new value is 0 and the task has retries left, a new incident is created. Its message is the error
+   * message of the latest failure reported for the task, or {@code null} if there is none.
    * If the old value is 0 and the new value is greater than 0, an existing incident
    * is resolved.
    * </p>
    *
-   * @param retries the new number of retries
+   * <p>An external task id for which no task exists and a negative number of retries are not rejected by this
+   * method. They make the jobs of the batch fail.</p>
    *
-   * @throws org.operaton.bpm.engine.BadUserRequestException
+   * @param retries the new number of retries; not negative
+   *
+   * @throws BadUserRequestException
    *           If no external tasks are found or if a external task id is set to {@code null}
    *
    * @throws AuthorizationException

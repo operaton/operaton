@@ -18,7 +18,18 @@ package org.operaton.bpm.application;
 
 
 /**
- * A reference to a process application.
+ * A reference to a process application that can be passed to the process engine and to other applications.
+ *
+ * <p>The process engine never holds on to the process application object itself. It keeps the reference
+ * that was passed when the process application was registered for its deployments, see
+ * {@link org.operaton.bpm.engine.ManagementService#registerProcessApplication(String, ProcessApplicationReference)},
+ * and resolves it with {@link #getProcessApplication()} each time it invokes code of the process
+ * application. This allows a process application to be undeployed, and its classes to be unloaded, while a
+ * shared process engine keeps running.</p>
+ *
+ * <p>A reference is obtained from {@link ProcessApplicationInterface#getReference()}. Its implementation
+ * depends on the environment: a servlet process application is referenced by a
+ * {@link java.lang.ref.WeakReference}, an EJB process application by a proxy of the session bean.</p>
  *
  * @author Daniel Meyer
  *
@@ -32,11 +43,12 @@ public interface ProcessApplicationReference {
   String getName();
 
   /**
-   * Get the process application.
+   * Resolves this reference.
    *
-   * @return the {@link AbstractProcessApplication}
+   * @return the process application, which may be a proxy; see
+   *         {@link ProcessApplicationInterface#getRawObject()}
    * @throws ProcessApplicationUnavailableException
-   *           if the process application is unavailable
+   *           if the process application is unavailable, for example because it has been undeployed
    */
   ProcessApplicationInterface getProcessApplication() throws ProcessApplicationUnavailableException;
 

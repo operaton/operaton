@@ -54,7 +54,7 @@ import org.operaton.bpm.engine.repository.DeploymentBuilder;
  * (process archives) in the processes.xml file. The process application class makes sure the deployments
  * are performed upon deployment of your application. Scanning your application for process definition
  * resource files (engine in *.bpmn20.xml or *.bpmn) is supported as well.</li>
- * <li><strong>Classloading & Thread context switching:</strong> Resolution of application-local Java Delegate Implementations and Beans in case of a
+ * <li><strong>Classloading &amp; Thread context switching:</strong> Resolution of application-local Java Delegate Implementations and Beans in case of a
  * multi-application deployment. The process application class allows your java application to
  * expose your local Java Delegate implementations or Spring / CDI beans to a shared, container managed
  * process engine. This way you can start a single process engine that dispatches to multiple process
@@ -113,7 +113,12 @@ public interface ProcessApplicationInterface {
   void undeploy();
 
   /**
-   * @return the name of this process application
+   * Returns the name of this process application, which identifies it in the runtime container and has to be
+   * unique there.
+   *
+   * <p>{@link AbstractProcessApplication} takes the name from the {@link ProcessApplication} annotation of the
+   * class. Without the annotation, or if it specifies no name, the name is detected from the environment, for
+   * example from the servlet context.</p>
    */
   String getName();
 
@@ -126,17 +131,24 @@ public interface ProcessApplicationInterface {
   ProcessApplicationReference getReference();
 
   /**
-   * Since {@link #getReference()} may return a proxy object, this method returs the actual, unproxied object and is
-   * meant to be called from the {@link #execute(Callable)} method. (ie. from a Callable implementation passed to
-   * the method.).
+   * Since {@link #getReference()} may return a proxy object, this method returns the actual, unproxied object and is
+   * meant to be called from the {@link #execute(Callable)} method (i.e. from a {@code Callable} implementation
+   * passed to the method).
    */
   ProcessApplicationInterface getRawObject();
 
   /**
-   * The default implementation simply modifies the Context {@link ClassLoader}
+   * Executes the given callback in the context of this process application. The process engine uses this
+   * method whenever it invokes code or resolves resources of this process application, for example a delegate,
+   * a listener, an expression or a script.
+   *
+   * <p>The default implementation simply modifies the context {@link ClassLoader} of the current thread to
+   * {@link #getProcessApplicationClassloader()} for the duration of the call.</p>
    *
    * @param callable to be executed "within" the context of this process application.
    * @return the result of the callback
+   * @throws ProcessApplicationExecutionException
+   *           if the callback throws an exception, which is the cause of the thrown exception
    */
   <T> T execute(Callable<T> callable) throws ProcessApplicationExecutionException;
 
@@ -147,8 +159,10 @@ public interface ProcessApplicationInterface {
    * to hook into the invocation.
    *
    * @param callable to be executed "within" the context of this process application.
-   * @param context of the current invocation, can be <code>null</code>
+   * @param context of the current invocation, can be {@code null}
    * @return the result of the callback
+   * @throws ProcessApplicationExecutionException
+   *           if the callback throws an exception, which is the cause of the thrown exception
    */
   <T> T execute(Callable<T> callable, InvocationContext context) throws ProcessApplicationExecutionException;
 
@@ -181,6 +195,9 @@ public interface ProcessApplicationInterface {
    *
    * <p>The process engine must only call this method from Callable implementations passed
    * to {@link #execute(Callable)}</p>
+   *
+   * @return the resolver, or {@code null} if this process application provides none
+   * @see ProcessApplicationElResolver
    */
   ELResolver getElResolver();
 
@@ -211,7 +228,10 @@ public interface ProcessApplicationInterface {
    * <p>Allows the process application to provide an {@link ExecutionListener} which is notified about
    * all execution events in all of the process instances deployed by this process application.</p>
    *
-   * <p>If this method returns 'null', the process application is not notified about execution events.</p>
+   * <p>If this method returns {@code null}, the process application is not notified about execution events.</p>
+   *
+   * <p>The listener is only invoked if the process engine is configured with the
+   * {@link org.operaton.bpm.application.impl.event.ProcessApplicationEventListenerPlugin}.</p>
    *
    * @return an {@link ExecutionListener} or {@code null}.
    */
@@ -221,7 +241,10 @@ public interface ProcessApplicationInterface {
    * <p>Allows the process application to provide a {@link TaskListener} which is notified about
    * all Task events in all of the process instances deployed by this process application.</p>
    *
-   * <p>If this method returns 'null', the process application is not notified about Task events.</p>
+   * <p>If this method returns {@code null}, the process application is not notified about Task events.</p>
+   *
+   * <p>The listener is only invoked if the process engine is configured with the
+   * {@link org.operaton.bpm.application.impl.event.ProcessApplicationEventListenerPlugin}.</p>
    *
    * @return a {@link TaskListener} or {@code null}.
    */

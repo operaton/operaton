@@ -20,6 +20,10 @@ import java.io.Serial;
 
 
 /**
+ * Checked exception thrown by the {@code execute} methods of a {@link ProcessApplicationInterface} if the
+ * callback that is executed in the context of the process application fails. The exception thrown by the
+ * callback is the {@link #getCause() cause}.
+ *
  * @author Daniel Meyer
  *
  */

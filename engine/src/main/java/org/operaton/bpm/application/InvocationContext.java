@@ -19,7 +19,12 @@ package org.operaton.bpm.application;
 import org.operaton.bpm.engine.delegate.BaseDelegateExecution;
 
 /**
- * The context of an invocation.
+ * The context of an invocation the process engine makes into a process application, passed to
+ * {@link ProcessApplicationInterface#execute(java.util.concurrent.Callable, InvocationContext)}.
+ *
+ * <p>The process engine creates an instance when it invokes user code, for example a delegate or a listener,
+ * for an execution. A process application that overrides the {@code execute} method can use it to find out
+ * on whose behalf the invocation is made.</p>
  */
 public class InvocationContext {
 
@@ -29,6 +34,11 @@ public class InvocationContext {
     this.execution = execution;
   }
 
+  /**
+   * Returns the execution the invocation is made for. This is a
+   * {@link org.operaton.bpm.engine.delegate.DelegateExecution} for a process instance and a
+   * {@link org.operaton.bpm.engine.delegate.DelegateCaseExecution} for a case instance.
+   */
   public BaseDelegateExecution getExecution() {
     return execution;
   }

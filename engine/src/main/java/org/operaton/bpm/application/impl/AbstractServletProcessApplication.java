@@ -23,6 +23,17 @@ import org.operaton.bpm.application.AbstractProcessApplication;
 import org.operaton.bpm.application.ProcessApplicationInfo;
 import org.operaton.bpm.application.ProcessApplicationReference;
 
+/**
+ * Common base of the process applications for servlet containers. Extend
+ * {@link JakartaServletProcessApplication} instead of this class: it listens to the lifecycle of the servlet
+ * context and deploys and undeploys the process application together with the web application.
+ *
+ * <p>A subclass has to set {@link #servletContextName}, {@link #servletContextPath} and
+ * {@link #processApplicationClassloader} from the servlet context before {@link #deploy()} is called. The
+ * name of the process application defaults to the servlet context name, or to the context path without the
+ * leading slash if the servlet context has no name. The context path is published as the property
+ * {@link ProcessApplicationInfo#PROP_SERVLET_CONTEXT_PATH}.</p>
+ */
 public class AbstractServletProcessApplication extends AbstractProcessApplication {
 
   protected String servletContextName;

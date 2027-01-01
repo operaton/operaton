@@ -21,12 +21,39 @@ import java.util.ServiceLoader;
 import jakarta.el.ELResolver;
 
 /**
- * <p>SPI interface that allows providing a custom ElResolver implementation.</p>
+ * SPI interface that allows providing a custom {@link ELResolver} implementation for the expressions the
+ * process engine evaluates in the context of a process application.
  *
  * <p>Implementations of this interface are looked up through the Java SE {@link ServiceLoader} facilities.
  * If you want to provide a custom implementation in your application, place a file named
- * <code>META-INF/org.operaton.bpm.application.ProcessApplicationElResolver</code> inside your application
- * which contains the fully qualified classname of your implementation.</p>
+ * {@code META-INF/services/org.operaton.bpm.application.ProcessApplicationElResolver} inside your application
+ * which contains the fully qualified class name of your implementation.</p>
+ *
+ * <p>The lookup is performed by {@link AbstractProcessApplication#initProcessApplicationElResolver()}, once
+ * per process application, when the process engine first asks the process application for its resolver. The
+ * resolvers of all implementations found are combined into one composite resolver, ordered by
+ * {@link #getPrecedence()}. The {@code operaton-engine-spring} and {@code operaton-engine-cdi} modules
+ * register an implementation that resolves Spring and CDI beans.</p>
+ *
+ * <p>Implementations need a public no-argument constructor. The following provides a resolver to the
+ * process applications of one type only, where {@code InvoiceBeanResolver} stands for a custom
+ * {@code ELResolver}:</p>
+ *
+ * <pre>{@code
+ * public class InvoiceElResolver implements ProcessApplicationElResolver {
+ *
+ *   public Integer getPrecedence() {
+ *     return 300;
+ *   }
+ *
+ *   public ELResolver getElResolver(AbstractProcessApplication processApplication) {
+ *     if (processApplication instanceof InvoiceApplication invoiceApplication) {
+ *       return new InvoiceBeanResolver(invoiceApplication);
+ *     }
+ *     return null;
+ *   }
+ * }
+ * }</pre>
  *
  * @author Daniel Meyer
  *
@@ -34,21 +61,33 @@ import jakarta.el.ELResolver;
 public interface ProcessApplicationElResolver {
 
   // precedences for known providers
+  /** Precedence of the resolver for Spring beans. */
   int SPRING_RESOLVER = 100;
+  /** Precedence of the resolver for CDI beans. */
   int CDI_RESOLVER = 200;
 
   /**
-   *  Allows to set a precedence to the ElResolver. Resolver with a lower precedence will be invoked first.
+   * Returns the precedence of the resolver provided by this implementation. In the composite resolver of the
+   * process application, a resolver with a higher precedence is consulted before a resolver with a lower
+   * precedence.
+   *
+   * @return the precedence, never {@code null}
+   * @see #SPRING_RESOLVER
+   * @see #CDI_RESOLVER
    */
   Integer getPrecedence();
 
   /**
-   * return the Resolver. May be {@code null}.
+   * Returns the resolver for the given process application. Invoked once per process application.
+   *
+   * @param processApplication the process application the resolver is created for
+   * @return the resolver, or {@code null} if this implementation provides no resolver for the given process
+   *         application, in which case it is skipped
    */
   ELResolver getElResolver(AbstractProcessApplication processApplication);
 
   /**
-   * Comparator used for sorting providers
+   * Comparator used for sorting providers by descending precedence.
    *
    * @see ProcessApplicationElResolver#getPrecedence()
    */

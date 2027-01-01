@@ -49,13 +49,13 @@ public @interface ProcessApplication {
   String name() default "";
 
   /**
-   * Returns the location(s) of the <code>processes.xml</code> deployment descriptors.
-   * The default value is<code>{META-INF/processes.xml}</code>. The provided path(s)
+   * Returns the location(s) of the {@code processes.xml} deployment descriptors.
+   * The default value is {@value #DEFAULT_META_INF_PROCESSES_XML}. The provided path(s)
    * must be resolvable through the {@link ClassLoader#getResourceAsStream(String)}-Method
    * of the classloader returned  by the {@link AbstractProcessApplication#getProcessApplicationClassloader()}
    * method provided by the process application.
    *
-   * @return the location of the <code>processes.xml</code> file.
+   * @return the location of the {@code processes.xml} file.
    */
   String[] deploymentDescriptors() default {DEFAULT_META_INF_PROCESSES_XML};
 

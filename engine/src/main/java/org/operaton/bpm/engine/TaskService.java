@@ -205,10 +205,17 @@ public @NullMarked interface TaskService {
    * {@link Task#getAssignee() assignee}.
    * </p>
    *
+   * <p>
+   * The task is completed whatever its {@link Task#getDelegationState() delegation state} is.
+   * To send a task with a {@link DelegationState#PENDING} delegation back to its owner instead,
+   * use {@link #resolveTask(String)} or {@link FormService#submitTaskForm(String, Map)},
+   * which resolves such a task instead of completing it.
+   * </p>
+   *
    * @param taskId the id of the task to complete, cannot be {@code null}.
    *
    * @throws ProcessEngineException
-   *          when no task exists with the given id or when this task is {@link DelegationState#PENDING} delegation.
+   *          when no task exists with the given id.
    * @throws AuthorizationException
    *          If the user has no {@link Permissions#UPDATE} permission on {@link Resources#TASK}
    *          or no {@link Permissions#UPDATE_TASK} permission on {@link Resources#PROCESS_DEFINITION}
@@ -227,7 +234,9 @@ public @NullMarked interface TaskService {
    * {@link Task#getAssignee() assignee} of the task.
    * The new assignee must use {@link TaskService#resolveTask(String)}
    * to report back to the owner.
-   * Only the owner can {@link TaskService#complete(String) complete} the task.
+   * The engine does not check who completes the task:
+   * {@link TaskService#complete(String) complete} also completes a task
+   * with a {@link DelegationState#PENDING} delegation.
    * </p>
    *
    * @param taskId The id of the task that will be delegated.
@@ -246,10 +255,12 @@ public @NullMarked interface TaskService {
    * Marks that the {@link Task#getAssignee() assignee} is done with the task
    * {@link TaskService#delegateTask(String, String) delegated}
    * to her and that it can be sent back to the {@link Task#getOwner() owner}.
-   * Can only be called when this task is {@link DelegationState#PENDING} delegation.
+   * It is meant for a task with a {@link DelegationState#PENDING} delegation,
+   * but the engine does not check the delegation state.
    * After this method returns, the {@link Task#getDelegationState() delegation state}
-   * is set to {@link DelegationState#RESOLVED} and the task can be
-   * {@link TaskService#complete(String) completed}.
+   * is set to {@link DelegationState#RESOLVED}, the {@link Task#getAssignee() assignee}
+   * is set to the {@link Task#getOwner() owner} ({@code null} if the task has no owner)
+   * and the task can be {@link TaskService#complete(String) completed}.
    *
    * @param taskId the id of the task to resolve, cannot be {@code null}.
    *
@@ -267,10 +278,12 @@ public @NullMarked interface TaskService {
    * {@link TaskService#delegateTask(String, String) delegated}
    * to her and that it can be sent back to the {@link Task#getOwner() owner}
    * with the provided variables.
-   * Can only be called when this task is {@link DelegationState#PENDING} delegation.
+   * It is meant for a task with a {@link DelegationState#PENDING} delegation,
+   * but the engine does not check the delegation state.
    * After this method returns, the {@link Task#getDelegationState() delegation state}
-   * is set to {@link DelegationState#RESOLVED} and the task can be
-   * {@link TaskService#complete(String) completed}.
+   * is set to {@link DelegationState#RESOLVED}, the {@link Task#getAssignee() assignee}
+   * is set to the {@link Task#getOwner() owner} ({@code null} if the task has no owner)
+   * and the task can be {@link TaskService#complete(String) completed}.
    *
    * @throws ProcessEngineException
    *          when no task exists with the given id.
@@ -289,6 +302,13 @@ public @NullMarked interface TaskService {
    * after a task form has been submitted by the
    * {@link Task#getAssignee() assignee}
    * and the required task parameters have been provided.
+   * </p>
+   *
+   * <p>
+   * Like {@link #complete(String)}, this completes the task whatever its
+   * {@link Task#getDelegationState() delegation state} is.
+   * {@link FormService#submitTaskForm(String, Map)} resolves a task with a
+   * {@link DelegationState#PENDING} delegation instead.
    * </p>
    *
    * @param taskId the id of the task to complete, cannot be {@code null}.
@@ -311,6 +331,13 @@ public @NullMarked interface TaskService {
    * after a task form has been submitted by the
    * {@link Task#getAssignee() assignee}
    * and the required task parameters have been provided.
+   * </p>
+   *
+   * <p>
+   * Like {@link #complete(String)}, this completes the task whatever its
+   * {@link Task#getDelegationState() delegation state} is.
+   * {@link FormService#submitTaskForm(String, Map)} resolves a task with a
+   * {@link DelegationState#PENDING} delegation instead.
    * </p>
    *
    * @param taskId the id of the task to complete, cannot be {@code null}.

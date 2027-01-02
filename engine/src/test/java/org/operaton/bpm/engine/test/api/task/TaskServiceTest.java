@@ -976,6 +976,45 @@ class TaskServiceTest {
   }
 
   @Test
+  @Deployment(resources = {"org/operaton/bpm/engine/test/api/oneTaskProcess.bpmn20.xml"})
+  void shouldCompleteTaskWithPendingDelegation() {
+    // given
+    ProcessInstance processInstance = runtimeService.startProcessInstanceByKey("oneTaskProcess");
+    String taskId = taskService.createTaskQuery().processInstanceId(processInstance.getId()).singleResult().getId();
+    taskService.claim(taskId, "ada");
+    taskService.delegateTask(taskId, "linus");
+    Task task = taskService.createTaskQuery().taskId(taskId).singleResult();
+    assertThat(task.getDelegationState()).isEqualTo(DelegationState.PENDING);
+    assertThat(task.getOwner()).isEqualTo("ada");
+
+    // when
+    taskService.complete(taskId);
+
+    // then the task is completed, not sent back to its owner
+    assertThat(taskService.createTaskQuery().taskId(taskId).count()).isZero();
+    testRule.assertProcessEnded(processInstance.getId());
+  }
+
+  @Test
+  void shouldResolveTaskWithoutPendingDelegation() {
+    // given a task that was never delegated
+    Task task = taskService.newTask();
+    task.setAssignee("ada");
+    taskService.saveTask(task);
+    String taskId = task.getId();
+
+    // when
+    taskService.resolveTask(taskId);
+
+    // then
+    task = taskService.createTaskQuery().taskId(taskId).singleResult();
+    assertThat(task.getDelegationState()).isEqualTo(DelegationState.RESOLVED);
+    assertThat(task.getAssignee()).isNull();
+
+    taskService.deleteTask(taskId, true);
+  }
+
+  @Test
   void testTaskAssignee() {
     Task task = taskService.newTask();
     task.setAssignee("johndoe");

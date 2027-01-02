@@ -46,7 +46,7 @@ import org.operaton.bpm.application.AbstractProcessApplication;
 import org.operaton.bpm.application.ProcessApplicationInfo;
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.application.ProcessApplicationReference;
-import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
+import org.operaton.bpm.application.impl.AbstractServletProcessApplication;
 import org.operaton.bpm.container.ExecutorService;
 import org.operaton.bpm.container.RuntimeContainerDelegate;
 import org.operaton.bpm.container.impl.jboss.util.BindingUtil;
@@ -153,13 +153,13 @@ public @NullMarked class MscRuntimeContainerDelegate implements Service<MscRunti
 
   @Override
   public void deployProcessApplication(AbstractProcessApplication processApplication) {
-    if(processApplication instanceof JakartaServletProcessApplication jakartaServletProcessApplication) {
-      deployServletProcessApplication(jakartaServletProcessApplication);
+    if(processApplication instanceof AbstractServletProcessApplication servletProcessApplication) {
+      deployServletProcessApplication(servletProcessApplication);
     }
   }
 
   @SuppressWarnings("unchecked")
-  protected void deployServletProcessApplication(JakartaServletProcessApplication processApplication) {
+  protected void deployServletProcessApplication(AbstractServletProcessApplication processApplication) {
 
     ClassLoader contextClassloader = ClassLoaderUtil.getContextClassloader();
     String moduleName = ((ModuleClassLoader)contextClassloader).getModule().getName();

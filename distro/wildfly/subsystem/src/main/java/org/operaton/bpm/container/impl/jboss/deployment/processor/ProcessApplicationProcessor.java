@@ -17,6 +17,7 @@
 package org.operaton.bpm.container.impl.jboss.deployment.processor;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.logging.Level;
@@ -35,7 +36,6 @@ import org.jboss.as.server.deployment.annotation.CompositeIndex;
 import org.jboss.as.web.common.WarMetaData;
 import org.jboss.as.web.common.WebComponentDescription;
 import org.jboss.jandex.AnnotationInstance;
-import org.jboss.jandex.AnnotationTarget;
 import org.jboss.jandex.ClassInfo;
 import org.jboss.jandex.DotName;
 import org.jboss.metadata.web.jboss.JBossWebMetaData;
@@ -45,6 +45,7 @@ import org.operaton.bpm.application.PostDeploy;
 import org.operaton.bpm.application.PreUndeploy;
 import org.operaton.bpm.application.ProcessApplication;
 import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
+import org.operaton.bpm.application.impl.ServletProcessApplication;
 import org.operaton.bpm.container.impl.jboss.deployment.marker.ProcessApplicationAttachments;
 
 
@@ -102,15 +103,12 @@ public class ProcessApplicationProcessor implements DeploymentUnitProcessor {
     List<AnnotationInstance> postDeployAnnnotations;
     List<AnnotationInstance> preUndeployAnnnotations;
     Set<ClassInfo> servletProcessApplications;
-    Set<ClassInfo> unsupportedClasses;
 
     if(compositeIndex != null) {
-      // allow coexistence of Javax- and Jakarta-based servlet process applications in deployments but only consider Jakarta-based ones here
-      unsupportedClasses = compositeIndex.getAllKnownSubclasses(DotName.createSimple("org.operaton.bpm.application.impl.ServletProcessApplication"));
-      processApplicationAnnotations = getAnnotationsFromSupportedClasses(compositeIndex, ProcessApplication.class, unsupportedClasses);
-      postDeployAnnnotations = getAnnotationsFromSupportedClasses(compositeIndex, PostDeploy.class, unsupportedClasses);
-      preUndeployAnnnotations = getAnnotationsFromSupportedClasses(compositeIndex, PreUndeploy.class, unsupportedClasses);
-      servletProcessApplications = compositeIndex.getAllKnownSubclasses(DotName.createSimple(JakartaServletProcessApplication.class.getName()));
+      processApplicationAnnotations = compositeIndex.getAnnotations(DotName.createSimple(ProcessApplication.class.getName()));
+      postDeployAnnnotations = compositeIndex.getAnnotations(DotName.createSimple(PostDeploy.class.getName()));
+      preUndeployAnnnotations = compositeIndex.getAnnotations(DotName.createSimple(PreUndeploy.class.getName()));
+      servletProcessApplications = getServletProcessApplications(compositeIndex);
     } else {
       return null;
     }
@@ -139,7 +137,7 @@ public class ProcessApplicationProcessor implements DeploymentUnitProcessor {
 
         // Servlet Process Applications can only be deployed inside Web Applications
         if(warMetaData == null) {
-          throw new DeploymentUnitProcessingException("@ProcessApplication class is a JakartaServletProcessApplication but deployment is not a Web Application.");
+          throw new DeploymentUnitProcessingException("@ProcessApplication class is a servlet process application but deployment is not a Web Application.");
         }
 
         // check whether it's already a servlet context listener:
@@ -186,7 +184,7 @@ public class ProcessApplicationProcessor implements DeploymentUnitProcessor {
 
       } else {
 
-        // if its not a JakartaServletProcessApplication it must be a session bean component
+        // if its not a servlet process application it must be a session bean component
 
         List<ComponentDescription> componentsByClassName = eeModuleDescription.getComponentsByClassName(paClassName);
 
@@ -194,7 +192,7 @@ public class ProcessApplicationProcessor implements DeploymentUnitProcessor {
           paComponent = componentsByClassName.get(0);
 
         } else {
-          throw new DeploymentUnitProcessingException("Class %s is annotated with @%s but is neither a JakartaServletProcessApplication nor an EJB Session Bean Component.".formatted(
+          throw new DeploymentUnitProcessingException("Class %s is annotated with @%s but is neither a servlet process application nor an EJB Session Bean Component.".formatted(
               paClassName, ProcessApplication.class.getSimpleName()));
 
         }
@@ -223,23 +221,18 @@ public class ProcessApplicationProcessor implements DeploymentUnitProcessor {
     }
   }
 
-  protected List<AnnotationInstance> getAnnotationsFromSupportedClasses(CompositeIndex compositeIndex, Class<?> annotationClass, Set<ClassInfo> unsupportedClasses) {
-    List<AnnotationInstance> annotations = compositeIndex.getAnnotations(DotName.createSimple(annotationClass.getName()));
-    return annotations.stream()
-        .filter(annotation -> {
-          ClassInfo classInfo = getClassInfo(annotation);
-          return classInfo == null || !unsupportedClasses.contains(classInfo);
-        })
-        .toList();
-  }
-
-  protected ClassInfo getClassInfo(AnnotationInstance annotation) {
-    AnnotationTarget target = annotation.target();
-    return switch (target.kind()) {
-      case METHOD -> target.asMethod().declaringClass();
-      case CLASS -> target.asClass();
-      default -> null;
-    };
+  /**
+   * Collects the subclasses of both servlet process application base classes,
+   * {@link JakartaServletProcessApplication} and the deprecated {@link ServletProcessApplication}.
+   * The base classes are not part of the deployment's annotation index, so they are looked up by name
+   * instead of by their common superclass.
+   */
+  @SuppressWarnings("deprecation")
+  protected Set<ClassInfo> getServletProcessApplications(CompositeIndex compositeIndex) {
+    Set<ClassInfo> servletProcessApplications = new HashSet<>();
+    servletProcessApplications.addAll(compositeIndex.getAllKnownSubclasses(DotName.createSimple(JakartaServletProcessApplication.class.getName())));
+    servletProcessApplications.addAll(compositeIndex.getAllKnownSubclasses(DotName.createSimple(ServletProcessApplication.class.getName())));
+    return servletProcessApplications;
   }
 
 }

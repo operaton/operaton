@@ -26,11 +26,11 @@ import org.jboss.msc.service.StopContext;
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.application.ProcessApplicationReference;
 import org.operaton.bpm.application.ProcessApplicationUnavailableException;
-import org.operaton.bpm.application.impl.ServletProcessApplication;
+import org.operaton.bpm.application.impl.JakartaServletProcessApplication;
 
 /**
  * <p>Start Service for process applications that do not expose an EE Component View
- * (like {@link ServletProcessApplication}</p>
+ * (like {@link JakartaServletProcessApplication})</p>
  *
  * @author Daniel Meyer
  *

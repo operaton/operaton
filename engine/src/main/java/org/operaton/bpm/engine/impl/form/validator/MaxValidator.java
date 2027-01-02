@@ -24,27 +24,27 @@ public class MaxValidator extends AbstractNumericValidator {
 
   @Override
   protected boolean validate(Integer submittedValue, Integer configuration) {
-    return submittedValue < configuration;
+    return submittedValue <= configuration;
   }
 
   @Override
   protected boolean validate(Long submittedValue, Long configuration) {
-    return submittedValue < configuration;
+    return submittedValue <= configuration;
   }
 
   @Override
   protected boolean validate(Double submittedValue, Double configuration) {
-    return submittedValue < configuration;
+    return submittedValue <= configuration;
   }
 
   @Override
   protected boolean validate(Float submittedValue, Float configuration) {
-    return submittedValue < configuration;
+    return submittedValue <= configuration;
   }
 
   @Override
   protected boolean validate(Short submittedValue, Short configuration) {
-    return submittedValue < configuration;
+    return submittedValue <= configuration;
   }
 
 }

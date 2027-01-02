@@ -33,8 +33,8 @@ import org.operaton.bpm.engine.query.Query;
  * }</pre>
  *
  * <p>If authorization is enabled, the result only contains the job definitions for which the user has
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}.</p>
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.</p>
  *
  * @author roman.smirnov
  */

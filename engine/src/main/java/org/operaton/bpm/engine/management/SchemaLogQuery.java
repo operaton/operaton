@@ -32,8 +32,8 @@ import org.operaton.bpm.engine.query.Query;
  *
  * <p>If authorization is enabled, the query only returns entries if the user is a member of the group
  * {@link org.operaton.bpm.engine.authorization.Groups#OPERATON_ADMIN} or has
- * {@link org.operaton.bpm.engine.authorization.SystemPermissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#SYSTEM}. Otherwise the result is empty and the count
+ * {@link org.operaton.bpm.engine.authorization.SystemPermissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#SYSTEM SYSTEM}. Otherwise the result is empty and the count
  * is 0; the query does not throw an {@link org.operaton.bpm.engine.AuthorizationException}.</p>
  *
  * @author Miklas Boskamp

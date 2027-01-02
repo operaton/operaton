@@ -56,8 +56,8 @@ public interface UpdateJobDefinitionSuspensionStateBuilder {
    *           <li>if the current user has no {@link Permissions#UPDATE}
    *           permission on {@link Resources#PROCESS_DEFINITION}</li>
    *           <li>if {@link #includeJobs(boolean)} is set to {@code true}
-   *           and the user has neither {@link Permissions#UPDATE_INSTANCE}
-   *           permission on {@link Resources#PROCESS_DEFINITION} nor
+   *           and the user has neither {@link Permissions#UPDATE_INSTANCE UPDATE_INSTANCE}
+   *           permission on {@link Resources#PROCESS_DEFINITION PROCESS_DEFINITION} nor
    *           {@link Permissions#UPDATE} permission on any
    *           {@link Resources#PROCESS_INSTANCE}</li>
    *           </ul>
@@ -73,8 +73,8 @@ public interface UpdateJobDefinitionSuspensionStateBuilder {
    *           <li>if the current user has no {@link Permissions#UPDATE}
    *           permission on {@link Resources#PROCESS_DEFINITION}</li>
    *           <li>if {@link #includeJobs(boolean)} is set to {@code true}
-   *           and the user has neither {@link Permissions#UPDATE_INSTANCE}
-   *           permission on {@link Resources#PROCESS_DEFINITION} nor
+   *           and the user has neither {@link Permissions#UPDATE_INSTANCE UPDATE_INSTANCE}
+   *           permission on {@link Resources#PROCESS_DEFINITION PROCESS_DEFINITION} nor
    *           {@link Permissions#UPDATE} permission on any
    *           {@link Resources#PROCESS_INSTANCE}</li>
    *           </ul>

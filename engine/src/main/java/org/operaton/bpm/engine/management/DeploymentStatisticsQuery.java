@@ -43,12 +43,13 @@ import org.operaton.bpm.engine.query.Query;
  * {@code includeIncidents()} and {@code includeIncidentsForType(String)} were called.</p>
  *
  * <p>If authorization is enabled, the result only contains the deployments for which the user has
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT}. Process instances, failed jobs and
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT DEPLOYMENT}. Process instances, failed jobs and
  * incidents are only counted for the process instances for which the user has {@code READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE} or
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. The query does not throw an
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE PROCESS_INSTANCE} or
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE READ_INSTANCE} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
+ * The query does not throw an
  * {@link org.operaton.bpm.engine.AuthorizationException}.</p>
  */
 public interface DeploymentStatisticsQuery extends Query<DeploymentStatisticsQuery, DeploymentStatistics> {

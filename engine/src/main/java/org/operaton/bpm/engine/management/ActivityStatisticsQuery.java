@@ -46,11 +46,12 @@ import org.operaton.bpm.engine.query.Query;
  *
  * <p>If authorization is enabled, executing the query throws an
  * {@link org.operaton.bpm.engine.AuthorizationException} if the user has no
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. Executions, failed jobs and
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
+ * Executions, failed jobs and
  * incidents are only counted for the process instances for which the user has {@code READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE} or
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_INSTANCE PROCESS_INSTANCE} or
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE READ_INSTANCE} permission on
  * {@code PROCESS_DEFINITION}.</p>
  */
 public interface ActivityStatisticsQuery extends Query<ActivityStatisticsQuery, ActivityStatistics> {

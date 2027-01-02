@@ -295,8 +295,10 @@ lowercase "if" or "when":
  * @throws ProcessEngineException
  *          when no process definition is deployed with the given key.
  * @throws AuthorizationException
- *          if the user has no {@link Permissions#CREATE} permission on {@link Resources#PROCESS_INSTANCE}
- *          and no {@link Permissions#CREATE_INSTANCE} permission on {@link Resources#PROCESS_DEFINITION}.
+ *          if the user has no {@link Permissions#CREATE CREATE} permission on
+ *          {@link Resources#PROCESS_INSTANCE PROCESS_INSTANCE} and no
+ *          {@link Permissions#CREATE_INSTANCE CREATE_INSTANCE} permission on
+ *          {@link Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
 ```
 
 - Name the most specific exception type the method actually throws.
@@ -344,6 +346,9 @@ Use the annotation and the tag together:
   `{@code}` for names that cannot be resolved, such as a configuration property or a type of another library, and for
   a type mentioned in its own comment.
 - Use `{@link Type#member label}` when the plain form reads badly in a sentence.
+- Link a `Permissions`, `SystemPermissions` or `Resources` constant with its short name as the label, for example
+  `{@link org.operaton.bpm.engine.authorization.Permissions#READ READ}` or `{@link Resources#DEPLOYMENT DEPLOYMENT}`,
+  so that the rendered documentation shows `READ` and `DEPLOYMENT` and not the qualified name.
 - Use `@see` for related elements that are not mentioned in the text: the counterpart method, the query that finds
   what this method creates, the implementation to extend.
 - Refer to code with a link or `{@code}`, never with a quoted fully qualified name in plain text.

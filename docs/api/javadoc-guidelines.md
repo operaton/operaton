@@ -349,6 +349,9 @@ Use the annotation and the tag together:
 - Link a `Permissions`, `SystemPermissions` or `Resources` constant with its short name as the label, for example
   `{@link org.operaton.bpm.engine.authorization.Permissions#READ READ}` or `{@link Resources#DEPLOYMENT DEPLOYMENT}`,
   so that the rendered documentation shows `READ` and `DEPLOYMENT` and not the qualified name.
+- In running text, show a linked type by its short name. Label a fully qualified link with the simple name, for example
+  `throws a {@link org.operaton.bpm.engine.ProcessEngineException ProcessEngineException}`, so that the rendered text
+  reads "throws a ProcessEngineException".
 - Use `@see` for related elements that are not mentioned in the text: the counterpart method, the query that finds
   what this method creates, the implementation to extend.
 - Refer to code with a link or `{@code}`, never with a quoted fully qualified name in plain text.

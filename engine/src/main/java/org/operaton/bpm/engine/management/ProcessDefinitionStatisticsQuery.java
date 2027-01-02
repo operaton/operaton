@@ -43,14 +43,14 @@ import org.operaton.bpm.engine.query.Query;
  *
  * <p>Only one of {@code includeIncidents()}, {@code includeRootIncidents()} and
  * {@code includeIncidentsForType(String)} can be used in a query. Executing a query that combines them throws a
- * {@link org.operaton.bpm.engine.ProcessEngineException}.</p>
+ * {@link org.operaton.bpm.engine.ProcessEngineException ProcessEngineException}.</p>
  *
  * <p>If authorization is enabled, the result only contains the process definitions for which the user has
  * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
  * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
  * The numbers of such a process
  * definition cover all its process instances, regardless of the user's permissions on them. The query does not
- * throw an {@link org.operaton.bpm.engine.AuthorizationException}.</p>
+ * throw an {@link org.operaton.bpm.engine.AuthorizationException AuthorizationException}.</p>
  */
 public interface ProcessDefinitionStatisticsQuery extends Query<ProcessDefinitionStatisticsQuery, ProcessDefinitionStatistics> {
 

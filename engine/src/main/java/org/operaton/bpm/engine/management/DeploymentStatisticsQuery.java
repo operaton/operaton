@@ -39,7 +39,7 @@ import org.operaton.bpm.engine.query.Query;
  *   .list();
  * }</pre>
  *
- * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException} if both
+ * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException ProcessEngineException} if both
  * {@code includeIncidents()} and {@code includeIncidentsForType(String)} were called.</p>
  *
  * <p>If authorization is enabled, the result only contains the deployments for which the user has
@@ -50,7 +50,7 @@ import org.operaton.bpm.engine.query.Query;
  * {@link org.operaton.bpm.engine.authorization.Permissions#READ_INSTANCE READ_INSTANCE} permission on
  * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
  * The query does not throw an
- * {@link org.operaton.bpm.engine.AuthorizationException}.</p>
+ * {@link org.operaton.bpm.engine.AuthorizationException AuthorizationException}.</p>
  */
 public interface DeploymentStatisticsQuery extends Query<DeploymentStatisticsQuery, DeploymentStatistics> {
 

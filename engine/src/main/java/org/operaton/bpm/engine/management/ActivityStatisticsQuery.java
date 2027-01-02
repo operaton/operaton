@@ -40,12 +40,13 @@ import org.operaton.bpm.engine.query.Query;
  *   .list();
  * }</pre>
  *
- * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException} if the process
+ * <p>Executing the query throws a {@link org.operaton.bpm.engine.ProcessEngineException ProcessEngineException} if the
+ * process
  * definition id is {@code null}, or if both {@code includeIncidents()} and {@code includeIncidentsForType(String)}
  * were called.</p>
  *
  * <p>If authorization is enabled, executing the query throws an
- * {@link org.operaton.bpm.engine.AuthorizationException} if the user has no
+ * {@link org.operaton.bpm.engine.AuthorizationException AuthorizationException} if the user has no
  * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
  * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
  * Executions, failed jobs and

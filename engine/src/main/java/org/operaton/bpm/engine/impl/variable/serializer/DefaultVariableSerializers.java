@@ -29,6 +29,45 @@ import org.operaton.bpm.engine.variable.type.ValueType;
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
+ * Default {@link VariableSerializers} implementation, which keeps the serializers in a list and in an index by
+ * serializer name.
+ *
+ * <h2>Selecting a serializer for a value</h2>
+ *
+ * <p>{@link #findSerializerForValue(TypedValue, VariableSerializerFactory)} walks through the list from the first
+ * to the last serializer and collects the serializers that match the value:</p>
+ *
+ * <ul>
+ *   <li>For a value that carries a type, only the serializers whose {@link TypedValueSerializer#getType() type}
+ *   equals that type are candidates. For a value that was set without a type, all serializers are candidates.</li>
+ *   <li>A candidate matches if {@link TypedValueSerializer#canHandle(TypedValue)} returns {@code true}.</li>
+ *   <li>The walk ends at the first match whose type is a
+ *   {@link ValueType#isPrimitiveValueType() primitive value type}. Serializers behind it are not asked.</li>
+ * </ul>
+ *
+ * <p>A single match is used. If several serializers match, the first one whose
+ * {@link TypedValueSerializer#getSerializationDataformat() serialization data format} equals the
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#getDefaultSerializationFormat()
+ * default serialization format} of the engine is used. If there is none, the first match is used. If no serializer
+ * matches, the fallback {@link VariableSerializerFactory} is asked. If that does not provide a serializer either,
+ * the method throws a {@link ProcessEngineException}. A value of an {@link ValueType#isAbstract() abstract} type
+ * is rejected with a {@link ProcessEngineException} before any serializer is asked.</p>
+ *
+ * <p>As a consequence, a serializer for a primitive value type takes precedence over the built-in one if it is
+ * registered in front of it. A serializer for object values that is registered in front of the built-in Java object
+ * serializer does not: for a {@link java.io.Serializable Serializable} object that both can handle, the Java object
+ * serializer
+ * is used as long as the default serialization format of the engine is the Java serialization format.</p>
+ *
+ * <h2>Serializer names</h2>
+ *
+ * <p>A serializer is found by its {@link TypedValueSerializer#getName() name} when a variable is read. If a
+ * serializer is added whose name is already in use, it replaces the earlier serializer in the lookup by name. Both
+ * remain in the list and take part in the selection for a value.</p>
+ *
+ * <p>This class is not synchronized. The engine populates its instance while the process engine configuration is
+ * initialized.</p>
+ *
  * @author Tom Baeyens
  * @author Daniel Meyer
  */
@@ -161,6 +200,14 @@ public class DefaultVariableSerializers implements VariableSerializers {
     return this;
   }
 
+  /**
+   * Returns a new instance that combines the serializers of this instance with the given ones. Neither this
+   * instance nor the given one is modified.
+   *
+   * <p>A serializer of {@code other} replaces the serializer of this instance that has the same name and takes its
+   * position in the list. All remaining serializers of {@code other} are added to the end of the list, in their
+   * order.</p>
+   */
   @Override
   public VariableSerializers join(VariableSerializers other) {
     DefaultVariableSerializers copy = new DefaultVariableSerializers();

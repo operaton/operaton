@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.batch;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  *  Additional statistics for a single batch.
  *
@@ -28,7 +30,7 @@ package org.operaton.bpm.engine.batch;
  *     batch total jobs = remaining jobs + completed jobs
  *   </pre>
  */
-public interface BatchStatistics extends Batch {
+public @NullMarked interface BatchStatistics extends Batch {
   /**
    * <p>
    *   The number of remaining batch execution jobs.

@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.externaltask;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Fetch And Lock Builder used to enable a Fluent API that exposes all parameters for fetch and Lock operation.
  */
-public interface FetchAndLockBuilder {
+public @NullMarked interface FetchAndLockBuilder {
 
   /**
    * Configures the workerId that will be used during the Fetch and Lock operation.

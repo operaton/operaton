@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.externaltask;
 import java.util.Date;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ExternalTaskService;
@@ -29,7 +30,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  *
  * @author Thorben Lindhauer
  */
-public interface LockedExternalTask {
+public @NullMarked interface LockedExternalTask {
 
   /**
    * @return the id of the task
@@ -54,7 +55,7 @@ public interface LockedExternalTask {
   /**
    * @return the absolute time at which the task was created
    */
-  Date getCreateTime();
+  @Nullable Date getCreateTime();
 
   /**
    * @return the id of the process instance the task exists in
@@ -89,13 +90,13 @@ public interface LockedExternalTask {
   /**
    * @return the version tag of the process definition the tasks activity belongs to
    */
-  String getProcessDefinitionVersionTag();
+  @Nullable String getProcessDefinitionVersionTag();
 
   /**
    * @return the number of retries left. The number of retries is provided by
    *   a task client, therefore the initial value is <code>null</code>.
    */
-  Integer getRetries();
+  @Nullable Integer getRetries();
 
   /**
    * @return the full error message submitted with the latest reported failure executing this task;
@@ -104,7 +105,7 @@ public interface LockedExternalTask {
    *
    * @see ExternalTaskService#handleFailure(String, String, String, int, long)
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * @return error details submitted with the latest reported failure executing this task;
@@ -113,7 +114,7 @@ public interface LockedExternalTask {
    *
    * @see ExternalTaskService#handleFailure(String, String, String, String, int, long)
    */
-  String getErrorDetails();
+  @Nullable String getErrorDetails();
 
   /**
    * @return a map of variables that contains an entry for every variable
@@ -140,7 +141,7 @@ public interface LockedExternalTask {
    *
    * @return the business key
    */
-  String getBusinessKey();
+  @Nullable String getBusinessKey();
 
   /**
    * Returns a map of custom extension properties if the fetch instructions

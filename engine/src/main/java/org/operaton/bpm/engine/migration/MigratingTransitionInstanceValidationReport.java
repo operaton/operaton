@@ -18,10 +18,13 @@ package org.operaton.bpm.engine.migration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Collects all failures for a migrating transition instance.
  */
-public interface MigratingTransitionInstanceValidationReport {
+public @NullMarked interface MigratingTransitionInstanceValidationReport {
 
   /**
    * @return the id of the source scope of the migrating transition instance
@@ -36,7 +39,7 @@ public interface MigratingTransitionInstanceValidationReport {
   /**
    * @return the migration instruction that cannot be applied
    */
-  MigrationInstruction getMigrationInstruction();
+  @Nullable MigrationInstruction getMigrationInstruction();
 
   /**
    * @return true if the reports contains failures, false otherwise

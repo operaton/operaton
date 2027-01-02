@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.migration;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  */
-public interface MigrationInstructionBuilder extends MigrationPlanBuilder {
+public @NullMarked interface MigrationInstructionBuilder extends MigrationPlanBuilder {
 
   /**
    * If the current instruction maps between event-receiving flow nodes that rely on a persistent

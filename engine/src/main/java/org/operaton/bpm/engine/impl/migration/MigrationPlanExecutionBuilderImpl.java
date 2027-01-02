@@ -22,6 +22,7 @@ import java.util.List;
 
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.batch.Batch;
 import org.operaton.bpm.engine.impl.interceptor.CommandExecutor;
 import org.operaton.bpm.engine.impl.migration.batch.MigrateProcessInstanceBatchCmd;
@@ -69,7 +70,7 @@ public @NullMarked class MigrationPlanExecutionBuilderImpl implements MigrationP
   }
 
   @Override
-  public MigrationPlanExecutionBuilder processInstanceQuery(ProcessInstanceQuery processInstanceQuery) {
+  public MigrationPlanExecutionBuilder processInstanceQuery(@Nullable ProcessInstanceQuery processInstanceQuery) {
     this.processInstanceQuery = processInstanceQuery;
     return this;
   }

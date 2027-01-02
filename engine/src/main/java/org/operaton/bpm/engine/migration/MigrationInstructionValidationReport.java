@@ -18,11 +18,13 @@ package org.operaton.bpm.engine.migration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Collects the validation failures for a single migration
  * instruction.
  */
-public interface MigrationInstructionValidationReport {
+public @NullMarked interface MigrationInstructionValidationReport {
 
   /**
    * @return the migration instruction of this report

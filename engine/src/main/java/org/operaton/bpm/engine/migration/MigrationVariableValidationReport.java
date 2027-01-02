@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.migration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
  * Collects the validation failures for a single migration
  * variable.
  */
-public interface MigrationVariableValidationReport {
+public @NullMarked interface MigrationVariableValidationReport {
 
   /**
    * @return the variable's {@link TypedValue}

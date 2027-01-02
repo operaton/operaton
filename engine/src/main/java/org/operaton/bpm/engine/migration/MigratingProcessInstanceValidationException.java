@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.migration;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 /**
@@ -24,7 +26,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  *
  * @author Thorben Lindhauer
  */
-public class MigratingProcessInstanceValidationException extends ProcessEngineException {
+public @NullMarked class MigratingProcessInstanceValidationException extends ProcessEngineException {
 
   protected final transient MigratingProcessInstanceValidationReport validationReport;
 

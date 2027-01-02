@@ -21,13 +21,16 @@ import java.io.Serializable;
 import java.util.Date;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
  * @author Thorben Lindhauer
  * @author Christopher Zell
  */
-public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask> {
+public @NullMarked interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask> {
 
   /**
    * Only select the external task with the given id
@@ -90,13 +93,13 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
    * Only select tasks which are part of a process instance which has the given
    * process definition key.
    */
-  ExternalTaskQuery processDefinitionKey(String processDefinitionKey);
+  ExternalTaskQuery processDefinitionKey(@Nullable String processDefinitionKey);
 
   /**
    * Only select tasks which are part of a process instance which has one of the
    * given process definition keys.
    */
-  ExternalTaskQuery processDefinitionKeyIn(String... processDefinitionKeys);
+  ExternalTaskQuery processDefinitionKeyIn(String @Nullable... processDefinitionKeys);
 
   /**
    * Only select external tasks that belong to an instance of the given process definition
@@ -107,14 +110,14 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
    * Only select tasks which are part of a process instance which has the given
    * process definition name.
    */
-  ExternalTaskQuery processDefinitionName(String processDefinitionName);
+  ExternalTaskQuery processDefinitionName(@Nullable String processDefinitionName);
 
   /**
    * Only select tasks which are part of a process instance which process definition
    * name  is like the given parameter.
    * The syntax is that of SQL: for example usage: nameLike(%processDefinitionName%)
    */
-  ExternalTaskQuery processDefinitionNameLike(String processDefinitionName);
+  ExternalTaskQuery processDefinitionNameLike(@Nullable String processDefinitionName);
 
   /**
    * Only select external tasks that belong to an instance of the given activity
@@ -146,7 +149,7 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
    * Only select tasks which are part of a process that have a variable
    * with the given name set to the given value.
    */
-  ExternalTaskQuery processVariableValueEquals(String variableName, Object variableValue);
+  ExternalTaskQuery processVariableValueEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which have a variable with the given name, but
@@ -154,7 +157,7 @@ public interface ExternalTaskQuery extends Query<ExternalTaskQuery, ExternalTask
    * Byte-arrays and {@link Serializable} objects (which are not primitive type wrappers)
    * are not supported.
    */
-  ExternalTaskQuery processVariableValueNotEquals(String variableName, Object variableValue);
+  ExternalTaskQuery processVariableValueNotEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * Only select tasks which are part of a process that have a variable

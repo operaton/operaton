@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.batch;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
  * Query for {@link Batch} instances.
  */
-public interface BatchQuery extends Query<BatchQuery, Batch> {
+public @NullMarked interface BatchQuery extends Query<BatchQuery, Batch> {
 
   /** Only select batch instances for the given batch id. */
   BatchQuery batchId(String batchId);

@@ -19,11 +19,13 @@ package org.operaton.bpm.engine.migration;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Collects the migration validation reports for
  * all instructions and variables of the migration plan which contain failures.
  */
-public interface MigrationPlanValidationReport {
+public @NullMarked interface MigrationPlanValidationReport {
 
   /**
    * @return the migration plan of the validation report

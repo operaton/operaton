@@ -18,7 +18,9 @@ package org.operaton.bpm.engine.migration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -30,12 +32,12 @@ import org.operaton.bpm.engine.runtime.ProcessInstanceQuery;
 /**
  * Builder to execute a migration.
  */
-public interface MigrationPlanExecutionBuilder {
+public @NullMarked interface MigrationPlanExecutionBuilder {
 
   /**
    * @param processInstanceIds the process instance ids to migrate.
    */
-  MigrationPlanExecutionBuilder processInstanceIds(List<String> processInstanceIds);
+  MigrationPlanExecutionBuilder processInstanceIds(@Nullable List<String> processInstanceIds);
 
   /**
    * @param processInstanceIds the process instance ids to migrate.
@@ -46,7 +48,7 @@ public interface MigrationPlanExecutionBuilder {
    * @param processInstanceQuery a query which selects the process instances to migrate.
    *   Query results are restricted to process instances for which the user has {@link Permissions#READ} permission.
    */
-  MigrationPlanExecutionBuilder processInstanceQuery(ProcessInstanceQuery processInstanceQuery);
+  MigrationPlanExecutionBuilder processInstanceQuery(@Nullable ProcessInstanceQuery processInstanceQuery);
 
   /**
    * Skips custom execution listeners when creating/removing activity instances during migration

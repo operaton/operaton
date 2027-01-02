@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.batch.history;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
  * Query for {@link HistoricBatch} instances.
  */
-public interface HistoricBatchQuery extends Query<HistoricBatchQuery, HistoricBatch> {
+public @NullMarked interface HistoricBatchQuery extends Query<HistoricBatchQuery, HistoricBatch> {
 
   /**
    * Only select historic batch instances for the given batch id.

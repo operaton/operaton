@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.migration;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Thorben Lindhauer
  *
  */
-public interface MigrationInstructionsBuilder extends MigrationPlanBuilder {
+public @NullMarked interface MigrationInstructionsBuilder extends MigrationPlanBuilder {
 
   /**
    * Toggle whether the instructions should include updating of the respective event triggers

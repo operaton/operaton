@@ -16,25 +16,28 @@
  */
 package org.operaton.bpm.engine.migration;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Represents an instruction to migrate instances of one activity to another activity.
  * Migration instructions are always contained in a {@link MigrationPlan}.
  *
  * @author Thorben Lindhauer
  */
-public interface MigrationInstruction {
+public @NullMarked interface MigrationInstruction {
 
   /**
    * @return the id of the activity of the source process definition that this
    * instruction maps instances from
    */
-  String getSourceActivityId();
+  @Nullable String getSourceActivityId();
 
   /**
    * @return the id of the activity of the target process definition that this
    * instruction maps instances to
    */
-  String getTargetActivityId();
+  @Nullable String getTargetActivityId();
 
   /**
    * @return whether this flow node's event trigger is going to be updated during

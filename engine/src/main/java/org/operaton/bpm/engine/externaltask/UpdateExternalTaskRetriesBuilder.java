@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.externaltask;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
 import org.operaton.bpm.engine.batch.Batch;
 
-public interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetriesSelectBuilder {
+public @NullMarked interface UpdateExternalTaskRetriesBuilder extends UpdateExternalTaskRetriesSelectBuilder {
 
   /**
    * Sets the retries for external tasks.

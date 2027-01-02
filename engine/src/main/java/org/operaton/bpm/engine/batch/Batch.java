@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.batch;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ManagementService;
@@ -37,7 +38,7 @@ import org.operaton.bpm.engine.ManagementService;
  * <p>All three job types have independent job definitions. They can be controlled individually
  * (e.g. suspension) and are independently represented in the historic job log.
  */
-public interface Batch {
+public @NullMarked interface Batch {
 
   String TYPE_PROCESS_INSTANCE_MIGRATION = "instance-migration";
   String TYPE_PROCESS_INSTANCE_MODIFICATION = "instance-modification";
@@ -107,7 +108,7 @@ public interface Batch {
   /**
    * @return the batch creator's user id
    */
-  String getCreateUserId();
+  @Nullable String getCreateUserId();
 
   /**
    * Indicates whether this batch is suspended. If a batch is suspended,
@@ -132,6 +133,6 @@ public interface Batch {
   /**
    * @return the date the batch execution started
    */
-  Date getExecutionStartTime();
+  @Nullable Date getExecutionStartTime();
 
 }

@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.migration;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.VariableMap;
 
 /**
@@ -37,7 +40,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  *
  * @author Thorben Lindhauer
  */
-public interface MigrationPlan {
+public @NullMarked interface MigrationPlan {
 
   /**
    * @return the list of instructions that this plan consists of
@@ -57,6 +60,6 @@ public interface MigrationPlan {
   /**
    * @return the variables to be set after the migration to the process instances' scope
    */
-  VariableMap getVariables();
+  @Nullable VariableMap getVariables();
 
 }

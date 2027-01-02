@@ -18,9 +18,12 @@ package org.operaton.bpm.engine.batch;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
-public interface BatchStatisticsQuery extends Query<BatchStatisticsQuery, BatchStatistics> {
+public @NullMarked interface BatchStatisticsQuery extends Query<BatchStatisticsQuery, BatchStatistics> {
 
   /**
    * Only select batch statistics for the given batch id.
@@ -45,13 +48,13 @@ public interface BatchStatisticsQuery extends Query<BatchStatisticsQuery, BatchS
   BatchStatisticsQuery suspended();
 
   /** Only selects batches that are started by the given user id **/
-  BatchStatisticsQuery createdBy(String userId);
+  BatchStatisticsQuery createdBy(@Nullable String userId);
 
   /** Only select historic activity instances that were started before the given date. */
-  BatchStatisticsQuery startedBefore(Date date);
+  BatchStatisticsQuery startedBefore(@Nullable Date date);
 
   /** Only select historic activity instances that were started after the given date. */
-  BatchStatisticsQuery startedAfter(Date date);
+  BatchStatisticsQuery startedAfter(@Nullable Date date);
 
   /** Only selects batches with failed jobs **/
   BatchStatisticsQuery withFailures();

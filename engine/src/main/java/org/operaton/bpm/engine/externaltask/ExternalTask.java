@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.externaltask;
 import java.util.Date;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ExternalTaskService;
@@ -30,7 +31,7 @@ import org.operaton.bpm.engine.ExternalTaskService;
  *
  * @author Thorben Lindhauer
  */
-public interface ExternalTask {
+public @NullMarked interface ExternalTask {
 
   /**
    * @return the id of the task
@@ -40,22 +41,22 @@ public interface ExternalTask {
   /**
    * @return the name of the topic the task belongs to
    */
-  String getTopicName();
+  @Nullable String getTopicName();
 
   /**
    * @return the id of the worker that has locked the task
    */
-  String getWorkerId();
+  @Nullable String getWorkerId();
 
   /**
    * @return the absolute time at which the lock expires
    */
-  Date getLockExpirationTime();
+  @Nullable Date getLockExpirationTime();
 
   /**
    * @return the absolute time at which the task was created
    */
-  Date getCreateTime();
+  @Nullable Date getCreateTime();
 
   /**
    * @return the id of the process instance the task exists in
@@ -90,13 +91,13 @@ public interface ExternalTask {
   /**
    * @return the version tag of the process definition the tasks activity belongs to
    */
-  String getProcessDefinitionVersionTag();
+  @Nullable String getProcessDefinitionVersionTag();
 
   /**
    * @return the number of retries left. The number of retries is provided by
    *   a task client, therefore the initial value is <code>null</code>.
    */
-  Integer getRetries();
+  @Nullable Integer getRetries();
 
   /**
    * @return short error message submitted with the latest reported failure executing this task;
@@ -108,7 +109,7 @@ public interface ExternalTask {
    * To get the full error details,
    * use {@link ExternalTaskService#getExternalTaskErrorDetails(String)}
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * @return true if the external task is suspended; a suspended external task
@@ -134,13 +135,13 @@ public interface ExternalTask {
    *
    * @return the properties, never <code>null</code>
    */
-  Map<String, String> getExtensionProperties();
+  @Nullable Map<String, String> getExtensionProperties();
 
   /**
    * Returns the business key of the process instance the external task belongs to
    *
    * @return the business key
    */
-  String getBusinessKey();
+  @Nullable String getBusinessKey();
 
 }

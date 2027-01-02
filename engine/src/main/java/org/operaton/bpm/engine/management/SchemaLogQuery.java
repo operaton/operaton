@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
  * @author Miklas Boskamp
  *
  */
-public interface SchemaLogQuery extends Query<SchemaLogQuery, SchemaLogEntry> {
+public @NullMarked interface SchemaLogQuery extends Query<SchemaLogQuery, SchemaLogEntry> {
 
   /**
    * Only show {@link SchemaLogEntry entries} with a given version.

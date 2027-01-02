@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.management;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
@@ -25,7 +28,7 @@ import org.operaton.bpm.engine.authorization.Resources;
 /**
  * Fluent builder to update the suspension state of job definitions.
  */
-public interface UpdateJobDefinitionSuspensionStateBuilder {
+public @NullMarked interface UpdateJobDefinitionSuspensionStateBuilder {
 
   /**
    * Specify if the suspension states of the jobs of the provided job
@@ -49,7 +52,7 @@ public interface UpdateJobDefinitionSuspensionStateBuilder {
    *
    * @return the builder
    */
-  UpdateJobDefinitionSuspensionStateBuilder executionDate(Date executionDate);
+  UpdateJobDefinitionSuspensionStateBuilder executionDate(@Nullable Date executionDate);
 
   /**
    * Activates the provided job definitions.

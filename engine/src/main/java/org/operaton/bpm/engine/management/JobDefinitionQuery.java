@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 /**
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.query.Query;
  *
  * @author roman.smirnov
  */
-public interface JobDefinitionQuery extends Query<JobDefinitionQuery, JobDefinition> {
+public @NullMarked interface JobDefinitionQuery extends Query<JobDefinitionQuery, JobDefinition> {
 
   /** Only select job definitions with the given id */
   JobDefinitionQuery jobDefinitionId(String jobDefinitionId);

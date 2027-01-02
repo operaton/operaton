@@ -18,13 +18,16 @@ package org.operaton.bpm.engine.management;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Represents a metric which contains a name, reporter like the node,
  * timestamp and corresponding value.
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface MetricIntervalValue {
+public @NullMarked interface MetricIntervalValue {
 
   /**
    * Returns the name of the metric.
@@ -42,7 +45,7 @@ public interface MetricIntervalValue {
    *
    * @return the reporter name
    */
-  String getReporter();
+  @Nullable String getReporter();
 
   /**
    * Returns the timestamp as date object, on which the metric was created.

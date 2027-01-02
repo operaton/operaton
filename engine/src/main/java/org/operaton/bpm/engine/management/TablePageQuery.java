@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 
 
 /**
@@ -23,22 +26,22 @@ package org.operaton.bpm.engine.management;
  *
  * @author Joram Barrez
  */
-public interface TablePageQuery {
+public @NullMarked interface TablePageQuery {
 
   /**
    * The name of the table of which a page must be fetched.
    */
-  TablePageQuery tableName(String tableName);
+  TablePageQuery tableName(@Nullable String tableName);
 
   /**
    * Orders the resulting table page rows by the given column in ascending order.
    */
-  TablePageQuery orderAsc(String column);
+  TablePageQuery orderAsc(@Nullable String column);
 
   /**
    * Orders the resulting table page rows by the given column in descending order.
    */
-  TablePageQuery orderDesc(String column);
+  TablePageQuery orderDesc(@Nullable String column);
 
   /**
    * Executes the query and returns the {@link TablePage}.

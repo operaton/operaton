@@ -19,22 +19,25 @@ package org.operaton.bpm.engine.management;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * @author Daniel Meyer
  */
-public interface MetricsQuery {
+public @NullMarked interface MetricsQuery {
 
   /**
    * @see constants in {@link Metrics} for a list of names which can be used here.
    *
    * @param name The name of the metrics to query for
    */
-  MetricsQuery name(String name);
+  MetricsQuery name(@Nullable String name);
 
   /**
    * Restrict to data collected by the reported with the given identifier
    */
-  MetricsQuery reporter(String reporter);
+  MetricsQuery reporter(@Nullable String reporter);
 
   /**
    * Restrict to data collected after the given date (inclusive)

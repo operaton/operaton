@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.management;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.runtime.JobQuery;
@@ -25,7 +28,7 @@ import org.operaton.bpm.engine.runtime.JobQuery;
 /**
  * Fluent builder to update the number of retries for one or multiple jobs asynchronously.
  */
-public interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuilder {
+public @NullMarked interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuilder {
 
   /**
    * Specifies a {@link JobQuery} to reference jobs that will be updated. If this method and {@link #jobIds(List)} is
@@ -39,7 +42,7 @@ public interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuild
    *
    * @return the builder instance
    */
-  SetJobRetriesByJobsAsyncBuilder jobQuery(JobQuery query);
+  SetJobRetriesByJobsAsyncBuilder jobQuery(@Nullable JobQuery query);
 
   /**
    * Specifies a list of job ids that will be updated. If this method and {@link #jobQuery(JobQuery)} is called
@@ -53,5 +56,5 @@ public interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuild
    *
    * @return the builder instance
    */
-  SetJobRetriesByJobsAsyncBuilder jobIds(List<String> jobIds);
+  SetJobRetriesByJobsAsyncBuilder jobIds(@Nullable List<String> jobIds);
 }

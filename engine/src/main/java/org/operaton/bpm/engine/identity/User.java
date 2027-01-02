@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.identity;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.IdentityService;
 
 
@@ -25,20 +28,20 @@ import org.operaton.bpm.engine.IdentityService;
  * Represents a user, used in {@link IdentityService}.
  * @author Tom Baeyens
  */
-public interface User extends Serializable {
+public @NullMarked interface User extends Serializable {
 
   String getId();
-  void setId(String id);
+  void setId(@Nullable String id);
 
-  String getFirstName();
-  void setFirstName(String firstName);
+  @Nullable String getFirstName();
+  void setFirstName(@Nullable String firstName);
 
-  void setLastName(String lastName);
-  String getLastName();
+  void setLastName(@Nullable String lastName);
+  @Nullable String getLastName();
 
-  void setEmail(String email);
-  String getEmail();
+  void setEmail(@Nullable String email);
+  @Nullable String getEmail();
 
-  String getPassword();
-  void setPassword(String password);
+  @Nullable String getPassword();
+  void setPassword(@Nullable String password);
 }

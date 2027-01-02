@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Fluent builder to update the suspension state of jobs.
  */
-public interface UpdateJobSuspensionStateTenantBuilder extends UpdateJobSuspensionStateBuilder {
+public @NullMarked interface UpdateJobSuspensionStateTenantBuilder extends UpdateJobSuspensionStateBuilder {
 
   /**
    * Specify that the process definition belongs to no tenant.

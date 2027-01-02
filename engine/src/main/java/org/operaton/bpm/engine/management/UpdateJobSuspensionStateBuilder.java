@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.authorization.Permissions;
 import org.operaton.bpm.engine.authorization.Resources;
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.authorization.Resources;
 /**
  * Fluent builder to update the suspension state of jobs.
  */
-public interface UpdateJobSuspensionStateBuilder {
+public @NullMarked interface UpdateJobSuspensionStateBuilder {
 
   /**
    * Activates the provided jobs.

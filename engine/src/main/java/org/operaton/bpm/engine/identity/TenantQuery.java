@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.identity;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 
 /**
  * Allows to programmatically query for {@link Tenant}s.
  */
-public interface TenantQuery extends Query<TenantQuery, Tenant> {
+public @NullMarked interface TenantQuery extends Query<TenantQuery, Tenant> {
 
   /** Only select {@link Tenant}s with the given id. */
   TenantQuery tenantId(String tenantId);

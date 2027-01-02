@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.management;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
@@ -26,7 +29,7 @@ import org.operaton.bpm.engine.runtime.ProcessInstanceQuery;
 /**
  * Fluent builder to update the number of retries for one or multiple jobs referenced by process asynchronously.
  */
-public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBuilder {
+public @NullMarked interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBuilder {
 
   /**
    * Specifies a list of process instance ids. All jobs belonging to those process instances will be updated. If this
@@ -41,7 +44,7 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *
    * @return the builder instance
    */
-  SetJobRetriesByProcessAsyncBuilder processInstanceIds(List<String> processInstanceIds);
+  SetJobRetriesByProcessAsyncBuilder processInstanceIds(@Nullable List<String> processInstanceIds);
 
   /**
    * Specifies a process instance query. All jobs belonging to those process instances will be updated. If this method
@@ -55,7 +58,7 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *
    * @return the builder instance
    */
-  SetJobRetriesByProcessAsyncBuilder processInstanceQuery(ProcessInstanceQuery query);
+  SetJobRetriesByProcessAsyncBuilder processInstanceQuery(@Nullable ProcessInstanceQuery query);
 
   /**
    * Specifies a historic process instance query that identifies runtime process instances with jobs that have to be
@@ -70,5 +73,5 @@ public interface SetJobRetriesByProcessAsyncBuilder extends SetJobRetriesAsyncBu
    *
    * @return the builder instance
    */
-  SetJobRetriesByProcessAsyncBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery query);
+  SetJobRetriesByProcessAsyncBuilder historicProcessInstanceQuery(@Nullable HistoricProcessInstanceQuery query);
 }

@@ -18,12 +18,15 @@ package org.operaton.bpm.engine.management;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Log entry for database schema version changes.
  *
  * @author Miklas Boskamp
  */
-public interface SchemaLogEntry {
+public @NullMarked interface SchemaLogEntry {
 
   /**
    * A unique identifier of a schema log entry.
@@ -33,10 +36,10 @@ public interface SchemaLogEntry {
   /**
    * The creation date of this schema log entry.
    */
-  Date getTimestamp();
+  @Nullable Date getTimestamp();
 
   /**
    * The schema version.
    */
-  String getVersion();
+  @Nullable String getVersion();
 }

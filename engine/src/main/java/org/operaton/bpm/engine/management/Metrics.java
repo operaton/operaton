@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.management;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Daniel Meyer
  *
  */
-public final class Metrics {
+public final @NullMarked class Metrics {
 
   public static final String ACTIVTY_INSTANCE_START = "activity-instance-start";
   public static final String ACTIVTY_INSTANCE_END = "activity-instance-end";

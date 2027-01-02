@@ -6,7 +6,9 @@
       tag = "Process Definition"
       summary = "Start Instance"
       desc = "Instantiates a given process definition, starts the latest version of the process definition for tenant.
-              Process variables and business key may be supplied in the request body." />
+              Process variables and business key may be supplied in the request body.
+              With authorization enabled, resolving the key requires `READ` on the process definition.
+              Starting the instance then requires both `CREATE_INSTANCE` on that definition and `CREATE` on `PROCESS_INSTANCE`." />
 
   "parameters" : [
 
@@ -191,6 +193,14 @@
         desc = "The instance could not be created due to an invalid variable value,
                 for example if the value could not be parsed to an `Integer` value or
                 the passed variable type is not supported.
+                See the [Introduction](${docsUrl}/reference/rest/overview/#error-handling)
+                for the error response format." />
+
+    <@lib.response
+        code = "404"
+        dto = "ExceptionDto"
+        desc = "No readable process definition with the supplied key and tenant ID was found.
+                This includes a matching definition for which the caller lacks `READ`.
                 See the [Introduction](${docsUrl}/reference/rest/overview/#error-handling)
                 for the error response format." />
 

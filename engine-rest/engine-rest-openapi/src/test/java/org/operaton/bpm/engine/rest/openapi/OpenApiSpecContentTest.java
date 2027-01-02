@@ -88,6 +88,23 @@ class OpenApiSpecContentTest {
     }
   }
 
+  @Test
+  void startByKeyDocumentsAuthorizationAndMissingDefinitions() {
+    assertStartByKey("/process-definition/key/{key}/start", "supplied key and no tenant");
+    assertStartByKey("/process-definition/key/{key}/tenant-id/{tenant-id}/start", "supplied key and tenant ID");
+  }
+
+  private void assertStartByKey(String path, String scope) {
+    var operation = spec.getPaths().get(path).getPost();
+    assertThat(operation.getDescription()).contains("resolving the key requires `READ` on the process definition",
+        "both `CREATE_INSTANCE` on that definition and `CREATE` on `PROCESS_INSTANCE`");
+    var response = operation.getResponses().get("404");
+    assertThat(response).as("404 for POST %s", path).isNotNull();
+    assertThat(response.getDescription()).contains("No readable process definition", scope, "caller lacks `READ`");
+    assertThat(response.getContent().get("application/json").getSchema().get$ref())
+        .isEqualTo("#/components/schemas/ExceptionDto");
+  }
+
   /**
    * Every tag in the spec must have a non-empty description.
    * Acceptance gate for Phase 2b.

@@ -24,9 +24,26 @@ import org.operaton.bpm.engine.test.assertions.helpers.ProcessAssertTestCase;
 
 import static org.operaton.bpm.engine.test.assertions.bpmn.BpmnAwareTests.assertThat;
 import static org.operaton.bpm.engine.test.assertions.bpmn.BpmnAwareTests.job;
+import static org.operaton.bpm.engine.test.assertions.bpmn.BpmnAwareTests.jobQuery;
 import static org.operaton.bpm.engine.test.assertions.bpmn.BpmnAwareTests.runtimeService;
 
 class JobAssertHasActivityIdTest extends ProcessAssertTestCase {
+
+  @Test
+  @Deployment(resources = "bpmn/JobAssert-hasDueDate.bpmn")
+  void boundaryTimerHasTheBoundaryEventActivityId() {
+    runtimeService().startProcessInstanceByKey("JobAssert-hasDueDate");
+
+    assertThat(jobQuery().singleResult()).hasActivityId("BoundaryEvent_1");
+  }
+
+  @Test
+  @Deployment(resources = "bpmn/JobAssert-hasDueDate.bpmn")
+  void boundaryTimerDoesNotHaveTheAttachedTaskActivityId() {
+    runtimeService().startProcessInstanceByKey("JobAssert-hasDueDate");
+
+    expect(() -> assertThat(jobQuery().singleResult()).hasActivityId("UserTask_1"));
+  }
 
   @Test
   @Deployment(resources = {"bpmn/JobAssert-hasActivityId.bpmn"

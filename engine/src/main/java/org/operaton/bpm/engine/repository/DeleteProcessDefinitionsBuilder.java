@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -27,7 +29,7 @@ import org.operaton.bpm.engine.delegate.ExecutionListener;
  *
  * @author Tassilo Weidner
  */
-public interface DeleteProcessDefinitionsBuilder {
+public @NullMarked interface DeleteProcessDefinitionsBuilder {
 
   /**
    * All process instances of the process definition as well as history data is deleted.

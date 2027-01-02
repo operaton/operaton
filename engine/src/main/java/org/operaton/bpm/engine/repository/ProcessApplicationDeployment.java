@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.application.ProcessApplicationRegistration;
 
 /**
  * @author Daniel Meyer
  *
  */
-public interface ProcessApplicationDeployment extends DeploymentWithDefinitions {
+public @NullMarked interface ProcessApplicationDeployment extends DeploymentWithDefinitions {
 
   String PROCESS_APPLICATION_DEPLOYMENT_SOURCE = "process application";
 

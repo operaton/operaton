@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Fluent builder to update the suspension state of process definitions.
  */
-public interface UpdateProcessDefinitionSuspensionStateSelectBuilder {
+public @NullMarked interface UpdateProcessDefinitionSuspensionStateSelectBuilder {
 
   /**
    * Selects the process definition with the given id.

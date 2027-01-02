@@ -45,7 +45,7 @@ public @NullMarked class ProcessApplicationDeploymentImpl implements ProcessAppl
   }
 
   @Override
-  public String getName() {
+  public @Nullable String getName() {
     return deployment.getName();
   }
 
@@ -55,7 +55,7 @@ public @NullMarked class ProcessApplicationDeploymentImpl implements ProcessAppl
   }
 
   @Override
-  public String getSource() {
+  public @Nullable String getSource() {
     return deployment.getSource();
   }
 
@@ -70,22 +70,22 @@ public @NullMarked class ProcessApplicationDeploymentImpl implements ProcessAppl
   }
 
   @Override
-  public List<ProcessDefinition> getDeployedProcessDefinitions() {
+  public @Nullable List<ProcessDefinition> getDeployedProcessDefinitions() {
     return deployment.getDeployedProcessDefinitions();
   }
 
   @Override
-  public List<CaseDefinition> getDeployedCaseDefinitions() {
+  public @Nullable List<CaseDefinition> getDeployedCaseDefinitions() {
     return deployment.getDeployedCaseDefinitions();
   }
 
   @Override
-  public List<DecisionDefinition> getDeployedDecisionDefinitions() {
+  public @Nullable List<DecisionDefinition> getDeployedDecisionDefinitions() {
     return deployment.getDeployedDecisionDefinitions();
   }
 
   @Override
-  public List<DecisionRequirementsDefinition> getDeployedDecisionRequirementsDefinitions() {
+  public @Nullable List<DecisionRequirementsDefinition> getDeployedDecisionRequirementsDefinitions() {
     return deployment.getDeployedDecisionRequirementsDefinitions();
   }
 }

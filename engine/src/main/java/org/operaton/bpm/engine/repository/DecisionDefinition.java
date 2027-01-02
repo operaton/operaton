@@ -16,10 +16,13 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * Definition of a decision resource
  */
-public interface DecisionDefinition extends ResourceDefinition {
+public @NullMarked interface DecisionDefinition extends ResourceDefinition {
 
   /**
    * Returns the id of the related decision requirements definition. Can be
@@ -27,7 +30,7 @@ public interface DecisionDefinition extends ResourceDefinition {
    *
    * @return the id of the decision requirements definition if exists.
    */
-  String getDecisionRequirementsDefinitionId();
+  @Nullable String getDecisionRequirementsDefinitionId();
 
   /**
    * Returns the key of the related decision requirements definition. Can be
@@ -35,9 +38,9 @@ public interface DecisionDefinition extends ResourceDefinition {
    *
    * @return the key of the decision requirements definition if exists.
    */
-  String getDecisionRequirementsDefinitionKey();
+  @Nullable String getDecisionRequirementsDefinitionKey();
 
   /** Version tag of the decision definition. */
-  String getVersionTag();
+  @Nullable String getVersionTag();
 
 }

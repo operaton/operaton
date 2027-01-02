@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.repository;
 
-public enum ResourceTypes implements ResourceType {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked enum ResourceTypes implements ResourceType {
 
   REPOSITORY("REPOSITORY", 1),
 

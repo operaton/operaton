@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.query.Query;
@@ -25,14 +26,14 @@ import org.operaton.bpm.engine.query.Query;
  *
  */
 @SuppressWarnings("UnusedReturnValue")
-public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefinition> {
+public @NullMarked interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefinition> {
 
   /**
    * Only select case definition with the given id.
    *
    * @param caseDefinitionId the id of the case definition
    */
-  CaseDefinitionQuery caseDefinitionId(@Nullable String caseDefinitionId);
+  CaseDefinitionQuery caseDefinitionId(String caseDefinitionId);
 
   /**
    * Only select case definitions with the given ids.
@@ -46,7 +47,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param caseDefinitionCategory the category of the case definition
    */
-  CaseDefinitionQuery caseDefinitionCategory(@Nullable String caseDefinitionCategory);
+  CaseDefinitionQuery caseDefinitionCategory(String caseDefinitionCategory);
 
   /**
    * Only select case definitions where the category matches the given parameter.
@@ -54,21 +55,21 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param caseDefinitionCategoryLike the pattern to match the case definition category
    */
-  CaseDefinitionQuery caseDefinitionCategoryLike(@Nullable String caseDefinitionCategoryLike);
+  CaseDefinitionQuery caseDefinitionCategoryLike(String caseDefinitionCategoryLike);
 
   /**
    * Only select case definitions with the given name.
    *
    * @param caseDefinitionName the name of the case definition
    */
-  CaseDefinitionQuery caseDefinitionName(@Nullable String caseDefinitionName);
+  CaseDefinitionQuery caseDefinitionName(String caseDefinitionName);
 
   /**
    * Only select case definition with the given key.
    *
    * @param caseDefinitionKey the key of the case definition
    */
-  CaseDefinitionQuery caseDefinitionKey(@Nullable String caseDefinitionKey);
+  CaseDefinitionQuery caseDefinitionKey(String caseDefinitionKey);
 
   /**
    * Only select case definitions where the key matches the given parameter.
@@ -76,7 +77,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param caseDefinitionKeyLike the pattern to match the case definition key
    */
-  CaseDefinitionQuery caseDefinitionKeyLike(@Nullable String caseDefinitionKeyLike);
+  CaseDefinitionQuery caseDefinitionKeyLike(String caseDefinitionKeyLike);
 
   /**
    * Only select case definitions where the name matches the given parameter.
@@ -84,7 +85,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param caseDefinitionNameLike the pattern to match the case definition name
    */
-  CaseDefinitionQuery caseDefinitionNameLike(@Nullable String caseDefinitionNameLike);
+  CaseDefinitionQuery caseDefinitionNameLike(String caseDefinitionNameLike);
 
   /**
    * Only select case definitions that are deployed in a deployment with the
@@ -92,7 +93,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param deploymentId the id of the deployment
    */
-  CaseDefinitionQuery deploymentId(@Nullable String deploymentId);
+  CaseDefinitionQuery deploymentId(String deploymentId);
 
   /**
    * Only select case definition with a certain version.
@@ -100,7 +101,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param caseDefinitionVersion the version of the case definition
    */
-  CaseDefinitionQuery caseDefinitionVersion(@Nullable Integer caseDefinitionVersion);
+  CaseDefinitionQuery caseDefinitionVersion(Integer caseDefinitionVersion);
 
   /**
    * Only select the case definitions which are the latest deployed
@@ -121,7 +122,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param resourceName the name of the resource
    */
-  CaseDefinitionQuery caseDefinitionResourceName(@Nullable String resourceName);
+  CaseDefinitionQuery caseDefinitionResourceName(String resourceName);
 
   /**
    * Only select case definition with a resource name like the given.
@@ -129,10 +130,10 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    *
    * @param resourceNameLike the pattern to match the resource name
    */
-  CaseDefinitionQuery caseDefinitionResourceNameLike(@Nullable String resourceNameLike);
+  CaseDefinitionQuery caseDefinitionResourceNameLike(String resourceNameLike);
 
   /** Only select case definitions with one of the given tenant ids. */
-  CaseDefinitionQuery tenantIdIn(String @Nullable... tenantIds);
+  CaseDefinitionQuery tenantIdIn(String... tenantIds);
 
   /** Only select case definitions which have no tenant id. */
   CaseDefinitionQuery withoutTenantId();

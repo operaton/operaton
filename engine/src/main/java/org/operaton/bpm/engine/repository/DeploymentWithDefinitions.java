@@ -18,38 +18,41 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * An extension of the deployment interface to expose the deployed definitions.
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface DeploymentWithDefinitions extends Deployment {
+public @NullMarked interface DeploymentWithDefinitions extends Deployment {
 
   /**
    * Returns the process definitions, which are deployed with that deployment.
    *
    * @return the process definitions which are deployed
    */
-  List<ProcessDefinition> getDeployedProcessDefinitions();
+  @Nullable List<ProcessDefinition> getDeployedProcessDefinitions();
 
   /**
    * Returns the case definitions, which are deployed with that deployment.
    *
    * @return the case definitions, which are deployed
    */
-  List<CaseDefinition> getDeployedCaseDefinitions();
+  @Nullable List<CaseDefinition> getDeployedCaseDefinitions();
 
   /**
    * Returns the decision definitions, which are deployed with that deployment
    *
    * @return the decision definitions, which are deployed
    */
-  List<DecisionDefinition> getDeployedDecisionDefinitions();
+  @Nullable List<DecisionDefinition> getDeployedDecisionDefinitions();
 
   /**
    * Returns the decision requirements definitions, which are deployed with that deployment
    *
    * @return the decision definitions, which are deployed
    */
-  List<DecisionRequirementsDefinition> getDeployedDecisionRequirementsDefinitions();
+  @Nullable List<DecisionRequirementsDefinition> getDeployedDecisionRequirementsDefinitions();
 }

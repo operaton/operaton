@@ -18,13 +18,15 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
-public interface  CandidateDeployment {
+public @NullMarked interface  CandidateDeployment {
 
   /**
    * @return the name to be used for the deployment
    */
-  String getName();
+  @Nullable String getName();
 
   /**
    * @return a map of all the resources provided for deployment

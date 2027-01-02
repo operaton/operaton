@@ -21,6 +21,9 @@ import java.util.Date;
 import java.util.List;
 import java.util.zip.ZipInputStream;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.application.ProcessApplication;
 import org.operaton.bpm.application.ProcessApplicationInterface;
 import org.operaton.bpm.model.bpmn.BpmnModelInstance;
@@ -39,7 +42,7 @@ import org.operaton.bpm.model.bpmn.BpmnModelInstance;
  * @author Daniel Meyer
  *
  */
-public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
+public @NullMarked interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
 
   /**
    * <p>If this method is called, additional registrations will be created for
@@ -54,7 +57,7 @@ public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
    * @see #resumePreviousVersions()
    * @param resumeByProcessDefinitionKey one of the constants from {@link ResumePreviousBy}
    */
-  ProcessApplicationDeploymentBuilder resumePreviousVersionsBy(String resumePreviousVersionsBy);
+  ProcessApplicationDeploymentBuilder resumePreviousVersionsBy(@Nullable String resumePreviousVersionsBy);
 
   @Override
   ProcessApplicationDeployment deploy();
@@ -77,13 +80,13 @@ public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
   ProcessApplicationDeploymentBuilder addZipInputStream(ZipInputStream zipInputStream);
 
   @Override
-  ProcessApplicationDeploymentBuilder name(String name);
+  ProcessApplicationDeploymentBuilder name(@Nullable String name);
 
   @Override
-  ProcessApplicationDeploymentBuilder nameFromDeployment(String deploymentId);
+  ProcessApplicationDeploymentBuilder nameFromDeployment(@Nullable String deploymentId);
 
   @Override
-  ProcessApplicationDeploymentBuilder source(String source);
+  ProcessApplicationDeploymentBuilder source(@Nullable String source);
 
   /**
    * @deprecated use {@link #enableDuplicateFiltering(boolean)} instead.
@@ -98,7 +101,7 @@ public interface ProcessApplicationDeploymentBuilder extends DeploymentBuilder {
   ProcessApplicationDeploymentBuilder enableDuplicateFiltering(boolean deployChangedOnly);
 
   @Override
-  ProcessApplicationDeploymentBuilder activateProcessDefinitionsOn(Date date);
+  ProcessApplicationDeploymentBuilder activateProcessDefinitionsOn(@Nullable Date date);
 
   @Override
   ProcessApplicationDeploymentBuilder addDeploymentResources(String deploymentId);

@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.FormService;
 import org.operaton.bpm.engine.runtime.ProcessInstance;
 
@@ -38,10 +41,10 @@ import org.operaton.bpm.engine.runtime.ProcessInstance;
  * @author Joram Barez
  * @author Daniel Meyer
  */
-public interface ProcessDefinition extends ResourceDefinition {
+public @NullMarked interface ProcessDefinition extends ResourceDefinition {
 
   /** description of this process **/
-  String getDescription();
+  @Nullable String getDescription();
 
   /** Does this process definition has a {@link FormService#getStartFormData(String) start form key}. */
   boolean hasStartFormKey();
@@ -50,7 +53,7 @@ public interface ProcessDefinition extends ResourceDefinition {
   boolean isSuspended();
 
   /** Version tag of the process definition. */
-  String getVersionTag();
+  @Nullable String getVersionTag();
 
 
   /** Returns true if the process definition is startable in Tasklist. */

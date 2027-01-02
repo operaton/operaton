@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 /** An object structure representing a Operaton Form used to present forms to users
  * either when starting a process instance or when assigned to a User Task.
  *
@@ -30,6 +32,6 @@ package org.operaton.bpm.engine.repository;
  * Events or User Tasks) is represented by an instance of this class.
  * </p>
  */
-public interface OperatonFormDefinition extends ResourceDefinition {
+public @NullMarked interface OperatonFormDefinition extends ResourceDefinition {
 
 }

@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Container of {@link DecisionDefinition}s which belongs to the same decision
  * requirements graph (i.e. DMN resource).
  */
-public interface DecisionRequirementsDefinition extends ResourceDefinition {
+public @NullMarked interface DecisionRequirementsDefinition extends ResourceDefinition {
 
 }

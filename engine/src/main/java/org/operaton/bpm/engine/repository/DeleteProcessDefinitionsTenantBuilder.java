@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.repository;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Fluent builder to delete process definitions by a process definition key or process definition ids.
  *
  * @author Tassilo Weidner
  */
-public interface DeleteProcessDefinitionsTenantBuilder extends DeleteProcessDefinitionsBuilder {
+public @NullMarked interface DeleteProcessDefinitionsTenantBuilder extends DeleteProcessDefinitionsBuilder {
 
   /**
    * Process definitions which belong to no tenant will be removed.

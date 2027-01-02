@@ -18,9 +18,12 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.query.Query;
 
-public interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, DecisionDefinition> {
+public @NullMarked interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, DecisionDefinition> {
 
   /**
    * Only select decision definition with the given id.
@@ -34,7 +37,7 @@ public interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, 
    *
    * @param ids list of decision definition ids
    */
-  DecisionDefinitionQuery decisionDefinitionIdIn(String... ids);
+  DecisionDefinitionQuery decisionDefinitionIdIn(String @Nullable... ids);
 
   /**
    * Only select decision definitions with the given category.

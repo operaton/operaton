@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -28,7 +31,7 @@ import org.operaton.bpm.engine.authorization.Resources;
 /**
  * Fluent builder to update the suspension state of process definitions.
  */
-public interface UpdateProcessDefinitionSuspensionStateBuilder {
+public @NullMarked interface UpdateProcessDefinitionSuspensionStateBuilder {
 
   /**
    * Specify if the suspension states of the process instances of the provided
@@ -52,7 +55,7 @@ public interface UpdateProcessDefinitionSuspensionStateBuilder {
    *
    * @return the builder
    */
-  UpdateProcessDefinitionSuspensionStateBuilder executionDate(Date executionDate);
+  UpdateProcessDefinitionSuspensionStateBuilder executionDate(@Nullable Date executionDate);
 
   /**
    * Activates the provided process definitions.

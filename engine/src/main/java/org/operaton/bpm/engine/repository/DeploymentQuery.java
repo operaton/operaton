@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.repository;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.RepositoryService;
 import org.operaton.bpm.engine.query.Query;
 
@@ -40,7 +43,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Joram Barrez
  * @author Ingo Richtsmeier
  */
-public interface DeploymentQuery extends Query<DeploymentQuery, Deployment>{
+public @NullMarked interface DeploymentQuery extends Query<DeploymentQuery, Deployment>{
 
   /** Only select deployments with the given deployment id. */
   DeploymentQuery deploymentId(String deploymentId);
@@ -57,7 +60,7 @@ public interface DeploymentQuery extends Query<DeploymentQuery, Deployment>{
    * Otherwise only deployments with the given source are
    * selected.
    */
-  DeploymentQuery deploymentSource(String source);
+  DeploymentQuery deploymentSource(@Nullable String source);
 
   /** Only select deployments deployed before the given date */
   DeploymentQuery deploymentBefore(Date before);

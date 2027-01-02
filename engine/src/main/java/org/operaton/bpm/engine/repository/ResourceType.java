@@ -16,7 +16,9 @@
  */
 package org.operaton.bpm.engine.repository;
 
-public interface ResourceType {
+import org.jspecify.annotations.NullMarked;
+
+public @NullMarked interface ResourceType {
   /** returns the name of the resource's type */
   String getName();
 

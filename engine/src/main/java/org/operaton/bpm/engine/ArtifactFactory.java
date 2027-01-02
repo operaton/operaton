@@ -19,30 +19,51 @@ package org.operaton.bpm.engine;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Create and destroy artifacts of a given class in a container specific way.
- * This SPI hides differences between CDI, Spring, etc.
- * <br/>
- * Samples:
- * <pre>
- *     &lt;operaton:taskListener class="org.mypackage.MyListener".../&gt;
- *     or
- *     &lt;serviceTask operaton:class=""org.mypackage.MyJavaDelegate".. /&gt;
- * </pre>
+ * Factory for the instances of delegate classes that a process or case model references by class name.
+ * This SPI hides differences between CDI, Spring and other containers.
  *
- * <p>
- * The default implementation uses Class.newInstance to create artifacts.
- * The CDI specific version utilizes the BeanManager to resolve the
- * Contextual Instances.
- * </p>
+ * <p>The engine asks the factory for an instance each time it invokes such a delegate, for example for these
+ * declarations:</p>
+ *
+ * <pre>{@code
+ * <operaton:taskListener event="create" class="org.example.MyListener" />
+ * <serviceTask id="chargeCard" operaton:class="org.example.MyJavaDelegate" />
+ * }</pre>
+ *
+ * <p>After the factory has returned an instance, the engine injects the fields declared in the model
+ * ({@code operaton:field}) into it. An implementation that returns a shared instance, such as a singleton bean,
+ * exposes that instance to these injections.</p>
+ *
+ * <p>The factory is registered with
+ * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setArtifactFactory(ArtifactFactory)}
+ * (property {@code artifactFactory}). The following implementations exist:</p>
+ * <ul>
+ *   <li>{@link org.operaton.bpm.engine.impl.DefaultArtifactFactory DefaultArtifactFactory} is the default. It creates a
+ *   new instance
+ *   with the no-argument constructor of the class.</li>
+ *   <li>{@code SpringArtifactFactory} returns the bean of the given type from the Spring application context.
+ *   {@code SpringProcessEngineConfiguration} uses it if no other factory is configured.</li>
+ *   <li>{@code CdiArtifactFactory} utilizes the BeanManager to resolve the Contextual Instances.
+ *   {@code CdiStandaloneProcessEngineConfiguration} uses it.</li>
+ * </ul>
+ *
+ * <p>The Spring and CDI implementations fall back to the default implementation if the container has no bean of
+ * the given type.</p>
+ *
+ * <p>A process engine uses one factory instance in all its threads, so an implementation must be thread-safe.</p>
  *
  * @author <a href="mailto:struberg@yahoo.de">Mark Struberg</a>
  */
 @NullMarked
 public interface ArtifactFactory {
   /**
+   * Returns an instance of the given class.
    *
-   * @param clazz of the artifact to create
-   * @return the instance of the fullyQualifiedClassName
+   * <p>Invoked inside the command that executes the delegate. If an implementation throws an exception, the engine
+   * wraps it in a {@link ProcessEngineException} and the command fails.</p>
+   *
+   * @param clazz the delegate class that the model references
+   * @return the instance to invoke, either newly created or managed by the container
    */
   <T> T getArtifact(Class<T> clazz);
 

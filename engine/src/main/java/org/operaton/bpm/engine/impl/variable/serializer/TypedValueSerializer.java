@@ -101,7 +101,8 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * processEngineConfiguration.setCustomPreVariableSerializers(List.of(new MoneySerializer()));
  * }</pre>
  *
- * <p>If {@code Money} also implements {@link java.io.Serializable}, the built-in Java object serializer can handle
+ * <p>If {@code Money} also implements {@link java.io.Serializable Serializable}, the built-in Java object serializer
+ * can handle
  * the value as well. In that case the default serialization format of the engine decides, see
  * {@link DefaultVariableSerializers}.</p>
  *
@@ -137,7 +138,7 @@ public interface TypedValueSerializer<T extends TypedValue> {
    * serializer when the variable is read. A query that filters by a variable value matches the stored name as
    * well. The name must therefore be unique among the serializers of an engine and must not change while such
    * variables exist. If no serializer can be found for a stored name, reading the value fails with a
-   * {@link org.operaton.bpm.engine.ProcessEngineException}.</p>
+   * {@link org.operaton.bpm.engine.ProcessEngineException ProcessEngineException}.</p>
    */
   String getName();
 

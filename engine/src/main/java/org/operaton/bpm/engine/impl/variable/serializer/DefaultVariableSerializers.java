@@ -55,7 +55,8 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  *
  * <p>As a consequence, a serializer for a primitive value type takes precedence over the built-in one if it is
  * registered in front of it. A serializer for object values that is registered in front of the built-in Java object
- * serializer does not: for a {@link java.io.Serializable} object that both can handle, the Java object serializer
+ * serializer does not: for a {@link java.io.Serializable Serializable} object that both can handle, the Java object
+ * serializer
  * is used as long as the default serialization format of the engine is the Java serialization format.</p>
  *
  * <h2>Serializer names</h2>

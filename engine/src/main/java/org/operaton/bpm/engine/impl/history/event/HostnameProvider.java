@@ -31,7 +31,8 @@ import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
  * If none is configured, the engine uses {@link SimpleIpBasedProvider}. It returns the IP address of the local
  * host and the name of the process engine, separated by {@code $}.</p>
  *
- * <p>This interface replaces the deprecated {@link org.operaton.bpm.engine.impl.metrics.MetricsReporterIdProvider},
+ * <p>This interface replaces the deprecated {@link org.operaton.bpm.engine.impl.metrics.MetricsReporterIdProvider
+ * MetricsReporterIdProvider},
  * which the engine ignores as soon as a host name or a custom {@code HostnameProvider} is configured.</p>
  *
  * <p>This interface is a supported extension point although it lives in an {@code impl} package.</p>

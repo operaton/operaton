@@ -26,8 +26,10 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
  * Strategy that selects the executions and process definitions a message is correlated to.
  *
  * <p>The engine invokes the handler once for every correlation requested through a
- * {@link org.operaton.bpm.engine.runtime.MessageCorrelationBuilder}. This includes the {@code correlateMessage}
- * methods of {@link org.operaton.bpm.engine.RuntimeService} and the jobs of a message correlation batch. The handler
+ * {@link org.operaton.bpm.engine.runtime.MessageCorrelationBuilder MessageCorrelationBuilder}. This includes the {@code
+ * correlateMessage}
+ * methods of {@link org.operaton.bpm.engine.RuntimeService RuntimeService} and the jobs of a message correlation batch.
+ * The handler
  * only selects the targets. Afterwards the engine checks the authorizations of the current user for every returned
  * target, triggers the matched executions and starts a process instance for each matched process definition.</p>
  *
@@ -46,7 +48,7 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
  *   {@link CorrelationHandlerResult#matchedProcessDefinition}.</li>
  *   <li>An exception thrown by the handler aborts the correlation and is passed on to the caller of the command.
  *   {@link DefaultCorrelationHandler} throws a
- *   {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException} if
+ *   {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException MismatchingMessageCorrelationException} if
  *   {@link #correlateMessage correlateMessage} finds more than one target.</li>
  * </ul>
  *
@@ -73,7 +75,8 @@ public @NullMarked interface CorrelationHandler {
    *
    * @return the matched correlation target or {@code null} if the message
    *         could not be correlated. In the latter case the engine throws a
-   *         {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException}.
+   *         {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException
+   *         MismatchingMessageCorrelationException}.
    */
   @Nullable CorrelationHandlerResult correlateMessage(CommandContext commandContext, String messageName, CorrelationSet correlationSet);
 
@@ -108,7 +111,8 @@ public @NullMarked interface CorrelationHandler {
    *
    * @return the matched correlation targets or an empty list if the message
    *         could not be correlated. The engine throws a
-   *         {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException} unless the list contains
+   *         {@link org.operaton.bpm.engine.MismatchingMessageCorrelationException
+   *         MismatchingMessageCorrelationException} unless the list contains
    *         exactly one target.
    */
   List<CorrelationHandlerResult> correlateStartMessages(CommandContext commandContext, String messageName, CorrelationSet correlationSet);

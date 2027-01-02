@@ -38,7 +38,8 @@ import org.jspecify.annotations.NullMarked;
  * {@link org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl#setArtifactFactory(ArtifactFactory)}
  * (property {@code artifactFactory}). The following implementations exist:</p>
  * <ul>
- *   <li>{@link org.operaton.bpm.engine.impl.DefaultArtifactFactory} is the default. It creates a new instance
+ *   <li>{@link org.operaton.bpm.engine.impl.DefaultArtifactFactory DefaultArtifactFactory} is the default. It creates a
+ *   new instance
  *   with the no-argument constructor of the class.</li>
  *   <li>{@code SpringArtifactFactory} returns the bean of the given type from the Spring application context.
  *   {@code SpringProcessEngineConfiguration} uses it if no other factory is configured.</li>

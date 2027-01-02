@@ -35,10 +35,11 @@ import org.operaton.bpm.engine.impl.db.IdBlock;
  *
  * <p>The engine provides two implementations:</p>
  * <ul>
- *   <li>{@link org.operaton.bpm.engine.impl.db.DbIdGenerator} returns consecutive numbers. It reserves an
+ *   <li>{@link org.operaton.bpm.engine.impl.db.DbIdGenerator DbIdGenerator} returns consecutive numbers. It reserves an
  *   {@link IdBlock} of {@code idBlockSize} ids in the database, in a transaction of its own, and hands out these ids
  *   from memory until the block is used up. The engine creates this generator if none is configured.</li>
- *   <li>{@link org.operaton.bpm.engine.impl.persistence.StrongUuidGenerator} returns UUIDs based on the current time
+ *   <li>{@link org.operaton.bpm.engine.impl.persistence.StrongUuidGenerator StrongUuidGenerator} returns UUIDs based on
+ *   the current time
  *   and the Ethernet address of the machine. It does not access the database. The Spring Boot starter, the Quarkus
  *   extension, the WildFly subsystem and engines started from a {@code bpm-platform.xml} or {@code processes.xml}
  *   descriptor use it by default.</li>

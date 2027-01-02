@@ -1,6 +1,7 @@
 import { describe, it, expect, afterEach } from "vitest";
 import { render, cleanup } from "@testing-library/preact";
 import { Breadcrumbs } from "./Breadcrumbs.jsx";
+import { with_base_uri } from "../test/helpers.js";
 
 describe("Breadcrumbs", () => {
   afterEach(cleanup);
@@ -18,6 +19,25 @@ describe("Breadcrumbs", () => {
       "/processes",
     );
   });
+
+  it("prefixes the links with the application path", () =>
+    with_base_uri("http://localhost:3000/neo/", () => {
+      const { container } = render(
+        <Breadcrumbs
+          paths={[
+            { name: "Processes", route: "/processes?history=true" },
+            { name: "Invoice", route: "/processes/invoice/instances" },
+            { name: "Jobs" },
+          ]}
+        />,
+      );
+      expect(
+        [...container.querySelectorAll("a")].map((a) => a.getAttribute("href")),
+      ).toEqual([
+        "/neo/processes?history=true",
+        "/neo/processes/invoice/instances",
+      ]);
+    }));
 
   it("renders the last path as plain text, not a link", () => {
     const { getByText } = render(<Breadcrumbs paths={paths} />);

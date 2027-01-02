@@ -22,6 +22,8 @@ import jakarta.servlet.Filter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -122,20 +124,22 @@ class OperatonBpmSecurityAutoConfigOauth2ApplicationIT extends AbstractSpringSec
       .andExpect(MockMvcResultMatchers.content().json(EXPECTED_NAME_DEFAULT));
   }
 
-  @Test
-  void testWebappWithUnauthorizedUser() throws Exception {
+  @ParameterizedTest
+  @ValueSource(strings = {"", "/myapp"})
+  void testWebappWithUnauthorizedUser(String contextPath) throws Exception {
     // given unauthorized oauth2 authentication token
     OAuth2AuthenticationToken authenticationToken = createToken(UNAUTHORIZED_USER);
     createAuthorizedClient(authenticationToken, registrations, authorizedClientService);
 
     // when
-    mockMvc.perform(MockMvcRequestBuilders.get(baseUrl + "/operaton/api/engine/engine/default/user")
+    mockMvc.perform(MockMvcRequestBuilders.get(baseUrl + contextPath + "/operaton/api/engine/engine/default/user")
+        .contextPath(contextPath)
         .accept(MediaType.APPLICATION_JSON)
         .with(authentication(authenticationToken)))
       // then authorization fails and redirection occurs
       .andExpect(MockMvcResultMatchers.status().isFound())
-      .andExpect(MockMvcResultMatchers.header().exists(LOCATION))
-      .andExpect(MockMvcResultMatchers.header().string(LOCATION, "/oauth2/authorization/" + PROVIDER));
+      // Spring Security 7 defaults to relative redirects, which must retain the context path to reach the app.
+      .andExpect(MockMvcResultMatchers.header().string(LOCATION, contextPath + "/oauth2/authorization/" + PROVIDER));
 
     String expectedWarn = "Authorize failed for '" + UNAUTHORIZED_USER + "'";
     assertThat(logger.getFilteredLog(expectedWarn)).hasSize(1);

@@ -17,27 +17,35 @@
 package org.operaton.bpm.engine.repository;
 
 /**
- * Definition of a decision resource
+ * Definition of a decision, created from a {@code decision} element of a deployed DMN resource.
+ *
+ * <p>Decision definitions are found with a {@link DecisionDefinitionQuery} or returned by
+ * {@link org.operaton.bpm.engine.RepositoryService#getDecisionDefinition(String)}. If the DMN resource contains
+ * more than one decision, its decision definitions are grouped by a {@link DecisionRequirementsDefinition}.</p>
  */
 public interface DecisionDefinition extends ResourceDefinition {
 
   /**
-   * Returns the id of the related decision requirements definition. Can be
-   * <code>null</code> if the decision has no relations to other decisions.
+   * Returns the id of the related decision requirements definition.
    *
-   * @return the id of the decision requirements definition if exists.
+   * @return the id, or {@code null} if this is the only decision of its DMN resource, in which case no decision
+   *         requirements definition exists
    */
   String getDecisionRequirementsDefinitionId();
 
   /**
-   * Returns the key of the related decision requirements definition. Can be
-   * <code>null</code> if the decision has no relations to other decisions.
+   * Returns the key of the related decision requirements definition.
    *
-   * @return the key of the decision requirements definition if exists.
+   * @return the key, or {@code null} if this is the only decision of its DMN resource, in which case no decision
+   *         requirements definition exists
    */
   String getDecisionRequirementsDefinitionKey();
 
-  /** Version tag of the decision definition. */
+  /**
+   * Returns the version tag of this decision definition, a user-defined label that is set in the DMN model.
+   *
+   * @return the version tag, or {@code null} if the decision has none
+   */
   String getVersionTag();
 
 }

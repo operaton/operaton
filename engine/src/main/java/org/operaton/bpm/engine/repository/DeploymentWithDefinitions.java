@@ -21,6 +21,9 @@ import java.util.List;
 /**
  * An extension of the deployment interface to expose the deployed definitions.
  *
+ * <p>It is returned by {@link DeploymentBuilder#deployWithResult()} and lists the definitions that this call
+ * created. Each of the lists is {@code null}, not empty, if no definition of that kind was created.</p>
+ *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
 public interface DeploymentWithDefinitions extends Deployment {
@@ -28,28 +31,29 @@ public interface DeploymentWithDefinitions extends Deployment {
   /**
    * Returns the process definitions, which are deployed with that deployment.
    *
-   * @return the process definitions which are deployed
+   * @return the process definitions, or {@code null} if no process definition was deployed
    */
   List<ProcessDefinition> getDeployedProcessDefinitions();
 
   /**
    * Returns the case definitions, which are deployed with that deployment.
    *
-   * @return the case definitions, which are deployed
+   * @return the case definitions, or {@code null} if no case definition was deployed
    */
   List<CaseDefinition> getDeployedCaseDefinitions();
 
   /**
-   * Returns the decision definitions, which are deployed with that deployment
+   * Returns the decision definitions, which are deployed with that deployment.
    *
-   * @return the decision definitions, which are deployed
+   * @return the decision definitions, or {@code null} if no decision definition was deployed
    */
   List<DecisionDefinition> getDeployedDecisionDefinitions();
 
   /**
-   * Returns the decision requirements definitions, which are deployed with that deployment
+   * Returns the decision requirements definitions, which are deployed with that deployment.
    *
-   * @return the decision definitions, which are deployed
+   * @return the decision requirements definitions, or {@code null} if no decision requirements definition was
+   *         deployed
    */
   List<DecisionRequirementsDefinition> getDeployedDecisionRequirementsDefinitions();
 }

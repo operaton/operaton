@@ -23,17 +23,11 @@ public interface UpdateProcessDefinitionSuspensionStateTenantBuilder extends Upd
 
   /**
    * Specify that the process definition belongs to no tenant.
-   *
-   * @return the builder
    */
   UpdateProcessDefinitionSuspensionStateBuilder processDefinitionWithoutTenantId();
 
   /**
    * Specify the id of the tenant the process definition belongs to.
-   *
-   * @param tenantId
-   *          the id of the tenant
-   * @return the builder
    */
   UpdateProcessDefinitionSuspensionStateBuilder processDefinitionTenantId(String tenantId);
 

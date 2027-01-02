@@ -16,10 +16,17 @@
  */
 package org.operaton.bpm.engine.repository;
 
+/**
+ * Classification of the binary data that the engine stores, by the part of the engine the data belongs to.
+ *
+ * <p>The engine stores binary data such as deployment resources, serialized variable values and exception
+ * stack traces as byte arrays and records the {@link #getValue() value} of a resource type with each of them.
+ * The built-in types are the constants of {@link ResourceTypes}.</p>
+ */
 public interface ResourceType {
-  /** returns the name of the resource's type */
+  /** Returns the name of this resource type. */
   String getName();
 
-  /** returns the unique numeric value of the type. */
+  /** Returns the unique numeric value of this resource type, which is the value stored with a byte array. */
   Integer getValue();
 }

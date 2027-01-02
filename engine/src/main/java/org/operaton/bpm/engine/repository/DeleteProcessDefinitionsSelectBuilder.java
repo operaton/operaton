@@ -19,6 +19,18 @@ package org.operaton.bpm.engine.repository;
 /**
  * Fluent builder to delete process definitions by a process definition key or process definition ids.
  *
+ * <p>The builder is created with {@link org.operaton.bpm.engine.RepositoryService#deleteProcessDefinitions()}.
+ * The following deletes all versions of a process definition that belong to no tenant, together with their
+ * process instances and history:</p>
+ *
+ * <pre>{@code
+ * repositoryService.deleteProcessDefinitions()
+ *   .byKey("invoice")
+ *   .withoutTenantId()
+ *   .cascade()
+ *   .delete();
+ * }</pre>
+ *
  * @author Tassilo Weidner
  */
 public interface DeleteProcessDefinitionsSelectBuilder {
@@ -27,15 +39,12 @@ public interface DeleteProcessDefinitionsSelectBuilder {
    * Selects process definitions with given process definition ids.
    *
    * @param processDefinitionId at least one process definition id
-   * @return the builder
    */
   DeleteProcessDefinitionsBuilder byIds(String... processDefinitionId);
 
   /**
    * Selects process definitions with a given key.
    *
-   * @param processDefinitionKey process definition key
-   * @return the builder
    */
   DeleteProcessDefinitionsTenantBuilder byKey(String processDefinitionKey);
 

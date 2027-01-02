@@ -17,6 +17,11 @@
 package org.operaton.bpm.engine.repository;
 
 /**
+ * Definition of a case, created from a {@code case} element of a deployed CMMN resource.
+ *
+ * <p>Case definitions are found with a {@link CaseDefinitionQuery} or returned by
+ * {@link org.operaton.bpm.engine.RepositoryService#getCaseDefinition(String)}.</p>
+ *
  * @author Roman Smirnov
  *
  */

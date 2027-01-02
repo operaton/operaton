@@ -20,164 +20,165 @@ import java.util.Date;
 
 import org.operaton.bpm.engine.query.Query;
 
+/**
+ * A fluent query for {@link DecisionDefinition}s.
+ *
+ * <p>A query is created with {@link org.operaton.bpm.engine.RepositoryService#createDecisionDefinitionQuery()}.
+ * All criteria that are set are combined with a logical AND, and the query is executed by one of the
+ * terminating methods {@code list}, {@code listPage}, {@code singleResult} or {@code count}. The following
+ * selects the latest version of every decision definition whose key starts with {@code invoice}:</p>
+ *
+ * <pre>{@code
+ * List<DecisionDefinition> decisionDefinitions = repositoryService.createDecisionDefinitionQuery()
+ *   .decisionDefinitionKeyLike("invoice%")
+ *   .latestVersion()
+ *   .orderByDecisionDefinitionKey().asc()
+ *   .list();
+ * }</pre>
+ *
+ * <p>If authorization is enabled, the result only contains decision definitions for which the authenticated
+ * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DECISION_DEFINITION DECISION_DEFINITION}.
+ * If tenant checks apply to the
+ * authenticated user, it only contains decision definitions that belong to one of the tenants of that user or
+ * to no tenant. If DMN is disabled in the process engine configuration ({@code dmnEnabled}), the query returns
+ * no results.</p>
+ */
 public interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, DecisionDefinition> {
 
-  /**
-   * Only select decision definition with the given id.
-   *
-   * @param decisionDefinitionId the id of the decision definition
-   */
+  /** Only select the decision definition with the given id. */
   DecisionDefinitionQuery decisionDefinitionId(String decisionDefinitionId);
 
   /**
-   * Only select decision definitions with the given ids.
-   *
-   * @param ids list of decision definition ids
+   * Only select decision definitions with one of the given ids. If no id is given, the result is not restricted.
    */
   DecisionDefinitionQuery decisionDefinitionIdIn(String... ids);
 
-  /**
-   * Only select decision definitions with the given category.
-   *
-   * @param decisionDefinitionCategory the category of the decision definition
-   */
+  /** Only select decision definitions whose category is equal to the given one. */
   DecisionDefinitionQuery decisionDefinitionCategory(String decisionDefinitionCategory);
 
   /**
-   * Only select decision definitions where the category matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %category%
-   *
-   * @param decisionDefinitionCategoryLike the pattern to match the decision definition category
+   * Only select decision definitions where the category matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %category%}.
    */
   DecisionDefinitionQuery decisionDefinitionCategoryLike(String decisionDefinitionCategoryLike);
 
-  /**
-   * Only select decision definitions with the given name.
-   *
-   * @param decisionDefinitionName the name of the decision definition
-   */
+  /** Only select decision definitions whose name is equal to the given one. */
   DecisionDefinitionQuery decisionDefinitionName(String decisionDefinitionName);
 
-  /**
-   * Only select decision definition with the given key.
-   *
-   * @param decisionDefinitionKey the key of the decision definition
-   */
+  /** Only select decision definitions with the given key. */
   DecisionDefinitionQuery decisionDefinitionKey(String decisionDefinitionKey);
 
   /**
-   * Only select decision definitions where the key matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %key%
-   *
-   * @param decisionDefinitionKeyLike the pattern to match the decision definition key
+   * Only select decision definitions where the key matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %key%}.
    */
   DecisionDefinitionQuery decisionDefinitionKeyLike(String decisionDefinitionKeyLike);
 
   /**
-   * Only select decision definitions where the name matches the given parameter.
-   * The syntax that should be used is the same as in SQL, eg. %name%
-   *
-   * @param decisionDefinitionNameLike the pattern to match the decision definition name
+   * Only select decision definitions where the name matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %name%}.
    */
   DecisionDefinitionQuery decisionDefinitionNameLike(String decisionDefinitionNameLike);
 
   /**
    * Only select decision definitions that are deployed in a deployment with the
    * given deployment id.
-   *
-   * @param deploymentId the id of the deployment
    */
   DecisionDefinitionQuery deploymentId(String deploymentId);
 
   /**
    * Only select decision definitions that were deployed after the given Date (exclusive).
    *
-   * @param java.util.Date that constitutes the lower boundary for the deployment time in the query
+   * @param deployedAfter the lower boundary for the time of the deployment that contains the decision definition
    */
   DecisionDefinitionQuery deployedAfter(Date deployedAfter);
 
   /**
    * Only select decision definitions that were deployed at the given Date.
    *
-   * @param java.util.Date that all query results must match
+   * @param deployedAt the exact time of the deployment that contains the decision definition
    */
   DecisionDefinitionQuery deployedAt(Date deployedAt);
 
   /**
-   * Only select decision definition with a certain version.
-   * Particularly useful when used in combination with {@link #decisionDefinitionKey(String)}
+   * Only select decision definitions with a certain version.
+   * Particularly useful when used in combination with {@link #decisionDefinitionKey(String)}.
    *
-   * @param decisionDefinitionVersion the version of the decision definition
+   * @param decisionDefinitionVersion the version of the decision definition, greater than 0
    */
   DecisionDefinitionQuery decisionDefinitionVersion(Integer decisionDefinitionVersion);
 
   /**
-   * Only select the decision definitions which are the latest deployed
-   * (ie. which have the highest version number for the given key).
+   * Only select the decision definitions which are the latest deployed (i.e.
+   * which have the highest version number for their key).
    *
    * <p>
-   * Can only be used in combination with {@link #decisionDefinitionKey(String)}
-   * or {@link #decisionDefinitionKeyLike(String)}. Can also be used without any
-   * other criteria (ie. query.latest().list()), which will then give all the
-   * latest versions of all the deployed decision definitions.
+   * Used without any other criteria, the query returns the latest versions of all deployed decision
+   * definitions. Other criteria are applied to these latest versions: a decision definition whose latest
+   * version does not match them is not selected at all.
    * </p>
    *
+   * <p>For multi-tenancy: the latest version is determined for each tenant. If a decision definition is
+   * deployed for multiple tenants, the latest version of each tenant is selected.</p>
+   *
+   * <p>This criterion cannot be combined with {@link #decisionDefinitionId(String)},
+   * {@link #decisionDefinitionName(String)}, {@link #decisionDefinitionNameLike(String)},
+   * {@link #decisionDefinitionVersion(Integer)} or {@link #deploymentId(String)}. Executing such a query throws
+   * a {@link org.operaton.bpm.engine.exception.NotValidException NotValidException}.</p>
    */
   DecisionDefinitionQuery latestVersion();
 
   /**
-   * Only select decision definition with the given resource name.
-   *
-   * @param resourceName the name of the resource
+   * Only select decision definitions that were created from a deployment resource with the given name.
    */
   DecisionDefinitionQuery decisionDefinitionResourceName(String resourceName);
 
   /**
-   * Only select decision definition with a resource name like the given.
-   * The syntax that should be used is the same as in SQL, eg. %resourceName%
-   *
-   * @param resourceNameLike the pattern to match the resource name
+   * Only select decision definitions with a resource name that matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code %resourceName%}.
    */
   DecisionDefinitionQuery decisionDefinitionResourceNameLike(String resourceNameLike);
 
   /**
-   * Only select decision definitions which belongs to a decision requirements definition with the given id.
-   *
-   * @param decisionRequirementsDefinitionId id of the related decision requirements definition
+   * Only select decision definitions which belong to the decision requirements definition with the given id.
    */
   DecisionDefinitionQuery decisionRequirementsDefinitionId(String decisionRequirementsDefinitionId);
 
   /**
-   * Only select decision definitions which belongs to a decision requirements definition with the given key.
-   *
-   * @param decisionRequirementsDefinitionKey key of the related decision requirements definition
+   * Only select decision definitions which belong to a decision requirements definition with the given key.
    */
   DecisionDefinitionQuery decisionRequirementsDefinitionKey(String decisionRequirementsDefinitionKey);
 
   /**
-   * Only select decision definitions which belongs to no decision requirements definition.
+   * Only select decision definitions which belong to no decision requirements definition. These are the
+   * decisions that are the only decision of their DMN resource.
    */
   DecisionDefinitionQuery withoutDecisionRequirementsDefinition();
 
   /** Only select decision definitions with one of the given tenant ids. */
   DecisionDefinitionQuery tenantIdIn(String... tenantIds);
 
-  /** Only select decision definitions which have no tenant id. */
+  /**
+   * Only select decision definitions which have no tenant id. This criterion and {@link #tenantIdIn(String...)}
+   * replace each other: the one that is called last applies.
+   */
   DecisionDefinitionQuery withoutTenantId();
 
   /**
-   * Select decision definitions which have no tenant id. Can be used in
-   * combination with {@link #tenantIdIn(String...)}.
+   * Select decision definitions which have no tenant id in addition to those of the tenants given with
+   * {@link #tenantIdIn(String...)}. Has no effect without {@code tenantIdIn}.
    */
   DecisionDefinitionQuery includeDecisionDefinitionsWithoutTenantId();
 
   /**
-   * Only selects decision definitions with a specific version tag
+   * Only selects decision definitions whose version tag is equal to the given one.
    */
   DecisionDefinitionQuery versionTag(String versionTag);
 
   /**
-   * Only selects decision definitions with a version tag like the given
+   * Only selects decision definitions with a version tag that matches the given pattern.
+   * The syntax of the pattern is the same as for SQL {@code LIKE}, e.g. {@code 1.%}.
    */
   DecisionDefinitionQuery versionTagLike(String versionTagLike);
 

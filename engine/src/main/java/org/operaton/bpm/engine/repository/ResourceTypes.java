@@ -16,12 +16,27 @@
  */
 package org.operaton.bpm.engine.repository;
 
+/**
+ * The built-in {@link ResourceType}s. Each constant names the part of the engine a stored byte array belongs to.
+ */
 public enum ResourceTypes implements ResourceType {
 
+  /**
+   * Binary data of the repository and of identities: the {@link Resource}s of a deployment and user pictures.
+   */
   REPOSITORY("REPOSITORY", 1),
 
+  /**
+   * Binary data of running instances, for example serialized values of runtime variables, batch
+   * configurations and the exception stack traces of failed jobs and external tasks.
+   */
   RUNTIME("RUNTIME", 2),
 
+  /**
+   * Binary data of the history, for example serialized values of historic variables and of the inputs and
+   * outputs of historic decision instances, the content of attachments and the exception stack traces of the
+   * historic job log and the historic external task log.
+   */
   HISTORY("HISTORY", 3);
 
   // implmentation //////////////////////////
@@ -49,6 +64,12 @@ public enum ResourceTypes implements ResourceType {
     return id;
   }
 
+  /**
+   * Returns the constant with the given name.
+   *
+   * @param name the name of a constant, for example {@code "RUNTIME"}
+   * @throws IllegalArgumentException if no constant has the given name
+   */
   public static ResourceType forName(String name) {
     return valueOf(name);
   }

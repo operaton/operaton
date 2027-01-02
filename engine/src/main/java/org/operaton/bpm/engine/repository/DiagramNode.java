@@ -21,6 +21,11 @@ import java.io.Serial;
 /**
  * Stores position and dimensions of a diagram node.
  *
+ * <p>In the {@link DiagramLayout} of a process diagram, a node is the bounding box of a BPMN shape in the
+ * diagram image: {@link #getX() x} and {@link #getY() y} are the pixel coordinates of its upper left corner,
+ * counted from the upper left corner of the image, and width and height are given in pixels. All four values
+ * are rounded to whole pixels.</p>
+ *
  * @author Falko Menge
  */
 public class DiagramNode extends DiagramElement {

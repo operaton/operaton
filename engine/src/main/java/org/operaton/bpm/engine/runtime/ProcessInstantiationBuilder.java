@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -25,14 +28,14 @@ import org.operaton.bpm.engine.authorization.Resources;
  * @author Thorben Lindhauer
  *
  */
-public interface ProcessInstantiationBuilder
+public @NullMarked interface ProcessInstantiationBuilder
     extends ActivityInstantiationBuilder<ProcessInstantiationBuilder>, InstantiationBuilder<ProcessInstantiationBuilder> {
 
   /**
    * Specify the id of the tenant the process definition belongs to. Can only be
    * used when the definition is referenced by <code>key</code> and not by <code>id</code>.
    */
-  ProcessInstantiationBuilder processDefinitionTenantId(String tenantId);
+  ProcessInstantiationBuilder processDefinitionTenantId(@Nullable String tenantId);
 
   /**
    * Specify that the process definition belongs to no tenant. Can only be
@@ -43,12 +46,12 @@ public interface ProcessInstantiationBuilder
   /**
    * Set the business key for the process instance
    */
-  ProcessInstantiationBuilder businessKey(String businessKey);
+  ProcessInstantiationBuilder businessKey(@Nullable String businessKey);
 
   /**
    * Associate a case instance with the process instance
    */
-  ProcessInstantiationBuilder caseInstanceId(String caseInstanceId);
+  ProcessInstantiationBuilder caseInstanceId(@Nullable String caseInstanceId);
 
   /**
    * Start the process instance.

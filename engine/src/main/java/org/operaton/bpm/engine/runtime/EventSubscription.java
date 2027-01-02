@@ -17,6 +17,8 @@
 package org.operaton.bpm.engine.runtime;
 
 import java.util.Date;
+
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Thorben Lindhauer
  */
-public interface EventSubscription {
+public @NullMarked interface EventSubscription {
 
   /**
    * The unique identifier of the event subscription.
@@ -41,23 +43,23 @@ public interface EventSubscription {
   /**
    * The name of the event this subscription belongs to as defined in the process model.
    */
-  String getEventName();
+  @Nullable String getEventName();
 
   /**
    * The execution that is subscribed on the referenced event.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * The process instance this subscription belongs to.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * The identifier of the activity that this event subscription belongs to.
    * This could for example be the id of a receive task.
    */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /**
    * The id of the tenant this event subscription belongs to. Can be <code>null</code>

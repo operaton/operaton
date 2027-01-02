@@ -16,10 +16,12 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * Validate a type before deserialization
  */
-public interface DeserializationTypeValidator {
+public @NullMarked interface DeserializationTypeValidator {
 
   /** Validate the class name */
   boolean validate(String className);

@@ -19,6 +19,8 @@ package org.operaton.bpm.engine.runtime;
 import java.util.Date;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.query.Query;
 
 
@@ -28,7 +30,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Joram Barrez
  * @author Falko Menge
  */
-public interface JobQuery extends Query<JobQuery, Job> {
+public @NullMarked interface JobQuery extends Query<JobQuery, Job> {
 
   /** Only select jobs with the given id */
   JobQuery jobId(String jobId);

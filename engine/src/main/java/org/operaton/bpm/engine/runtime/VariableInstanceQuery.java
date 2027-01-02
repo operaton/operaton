@@ -18,13 +18,16 @@ package org.operaton.bpm.engine.runtime;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.query.Query;
 
 /**
  * @author roman.smirnov
  */
-public interface VariableInstanceQuery extends Query<VariableInstanceQuery, VariableInstance> {
+public @NullMarked interface VariableInstanceQuery extends Query<VariableInstanceQuery, VariableInstance> {
 
   /**
    * Only select the variable with the given Id
@@ -37,7 +40,7 @@ public interface VariableInstanceQuery extends Query<VariableInstanceQuery, Vari
   /**
    * Only select variable instances which have the variable name.
    **/
-  VariableInstanceQuery variableName(String variableName);
+  VariableInstanceQuery variableName(@Nullable String variableName);
 
   /**
    * Only select variable instances which have one of the variables names.
@@ -49,7 +52,7 @@ public interface VariableInstanceQuery extends Query<VariableInstanceQuery, Vari
    * The string can include the wildcard character '%' to express like-strategy:
    * starts with (string%), ends with (%string) or contains (%string%).
    **/
-  VariableInstanceQuery variableNameLike(String variableNameLike);
+  VariableInstanceQuery variableNameLike(@Nullable String variableNameLike);
 
   /**
    * Only select variable instances which have one of the executions ids.
@@ -139,7 +142,7 @@ public interface VariableInstanceQuery extends Query<VariableInstanceQuery, Vari
    * @param name  name of the variable, cannot be {@code null}.
    * @param value variable value, can be {@code null}.
    */
-  VariableInstanceQuery variableValueEquals(String name, Object value);
+  VariableInstanceQuery variableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select variable instances which have the given name, but
@@ -150,7 +153,7 @@ public interface VariableInstanceQuery extends Query<VariableInstanceQuery, Vari
    * @param name  name of the variable, cannot be {@code null}.
    * @param value variable value, can be {@code null}.
    */
-  VariableInstanceQuery variableValueNotEquals(String name, Object value);
+  VariableInstanceQuery variableValueNotEquals(String name, @Nullable Object value);
 
   /**
    * Only select variable instances which value is greater than the passed value.

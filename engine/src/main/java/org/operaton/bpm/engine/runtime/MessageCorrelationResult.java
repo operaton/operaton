@@ -16,6 +16,9 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 /**
  * <p>The result of a message correlation. A message may be correlated to either
  * a waiting execution (BPMN receive message event) or a process definition
@@ -24,14 +27,14 @@ package org.operaton.bpm.engine.runtime;
  *
  * @author Christopher Zell <christopher.zell@camunda.com>
  */
-public interface MessageCorrelationResult {
+public @NullMarked interface MessageCorrelationResult {
 
   /**
    * Returns the execution entity on which the message was correlated to.
    *
    * @return the execution
    */
-  Execution getExecution();
+  @Nullable Execution getExecution();
 
   /**
    * Returns the process instance id on which the message was correlated to.

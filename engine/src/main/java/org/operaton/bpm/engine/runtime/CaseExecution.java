@@ -16,6 +16,7 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 /**
  * <p>Represent a planned item in a case instance.</p>
@@ -25,7 +26,7 @@ import org.jspecify.annotations.Nullable;
  * @author Roman Smirnov
  *
  */
-public interface CaseExecution {
+public @NullMarked interface CaseExecution {
 
   /**
    * <p>The unique identifier of the case execution.</p>
@@ -52,22 +53,22 @@ public interface CaseExecution {
   /**
    * <p>The name of the activity associated with <code>this</code> case execution.</p>
    */
-  String getActivityName();
+  @Nullable String getActivityName();
 
   /**
    * <p>The type of the activity associated with <code>this</code> case execution.</p>
    */
-  String getActivityType();
+  @Nullable String getActivityType();
 
   /**
    * <p>The description of the activity associated with <code>this</code> case execution.</p>
    */
-  String getActivityDescription();
+  @Nullable String getActivityDescription();
 
   /**
    * <p>The id of the parent of <code>this</code> case execution.</p>
    */
-  String getParentId();
+  @Nullable String getParentId();
 
   /**
    * <p>Returns <code>true</code> if the case execution is required.</p>

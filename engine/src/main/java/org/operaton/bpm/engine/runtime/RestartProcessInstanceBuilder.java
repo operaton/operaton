@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -32,13 +35,13 @@ import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
  *
  */
 
-public interface RestartProcessInstanceBuilder extends InstantiationBuilder<RestartProcessInstanceBuilder> {
+public @NullMarked interface RestartProcessInstanceBuilder extends InstantiationBuilder<RestartProcessInstanceBuilder> {
 
   /**
    * @param query a query which selects the historic process instances to restart.
    *   Query results are restricted to process instances for which the user has {@link Permissions#READ_HISTORY} permission.
    */
-  RestartProcessInstanceBuilder historicProcessInstanceQuery(HistoricProcessInstanceQuery query);
+  RestartProcessInstanceBuilder historicProcessInstanceQuery(@Nullable HistoricProcessInstanceQuery query);
 
   /**
    * @param processInstanceIds the process instance ids to restart.

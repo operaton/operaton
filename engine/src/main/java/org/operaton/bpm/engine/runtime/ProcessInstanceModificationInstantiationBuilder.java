@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 
 /**
  * @author Thorben Lindhauer
  */
-public interface ProcessInstanceModificationInstantiationBuilder extends
+public @NullMarked interface ProcessInstanceModificationInstantiationBuilder extends
   ProcessInstanceModificationBuilder,
   ActivityInstantiationBuilder<ProcessInstanceModificationInstantiationBuilder> {
 

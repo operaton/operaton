@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.runtime;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.BadUserRequestException;
 import org.operaton.bpm.engine.authorization.BatchPermissions;
@@ -30,7 +33,7 @@ import org.operaton.bpm.engine.history.HistoricProcessInstanceQuery;
 /**
  * A fluent builder for defining asynchronous message correlation
  */
-public interface MessageCorrelationAsyncBuilder {
+public @NullMarked interface MessageCorrelationAsyncBuilder {
 
   /**
    * <p>
@@ -104,7 +107,7 @@ public interface MessageCorrelationAsyncBuilder {
    * @throws NullValueException
    *           when <code>variableName</code> is <code>null</code>
    */
-  MessageCorrelationAsyncBuilder setVariable(String variableName, Object variableValue);
+  MessageCorrelationAsyncBuilder setVariable(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>
@@ -116,7 +119,7 @@ public interface MessageCorrelationAsyncBuilder {
    *          the map of variables
    * @return the builder
    */
-  MessageCorrelationAsyncBuilder setVariables(Map<String, Object> variables);
+  MessageCorrelationAsyncBuilder setVariables(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * Correlates a message asynchronously to executions that are waiting for this

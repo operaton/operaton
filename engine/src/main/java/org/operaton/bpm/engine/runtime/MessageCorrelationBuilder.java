@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.runtime;
 import java.util.List;
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.MismatchingMessageCorrelationException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -32,7 +35,7 @@ import org.operaton.bpm.engine.variable.value.SerializableValue;
  * @author Christopher Zell
  *
  */
-public interface MessageCorrelationBuilder {
+public @NullMarked interface MessageCorrelationBuilder {
 
   /**
    * <p>
@@ -55,7 +58,7 @@ public interface MessageCorrelationBuilder {
    * @param variableValue the value of the process instance variable to correlate on.
    * @return the builder
    */
-  MessageCorrelationBuilder processInstanceVariableEquals(String variableName, Object variableValue);
+  MessageCorrelationBuilder processInstanceVariableEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>
@@ -65,7 +68,7 @@ public interface MessageCorrelationBuilder {
    * @param variables the variables of the process instance to correlate on.
    * @return the builder
    */
-  MessageCorrelationBuilder processInstanceVariablesEqual(Map<String, Object> variables);
+  MessageCorrelationBuilder processInstanceVariablesEqual(Map<String, @Nullable Object> variables);
 
   /**
    * <p>Correlate the message such that the execution has a local variable with the given name and value.</p>
@@ -74,7 +77,7 @@ public interface MessageCorrelationBuilder {
    * @param variableValue the value of the local variable to correlate on.
    * @return the builder
    */
-  MessageCorrelationBuilder localVariableEquals(String variableName, Object variableValue);
+  MessageCorrelationBuilder localVariableEquals(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Correlate the message such that the execution has the given variables as local variables.
@@ -83,7 +86,7 @@ public interface MessageCorrelationBuilder {
    * @param variables the local variables of the execution to correlate on.
    * @return the builder
    */
-  MessageCorrelationBuilder localVariablesEqual(Map<String, Object> variables);
+  MessageCorrelationBuilder localVariablesEqual(Map<String, @Nullable Object> variables);
 
   /**
    * <p>Correlate the message such that a process instance with the given id is selected.</p>
@@ -112,7 +115,7 @@ public interface MessageCorrelationBuilder {
    * @param variableValue the value of the variable to set
    * @return the builder
    */
-  MessageCorrelationBuilder setVariable(String variableName, Object variableValue);
+  MessageCorrelationBuilder setVariable(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a local variable to the execution waiting on the message. Use this method for passing the
@@ -124,7 +127,7 @@ public interface MessageCorrelationBuilder {
    * @param variableValue the value of the variable to set
    * @return the builder
    */
-  MessageCorrelationBuilder setVariableLocal(String variableName, Object variableValue);
+  MessageCorrelationBuilder setVariableLocal(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a variable to the new scope triggered by message correlation. Use this method for passing the
@@ -136,7 +139,7 @@ public interface MessageCorrelationBuilder {
    * @param variableValue the value of the variable to set
    * @return the builder
    */
-  MessageCorrelationBuilder setVariableToTriggeredScope(String variableName, Object variableValue);
+  MessageCorrelationBuilder setVariableToTriggeredScope(String variableName, @Nullable Object variableValue);
 
   /**
    * <p>Pass a map of variables to the execution waiting on the message. Use this method
@@ -145,7 +148,7 @@ public interface MessageCorrelationBuilder {
    * @param variables the map of variables
    * @return the builder
    */
-  MessageCorrelationBuilder setVariables(Map<String, Object> variables);
+  MessageCorrelationBuilder setVariables(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * <p>Pass a map of local variables to the execution waiting on the message. Use this method
@@ -154,7 +157,7 @@ public interface MessageCorrelationBuilder {
    * @param variables the map of local variables
    * @return the builder
    */
-  MessageCorrelationBuilder setVariablesLocal(Map<String, Object> variables);
+  MessageCorrelationBuilder setVariablesLocal(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * <p>Pass a map of variables to the new scope triggered by message correlation. Use this method
@@ -163,7 +166,7 @@ public interface MessageCorrelationBuilder {
    * @param variables the map of variables
    * @return the builder
    */
-  MessageCorrelationBuilder setVariablesToTriggeredScope(Map<String, Object> variables);
+  MessageCorrelationBuilder setVariablesToTriggeredScope(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * Specify a tenant to deliver the message to. The message can only be

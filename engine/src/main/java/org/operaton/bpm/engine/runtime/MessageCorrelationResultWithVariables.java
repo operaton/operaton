@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.variable.VariableMap;
 
 /**
@@ -25,7 +27,7 @@ import org.operaton.bpm.engine.variable.VariableMap;
  * @author Yana.Vasileva
  *
  */
-public interface MessageCorrelationResultWithVariables extends MessageCorrelationResult {
+public @NullMarked interface MessageCorrelationResultWithVariables extends MessageCorrelationResult {
 
   /**
    * Returns the process variables of the process instance on which the message

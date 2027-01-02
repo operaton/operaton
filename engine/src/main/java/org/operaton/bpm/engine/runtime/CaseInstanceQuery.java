@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.io.Serializable;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.cfg.ProcessEngineConfigurationImpl;
 import org.operaton.bpm.engine.query.Query;
@@ -26,7 +29,7 @@ import org.operaton.bpm.engine.query.Query;
  * @author Roman Smirnov
  *
  */
-public interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance> {
+public @NullMarked interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance> {
 
   /**
    * Select the case instance with the given id
@@ -136,7 +139,7 @@ public interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance
    *
    * @throws NotValidException when the given name is {@code null}
    */
-  CaseInstanceQuery variableValueEquals(String name, Object value);
+  CaseInstanceQuery variableValueEquals(String name, @Nullable Object value);
 
   /**
    * Only select cases instances which have a global variable with the given name, but
@@ -153,7 +156,7 @@ public interface CaseInstanceQuery extends Query<CaseInstanceQuery, CaseInstance
    * @throws NotValidException when the given name is {@code null}
    *
    */
-  CaseInstanceQuery variableValueNotEquals(String name, Object value);
+  CaseInstanceQuery variableValueNotEquals(String name, @Nullable Object value);
 
 
   /**

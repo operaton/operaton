@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.runtime;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.ProcessEngineException;
 
 /**
  * @author Thorben Lindhauer
  */
-public interface InstantiationBuilder<T extends InstantiationBuilder<T>> {
+public @NullMarked interface InstantiationBuilder<T extends InstantiationBuilder<T>> {
 
   /**
    * <i>Submits the instruction:</i>

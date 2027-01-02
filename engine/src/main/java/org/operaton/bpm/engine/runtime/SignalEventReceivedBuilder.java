@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.runtime;
 
 import java.util.Map;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.AuthorizationException;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.authorization.Permissions;
@@ -27,7 +30,7 @@ import org.operaton.bpm.engine.authorization.Resources;
  * Fluent builder to notify the process engine that a signal event has been
  * received.
  */
-public interface SignalEventReceivedBuilder {
+public @NullMarked interface SignalEventReceivedBuilder {
 
   /**
    * Add the given variables to the triggered executions.
@@ -36,7 +39,7 @@ public interface SignalEventReceivedBuilder {
    *          a map of variables added to the executions
    * @return the builder
    */
-  SignalEventReceivedBuilder setVariables(Map<String, Object> variables);
+  SignalEventReceivedBuilder setVariables(@Nullable Map<String, @Nullable Object> variables);
 
   /**
    * Specify a single execution to deliver the signal to.

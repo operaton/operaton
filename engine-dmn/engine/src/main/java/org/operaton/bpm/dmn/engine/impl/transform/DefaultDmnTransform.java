@@ -24,6 +24,7 @@ import java.util.List;
 import org.operaton.bpm.dmn.engine.DmnDecision;
 import org.operaton.bpm.dmn.engine.DmnDecisionRequirementsGraph;
 import org.operaton.bpm.dmn.engine.impl.*;
+import org.operaton.bpm.dmn.engine.impl.hitpolicy.AbstractOutputPriorityHitPolicyHandler;
 import org.operaton.bpm.dmn.engine.impl.spi.hitpolicy.DmnHitPolicyHandlerRegistry;
 import org.operaton.bpm.dmn.engine.impl.spi.transform.*;
 import org.operaton.bpm.dmn.engine.impl.spi.type.DmnDataTypeTransformerRegistry;
@@ -295,6 +296,7 @@ public class DefaultDmnTransform implements DmnTransform, DmnElementTransformCon
         notifyTransformListeners(output, dmnOutput);
       }
     }
+    ensureOutputPrioritiesAreDefined(dmnDecisionTable);
 
     for (Rule rule : decisionTable.getRules()) {
       parent = dmnDecisionTable;
@@ -307,6 +309,21 @@ public class DefaultDmnTransform implements DmnTransform, DmnElementTransformCon
     }
 
     return dmnDecisionTable;
+  }
+
+  /**
+   * The hit policies that rank the matching rules by output priority cannot tell the rules apart if no output defines
+   * output values. Such a decision table is rejected instead of silently falling back to the rule order.
+   */
+  protected void ensureOutputPrioritiesAreDefined(DmnDecisionTableImpl dmnDecisionTable) {
+    if (dmnDecisionTable.getHitPolicyHandler() instanceof AbstractOutputPriorityHitPolicyHandler hitPolicyHandler) {
+      for (DmnDecisionTableOutputImpl dmnOutput : dmnDecisionTable.getOutputs()) {
+        if (!dmnOutput.getOutputValues().isEmpty()) {
+          return;
+        }
+      }
+      throw LOG.hitPolicyRequiresOutputValues(dmnDecisionTable, hitPolicyHandler.getHitPolicyEntry().getHitPolicy());
+    }
   }
 
   protected DmnDecisionTableInputImpl transformDecisionTableInput(Input input) {

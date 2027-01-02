@@ -170,4 +170,12 @@ public class DmnTransformLogger extends DmnLogger {
         decisionId));
   }
 
+  public DmnTransformException hitPolicyRequiresOutputValues(DmnDecisionTableImpl decisionTable, HitPolicy hitPolicy) {
+    return new DmnTransformException(exceptionMessage(
+      "019",
+      "The hit policy '{}' of decision table '{}' requires at least one output with output values, "
+        + "as they define the priority of the matching rules.", hitPolicy, decisionTable)
+    );
+  }
+
 }

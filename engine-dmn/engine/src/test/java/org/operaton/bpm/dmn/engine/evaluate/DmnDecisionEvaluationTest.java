@@ -51,6 +51,7 @@ class DmnDecisionEvaluationTest extends DmnEngineTest {
 
   private static final String DRG_COLLECT_DMN = "org/operaton/bpm/dmn/engine/transform/DrgCollectTest.dmn";
   private static final String DRG_RULE_ORDER_DMN = "org/operaton/bpm/dmn/engine/transform/DrgRuleOrderTest.dmn";
+  private static final String DRG_OUTPUT_ORDER_DMN = "org/operaton/bpm/dmn/engine/transform/DrgOutputOrderTest.dmn";
 
   @Override
   protected DmnEngineConfiguration getDmnEngineConfiguration() {
@@ -310,6 +311,17 @@ class DmnDecisionEvaluationTest extends DmnEngineTest {
   @Test
   void shouldEvaluateDecisionWithRuleOrderHitPolicyReturningAList() {
     DmnDecisionRequirementsGraph graph = dmnEngine.parseDecisionRequirementsGraph(IoUtil.fileAsStream(DRG_RULE_ORDER_DMN));
+    variables.putValue("dayType","WeekDay");
+
+    DmnDecisionResult result = dmnEngine.evaluateDecision(graph.getDecision("dish-decision"), variables);
+    assertThat((String) result.getSingleEntry())
+      .isNotNull()
+      .isEqualTo("Steak");
+  }
+
+  @Test
+  void shouldEvaluateDecisionWithOutputOrderHitPolicyReturningAList() {
+    DmnDecisionRequirementsGraph graph = dmnEngine.parseDecisionRequirementsGraph(IoUtil.fileAsStream(DRG_OUTPUT_ORDER_DMN));
     variables.putValue("dayType","WeekDay");
 
     DmnDecisionResult result = dmnEngine.evaluateDecision(graph.getDecision("dish-decision"), variables);

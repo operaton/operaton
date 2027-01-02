@@ -16,12 +16,16 @@
  */
 package org.operaton.bpm.dmn.engine.hitpolicy;
 
+import java.io.ByteArrayInputStream;
+import java.math.BigDecimal;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import org.operaton.bpm.dmn.engine.DmnDecisionRuleResult;
 import org.operaton.bpm.dmn.engine.DmnDecisionTableResult;
@@ -48,9 +52,11 @@ class HitPolicyTest extends DmnEngineTest {
   private static final String ANY_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.any.single.dmn";
   private static final String ANY_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.any.compound.dmn";
   private static final String PRIORITY_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.priority.single.dmn";
+  private static final String PRIORITY_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.priority.compound.dmn";
   private static final String FIRST_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.first.single.dmn";
   private static final String FIRST_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.first.compound.dmn";
   private static final String OUTPUT_ORDER_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.outputOrder.single.dmn";
+  private static final String OUTPUT_ORDER_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.outputOrder.compound.dmn";
   private static final String RULE_ORDER_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.ruleOrder.single.dmn";
   private static final String RULE_ORDER_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.ruleOrder.compound.dmn";
   private static final String COLLECT_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.collect.single.dmn";
@@ -63,6 +69,51 @@ class HitPolicyTest extends DmnEngineTest {
   private static final String COLLECT_MAX_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.collect.max.compound.dmn";
   private static final String COLLECT_COUNT_SINGLE = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.collect.count.single.dmn";
   private static final String COLLECT_COUNT_COMPOUND = "org/operaton/bpm/dmn/engine/hitpolicy/HitPolicyTest.collect.count.compound.dmn";
+
+  /**
+   * A decision table with three rules and a single output. The placeholders are the hit policy and the output.
+   */
+  private static final String SINGLE_OUTPUT_DECISION_TABLE = """
+      <?xml version="1.0" encoding="UTF-8"?>
+      <definitions xmlns="http://www.omg.org/spec/DMN/20151101/dmn.xsd"
+                   id="definitions"
+                   expressionLanguage="juel"
+                   name="operaton"
+                   namespace="http://operaton.org/schema/1.0/dmn">
+        <decision id="decision" name="decision">
+          <decisionTable id="decisionTable" hitPolicy="%s">
+            <input id="input" label="Input">
+              <inputExpression/>
+            </input>
+            %s
+            <rule id="rule1">
+              <inputEntry id="inputEntry1">
+                <text>${input1}</text>
+              </inputEntry>
+              <outputEntry id="outputEntry1">
+                <text>${output1}</text>
+              </outputEntry>
+            </rule>
+            <rule id="rule2">
+              <inputEntry id="inputEntry2">
+                <text>${input2}</text>
+              </inputEntry>
+              <outputEntry id="outputEntry2">
+                <text>${output2}</text>
+              </outputEntry>
+            </rule>
+            <rule id="rule3">
+              <inputEntry id="inputEntry3">
+                <text>${input3}</text>
+              </inputEntry>
+              <outputEntry id="outputEntry3">
+                <text>${output3}</text>
+              </outputEntry>
+            </rule>
+          </decisionTable>
+        </decision>
+      </definitions>
+      """;
 
   @Test
   @DecisionResource(resource = DEFAULT_SINGLE)
@@ -301,10 +352,112 @@ class HitPolicyTest extends DmnEngineTest {
   }
 
   @Test
+  @DecisionResource(resource = PRIORITY_SINGLE)
   void priorityHitPolicySingleOutputNoMatchingRule() {
-    assertThatThrownBy(() -> parseDecisionsFromFile(PRIORITY_SINGLE))
-      .isInstanceOf(DmnTransformException.class)
-      .hasMessageStartingWith("DMN-02004");
+    assertThatDecisionTableResult(false, false, false, "a", "b", "c")
+      .isEmpty();
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_SINGLE)
+  void priorityHitPolicySingleOutputSingleMatchingRule() {
+    assertThatDecisionTableResult(true, false, false, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("a");
+
+    assertThatDecisionTableResult(false, true, false, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("b");
+
+    assertThatDecisionTableResult(false, false, true, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("c");
+  }
+
+  // the output values are "a","b","c", the last column is the expected output entry
+  @ParameterizedTest
+  @CsvSource({
+    "true, true, false, a, b, c, a",
+    "true, true, false, c, b, a, b",
+    "true, false, true, a, b, c, a",
+    "true, false, true, c, b, a, a",
+    "false, true, true, a, b, c, b",
+    "false, true, true, c, b, a, a",
+    "true, true, true, a, b, c, a",
+    "true, true, true, c, b, a, a",
+    "true, true, true, b, c, a, a",
+    "true, true, true, c, c, b, b"
+  })
+  @DecisionResource(resource = PRIORITY_SINGLE)
+  void priorityHitPolicySingleOutputMultipleMatchingRules(boolean input1, boolean input2, boolean input3,
+      String output1, String output2, String output3, String expectedOutput) {
+    assertThatDecisionTableResult(input1, input2, input3, output1, output2, output3)
+      .hasSingleResult()
+      .hasSingleEntry(expectedOutput);
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_SINGLE)
+  void priorityHitPolicySingleOutputEntryWithoutPriority() {
+    // an output entry that is not among the output values ranks below all of them
+    assertThatDecisionTableResult(true, true, false, "x", "c", "a")
+      .hasSingleResult()
+      .hasSingleEntry("c");
+
+    assertThatDecisionTableResult(true, true, false, null, "c", "a")
+      .hasSingleResult()
+      .hasSingleEntry("c");
+
+    // without any priority the rule order decides
+    assertThatDecisionTableResult(true, true, false, "x", "y", "a")
+      .hasSingleResult()
+      .hasSingleEntry("x");
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_COMPOUND)
+  void priorityHitPolicyCompoundOutputNoMatchingRule() {
+    assertThat(evaluateDecisionTable(false, false, false))
+      .isEmpty();
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_COMPOUND)
+  void priorityHitPolicyCompoundOutputSingleMatchingRule() {
+    assertThat(evaluateDecisionTable(true, false, false))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "b"), entry("out2", "first"), entry("out3", "x"));
+
+    assertThat(evaluateDecisionTable(false, true, false))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "second"), entry("out3", "y"));
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_COMPOUND)
+  void priorityHitPolicyCompoundOutputMultipleMatchingRules() {
+    // the first output with output values decides, although the last output ranks the other rule higher
+    assertThat(evaluateDecisionTable(true, true, false))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "second"), entry("out3", "y"));
+
+    // the first output is equal, so the next output with output values decides
+    assertThat(evaluateDecisionTable(false, true, true))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "third"), entry("out3", "x"));
+
+    assertThat(evaluateDecisionTable(true, true, true))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "third"), entry("out3", "x"));
+  }
+
+  @Test
+  @DecisionResource(resource = PRIORITY_COMPOUND)
+  void priorityHitPolicyCompoundOutputMultipleMatchingRulesOfSamePriority() {
+    // the output without output values is not compared, the first rule in rule order is returned
+    assertThat(evaluateDecisionTable(false, false, true))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "third"), entry("out3", "x"));
   }
 
   @Test
@@ -426,10 +579,190 @@ class HitPolicyTest extends DmnEngineTest {
   }
 
   @Test
-  void outputOrderHitPolicyNotSupported() {
-    assertThatThrownBy(() -> parseDecisionsFromFile(OUTPUT_ORDER_SINGLE))
+  @DecisionResource(resource = OUTPUT_ORDER_SINGLE)
+  void outputOrderHitPolicySingleOutputNoMatchingRule() {
+    assertThatDecisionTableResult(false, false, false, "a", "b", "c")
+      .isEmpty();
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_SINGLE)
+  void outputOrderHitPolicySingleOutputSingleMatchingRule() {
+    assertThatDecisionTableResult(true, false, false, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("a");
+
+    assertThatDecisionTableResult(false, true, false, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("b");
+
+    assertThatDecisionTableResult(false, false, true, "a", "b", "c")
+      .hasSingleResult()
+      .hasSingleEntry("c");
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_SINGLE)
+  void outputOrderHitPolicySingleOutputMultipleMatchingRules() {
+    DmnDecisionTableResult results = evaluateDecisionTable(true, true, false, "a", "b", "c");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b");
+
+    results = evaluateDecisionTable(true, true, false, "c", "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("b", "c");
+
+    results = evaluateDecisionTable(true, false, true, "a", "b", "c");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "c");
+
+    results = evaluateDecisionTable(true, false, true, "c", "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "c");
+
+    results = evaluateDecisionTable(false, true, true, "a", "b", "c");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("b", "c");
+
+    results = evaluateDecisionTable(false, true, true, "c", "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b");
+
+    results = evaluateDecisionTable(true, true, true, "a", "b", "c");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", "c");
+
+    results = evaluateDecisionTable(true, true, true, "c", "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", "c");
+
+    results = evaluateDecisionTable(true, true, true, "b", "c", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", "c");
+
+    // rules with equal output entries are all part of the result
+    results = evaluateDecisionTable(true, true, true, "b", "a", "b");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", "b");
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_SINGLE)
+  void outputOrderHitPolicySingleOutputEntryWithoutPriority() {
+    // output entries that are not among the output values come last, in rule order
+    DmnDecisionTableResult results = evaluateDecisionTable(true, true, true, "y", "b", "x");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("b", "y", "x");
+
+    results = evaluateDecisionTable(true, true, true, null, "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", null);
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_COMPOUND)
+  void outputOrderHitPolicyCompoundOutputNoMatchingRule() {
+    assertThat(evaluateDecisionTable(false, false, false))
+      .isEmpty();
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_COMPOUND)
+  void outputOrderHitPolicyCompoundOutputSingleMatchingRule() {
+    assertThat(evaluateDecisionTable(true, false, false))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "b"), entry("out2", "first"), entry("out3", "x"));
+
+    assertThat(evaluateDecisionTable(false, true, false))
+      .hasSingleResult()
+      .containsOnly(entry("out1", "a"), entry("out2", "second"), entry("out3", "y"));
+  }
+
+  @Test
+  @DecisionResource(resource = OUTPUT_ORDER_COMPOUND)
+  void outputOrderHitPolicyCompoundOutputMultipleMatchingRules() {
+    // the first output with output values decides, although the last output ranks the other rule higher
+    DmnDecisionTableResult results = evaluateDecisionTable(true, true, false);
+    assertThat(results).hasSize(2);
+    assertThat(results.get(0)).containsOnly(entry("out1", "a"), entry("out2", "second"), entry("out3", "y"));
+    assertThat(results.get(1)).containsOnly(entry("out1", "b"), entry("out2", "first"), entry("out3", "x"));
+
+    // the first output is equal, so the next output with output values decides;
+    // the output without output values is not compared, rules of the same priority keep their rule order
+    results = evaluateDecisionTable(true, true, true);
+    assertThat(results).hasSize(4);
+    assertThat(results.get(0)).containsOnly(entry("out1", "a"), entry("out2", "third"), entry("out3", "x"));
+    assertThat(results.get(1)).containsOnly(entry("out1", "a"), entry("out2", "fourth"), entry("out3", "x"));
+    assertThat(results.get(2)).containsOnly(entry("out1", "a"), entry("out2", "second"), entry("out3", "y"));
+    assertThat(results.get(3)).containsOnly(entry("out1", "b"), entry("out2", "first"), entry("out3", "x"));
+  }
+
+  @Test
+  void outputPriorityOfStringContainingComma() {
+    String outputValues = "\"Decline\", \"Refer, manual review\", \"Accept\"";
+    parseSingleOutputDecisionTable("OUTPUT ORDER", output("string", outputValues));
+
+    DmnDecisionTableResult results =
+      evaluateDecisionTable(true, true, true, "Accept", "Refer, manual review", "Decline");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("Decline", "Refer, manual review", "Accept");
+  }
+
+  @Test
+  void outputPriorityOfNumbers() {
+    parseSingleOutputDecisionTable("OUTPUT ORDER", output(null, "3, 2.5, 1"));
+
+    // numbers are compared by their numeric value, independent of their type
+    DmnDecisionTableResult results = evaluateDecisionTable(true, true, true, 1, 2.5d, 3L);
+    assertThat(collectSingleOutputEntries(results)).containsExactly(3L, 2.5d, 1);
+
+    results = evaluateDecisionTable(true, true, true, 1.0d, new BigDecimal("2.50"), 4);
+    assertThat(collectSingleOutputEntries(results)).containsExactly(new BigDecimal("2.50"), 1.0d, 4);
+  }
+
+  @Test
+  void outputPriorityOfTypedNumbers() {
+    parseSingleOutputDecisionTable("PRIORITY", output("integer", "3, 2, 1"));
+
+    assertThatDecisionTableResult(true, true, true, 1, 2L, "3")
+      .hasSingleResult()
+      .hasSingleEntry(3);
+  }
+
+  @Test
+  void outputPriorityOfBooleans() {
+    parseSingleOutputDecisionTable("PRIORITY", output("boolean", "true, false"));
+
+    assertThatDecisionTableResult(true, true, false, false, true, null)
+      .hasSingleResult()
+      .hasSingleEntry(true);
+  }
+
+  @Test
+  void outputPriorityOfBlankOutputEntry() {
+    String outputEntryOfFirstRule = "${output1}";
+    parseDecisionTable(SINGLE_OUTPUT_DECISION_TABLE
+      .formatted("OUTPUT ORDER", output("string", "\"a\", \"b\""))
+      .replace(outputEntryOfFirstRule, ""));
+
+    // the rule with the blank output entry ranks below the rules with an output value
+    DmnDecisionTableResult results = evaluateDecisionTable(true, true, true, null, "b", "a");
+    assertThat(collectSingleOutputEntries(results)).containsExactly("a", "b", null);
+    assertThat(results.get(2)).isEmpty();
+  }
+
+  @ParameterizedTest
+  @ValueSource(strings = {"PRIORITY", "OUTPUT ORDER"})
+  void outputPriorityHitPolicyRequiresOutputValues(String hitPolicy) {
+    String outputWithoutOutputValues = output(null, null);
+    assertThatThrownBy(() -> parseSingleOutputDecisionTable(hitPolicy, outputWithoutOutputValues))
       .isInstanceOf(DmnTransformException.class)
-      .hasMessageStartingWith("DMN-02004");
+      .hasMessageStartingWith("DMN-02004")
+      .hasMessageContaining("DMN-02019")
+      .hasMessageContaining(hitPolicy);
+
+    String outputWithEmptyOutputValues = output(null, " ");
+    assertThatThrownBy(() -> parseSingleOutputDecisionTable(hitPolicy, outputWithEmptyOutputValues))
+      .isInstanceOf(DmnTransformException.class)
+      .hasMessageStartingWith("DMN-02004")
+      .hasMessageContaining("DMN-02019")
+      .hasMessageContaining(hitPolicy);
+  }
+
+  @Test
+  void otherHitPoliciesDoNotRequireOutputValues() {
+    parseSingleOutputDecisionTable("FIRST", output(null, null));
+
+    assertThatDecisionTableResult(true, true, false, "b", "a", "c")
+      .hasSingleResult()
+      .hasSingleEntry("b");
   }
 
   @Test
@@ -1217,6 +1550,34 @@ class HitPolicyTest extends DmnEngineTest {
       values.add(result.getSingleEntry());
     }
     return values;
+  }
+
+  /**
+   * @param typeRef the type of the output, {@code null} for an untyped output
+   * @param outputValues the text of the output values, {@code null} for an output without output values
+   */
+  String output(String typeRef, String outputValues) {
+    StringBuilder output = new StringBuilder("<output id=\"output\" label=\"Output\"");
+    if (typeRef != null) {
+      output.append(" typeRef=\"").append(typeRef).append("\"");
+    }
+    output.append(">");
+    if (outputValues != null) {
+      output.append("<outputValues id=\"outputValues\"><text>").append(outputValues).append("</text></outputValues>");
+    }
+    return output.append("</output>").toString();
+  }
+
+  void parseSingleOutputDecisionTable(String hitPolicy, String output) {
+    parseDecisionTable(SINGLE_OUTPUT_DECISION_TABLE.formatted(hitPolicy, output));
+  }
+
+  void parseDecisionTable(String model) {
+    decision = dmnEngine.parseDecision("decision", new ByteArrayInputStream(model.getBytes(StandardCharsets.UTF_8)));
+  }
+
+  DmnDecisionTableResult evaluateDecisionTable(Boolean input1, Boolean input2, Boolean input3) {
+    return evaluateDecisionTable(input1, input2, input3, null, null, null);
   }
 
   DmnDecisionTableResult evaluateDecisionTable(Boolean input1, Boolean input2, Boolean input3, Object output1, Object output2, Object output3) {

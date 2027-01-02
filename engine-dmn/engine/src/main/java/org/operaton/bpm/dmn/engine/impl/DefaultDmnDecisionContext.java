@@ -42,6 +42,7 @@ public class DefaultDmnDecisionContext {
 
   protected static final HitPolicyEntry COLLECT_HIT_POLICY = new HitPolicyEntry(HitPolicy.COLLECT, null);
   protected static final HitPolicyEntry RULE_ORDER_HIT_POLICY = new HitPolicyEntry(HitPolicy.RULE_ORDER, null);
+  protected static final HitPolicyEntry OUTPUT_ORDER_HIT_POLICY = new HitPolicyEntry(HitPolicy.OUTPUT_ORDER, null);
 
   protected final List<DmnDecisionEvaluationListener> evaluationListeners;
 
@@ -131,7 +132,7 @@ public class DefaultDmnDecisionContext {
       return;
     }
 
-    if (resultList.size() == 1 && !isDecisionTableWithCollectOrRuleOrderHitPolicy(evaluatedDecision)) {
+    if (resultList.size() == 1 && !isDecisionTableWithMultipleHitPolicy(evaluatedDecision)) {
       variableMap.putAll(evaluatedResult.getSingleResult());
     } else {
       Set<String> outputs = new HashSet<>();
@@ -147,16 +148,22 @@ public class DefaultDmnDecisionContext {
     }
   }
 
-  protected boolean isDecisionTableWithCollectOrRuleOrderHitPolicy(DmnDecision evaluatedDecision) {
-    boolean isDecisionTableWithCollectHitPolicy = false;
+  /**
+   * @return {@code true} if the decision is a decision table whose hit policy returns all matching rules, which are
+   *         {@code COLLECT} without an aggregator, {@code RULE ORDER} and {@code OUTPUT ORDER}
+   */
+  protected boolean isDecisionTableWithMultipleHitPolicy(DmnDecision evaluatedDecision) {
+    boolean isDecisionTableWithMultipleHitPolicy = false;
 
     if (evaluatedDecision.isDecisionTable()) {
       DmnDecisionTableImpl decisionTable = (DmnDecisionTableImpl) evaluatedDecision.getDecisionLogic();
-      isDecisionTableWithCollectHitPolicy = COLLECT_HIT_POLICY.equals(decisionTable.getHitPolicyHandler().getHitPolicyEntry())
-        || RULE_ORDER_HIT_POLICY.equals(decisionTable.getHitPolicyHandler().getHitPolicyEntry());
+      HitPolicyEntry hitPolicyEntry = decisionTable.getHitPolicyHandler().getHitPolicyEntry();
+      isDecisionTableWithMultipleHitPolicy = COLLECT_HIT_POLICY.equals(hitPolicyEntry)
+        || RULE_ORDER_HIT_POLICY.equals(hitPolicyEntry)
+        || OUTPUT_ORDER_HIT_POLICY.equals(hitPolicyEntry);
     }
 
-    return isDecisionTableWithCollectHitPolicy;
+    return isDecisionTableWithMultipleHitPolicy;
   }
 
   protected void generateDecisionEvaluationEvent(List<DmnDecisionLogicEvaluationEvent> evaluatedEvents) {

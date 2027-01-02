@@ -21,6 +21,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionResult;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
 import org.operaton.bpm.engine.impl.dmn.DecisionLogger;
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.impl.dmn.DecisionLogger;
  *
  * @author Philipp Ossler
  */
-public class CollectEntriesDecisionResultMapper implements DecisionResultMapper {
+public @NullMarked class CollectEntriesDecisionResultMapper implements DecisionResultMapper {
 
   protected static final DecisionLogger LOG = ProcessEngineLogger.DECISION_LOGGER;
 

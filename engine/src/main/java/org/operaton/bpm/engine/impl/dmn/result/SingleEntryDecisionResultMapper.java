@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.dmn.result;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionResult;
 import org.operaton.bpm.dmn.engine.DmnEngineException;
 import org.operaton.bpm.engine.impl.ProcessEngineLogger;
@@ -28,7 +30,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  *
  * @author Philipp Ossler
  */
-public class SingleEntryDecisionResultMapper implements DecisionResultMapper {
+public @NullMarked class SingleEntryDecisionResultMapper implements DecisionResultMapper {
 
   protected static final DecisionLogger LOG = ProcessEngineLogger.DECISION_LOGGER;
 

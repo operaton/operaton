@@ -19,6 +19,9 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionTableResult;
 import org.operaton.bpm.engine.ProcessEngineException;
 import org.operaton.bpm.engine.history.UserOperationLogEntry;
@@ -34,6 +37,7 @@ import org.operaton.bpm.engine.variable.Variables;
 
 import static org.operaton.bpm.engine.impl.util.DecisionEvaluationUtil.evaluateDecisionTable;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureOnlyOneNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Evaluates the decision table with the given key or id.
@@ -45,13 +49,13 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureOnlyOneNotNull;
  *
  * @author Kristin Polenz
  */
-public class EvaluateDecisionTableCmd implements Command<DmnDecisionTableResult> {
+public @NullMarked class EvaluateDecisionTableCmd implements Command<DmnDecisionTableResult> {
 
-  protected String decisionDefinitionKey;
-  protected String decisionDefinitionId;
-  protected Integer version;
+  protected @Nullable String decisionDefinitionKey;
+  protected @Nullable String decisionDefinitionId;
+  protected @Nullable Integer version;
   protected VariableMap variables;
-  protected String decisionDefinitionTenantId;
+  protected @Nullable String decisionDefinitionTenantId;
   protected boolean isTenantIdSet;
 
   public EvaluateDecisionTableCmd(DecisionTableEvaluationBuilderImpl builder) {
@@ -67,7 +71,7 @@ public class EvaluateDecisionTableCmd implements Command<DmnDecisionTableResult>
   public DmnDecisionTableResult execute(CommandContext commandContext) {
     ensureOnlyOneNotNull("either decision definition id or key must be set", decisionDefinitionId, decisionDefinitionKey);
 
-    DecisionDefinition decisionDefinition = getDecisionDefinition(commandContext);
+    DecisionDefinition decisionDefinition = requireNonNull(getDecisionDefinition(commandContext));
 
     for(CommandChecker checker : commandContext.getProcessEngineConfiguration().getCommandCheckers()) {
       checker.checkEvaluateDecision(decisionDefinition);
@@ -95,7 +99,7 @@ public class EvaluateDecisionTableCmd implements Command<DmnDecisionTableResult>
     }
   }
 
-  protected DecisionDefinition getDecisionDefinition(CommandContext commandContext) {
+  protected @Nullable DecisionDefinition getDecisionDefinition(CommandContext commandContext) {
     DeploymentCache deploymentCache = commandContext.getProcessEngineConfiguration().getDeploymentCache();
 
     if (decisionDefinitionId != null) {
@@ -105,11 +109,11 @@ public class EvaluateDecisionTableCmd implements Command<DmnDecisionTableResult>
     }
   }
 
-  protected DecisionDefinition findById(DeploymentCache deploymentCache) {
+  protected @Nullable DecisionDefinition findById(DeploymentCache deploymentCache) {
     return deploymentCache.findDeployedDecisionDefinitionById(decisionDefinitionId);
   }
 
-  protected DecisionDefinition findByKey(DeploymentCache deploymentCache) {
+  protected @Nullable DecisionDefinition findByKey(DeploymentCache deploymentCache) {
     DecisionDefinition decisionDefinition = null;
 
     if (version == null && !isTenantIdSet) {

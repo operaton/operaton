@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.dmn.result;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionResult;
 
 /**
@@ -24,7 +26,7 @@ import org.operaton.bpm.dmn.engine.DmnDecisionResult;
  *
  * @author Philipp Ossler
  */
-public class ResultListDecisionTableResultMapper implements DecisionResultMapper {
+public @NullMarked class ResultListDecisionTableResultMapper implements DecisionResultMapper {
 
   @Override
   public Object mapDecisionResult(DmnDecisionResult decisionResult) {

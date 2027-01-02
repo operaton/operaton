@@ -18,7 +18,9 @@ package org.operaton.bpm.engine.impl.dmn.invocation;
 
 import java.util.Set;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.delegate.VariableScope;
 import org.operaton.bpm.engine.variable.context.VariableContext;
 import org.operaton.bpm.engine.variable.value.TypedValue;
@@ -30,7 +32,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  * @author Daniel Meyer
  *
  */
-public class VariableScopeContext implements VariableContext {
+public @NullMarked class VariableScopeContext implements VariableContext {
 
   protected final VariableScope variableScope;
 

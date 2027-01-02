@@ -19,9 +19,10 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.operaton.bpm.engine.history.UserOperationLogEntry;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.history.UserOperationLogEntry;
 import org.operaton.bpm.engine.impl.HistoricDecisionInstanceQueryImpl;
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.dmn.entity.repository.DecisionDefinitionEntity;
@@ -30,6 +31,7 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Deletes historic decision instances with the given id of the decision definition.
@@ -37,7 +39,7 @@ import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
  * @author Philipp Ossler
  *
  */
-public class DeleteHistoricDecisionInstanceByDefinitionIdCmd implements Command<Object> {
+public @NullMarked class DeleteHistoricDecisionInstanceByDefinitionIdCmd implements Command<Object> {
 
   protected final String decisionDefinitionId;
 
@@ -53,6 +55,7 @@ public class DeleteHistoricDecisionInstanceByDefinitionIdCmd implements Command<
         .getDecisionDefinitionManager()
         .findDecisionDefinitionById(decisionDefinitionId);
     ensureNotNull("No decision definition found with id: %s".formatted(decisionDefinitionId), "decisionDefinition", decisionDefinition);
+    requireNonNull(decisionDefinition);
 
     for(CommandChecker checker : commandContext.getProcessEngineConfiguration().getCommandCheckers()) {
       checker.checkDeleteHistoricDecisionInstance(decisionDefinition.getKey());

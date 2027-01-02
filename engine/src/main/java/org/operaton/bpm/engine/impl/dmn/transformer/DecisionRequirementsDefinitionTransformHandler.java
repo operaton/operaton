@@ -16,13 +16,15 @@
  */
 package org.operaton.bpm.engine.impl.dmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.impl.DmnDecisionRequirementsGraphImpl;
 import org.operaton.bpm.dmn.engine.impl.spi.transform.DmnElementTransformContext;
 import org.operaton.bpm.dmn.engine.impl.transform.DmnDecisionRequirementsGraphTransformHandler;
 import org.operaton.bpm.engine.impl.dmn.entity.repository.DecisionRequirementsDefinitionEntity;
 import org.operaton.bpm.model.dmn.instance.Definitions;
 
-public class DecisionRequirementsDefinitionTransformHandler extends DmnDecisionRequirementsGraphTransformHandler {
+public @NullMarked class DecisionRequirementsDefinitionTransformHandler extends DmnDecisionRequirementsGraphTransformHandler {
 
   @Override
   protected DmnDecisionRequirementsGraphImpl createFromDefinitions(DmnElementTransformContext context, Definitions definitions) {

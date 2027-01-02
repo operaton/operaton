@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.dmn.cmd;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.context.Context;
 import org.operaton.bpm.engine.impl.dmn.entity.repository.DecisionRequirementsDefinitionEntity;
@@ -24,13 +26,13 @@ import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.deploy.cache.DeploymentCache;
 import org.operaton.bpm.engine.repository.DecisionRequirementsDefinition;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Gives access to a deployed decision requirements definition instance.
  */
-public class GetDeploymentDecisionRequirementsDefinitionCmd implements Command<DecisionRequirementsDefinition> {
+public @NullMarked class GetDeploymentDecisionRequirementsDefinitionCmd implements Command<DecisionRequirementsDefinition> {
   protected String decisionRequirementsDefinitionId;
 
   public GetDeploymentDecisionRequirementsDefinitionCmd(String decisionRequirementsDefinitionId) {

@@ -18,9 +18,10 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 
 import java.io.InputStream;
 
-import org.operaton.bpm.engine.impl.cmd.GetDeploymentResourceCmd;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.impl.cmd.GetDeploymentResourceCmd;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.repository.DecisionDefinition;
@@ -28,7 +29,7 @@ import org.operaton.bpm.engine.repository.DecisionDefinition;
 /**
  * Gives access to a deployed decision diagram, e.g., a PNG image, through a stream of bytes.
  */
-public class GetDeploymentDecisionDiagramCmd implements Command<InputStream> {
+public @NullMarked class GetDeploymentDecisionDiagramCmd implements Command<InputStream> {
   protected String decisionDefinitionId;
 
   public GetDeploymentDecisionDiagramCmd(String decisionDefinitionId) {

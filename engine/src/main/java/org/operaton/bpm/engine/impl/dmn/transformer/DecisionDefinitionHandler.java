@@ -16,6 +16,8 @@
  */
 package org.operaton.bpm.engine.impl.dmn.transformer;
 
+import org.jspecify.annotations.NullMarked;
+
 import org.operaton.bpm.dmn.engine.impl.DmnDecisionImpl;
 import org.operaton.bpm.dmn.engine.impl.spi.transform.DmnElementTransformContext;
 import org.operaton.bpm.dmn.engine.impl.transform.DmnDecisionTransformHandler;
@@ -23,7 +25,7 @@ import org.operaton.bpm.engine.impl.HistoryTimeToLiveParser;
 import org.operaton.bpm.engine.impl.dmn.entity.repository.DecisionDefinitionEntity;
 import org.operaton.bpm.model.dmn.instance.Decision;
 
-public class DecisionDefinitionHandler extends DmnDecisionTransformHandler {
+public @NullMarked class DecisionDefinitionHandler extends DmnDecisionTransformHandler {
 
   protected boolean skipEnforceTtl;
 

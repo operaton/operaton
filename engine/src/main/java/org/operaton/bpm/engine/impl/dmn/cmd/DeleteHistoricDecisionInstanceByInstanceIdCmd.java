@@ -19,24 +19,25 @@ package org.operaton.bpm.engine.impl.dmn.cmd;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.operaton.bpm.engine.history.HistoricDecisionInstance;
-
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
+
+import org.operaton.bpm.engine.history.HistoricDecisionInstance;
 import org.operaton.bpm.engine.history.UserOperationLogEntry;
 import org.operaton.bpm.engine.impl.cfg.CommandChecker;
 import org.operaton.bpm.engine.impl.interceptor.Command;
 import org.operaton.bpm.engine.impl.interceptor.CommandContext;
 import org.operaton.bpm.engine.impl.persistence.entity.PropertyChange;
 
-import static java.util.Objects.requireNonNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
+import static java.util.Objects.requireNonNull;
 
 /**
  * Deletes historic decision instances with the given id of the instance.
  *
  * @author Johannes Heinemann
  */
-public class DeleteHistoricDecisionInstanceByInstanceIdCmd implements Command<Object> {
+public @NullMarked class DeleteHistoricDecisionInstanceByInstanceIdCmd implements Command<Object> {
 
   protected final String historicDecisionInstanceId;
 

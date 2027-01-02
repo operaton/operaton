@@ -20,6 +20,9 @@ import java.io.Serial;
 import java.util.Collections;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.exception.NotValidException;
 import org.operaton.bpm.engine.impl.AbstractQuery;
 import org.operaton.bpm.engine.impl.Page;
@@ -31,26 +34,26 @@ import org.operaton.bpm.engine.repository.DecisionRequirementsDefinitionQuery;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensureNotNull;
 import static org.operaton.bpm.engine.impl.util.EnsureUtil.ensurePositive;
 
-public class DecisionRequirementsDefinitionQueryImpl extends AbstractQuery<DecisionRequirementsDefinitionQuery, DecisionRequirementsDefinition> implements DecisionRequirementsDefinitionQuery {
+public @NullMarked class DecisionRequirementsDefinitionQueryImpl extends AbstractQuery<DecisionRequirementsDefinitionQuery, DecisionRequirementsDefinition> implements DecisionRequirementsDefinitionQuery {
 
   @Serial private static final long serialVersionUID = 1L;
 
-  protected String id;
-  protected String[] ids;
-  protected String category;
-  protected String categoryLike;
-  protected String name;
-  protected String nameLike;
-  protected String deploymentId;
-  protected String key;
-  protected String keyLike;
-  protected String resourceName;
-  protected String resourceNameLike;
-  protected Integer version;
+  protected @Nullable String id;
+  protected String @Nullable[] ids;
+  protected @Nullable String category;
+  protected @Nullable String categoryLike;
+  protected @Nullable String name;
+  protected @Nullable String nameLike;
+  protected @Nullable String deploymentId;
+  protected @Nullable String key;
+  protected @Nullable String keyLike;
+  protected @Nullable String resourceName;
+  protected @Nullable String resourceNameLike;
+  protected @Nullable Integer version;
   protected boolean latest;
 
   protected boolean isTenantIdSet;
-  protected String[] tenantIds;
+  protected String @Nullable[] tenantIds;
   protected boolean includeDefinitionsWithoutTenantId;
 
   public DecisionRequirementsDefinitionQueryImpl() {
@@ -228,7 +231,7 @@ public class DecisionRequirementsDefinitionQueryImpl extends AbstractQuery<Decis
   }
 
   @Override
-  public List<DecisionRequirementsDefinition> executeList(CommandContext commandContext, Page page) {
+  public List<DecisionRequirementsDefinition> executeList(CommandContext commandContext, @Nullable Page page) {
     if (commandContext.getProcessEngineConfiguration().isDmnEnabled()) {
       checkQueryOk();
       return commandContext
@@ -250,51 +253,51 @@ public class DecisionRequirementsDefinitionQueryImpl extends AbstractQuery<Decis
 
   // getters ////////////////////////////////////////////
 
-  public String getId() {
+  public @Nullable String getId() {
     return id;
   }
 
-  public String[] getIds() {
+  public String @Nullable[] getIds() {
     return ids;
   }
 
-  public String getCategory() {
+  public @Nullable String getCategory() {
     return category;
   }
 
-  public String getCategoryLike() {
+  public @Nullable String getCategoryLike() {
     return categoryLike;
   }
 
-  public String getName() {
+  public @Nullable String getName() {
     return name;
   }
 
-  public String getNameLike() {
+  public @Nullable String getNameLike() {
     return nameLike;
   }
 
-  public String getDeploymentId() {
+  public @Nullable String getDeploymentId() {
     return deploymentId;
   }
 
-  public String getKey() {
+  public @Nullable String getKey() {
     return key;
   }
 
-  public String getKeyLike() {
+  public @Nullable String getKeyLike() {
     return keyLike;
   }
 
-  public String getResourceName() {
+  public @Nullable String getResourceName() {
     return resourceName;
   }
 
-  public String getResourceNameLike() {
+  public @Nullable String getResourceNameLike() {
     return resourceNameLike;
   }
 
-  public Integer getVersion() {
+  public @Nullable Integer getVersion() {
     return version;
   }
 

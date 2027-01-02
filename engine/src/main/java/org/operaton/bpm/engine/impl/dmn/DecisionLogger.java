@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.impl.dmn;
 
 import java.util.Collection;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.dmn.engine.DmnDecisionResult;
 import org.operaton.bpm.dmn.engine.DmnEngineException;
 import org.operaton.bpm.engine.BadUserRequestException;
@@ -29,7 +32,7 @@ import org.operaton.bpm.engine.impl.dmn.result.DecisionResultMapper;
  * @author Roman Smirnov
  *
  */
-public class DecisionLogger extends ProcessEngineLogger {
+public @NullMarked class DecisionLogger extends ProcessEngineLogger {
 
   public ProcessEngineException decisionResultMappingException(DmnDecisionResult decisionResult, DecisionResultMapper resultMapper, DmnEngineException cause) {
     return new ProcessEngineException(exceptionMessage(
@@ -55,7 +58,7 @@ public class DecisionLogger extends ProcessEngineLogger {
         "003", "Cannot specify a tenant-id when evaluate a decision definition by decision definition id."));
   }
 
-  public ProcessEngineException exceptionParseDmnResource(String resouceName, Exception cause) {
+  public ProcessEngineException exceptionParseDmnResource(@Nullable String resouceName, Exception cause) {
     return new ProcessEngineException(exceptionMessage(
         "004",
         "Unable to transform DMN resource '{}'.",
@@ -63,7 +66,7 @@ public class DecisionLogger extends ProcessEngineLogger {
         ), cause);
   }
 
-  public ProcessEngineException exceptionNoDrdForResource(String resourceName) {
+  public ProcessEngineException exceptionNoDrdForResource(@Nullable String resourceName) {
     return new ProcessEngineException(exceptionMessage(
         "005",
         "Found no decision requirements definition for DMN resource '{}'.",

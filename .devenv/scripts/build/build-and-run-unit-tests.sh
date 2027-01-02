@@ -16,7 +16,7 @@
 
 DATABASE="h2-in-memory"
 RUNNER="./mvnw"
-VALID_DATABASES=("h2-in-memory" "postgresql" "postgresql-xa" "mysql" "mariadb" "oracle" "db2" "db2-115" "sqlserver")
+VALID_DATABASES=("h2-in-memory" "postgresql" "postgresql-xa" "mysql" "mysql-8" "mysql-9" "mariadb" "oracle" "db2" "db2-115" "sqlserver")
 VALID_RUNNERS=("mvn" "./mvnw" "mvnd")
 ##########################################################################
 check_valid_values() {
@@ -60,7 +60,11 @@ parse_args() {
 
 ##########################################################################
 run_tests () {
-  PROFILES=($DATABASE)
+  # mysql-8 / mysql-9 select the MySQL server version on top of the mysql profile
+  case "$DATABASE" in
+    mysql-*) PROFILES=(mysql "$DATABASE") ;;
+    *) PROFILES=("$DATABASE") ;;
+  esac
 
   echo "ℹ️ Running unit tests for the engine with $DATABASE database using profiles: [${PROFILES[*]}]"
   echo "$RUNNER verify -pl engine -am -P$(IFS=,; echo "${PROFILES[*]}") verify"

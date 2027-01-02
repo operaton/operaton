@@ -15,3 +15,10 @@
 
 insert into ACT_GE_SCHEMA_LOG
 values ('1500', CURRENT_TIMESTAMP, '7.26.0');
+
+-- https://github.com/operaton/operaton/issues/4404
+-- MySQL 9.x cannot delete a root cause incident, which references itself in both CAUSE_INCIDENT_ID_
+-- and ROOT_CAUSE_INCIDENT_ID_. Remove the second self-referencing foreign key; the index
+-- ACT_IDX_INC_ROOTCAUSEINCID on ROOT_CAUSE_INCIDENT_ID_ remains.
+alter table ACT_RU_INCIDENT
+    drop foreign key ACT_FK_INC_RCAUSE;

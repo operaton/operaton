@@ -60,11 +60,13 @@ on:
           - '["postgresql-xa"]'
           - '["mariadb"]'
           - '["sqlserver"]'
-          - '["mysql"]'
+          - '["mysql-8"]'
+          - '["mysql-9"]'
+          - '["mysql-8", "mysql-9"]'
           - '["oracle"]'
           - '["db2"]'
           - '["h2", "postgresql"]'
-          - '["h2", "postgresql", "mariadb", "mysql", "oracle", "db2"]'
+          - '["h2", "postgresql", "mariadb", "mysql-8", "mysql-9", "oracle", "db2"]'
       dry_run:
         description: 'Dry Run: Skips remote operations when true'
         type: boolean
@@ -200,7 +202,8 @@ jobs:
           DATABASE_LABELS=$(echo "$PR_LABELS" | jq --raw-output '.[] | select(startswith("database:")) | sub("database:"; "")')
           if [[ -n "$DATABASE_LABELS" ]]; then
             # Convert to JSON array
-            DATABASES=$(echo "$DATABASE_LABELS" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != ""))')
+            # database:mysql runs all supported MySQL server versions
+            DATABASES=$(echo "$DATABASE_LABELS" | jq --raw-input --slurp --compact-output 'split("\n") | map(select(. != "")) | map(if . == "mysql" then ("mysql-8", "mysql-9") else . end)')
             echo "🎯 Using specific databases from labels: $DATABASES"
           else
             # Default to h2 only
@@ -351,7 +354,7 @@ jobs:
         java: ${{ fromJson('["17"]') }}
         testsuite: ${{ github.event_name == 'pull_request' && needs.determine-pr-config.outputs.needs_integration_build == 'true' && fromJson(needs.determine-pr-config.outputs.testsuites) || fromJson(github.event.inputs.testsuite || '["engine", "webapps"]') }}
         distro: ${{ github.event_name == 'pull_request' && needs.determine-pr-config.outputs.needs_integration_build == 'true' && fromJson(needs.determine-pr-config.outputs.distros) || fromJson(github.event.inputs.distro || '["operaton", "tomcat", "wildfly"]') }}
-        database: ${{ github.event_name == 'pull_request' && needs.determine-pr-config.outputs.needs_integration_build == 'true' && fromJson(needs.determine-pr-config.outputs.databases) || fromJson(github.event.inputs.database || '["h2", "postgresql", "mariadb", "mysql", "oracle", "db2"]') }}
+        database: ${{ github.event_name == 'pull_request' && needs.determine-pr-config.outputs.needs_integration_build == 'true' && fromJson(needs.determine-pr-config.outputs.databases) || fromJson(github.event.inputs.database || '["h2", "postgresql", "mariadb", "mysql-8", "mysql-9", "oracle", "db2"]') }}
         # Webapps tests only ever execute on h2 (both test steps are h2-gated);
         # every other database produced a no-op cell that checked out, restored
         # caches and exited without running anything.
@@ -365,7 +368,9 @@ jobs:
           - testsuite: webapps
             database: sqlserver
           - testsuite: webapps
-            database: mysql
+            database: mysql-8
+          - testsuite: webapps
+            database: mysql-9
           - testsuite: webapps
             database: oracle
           - testsuite: webapps

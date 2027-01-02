@@ -505,10 +505,9 @@ alter table ACT_RU_INCIDENT
     foreign key (CAUSE_INCIDENT_ID_)
     references ACT_RU_INCIDENT (ID_) on delete cascade on update cascade;
 
-alter table ACT_RU_INCIDENT
-    add constraint ACT_FK_INC_RCAUSE
-    foreign key (ROOT_CAUSE_INCIDENT_ID_)
-    references ACT_RU_INCIDENT (ID_) on delete cascade on update cascade;
+-- no foreign key ACT_FK_INC_RCAUSE on ROOT_CAUSE_INCIDENT_ID_: a root cause incident references itself
+-- in CAUSE_INCIDENT_ID_ and ROOT_CAUSE_INCIDENT_ID_, and MySQL 9.x cannot delete a row that is referenced
+-- by two self-referencing foreign keys (https://github.com/operaton/operaton/issues/4404)
 
 alter table ACT_RU_EXT_TASK
     add constraint ACT_FK_EXT_TASK_ERROR_DETAILS

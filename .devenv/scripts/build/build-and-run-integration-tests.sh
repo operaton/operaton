@@ -22,7 +22,7 @@ DISTRO="tomcat"
 RUNNER="./mvnw"
 VALID_TEST_SUITES=("engine" "webapps" "db-rolling-update")
 VALID_DISTROS=("operaton" "tomcat" "wildfly")
-VALID_DATABASES=("h2" "postgresql" "postgresql-xa" "mysql" "mariadb" "oracle" "db2" "sqlserver")
+VALID_DATABASES=("h2" "postgresql" "postgresql-xa" "mysql" "mysql-8" "mysql-9" "mariadb" "oracle" "db2" "sqlserver")
 VALID_RUNNERS=("mvn" "./mvnw" "mvnd")
 ##########################################################################
 check_valid_values() {
@@ -136,7 +136,11 @@ run_tests () {
       ;;
   esac
 
-  PROFILES+=($DATABASE)
+  # mysql-8 / mysql-9 select the MySQL server version on top of the mysql profile
+  case "$DATABASE" in
+    mysql-*) PROFILES+=(mysql "$DATABASE") ;;
+    *) PROFILES+=("$DATABASE") ;;
+  esac
 
   echo "ℹ️ Running $TEST_SUITE integration tests for distro $DISTRO with $DATABASE database using profiles: [${PROFILES[*]}]"
   echo "$RUNNER -P$(IFS=,; echo "${PROFILES[*]}") $(echo "${MVN_ARGS[*]}")"

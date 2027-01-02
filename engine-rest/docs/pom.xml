@@ -12,6 +12,7 @@
   <description>Builds the browsable HTML documentation of the REST API from the OpenAPI specification.</description>
   <properties>
     <skip-third-party-bom>true</skip-third-party-bom>
+    <deploy.skip>true</deploy.skip>
   </properties>
   <dependencies>
     <dependency>

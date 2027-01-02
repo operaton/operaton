@@ -248,8 +248,8 @@ If an invalid cleanup value is specified, the script prints an error and exits.
 
 Updates the Node.js and npm versions used by the build. The versions are maintained as the properties `version.nodejs` and
 `version.npm` in `parent/pom.xml`, from where the frontend-maven-plugin picks them up. The script sets them to the latest Node.js
-LTS release and to the npm version bundled with that release. If the Node.js major version changes, the hardcoded `node-version`
-inputs of `.github/workflows/build.yml` and `.github/workflows/pr-build.yml` are updated as well.
+LTS release and to the npm version bundled with that release. If the Node.js major version changes, `.node-version` in the
+repository root, which `.github/workflows/build.yml` and `.github/workflows/pr-build.yml` read, is updated as well.
 
 The script is run by the [Update Node.js](../../.github/workflows/update-nodejs.yml) workflow, but can also be executed manually
 from the root of the repository:

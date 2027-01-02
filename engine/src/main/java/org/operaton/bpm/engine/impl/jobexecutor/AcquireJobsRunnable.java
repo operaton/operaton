@@ -48,8 +48,10 @@ public abstract class AcquireJobsRunnable implements Runnable {
     try {
       LOG.debugJobAcquisitionThreadSleeping(millis);
       synchronized (monitor) {
-        if(!isInterrupted) {
-          isWaiting.set(true);
+        // Set isWaiting before checking isJobAdded; jobWasAdded() accesses them in reverse order.
+        // So a hint is either seen here or notifies the monitor, but never gets lost.
+        isWaiting.set(true);
+        if(!isInterrupted && !isJobAdded) {
           monitor.wait(millis);
         }
       }
@@ -77,7 +79,6 @@ public abstract class AcquireJobsRunnable implements Runnable {
     isJobAdded = true;
     if(isWaiting.compareAndSet(true, false)) {
       // ensures we only notify once
-      // I am OK with the race condition
       synchronized (monitor) {
         monitor.notifyAll();
       }

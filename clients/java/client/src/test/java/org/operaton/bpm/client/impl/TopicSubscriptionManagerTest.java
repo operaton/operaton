@@ -116,6 +116,21 @@ class TopicSubscriptionManagerTest {
 	}
 
 	@Test
+	void taskExecutesOnceIfResumeSignalIsDelayed() {
+		// given a subscriber thread that is delayed between adding the subscription and signaling it
+		topicSubscriptionManager.resumeDelayMillis = 200;
+		topicSubscriptionManager.start();
+
+		// when
+		subscribeTopicT0();
+		waitMillies(300);
+		topicSubscriptionManager.stop();
+
+		// then the late signal does not cut the backoff short
+		assertThat(t0Handler.getExecuteCount()).isEqualTo(1);
+	}
+
+	@Test
 	void taskExecutesOnceIfSubscribedBeforeStart() {
 		subscribeTopicT0();
 		topicSubscriptionManager.start();
@@ -244,6 +259,8 @@ class TopicSubscriptionManagerTest {
 
 // Testing class modifying visibility of fields and methods of TopicSubscriptionManager to ease testing
 class TopicSubscriptionManagerForTesting extends TopicSubscriptionManager {
+	volatile long resumeDelayMillis;
+
 	public TopicSubscriptionManagerForTesting(EngineClient engineClient, TypedValues typedValues,
 			long clientLockDuration) {
 		super(engineClient, typedValues, clientLockDuration);
@@ -251,6 +268,14 @@ class TopicSubscriptionManagerForTesting extends TopicSubscriptionManager {
 
 	public Thread getThread() {
 		return thread;
+	}
+
+	@Override
+	protected void resume() {
+		if (resumeDelayMillis > 0 && isRunning()) {
+			await().pollDelay(Duration.ofMillis(resumeDelayMillis)).until(() -> true);
+		}
+		super.resume();
 	}
 }
 

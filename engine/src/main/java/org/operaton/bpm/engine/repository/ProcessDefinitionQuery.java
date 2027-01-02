@@ -40,8 +40,9 @@ import org.operaton.bpm.engine.query.Query;
  * }</pre>
  *
  * <p>If authorization is enabled, the result only contains process definitions for which the authenticated
- * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}. If tenant checks apply to the
+ * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}.
+ * If tenant checks apply to the
  * authenticated user, it only contains process definitions that belong to one of the tenants of that user or
  * to no tenant.</p>
  *
@@ -252,8 +253,8 @@ public interface ProcessDefinitionQuery extends Query<ProcessDefinitionQuery, Pr
 
   /**
    * Only select process definitions for which the authenticated user has
-   * {@link org.operaton.bpm.engine.authorization.Permissions#CREATE_INSTANCE} permission on
-   * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION}, in addition to the
+   * {@link org.operaton.bpm.engine.authorization.Permissions#CREATE_INSTANCE CREATE_INSTANCE} permission on
+   * {@link org.operaton.bpm.engine.authorization.Resources#PROCESS_DEFINITION PROCESS_DEFINITION}, in addition to the
    * {@code READ} permission that the query requires anyway. Has no effect if authorization is disabled.
    */
   ProcessDefinitionQuery startablePermissionCheck();

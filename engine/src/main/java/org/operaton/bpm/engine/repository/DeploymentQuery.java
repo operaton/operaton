@@ -39,8 +39,8 @@ import org.operaton.bpm.engine.query.Query;
  * }</pre>
  *
  * <p>If authorization is enabled, the result only contains deployments for which the authenticated user has
- * {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT}. If tenant checks apply to the
+ * {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DEPLOYMENT DEPLOYMENT}. If tenant checks apply to the
  * authenticated user, it only contains deployments that belong to one of the tenants of that user or to no
  * tenant.</p>
  *

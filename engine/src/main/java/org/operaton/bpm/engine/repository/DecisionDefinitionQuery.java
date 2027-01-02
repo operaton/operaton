@@ -37,8 +37,9 @@ import org.operaton.bpm.engine.query.Query;
  * }</pre>
  *
  * <p>If authorization is enabled, the result only contains decision definitions for which the authenticated
- * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ} permission on
- * {@link org.operaton.bpm.engine.authorization.Resources#DECISION_DEFINITION}. If tenant checks apply to the
+ * user has {@link org.operaton.bpm.engine.authorization.Permissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#DECISION_DEFINITION DECISION_DEFINITION}.
+ * If tenant checks apply to the
  * authenticated user, it only contains decision definitions that belong to one of the tenants of that user or
  * to no tenant. If DMN is disabled in the process engine configuration ({@code dmnEnabled}), the query returns
  * no results.</p>

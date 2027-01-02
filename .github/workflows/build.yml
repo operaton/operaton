@@ -125,7 +125,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.0.0  # zizmor: ignore[cache-poisoning]
         with:
-          node-version: 24
+          node-version-file: .devenv/.node-version
           cache: 'npm'
           # Use a glob pattern to include all package-lock.json files
           # This ensures the cache is unique based on ANY lock file change

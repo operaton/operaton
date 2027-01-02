@@ -20,9 +20,10 @@
 # The versions are maintained as the properties <version.nodejs> and <version.npm>
 # in parent/pom.xml, from where the frontend-maven-plugin picks them up. This script
 # sets them to the latest Node.js LTS release and to the npm version bundled with
-# that release. When the Node.js major version changes, the hardcoded node-version
-# inputs of the CI workflows are updated as well, so that the CI toolchain and the
-# Maven build stay in lockstep.
+# that release. When the Node.js major version changes, the .devenv/.node-version file is
+# updated as well. The CI workflows read it through the node-version-file
+# input of actions/setup-node, so that the CI toolchain and the Maven build stay in lockstep.
+# (Workflow files are not edited here: the GITHUB_TOKEN may not push changes to them.)
 #
 # Options:
 #   --pin-major       Stay on the Node.js major version that is currently configured.
@@ -69,9 +70,9 @@ emit_output() {
 cd "$(git rev-parse --show-toplevel)" || exit 1
 
 POM="parent/pom.xml"
-# Workflows that pin the Node.js major version for the CI toolchain. The Node.js
-# version of slack-link-check.yml is unrelated to the build and stays untouched.
-WORKFLOWS=(.github/workflows/build.yml .github/workflows/pr-build.yml)
+# Pins the Node.js major version for the CI toolchain (read by build.yml and pr-build.yml).
+# The Node.js version of slack-link-check.yml is unrelated to the build and stays untouched.
+NODE_VERSION_FILE=".devenv/.node-version"
 
 extract_property() {
   sed -nE "s|.*<$1>(.+)</$1>.*|\1|p" "$POM" | head -1
@@ -137,10 +138,8 @@ MAJOR_CHANGED=false
 
 if [[ "$LATEST_MAJOR" != "$CURRENT_MAJOR" ]]; then
   MAJOR_CHANGED=true
-  for WORKFLOW in "${WORKFLOWS[@]}"; do
-    echo "🔄 Updating node-version in $WORKFLOW"
-    sed_inplace "s|^([[:space:]]*node-version:[[:space:]]*)${CURRENT_MAJOR}[[:space:]]*$|\1${LATEST_MAJOR}|" "$WORKFLOW"
-  done
+  echo "🔄 Updating $NODE_VERSION_FILE"
+  echo "$LATEST_MAJOR" > "$NODE_VERSION_FILE"
 fi
 
 emit_output "changed" "true"

@@ -82,7 +82,7 @@ jobs:
             |---|---|---|
             | New | `${{ steps.update.outputs.node_version }}` | `${{ steps.update.outputs.npm_version }}` |
 
-            ${{ steps.update.outputs.major_changed == 'true' && 'The Node.js major version changed, so the `node-version` inputs of `build.yml` and `pr-build.yml` were updated as well.' || '' }}
+            ${{ steps.update.outputs.major_changed == 'true' && 'The Node.js major version changed, so `.devenv/.node-version`, which `build.yml` and `pr-build.yml` use for the CI toolchain, was updated as well.' || '' }}
 
             Created by the [Update Node.js](https://github.com/operaton/operaton/blob/main/.github/workflows/update-nodejs.yml) workflow.
           labels: |

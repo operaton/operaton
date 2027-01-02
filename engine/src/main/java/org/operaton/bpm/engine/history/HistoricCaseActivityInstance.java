@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.history;
 
 import java.util.Date;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -24,22 +25,22 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Sebastian Menski
  */
-public interface HistoricCaseActivityInstance {
+public @NullMarked interface HistoricCaseActivityInstance {
 
    /** The id of the case activity instance (== as the id of the runtime activity). */
    String getId();
 
    /** The id of the parent case activity instance. */
-   String getParentCaseActivityInstanceId();
+   @Nullable String getParentCaseActivityInstanceId();
 
    /** The unique identifier of the case activity in the case. */
    String getCaseActivityId();
 
    /** The display name for the case activity. */
-   String getCaseActivityName();
+   @Nullable String getCaseActivityName();
 
    /** The display type for the case activity. */
-   String getCaseActivityType();
+   @Nullable String getCaseActivityType();
 
    /** The case definition reference. */
    String getCaseDefinitionId();
@@ -48,16 +49,16 @@ public interface HistoricCaseActivityInstance {
    String getCaseInstanceId();
 
    /** The case execution reference. */
-   String getCaseExecutionId();
+   @Nullable String getCaseExecutionId();
 
    /** The corresponding task in case of a human task activity. */
-   String getTaskId();
+   @Nullable String getTaskId();
 
    /** The corresponding process in case of a process task activity. */
-   String getCalledProcessInstanceId();
+   @Nullable String getCalledProcessInstanceId();
 
    /** The corresponding case in case of a case task activity. */
-   String getCalledCaseInstanceId();
+   @Nullable String getCalledCaseInstanceId();
 
    /**
     * The id of the tenant this historic case activity instance belongs to. Can be <code>null</code>
@@ -69,10 +70,10 @@ public interface HistoricCaseActivityInstance {
    Date getCreateTime();
 
    /** The time when the case activity ended */
-   Date getEndTime();
+   @Nullable Date getEndTime();
 
    /** Difference between {@link #getEndTime()} and {@link #getCreateTime()}.  */
-   Long getDurationInMillis();
+   @Nullable Long getDurationInMillis();
 
    /** Check if the case activity is required. */
    boolean isRequired();

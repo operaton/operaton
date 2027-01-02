@@ -16,12 +16,13 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 /**
  * This interface defines the result of Cleanable historic decision instance report.
  *
  */
-public interface CleanableHistoricDecisionInstanceReportResult {
+public @NullMarked interface CleanableHistoricDecisionInstanceReportResult {
 
   /**
    * Returns the decision definition id for the selected definition.
@@ -36,7 +37,7 @@ public interface CleanableHistoricDecisionInstanceReportResult {
   /**
    * Returns the decision definition name for the selected definition.
    */
-  String getDecisionDefinitionName();
+  @Nullable String getDecisionDefinitionName();
 
   /**
    * Returns the decision definition version for the selected definition.
@@ -46,7 +47,7 @@ public interface CleanableHistoricDecisionInstanceReportResult {
   /**
    * Returns the history time to live for the selected definition.
    */
-  Integer getHistoryTimeToLive();
+  @Nullable Integer getHistoryTimeToLive();
 
   /**
    * Returns the amount of finished historic decision instances.

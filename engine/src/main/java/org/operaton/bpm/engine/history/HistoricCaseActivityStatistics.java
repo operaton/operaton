@@ -16,11 +16,13 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  * @author Roman Smirnov
  *
  */
-public interface HistoricCaseActivityStatistics {
+public @NullMarked interface HistoricCaseActivityStatistics {
 
   /**
    * The case activity id.

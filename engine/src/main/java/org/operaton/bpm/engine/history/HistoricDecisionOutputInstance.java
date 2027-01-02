@@ -18,6 +18,9 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
+
 import org.operaton.bpm.engine.variable.value.TypedValue;
 
 /**
@@ -25,7 +28,7 @@ import org.operaton.bpm.engine.variable.value.TypedValue;
  *
  * @author Philipp Ossler
  */
-public interface HistoricDecisionOutputInstance {
+public @NullMarked interface HistoricDecisionOutputInstance {
 
   /** The unique identifier of this historic decision output instance. */
   String getId();
@@ -35,22 +38,22 @@ public interface HistoricDecisionOutputInstance {
 
   /** The unique identifier of the clause that the value is assigned for.
    * Can be <code>null</code> if the decision is not implemented as decision table. */
-  String getClauseId();
+  @Nullable String getClauseId();
 
   /** The name of the clause that the value is assigned for.
    * Can be <code>null</code> if the decision is not implemented as decision table. */
-  String getClauseName();
+  @Nullable String getClauseName();
 
   /** The unique identifier of the rule that is matched.
    * Can be <code>null</code> if the decision is not implemented as decision table. */
-  String getRuleId();
+  @Nullable String getRuleId();
 
   /** The order of the rule that is matched.
    * Can be <code>null</code> if the decision is not implemented as decision table. */
-  Integer getRuleOrder();
+  @Nullable Integer getRuleOrder();
 
   /** The name of the output variable. */
-  String getVariableName();
+  @Nullable String getVariableName();
 
   /**
    * Returns the type name of the variable
@@ -60,32 +63,32 @@ public interface HistoricDecisionOutputInstance {
   /**
    * Returns the value of this variable instance.
    */
-  Object getValue();
+  @Nullable Object getValue();
 
   /**
    * Returns the {@link TypedValue} for this value.
    */
-  TypedValue getTypedValue();
+  @Nullable TypedValue getTypedValue();
 
   /**
    * If the variable value could not be loaded, this returns the error message.
    *
    * @return an error message indicating why the variable value could not be loaded.
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * Returns time when the variable was created.
    */
-  Date getCreateTime();
+  @Nullable Date getCreateTime();
 
   /**
    * Returns the root process instance id of the process instance
    * on which the associated business rule task has been called.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** The time the historic decision instance will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
 }

@@ -17,6 +17,7 @@
 package org.operaton.bpm.engine.history;
 
 import java.util.Date;
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 
@@ -26,7 +27,7 @@ import org.jspecify.annotations.Nullable;
  *
  * @author Tom Baeyens
  */
-public interface HistoricTaskInstance {
+public @NullMarked interface HistoricTaskInstance {
 
   /**
    * The unique identifier of this historic task instance. This is the same identifier as the
@@ -35,73 +36,73 @@ public interface HistoricTaskInstance {
   String getId();
 
   /** Process definition key reference. */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** Process definition reference. */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /** Root process instance reference. */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /** Process instance reference. */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /** Execution reference. */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /** Case definition key reference. */
-  String getCaseDefinitionKey();
+  @Nullable String getCaseDefinitionKey();
 
   /** Case definition reference. */
-  String getCaseDefinitionId();
+  @Nullable String getCaseDefinitionId();
 
   /** Case instance reference. */
-  String getCaseInstanceId();
+  @Nullable String getCaseInstanceId();
 
   /** Case execution reference. */
-  String getCaseExecutionId();
+  @Nullable String getCaseExecutionId();
 
   /** Activity instance reference. */
-  String getActivityInstanceId();
+  @Nullable String getActivityInstanceId();
 
   /** The latest name given to this task. */
-  String getName();
+  @Nullable String getName();
 
   /** The latest description given to this task. */
-  String getDescription();
+  @Nullable String getDescription();
 
   /** The reason why this task was deleted {'completed' | 'deleted' | any other user defined string }. */
-  String getDeleteReason();
+  @Nullable String getDeleteReason();
 
   /** Task owner */
-  String getOwner();
+  @Nullable String getOwner();
 
   /** The latest assignee given to this task. */
-  String getAssignee();
+  @Nullable String getAssignee();
 
   /** Time when the task started. */
   Date getStartTime();
 
   /** Time when the task was deleted or completed. */
-  Date getEndTime();
+  @Nullable Date getEndTime();
 
   /** Difference between {@link #getEndTime()} and {@link #getStartTime()} in milliseconds.  */
-  Long getDurationInMillis();
+  @Nullable Long getDurationInMillis();
 
   /** Task definition key. */
-  String getTaskDefinitionKey();
+  @Nullable String getTaskDefinitionKey();
 
   /** Task priority **/
   int getPriority();
 
   /** Task due date **/
-  Date getDueDate();
+  @Nullable Date getDueDate();
 
   /** The parent task of this task, in case this task was a subtask */
-  String getParentTaskId();
+  @Nullable String getParentTaskId();
 
   /** Task follow-up date */
-  Date getFollowUpDate();
+  @Nullable Date getFollowUpDate();
 
   /**
    * The id of the tenant this historic task instance belongs to. Can be <code>null</code>
@@ -110,10 +111,10 @@ public interface HistoricTaskInstance {
   @Nullable String getTenantId();
 
   /** The time the historic task instance will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /**
    * Task State also referred as lifeCycleState
    */
-  String getTaskState();
+  @Nullable String getTaskState();
 }

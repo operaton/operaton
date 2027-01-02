@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.HistoryService;
@@ -34,7 +35,7 @@ import org.operaton.bpm.engine.externaltask.ExternalTask;
  * </p>
  *
  */
-public interface HistoricExternalTaskLog {
+public @NullMarked interface HistoricExternalTaskLog {
 
   /**
    * Returns the unique identifier for <code>this</code> historic external task log.
@@ -55,7 +56,7 @@ public interface HistoricExternalTaskLog {
    * Returns the retries of the associated external task before the associated external task has
    * been executed and when <code>this</code> log occurred.
    */
-  Integer getRetries();
+  @Nullable Integer getRetries();
 
   /**
    * Returns the priority of the associated external task when <code>this</code> log entry was created.
@@ -65,12 +66,12 @@ public interface HistoricExternalTaskLog {
   /**
    * Returns the topic name of the associated external task.
    */
-  String getTopicName();
+  @Nullable String getTopicName();
 
   /**
    * Returns the id of the worker that fetched the external task most recently.
    */
-  String getWorkerId();
+  @Nullable String getWorkerId();
 
   /**
    * Returns the message of the error that occurred by executing the associated external task.
@@ -80,43 +81,43 @@ public interface HistoricExternalTaskLog {
    * use {@link HistoryService#getHistoricExternalTaskLogErrorDetails(String)}
    * </p>
    */
-  String getErrorMessage();
+  @Nullable String getErrorMessage();
 
   /**
    * Returns the id of the activity which the external task associated with.
    */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /**
    * Returns the id of the activity instance on which the associated external task was created.
    */
-  String getActivityInstanceId();
+  @Nullable String getActivityInstanceId();
 
   /**
    * Returns the specific execution id on which the associated external task was created.
    */
-  String getExecutionId();
+  @Nullable String getExecutionId();
 
   /**
    * Returns the specific root process instance id of the process instance
    * on which the associated external task was created.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /**
    * Returns the specific process instance id on which the associated external task was created.
    */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /**
    * Returns the specific process definition id on which the associated external task was created.
    */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /**
    * Returns the specific process definition key on which the associated external task was created.
    */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /**
    * Returns the id of the tenant this external task log entry belongs to. Can be <code>null</code>
@@ -149,6 +150,6 @@ public interface HistoricExternalTaskLog {
   boolean isDeletionLog();
 
   /** The time the historic external task log will be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
 }

@@ -19,6 +19,7 @@ package org.operaton.bpm.engine.history;
 import java.util.Date;
 import java.util.List;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.ProcessEngineException;
@@ -30,7 +31,7 @@ import org.operaton.bpm.engine.ProcessEngineException;
  * @author Ingo Richtsmeier
  *
  */
-public interface HistoricDecisionInstance {
+public @NullMarked interface HistoricDecisionInstance {
 
   /** The unique identifier of this historic decision instance. */
   String getId();
@@ -42,43 +43,43 @@ public interface HistoricDecisionInstance {
   String getDecisionDefinitionKey();
 
   /** The name of the decision definition */
-  String getDecisionDefinitionName();
+  @Nullable String getDecisionDefinitionName();
 
   /** Time when the decision was evaluated. */
   Date getEvaluationTime();
 
   /** Time when the historic decision instance is to be removed. */
-  Date getRemovalTime();
+  @Nullable Date getRemovalTime();
 
   /** The corresponding key of the process definition in case the decision was evaluated inside a process. */
-  String getProcessDefinitionKey();
+  @Nullable String getProcessDefinitionKey();
 
   /** The corresponding id of the process definition in case the decision was evaluated inside a process. */
-  String getProcessDefinitionId();
+  @Nullable String getProcessDefinitionId();
 
   /** The corresponding process instance in case the decision was evaluated inside a process. */
-  String getProcessInstanceId();
+  @Nullable String getProcessInstanceId();
 
   /** The corresponding key of the case definition in case the decision was evaluated inside a case. */
-  String getCaseDefinitionKey();
+  @Nullable String getCaseDefinitionKey();
 
   /** The corresponding id of the case definition in case the decision was evaluated inside a case. */
-  String getCaseDefinitionId();
+  @Nullable String getCaseDefinitionId();
 
   /** The corresponding case instance in case the decision was evaluated inside a case. */
-  String getCaseInstanceId();
+  @Nullable String getCaseInstanceId();
 
   /** The corresponding activity in case the decision was evaluated inside a process or a case. */
-  String getActivityId();
+  @Nullable String getActivityId();
 
   /** The corresponding activity instance in case the decision was evaluated inside a process or a case. */
-  String getActivityInstanceId();
+  @Nullable String getActivityInstanceId();
 
   /**
    * The user ID in case the decision was evaluated by an authenticated user using the decision service
    * outside an execution context.
    */
-  String getUserId();
+  @Nullable String getUserId();
 
   /**
    * The input values of the evaluated decision. The fetching of the input values must be enabled on the query.
@@ -99,31 +100,31 @@ public interface HistoricDecisionInstance {
   List<HistoricDecisionOutputInstance> getOutputs();
 
   /** The result of the collect operation if the hit policy 'collect' was used for the decision. */
-  Double getCollectResultValue();
+  @Nullable Double getCollectResultValue();
 
   /**
    * The unique identifier of the historic decision instance of the evaluated root decision.
    * Can be <code>null</code> if this instance is the root decision instance of the evaluation.
    */
-  String getRootDecisionInstanceId();
+  @Nullable String getRootDecisionInstanceId();
 
   /**
    * The unique identifier of the root historic process instance of the evaluated root decision
    * in case the decision was evaluated inside a process, otherwise <code>null</code>.
    */
-  String getRootProcessInstanceId();
+  @Nullable String getRootProcessInstanceId();
 
   /**
    * The id of the related decision requirements definition. Can be
    * <code>null</code> if the decision has no relations to other decisions.
    */
-  String getDecisionRequirementsDefinitionId();
+  @Nullable String getDecisionRequirementsDefinitionId();
 
   /**
    * The key of the related decision requirements definition. Can be
    * <code>null</code> if the decision has no relations to other decisions.
    */
-  String getDecisionRequirementsDefinitionKey();
+  @Nullable String getDecisionRequirementsDefinitionKey();
 
   /**
    * The id of the tenant this historic decision instance belongs to. Can be <code>null</code>

@@ -16,12 +16,13 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 /**
  * This interface defines the result of Historic finished case instance report.
  *
  */
-public interface CleanableHistoricCaseInstanceReportResult {
+public @NullMarked interface CleanableHistoricCaseInstanceReportResult {
 
   /**
    * Returns the case definition id for the selected definition.
@@ -36,7 +37,7 @@ public interface CleanableHistoricCaseInstanceReportResult {
   /**
    * Returns the case definition name for the selected definition.
    */
-  String getCaseDefinitionName();
+  @Nullable String getCaseDefinitionName();
 
   /**
    * Returns the case definition version for the selected definition.
@@ -46,7 +47,7 @@ public interface CleanableHistoricCaseInstanceReportResult {
   /**
    * Returns the history time to live for the selected definition.
    */
-  Integer getHistoryTimeToLive();
+  @Nullable Integer getHistoryTimeToLive();
 
   /**
    * Returns the amount of finished historic case instances.

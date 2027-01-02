@@ -18,6 +18,7 @@ package org.operaton.bpm.engine.history;
 
 import java.util.Date;
 
+import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 import org.operaton.bpm.engine.IdentityService;
@@ -28,35 +29,35 @@ import org.operaton.bpm.engine.runtime.CaseInstance;
  *
  * @author Sebastian Menski
  */
-public interface HistoricCaseInstance {
+public @NullMarked interface HistoricCaseInstance {
 
   /** The case instance id (== as the id of the runtime {@link CaseInstance}). */
   String getId();
 
   /** The user provided unique reference to this process instance. */
-  String getBusinessKey();
+  @Nullable String getBusinessKey();
 
   /** The case definition reference. */
   String getCaseDefinitionId();
 
   /** The case definition key */
-  String getCaseDefinitionKey();
+  @Nullable String getCaseDefinitionKey();
 
   /** The case definition name */
-  String getCaseDefinitionName();
+  @Nullable String getCaseDefinitionName();
 
   /** The time the case was created. */
   Date getCreateTime();
 
   /** The time the case was closed. */
-  Date getCloseTime();
+  @Nullable Date getCloseTime();
 
   /** The difference between {@link #getCloseTime()} and {@link #getCreateTime()}. */
-  Long getDurationInMillis();
+  @Nullable Long getDurationInMillis();
 
   /** The authenticated user that created this case instance.
    * @see IdentityService#setAuthenticatedUserId(String) */
-  String getCreateUserId();
+  @Nullable String getCreateUserId();
 
   /** The case instance id of a potential super case instance or {@code null} if no super case instance exists. */
   @Nullable String getSuperCaseInstanceId();

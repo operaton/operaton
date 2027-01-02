@@ -16,12 +16,14 @@
  */
 package org.operaton.bpm.engine.history;
 
+import org.jspecify.annotations.NullMarked;
+
 /**
  *
  * @author Roman Smirnov
  *
  */
-public interface HistoricActivityStatistics {
+public @NullMarked interface HistoricActivityStatistics {
 
   /**
    * The activity id.

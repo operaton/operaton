@@ -71,7 +71,7 @@ serves a specific purpose in the CI/CD pipeline.
     - `update-nodejs`: Runs `.devenv/scripts/maintenance/update-nodejs-version.sh` per detected branch and opens a pull request if
       the versions changed.
 - **Branch policy**:
-    - `main` follows the latest LTS release, including a jump to a new LTS line. On such a jump `.node-version` (read by
+    - `main` follows the latest LTS release, including a jump to a new LTS line. On such a jump `.devenv/.node-version` (read by
       `build.yml` and `pr-build.yml` via `node-version-file`) is updated as well. Workflow files are not edited, because the
       `GITHUB_TOKEN` is not allowed to push changes to them.
     - `release/*` branches stay on their current Node.js major version (`--pin-major`), matching the Dependabot policy for

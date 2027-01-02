@@ -226,7 +226,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .node-version
+          node-version-file: .devenv/.node-version
           cache: 'npm'
           cache-dependency-path: '**/package-lock.json'
       - name: Setup mvnd
@@ -588,7 +588,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version-file: .node-version
+          node-version-file: .devenv/.node-version
           cache: 'npm'
           cache-dependency-path: webapps-neo/frontend/package-lock.json
       - name: Install dependencies

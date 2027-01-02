@@ -108,7 +108,7 @@ public interface CaseDefinitionQuery extends Query<CaseDefinitionQuery, CaseDefi
    * <p>This criterion cannot be combined with {@link #caseDefinitionId(String)},
    * {@link #caseDefinitionName(String)}, {@link #caseDefinitionNameLike(String)},
    * {@link #caseDefinitionVersion(Integer)} or {@link #deploymentId(String)}. Executing such a query throws a
-   * {@link org.operaton.bpm.engine.exception.NotValidException}.</p>
+   * {@link org.operaton.bpm.engine.exception.NotValidException NotValidException}.</p>
    */
   CaseDefinitionQuery latestVersion();
 

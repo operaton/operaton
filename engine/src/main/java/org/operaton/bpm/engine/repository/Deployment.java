@@ -35,7 +35,7 @@ import java.util.Date;
  * </p>
  *
  * <p>
- * To create a deployment, use the {@link org.operaton.bpm.engine.repository.DeploymentBuilder}.
+ * To create a deployment, use the {@link org.operaton.bpm.engine.repository.DeploymentBuilder DeploymentBuilder}.
  * A deployment on itself is a <strong>read-only</strong> object and its content cannot be
  * changed after deployment (hence the builder that needs to be used).
  * </p>

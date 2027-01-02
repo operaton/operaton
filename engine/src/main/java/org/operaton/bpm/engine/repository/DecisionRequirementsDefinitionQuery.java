@@ -113,7 +113,7 @@ public interface DecisionRequirementsDefinitionQuery extends Query<DecisionRequi
    * {@link #decisionRequirementsDefinitionName(String)},
    * {@link #decisionRequirementsDefinitionNameLike(String)},
    * {@link #decisionRequirementsDefinitionVersion(Integer)} or {@link #deploymentId(String)}. Executing such a
-   * query throws a {@link org.operaton.bpm.engine.exception.NotValidException}.</p>
+   * query throws a {@link org.operaton.bpm.engine.exception.NotValidException NotValidException}.</p>
    */
   DecisionRequirementsDefinitionQuery latestVersion();
 

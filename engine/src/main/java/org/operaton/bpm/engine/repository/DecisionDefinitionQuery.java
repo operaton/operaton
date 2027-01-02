@@ -125,7 +125,7 @@ public interface DecisionDefinitionQuery extends Query<DecisionDefinitionQuery, 
    * <p>This criterion cannot be combined with {@link #decisionDefinitionId(String)},
    * {@link #decisionDefinitionName(String)}, {@link #decisionDefinitionNameLike(String)},
    * {@link #decisionDefinitionVersion(Integer)} or {@link #deploymentId(String)}. Executing such a query throws
-   * a {@link org.operaton.bpm.engine.exception.NotValidException}.</p>
+   * a {@link org.operaton.bpm.engine.exception.NotValidException NotValidException}.</p>
    */
   DecisionDefinitionQuery latestVersion();
 

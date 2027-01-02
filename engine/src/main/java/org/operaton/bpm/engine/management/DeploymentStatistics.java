@@ -20,20 +20,32 @@ import java.util.List;
 
 import org.operaton.bpm.engine.repository.Deployment;
 
+/**
+ * A {@link Deployment} together with runtime statistics of the process definitions it contains, as returned by a
+ * {@link DeploymentStatisticsQuery}.
+ *
+ * <p>If authorization is enabled, the numbers only cover the process instances the user is allowed to read, see
+ * {@link DeploymentStatisticsQuery}.</p>
+ */
 public interface DeploymentStatistics extends Deployment {
 
   /**
-   * The number of all process instances of the process definitions contained in this deployment.
+   * The number of all running process instances of the process definitions contained in this deployment.
    */
   int getInstances();
 
   /**
-   * The number of all failed jobs of process instances of definitions contained in this deployment.
+   * The number of all failed jobs of process instances of definitions contained in this deployment. A job is
+   * failed if it has no retries left. Always {@code 0} unless {@link DeploymentStatisticsQuery#includeFailedJobs()}
+   * was called on the query.
    */
   int getFailedJobs();
 
   /**
-   * Returns a list of incident statistics.
+   * Returns the number of incidents of the process definitions contained in this deployment, one element per
+   * incident type. The list is empty if there are no incidents, and always empty unless
+   * {@link DeploymentStatisticsQuery#includeIncidents()} or
+   * {@link DeploymentStatisticsQuery#includeIncidentsForType(String)} was called on the query.
    */
   List<IncidentStatistics> getIncidentStatistics();
 }

@@ -19,7 +19,8 @@ package org.operaton.bpm.engine.management;
 
 
 /**
- * Allows programmatic querying of {@link TablePage}s.
+ * Allows programmatic querying of {@link TablePage}s. A query is created with
+ * {@link org.operaton.bpm.engine.ManagementService#createTablePageQuery()}.
  *
  * @author Joram Barrez
  */
@@ -42,6 +43,12 @@ public interface TablePageQuery {
 
   /**
    * Executes the query and returns the {@link TablePage}.
+   *
+   * @param firstResult the index of the first row to return, starting at 0
+   * @param maxResults the maximum number of rows to return
+   * @throws org.operaton.bpm.engine.AuthorizationException
+   *          if the user is not a member of the group
+   *          {@link org.operaton.bpm.engine.authorization.Groups#OPERATON_ADMIN}.
    */
   TablePage listPage(int firstResult, int maxResults);
 }

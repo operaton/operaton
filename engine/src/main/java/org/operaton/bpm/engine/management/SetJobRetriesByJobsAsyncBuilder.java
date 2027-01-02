@@ -36,8 +36,6 @@ public interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuild
    *          the query to reference jobs that will be updated.
    *
    * @see ManagementService#setJobRetriesAsync(JobQuery, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesByJobsAsyncBuilder jobQuery(JobQuery query);
 
@@ -50,8 +48,6 @@ public interface SetJobRetriesByJobsAsyncBuilder extends SetJobRetriesAsyncBuild
    *          The list of job ids that will be updated.
    *
    * @see ManagementService#setJobRetriesAsync(JobQuery, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesByJobsAsyncBuilder jobIds(List<String> jobIds);
 }

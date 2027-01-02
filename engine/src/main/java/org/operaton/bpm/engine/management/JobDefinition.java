@@ -20,13 +20,15 @@ import org.operaton.bpm.engine.ManagementService;
 import org.operaton.bpm.engine.repository.ProcessDefinition;
 
 /**
- * <p>A Job Definition provides details about asynchronous background
- * processing ("Jobs") performed by the process engine.</p>
+ * A job definition provides details about asynchronous background
+ * processing ("jobs") performed by the process engine.
  *
- * <p>Each Job Definition corresponds to a Timer or Asynchronous continuation
- * job installed in the process engine. Jobs definitions are installed when
+ * <p>Each job definition corresponds to a timer or asynchronous continuation
+ * job installed in the process engine. Job definitions are installed when
  * BPMN 2.0 processes containing timer activities or asynchronous continuations
  * are deployed.</p>
+ *
+ * <p>Job definitions are queried with a {@link JobDefinitionQuery}.</p>
  *
  * @author Daniel Meyer
  *
@@ -49,49 +51,40 @@ public interface JobDefinition {
   String getProcessDefinitionKey();
 
   /**
-   * The Type of a job. Asynchronous continuation, timer, ...
-   *
-   * @return the type of a Job.
+   * The type of the jobs of this job definition. Asynchronous continuation, timer, ...
    */
   String getJobType();
 
   /**
    * The configuration of a job definition provides details about the jobs which will be created.
    * For timer jobs this method returns the timer configuration.
-   *
-   * @return the configuration of this job definition.
    */
   String getJobConfiguration();
 
   /**
-   * The Id of the activity (from BPMN 2.0 Xml) this Job Definition is associated with.
-   *
-   * @return the activity id for this Job Definition.
+   * The id of the activity (from BPMN 2.0 XML) this job definition is associated with.
    */
   String getActivityId();
 
 
   /**
-   * Indicates whether this job definition is suspended. If a job Definition is suspended,
-   * No Jobs created form the job definition will be acquired by the job executor.
-   *
-   * @return true if this Job Definition is currently suspended.
+   * Indicates whether this job definition is suspended. If a job definition is suspended,
+   * no jobs created from the job definition will be acquired by the job executor.
    */
   boolean isSuspended();
 
   /**
-   * <p>Returns the execution priority for jobs of this definition, if it was set using the
+   * Returns the execution priority for jobs of this definition, if it was set using the
    * {@link ManagementService} API. When a job is assigned a priority, the job definition's overriding
-   * priority (if set) is used instead of the values defined in the BPMN XML.</p>
+   * priority (if set) is used instead of the values defined in the BPMN XML.
    *
-   * @return the priority that overrides the default/BPMN XML priority or <code>null</code> if
+   * @return the priority that overrides the default/BPMN XML priority or {@code null} if
    *   no overriding priority is set
-   *
    */
   Long getOverridingJobPriority();
 
   /**
-   * The id of the tenant this job definition belongs to. Can be <code>null</code>
+   * The id of the tenant this job definition belongs to. Can be {@code null}
    * if the definition belongs to no single tenant.
    */
   String getTenantId();

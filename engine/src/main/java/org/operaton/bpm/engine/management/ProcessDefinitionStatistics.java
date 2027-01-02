@@ -20,20 +20,28 @@ import java.util.List;
 
 import org.operaton.bpm.engine.repository.ProcessDefinition;
 
+/**
+ * A {@link ProcessDefinition} together with its runtime statistics, as returned by a
+ * {@link ProcessDefinitionStatisticsQuery}.
+ */
 public interface ProcessDefinitionStatistics extends ProcessDefinition {
 
   /**
-   * The number of all process instances of the process definition.
+   * The number of all running process instances of this process definition.
    */
   int getInstances();
 
   /**
-   * The number of all failed jobs of all process instances.
+   * The number of all failed jobs of this process definition, that is jobs that have no retries left. Always
+   * {@code 0} unless {@link ProcessDefinitionStatisticsQuery#includeFailedJobs()} was called on the query.
    */
   int getFailedJobs();
 
   /**
-   * Returns a list of incident statistics.
+   * Returns the number of incidents of this process definition, one element per incident type. The list is empty
+   * if there are no incidents, and always empty unless {@link ProcessDefinitionStatisticsQuery#includeIncidents()},
+   * {@link ProcessDefinitionStatisticsQuery#includeRootIncidents()} or
+   * {@link ProcessDefinitionStatisticsQuery#includeIncidentsForType(String)} was called on the query.
    */
   List<IncidentStatistics> getIncidentStatistics();
 }

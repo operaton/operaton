@@ -30,7 +30,7 @@ import org.operaton.bpm.engine.runtime.Job;
 public interface SetJobRetriesBuilder {
 
   /**
-   * Specifies a single {@link Job} by it's ID for the set retries action.
+   * Specifies a single {@link Job} by its id for the set retries action.
    *
    * <p>
    * <strong>Note:</strong> Only one method of referencing jobs is allowed. If you use jobId, you can not use jobIds or jobDefinitionId.
@@ -39,8 +39,6 @@ public interface SetJobRetriesBuilder {
    * @param jobId the Id of the job. Must not be {@code null} or empty ("").
    *
    * @see ManagementService#setJobRetries(String, int)
-   *
-   * @return the builder instance
    */
   SetJobRetriesBuilder jobId(String jobId);
 
@@ -54,8 +52,6 @@ public interface SetJobRetriesBuilder {
    * @see ManagementService#setJobRetries(List, int)
    *
    * @param jobIds the list of job ids. Must not be {@code null} or empty and only contain valid job ids.
-   *
-   * @return the builder instance
    */
   SetJobRetriesBuilder jobIds(List<String> jobIds);
 
@@ -63,14 +59,13 @@ public interface SetJobRetriesBuilder {
    * Specifies a {@link Job} definition id for the set retries action. All <strong>failed</strong> {@link Job jobs} with that definition id will be updated.
    *
    * <p>
-   * <strong>Note:</strong> Only one method of referencing jobs is allowed. If you use jobDefinitionId, you can not use jobId or jobId.
+   * <strong>Note:</strong> Only one method of referencing jobs is allowed. If you use jobDefinitionId, you can not
+   * use jobId or jobIds.
    * </p>
    *
    * @see ManagementService#setJobRetriesByJobDefinitionId(String, int)
    *
    * @param jobDefinitionId the job definition id. Must not be {@code null} or empty ("").
-   *
-   * @return the builder instance
    */
   SetJobRetriesBuilder jobDefinitionId(String jobDefinitionId);
 
@@ -85,8 +80,6 @@ public interface SetJobRetriesBuilder {
    *
    * @param dueDate The new due date for the updated jobs. If it is {@code null}, the due date will be set to {@code null}. If
    * {@link ProcessEngineConfiguration#isEnsureJobDueDateNotNull() ensureJobDueDateNotNull} is true, the due date will be set to the current date instead of {@code null}.
-   *
-   * @return the builder instance
    */
   SetJobRetriesBuilder dueDate(Date dueDate);
 

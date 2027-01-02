@@ -19,18 +19,35 @@ package org.operaton.bpm.engine.management;
 import org.operaton.bpm.engine.query.Query;
 
 /**
+ * A query for the {@link SchemaLogEntry entries} of the database schema log, created with
+ * {@link org.operaton.bpm.engine.ManagementService#createSchemaLogQuery()}.
+ *
+ * <p>The following returns all entries of the schema log, the most recent first:</p>
+ *
+ * <pre>{@code
+ * List<SchemaLogEntry> entries = managementService.createSchemaLogQuery()
+ *   .orderByTimestamp().desc()
+ *   .list();
+ * }</pre>
+ *
+ * <p>If authorization is enabled, the query only returns entries if the user is a member of the group
+ * {@link org.operaton.bpm.engine.authorization.Groups#OPERATON_ADMIN} or has
+ * {@link org.operaton.bpm.engine.authorization.SystemPermissions#READ READ} permission on
+ * {@link org.operaton.bpm.engine.authorization.Resources#SYSTEM SYSTEM}. Otherwise the result is empty and the count
+ * is 0; the query does not throw an {@link org.operaton.bpm.engine.AuthorizationException AuthorizationException}.</p>
+ *
  * @author Miklas Boskamp
  *
  */
 public interface SchemaLogQuery extends Query<SchemaLogQuery, SchemaLogEntry> {
 
   /**
-   * Only show {@link SchemaLogEntry entries} with a given version.
+   * Only show {@link SchemaLogEntry entries} whose version equals the given version.
    */
   SchemaLogQuery version(String version);
 
   /**
-   * Order by task timestamp (needs to be followed by {@link #asc()} or {@link #desc()}).
+   * Order by timestamp (needs to be followed by {@link #asc()} or {@link #desc()}).
    */
   SchemaLogQuery orderByTimestamp();
 }
